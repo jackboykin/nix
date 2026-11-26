@@ -12,6 +12,10 @@
     ];
   };
 
+  services.udev.extraRules = ''
+    SUBSYSTEM=="drm", KERNELS=="0000:03:00.0", ENV{ID_SEAT}="none", MODE="0600"
+  '';
+
   boot = {
     initrd.availableKernelModules = [
       "nvme"

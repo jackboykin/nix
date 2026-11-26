@@ -100,11 +100,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795101383,
-        "narHash": "sha256-d0B9kIgve+k2oen1Unc3EWkFI5NKL+SZZHWlUGCoASo=",
+        "lastModified": 1795721761,
+        "narHash": "sha256-xjGS6pQUsrHY9xVySKM83t+mHqZosPXkamkwiIcysFE=",
         "owner": "jackboykin",
         "repo": "quarry",
-        "rev": "69bc1318b567fa995e4c89345b4182de0d1c2144",
+        "rev": "b75a59a186d7f7b9ab408a6d8f414d0b1fa74b66",
         "type": "github"
       },
       "original": {
