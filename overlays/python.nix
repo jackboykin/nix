@@ -10,7 +10,7 @@ pin: final: _: {
 
     installPhase = ''
       runHook preInstall
-      rm bin/idle* bin/pip*
+      rm -r bin/idle* bin/pip* lib/python3*/site-packages/pip*
       cp -r . $out
       runHook postInstall
     '';
