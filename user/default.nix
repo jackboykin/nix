@@ -72,6 +72,7 @@ in {
         hyperfine
         jq
         minisign
+        onefetch
         poppler-utils
         ripgrep
         sequoia-sop
