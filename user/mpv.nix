@@ -17,11 +17,6 @@
     '';
   });
 
-  pixelClipper = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/Artoriuz/glsl-pixel-clipper/92aa62129d0fd2ce482de52b7aa0fe91e99af1b5/PixelClipper.glsl";
-    hash = "sha256-yBzDvsp7MPev6Iaulkc3gB8tgh3CgkYCwAvKgeRTO/w=";
-  };
-
   toConf = settings:
     lib.concatStringsSep "\n" (lib.mapAttrsToList
       (k: v: "${k}=${
@@ -39,33 +34,37 @@ in {
 
   castle.links.".config/mpv" = pkgs.linkFarm "mpv-config" {
     "mpv.conf" = pkgs.writeText "mpv.conf" (toConf {
-      profile = "high-quality";
-      geometry = "60%";
-      volume = 80;
-      volume-max = 180;
-      audio-channels = "stereo";
-      osd-bar = false;
-      osc = false;
-      border = false;
-      demuxer-lavf-o = "live_start_index=0";
-      force-seekable = true;
-      vo = "gpu-next";
-      gpu-api = "vulkan";
-      hwdec = "vulkan";
-      target-contrast = 3000;
-      cscale = "lanczos";
-      dscale = "catmull_rom";
-      glsl-shader = pixelClipper;
-      video-sync = "display-resample";
-      interpolation = "yes";
-      cache = true;
-      demuxer-max-back-bytes = "100MiB";
-      screenshot-format = "png";
-      screenshot-png-compression = 3;
+        profile = "high-quality";
+        geometry = "60%";
+        volume = 80;
+        volume-max = 180;
+        audio-channels = "stereo";
+        osd-bar = false;
+        osc = false;
+        border = false;
+        demuxer-lavf-o = "live_start_index=0";
+        force-seekable = true;
+        vo = "gpu-next";
+        gpu-api = "vulkan";
+        hwdec = "vulkan";
+        target-contrast = 3000;
+        cscale = "lanczos";
+        video-sync = "display-resample";
+        interpolation = "yes";
+        cache = true;
+        demuxer-max-back-bytes = "100MiB";
+        screenshot-format = "png";
+        screenshot-png-compression = 3;
 
-      osd-font = fonts.sans;
-      sub-font = fonts.sans;
-    });
+        osd-font = fonts.sans;
+        sub-font = fonts.sans;
+      }
+      + ''
+        [chroma-at-output]
+        profile-cond=get("height", 0) >= 2 * get("osd-height", 1e9)
+        profile-restore=copy
+        cscale=bilinear
+      '');
 
     "input.conf" = pkgs.writeText "input.conf" "MBTN_RIGHT cycle pause\n";
 
