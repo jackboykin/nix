@@ -18,6 +18,7 @@
       ];
       flake-registry = "";
       use-xdg-base-directories = true;
+      keep-outputs = true;
       max-jobs = 2;
       cores = 16;
     };
