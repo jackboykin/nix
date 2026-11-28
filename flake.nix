@@ -47,6 +47,11 @@
       url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
       flake = false;
     };
+
+    stel = {
+      url = "git+file:///home/jack/Projects/stel?ref=master";
+      flake = false;
+    };
   };
 
   outputs = inputs @ {

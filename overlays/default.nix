@@ -17,6 +17,7 @@ in [
   (import ./mpv.nix pins.mpv)
   (import ./python.nix pins.python)
   (import ./rex.nix inputs.rex)
+  (_: _: {stel-src = inputs.stel;})
   (import ./uv.nix pins.uv)
   (import ./zed.nix pins.zed)
   (import ./zig.nix {inherit (pins) zig zig-nightly zls;})

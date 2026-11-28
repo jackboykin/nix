@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   nixpkgs.hostPlatform = "x86_64-linux";
 
   hardware = {
@@ -17,6 +21,10 @@
   '';
 
   boot = {
+    extraModulePackages = [
+      (config.boot.kernelPackages.callPackage "${pkgs.stel-src}/hosts/linux" {})
+    ];
+    extraModprobeConfig = "softdep amdgpu pre: stel";
     initrd.availableKernelModules = [
       "nvme"
       "xhci_pci"
