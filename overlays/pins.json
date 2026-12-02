@@ -39,11 +39,6 @@
     "url": "https://github.com/domcyrus/rustnet/releases/download/v1.8.0/rustnet-v1.8.0-aarch64-apple-darwin.tar.gz",
     "hash": "sha256-Ch+s4wF2reeCSjv3Hx5HCNCUSj6pIo3tCdBALBU0Y9Y="
   },
-  "tailscale": {
-    "version": "1.104.7",
-    "url": "https://pkgs.tailscale.com/stable/Tailscale-1.104.7-macos.zip",
-    "hash": "sha256-nNLCNF0wNf2DA7qbn1MYoUgAqFD0JnGOU/Bw0DFBnsc="
-  },
   "uv": {
     "version": "0.13.12",
     "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-aarch64-apple-darwin.tar.gz",

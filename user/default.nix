@@ -12,7 +12,6 @@
     ./quarry.nix
     ./rex.nix
     ./ssh.nix
-    ./tailscale.nix
     ./uv.nix
     ./zed.nix
     ./zoxide.nix
@@ -38,6 +37,7 @@
       ripgrep
       sequoia-sop
       socat
+      (writeShellScriptBin "tailscale" ''exec /Applications/Tailscale.app/Contents/MacOS/Tailscale "$@"'')
       yazi
       libfido2
 
@@ -82,6 +82,7 @@
   homebrew = {
     casks = [
       "spotify"
+      "tailscale-app"
     ];
     masApps = {
       wBlock = 6746388723;

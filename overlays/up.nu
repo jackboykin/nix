@@ -100,16 +100,6 @@ def rex-app [old] {
   appcast-pin ($r | update version $"($r.version)-($r.build)") $old
 }
 
-def tailscale [old] {
-  let m = fetch "https://pkgs.tailscale.com/stable/?mode=json" | from json
-  let url = $"https://pkgs.tailscale.com/stable/($m.MacZips.universal)"
-  {
-    version: $m.MacZipsVersion
-    url: $url
-    hash: (prefetch $url sha256 $old)
-  }
-}
-
 def first-ok [body: closure]: list -> any {
   for x in $in { try { return (do $body $x) } }
   error make -u {msg: "every source failed"}
@@ -180,7 +170,6 @@ def main [] {
     python: {|| gh-digest astral-sh/python-build-standalone 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-aarch64-apple-darwin-install_only_stripped\.tar\.gz'}
     rex-app: {|| rex-app ($old | get -o rex-app)}
     rustnet: {|| gh-digest domcyrus/rustnet 'rustnet-v(?<v>[\d.]+)-aarch64-apple-darwin\.tar\.gz'}
-    tailscale: {|| tailscale ($old | get -o tailscale)}
     uv: {|| gh-digest astral-sh/uv 'uv-aarch64-apple-darwin\.tar\.gz'}
     zed: {|| gh-digest --pre zed-industries/zed 'Zed-aarch64\.dmg'}
     zig: {|| zigpin $z.stable ($old | get -o zig) $z.hosts}

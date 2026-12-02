@@ -14,7 +14,6 @@ in [
   (final: _: {inherit (inputs.rex.packages.${final.stdenv.hostPlatform.system}) rex;})
   (import ./rex-app.nix pins.rex-app)
   (import ./rustnet.nix pins.rustnet)
-  (import ./tailscale.nix pins.tailscale)
   (import ./uv.nix pins.uv)
   (import ./zed.nix pins.zed)
   (import ./zig.nix {inherit (pins) zig zig-nightly zls;})
