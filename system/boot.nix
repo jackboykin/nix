@@ -11,6 +11,8 @@
 
     loader = {
       timeout = 0;
+      # stel flips only to surfaces of the size the firmware left; drop once stel sets the scaler
+      systemd-boot.consoleMode = "max";
       efi.canTouchEfiVariables = true;
     };
     lanzaboote = {
