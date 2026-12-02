@@ -3,11 +3,11 @@ _: {
     HostKeyAlgorithms -rsa-sha2-*
 
     Host opnsense
-      HostName 192.168.1.1
+      HostName 100.95.157.64
       User root
 
     Host greta
-      HostName 192.168.1.161
+      HostName 100.81.179.95
       User greta
 
     Host opnsense greta
