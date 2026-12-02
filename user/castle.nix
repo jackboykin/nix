@@ -21,7 +21,7 @@
       ln -sfn "$2" "$to"
     }
 
-    ${lib.concatLines (map (dir: "mkdir -p \"$HOME\"/${lib.escapeShellArg dir}") dirs)}
+    ${lib.concatLines (map (dir: "mkdir -pm 700 \"$HOME\"/${lib.escapeShellArg dir}") dirs)}
     ${lib.concatLines (lib.mapAttrsToList (path: src: "link ${lib.escapeShellArgs [path src]}") links)}
 
     state=$HOME/.local/state/castle/links
