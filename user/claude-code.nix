@@ -54,6 +54,18 @@ in {
       command = "jq -rf ${statusLine}";
     };
 
+    hooks.SessionStart = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = "rex __internal session-start --agent claude --feature-session-naming=false > /dev/null 2>&1 || true";
+            timeout = 5;
+          }
+        ];
+      }
+    ];
+
     enabledPlugins."quarry@quarry" = true;
     extraKnownMarketplaces.quarry.source = {
       source = "directory";
