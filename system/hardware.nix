@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   nixpkgs.hostPlatform = "x86_64-linux";
 
   hardware = {
@@ -16,15 +12,7 @@
     ];
   };
 
-  services.udev.extraRules = ''
-    SUBSYSTEM=="drm", KERNELS=="0000:03:00.0", ENV{ID_SEAT}="none", MODE="0600"
-  '';
-
   boot = {
-    extraModulePackages = [
-      (config.boot.kernelPackages.callPackage "${pkgs.stel-src}/hosts/linux" {})
-    ];
-    extraModprobeConfig = "softdep amdgpu pre: stel";
     initrd.availableKernelModules = [
       "nvme"
       "xhci_pci"

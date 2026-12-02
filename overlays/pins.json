@@ -1,8 +1,8 @@
 {
   "agy": {
-    "version": "1.5.19",
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.19-4881646848180224/linux-x64-musl/cli_linux_x64_musl.tar.gz",
-    "hash": "sha512-RK6Buk3EG4+QF+1/oKBmV/NLSomGcRC9YYctWPw3SysK/BTYM88YWrtlEjls+O8yuHbqr/CoA0/Q1rpPVLl14Q=="
+    "version": "1.5.22",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.22-6202842676068352/linux-x64-musl/cli_linux_x64_musl.tar.gz",
+    "hash": "sha512-Ckkn/0NXrk3UU/11pWPVy0thagbsKQ/HEa+GpSAeuR95oYTO/w+iKQSs4WfmpSMW9Xpfc1iW2s77okpWooQXTg=="
   },
   "bun": {
     "version": "1.4.5",
@@ -10,14 +10,14 @@
     "hash": "sha256-lFWbO1KJlaSUUvnyQEzsdPLv19BuCgAKjNIUsCw2Zus="
   },
   "claude-code": {
-    "version": "2.1.332",
-    "url": "https://downloads.claude.ai/claude-code-releases/2.1.332/linux-x64/claude",
-    "hash": "sha256-ot8fQbsAJQmSkmQg0AY/ibEny4Gr3ShNvvuAxQ/x0CY="
+    "version": "2.1.334",
+    "url": "https://downloads.claude.ai/claude-code-releases/2.1.334/linux-x64/claude",
+    "hash": "sha256-OPibWszgxljNAUWttTsnvNJvoEbwaNhY8t+YyfBGewU="
   },
   "firefox": {
     "version": "163.0a1",
-    "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/11/2026-11-26-09-56-27-mozilla-central/firefox-163.0a1.en-US.linux-x86_64.tar.xz",
-    "hash": "sha512-/ruaQl7DdYXCC6BhPevXlVyzaVIftX79IkK6vAciBzU1dT3csYiQxElxKL/PSWQBk2R0+KIshmZI48Sd/GU5Hg=="
+    "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-01-09-09-53-mozilla-central/firefox-163.0a1.en-US.linux-x86_64.tar.xz",
+    "hash": "sha512-4VHPchBdkuni8hl87tmHnk1Vl1YdYTtjQvGxr8e2+KcxCvZOKXkVW1FdKWBXiBxykR3n2x7cqhLpLbCZ/1MQ9g=="
   },
   "libplacebo": {
     "version": "7.387.0",
@@ -26,9 +26,9 @@
     "hash": "sha256-PYi21y7uAZUsbn9nqn4ZP8QB9iQ9pRvnIKdOtG0WeIw="
   },
   "linux": {
-    "version": "7.3.6",
-    "url": "https://git.kernel.org/stable/t/linux-7.3.6.tar.gz",
-    "hash": "sha1-08EhZN1GrVYP7zn4P5zId2Tdfkc="
+    "version": "7.3.7",
+    "url": "https://git.kernel.org/stable/t/linux-7.3.7.tar.gz",
+    "hash": "sha1-eD5EHBrkOw6NUzql4oeCD8IEFu8="
   },
   "linux-firmware": {
     "version": "20261124",
@@ -53,13 +53,13 @@
   },
   "python": {
     "version": "3.15.2",
-    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2%2B20261124-x86_64_v4-unknown-linux-gnu-install_only_stripped.tar.gz",
-    "hash": "sha256-mIq2M0nYlBpCdvUA05zHkMsFDXRqkKPWhshcleMPjcI="
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-x86_64_v4-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "hash": "sha256-aZeTBmnJlIUBwIfaC4vmUUXWHBUa2JXG/gy5Eofdl8g="
   },
   "uv": {
-    "version": "0.13.10",
-    "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-musl.tar.gz",
-    "hash": "sha256-VZeXA4AIOjQLeYOvBahIJLTbHGK3BZx5aTW3/W3JX9I="
+    "version": "0.13.11",
+    "url": "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-x86_64-unknown-linux-musl.tar.gz",
+    "hash": "sha256-9s24rLVm2db6GnAOxK2N418rajqP4g2PKHdKGXLKaU8="
   },
   "zed": {
     "version": "1.31.0-pre",
@@ -77,14 +77,14 @@
     "hash": "sha256-NYGGPjy8/Q/ODvxoLOfp6T2pZmipd3kdNWom0qfpsXo="
   },
   "zig-nightly": {
-    "version": "0.18.0-dev.1301+ef2d38a82",
-    "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.1301+ef2d38a82.tar.xz",
+    "version": "0.18.0-dev.1373+7d78b5fb5",
+    "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.1373+7d78b5fb5.tar.xz",
     "mirrors": [
-      "https://zig.chainsafe.dev/zig-x86_64-linux-0.18.0-dev.1301+ef2d38a82.tar.xz",
-      "https://zig.bcr.ist/zig-x86_64-linux-0.18.0-dev.1301+ef2d38a82.tar.xz",
-      "https://zig.linus.dev/zig/zig-x86_64-linux-0.18.0-dev.1301+ef2d38a82.tar.xz"
+      "https://zig.vortan.dev/zig/zig-x86_64-linux-0.18.0-dev.1373+7d78b5fb5.tar.xz",
+      "https://zig.chainsafe.dev/zig-x86_64-linux-0.18.0-dev.1373+7d78b5fb5.tar.xz",
+      "https://pkg.earth/zig/zig-x86_64-linux-0.18.0-dev.1373+7d78b5fb5.tar.xz"
     ],
-    "hash": "sha256-rZgQpk5X2/6FfDSsQwpOgNs3ZPDSO033K7ZNvJiZ3tM="
+    "hash": "sha256-i9AnUbbE1353zEmTYWLVzWeGIE+zibRwdF4AVSlaYK8="
   },
   "zls": {
     "version": "0.17.0",

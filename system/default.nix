@@ -1,6 +1,7 @@
 _: {
   imports = [
     ./hardware.nix
+    ./stel.nix
     ./base.nix
     ./nix.nix
     ./boot.nix

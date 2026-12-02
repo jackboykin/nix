@@ -79,6 +79,8 @@
   in {
     nixosConfigurations.nixos-orion = lib.nixosSystem {
       modules = [
+        "${inputs.stel}/scripts/vfio-lend.nix"
+        "${inputs.stel}/hosts/linux/session.nix"
         ./system
         ./user
         {
