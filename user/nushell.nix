@@ -104,7 +104,9 @@ in {
       def nru [] { nu ($env.NH_FLAKE | path join overlays up.nu); nh os switch -u }
       def nbu [] { nu ($env.NH_FLAKE | path join overlays up.nu); nh os boot -u }
       def nf [] { nu ($env.NH_FLAKE | path join fmt.nu) }
-      def stel-boot [] { systemctl reboot --boot-loader-entry=(systemctl reboot --boot-loader-entry=help | lines | where $it =~ '-specialisation-stel-' | first) }
+      def boot-once [name] { systemctl reboot --boot-loader-entry=(systemctl reboot --boot-loader-entry=help | lines | where $it =~ $'-specialisation-($name)-[a-z0-9]+\.efi$' | first) }
+      def stel-boot [] { boot-once stel }
+      def stel-dev [] { boot-once stel-dev }
     '';
   };
 }
