@@ -3,7 +3,10 @@ pin: final: _: {
     pname = "uv";
     inherit (pin) version;
 
-    src = final.fetchurl {inherit (pin) url hash;};
+    src = final.verify.attested pin {
+      repo = "astral-sh/uv";
+      identity = "https://github.com/astral-sh/uv/.github/workflows/release.yml@refs/heads/main";
+    };
 
     dontFixup = true;
 

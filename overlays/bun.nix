@@ -3,7 +3,10 @@ pin: final: _: {
     pname = "bun";
     inherit (pin) version;
 
-    src = final.fetchurl {inherit (pin) url hash;};
+    src = final.verify.developerId pin {
+      team = "7FRXF46ZSN";
+      paths = ["bun-darwin-aarch64/bun"];
+    };
 
     nativeBuildInputs = [final.unzip];
 

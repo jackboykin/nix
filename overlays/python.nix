@@ -3,7 +3,10 @@ pin: final: _: {
     pname = "python";
     inherit (pin) version;
 
-    src = final.fetchurl {inherit (pin) url hash;};
+    src = final.verify.attested pin {
+      repo = "astral-sh/python-build-standalone";
+      identity = "https://github.com/astral-sh/python-build-standalone/.github/workflows/release.yml@refs/heads/main";
+    };
 
     dontFixup = true;
 

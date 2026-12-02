@@ -3,7 +3,10 @@ pin: final: _: {
     pname = "tailscale-app";
     inherit (pin) version;
 
-    src = final.fetchurl {inherit (pin) url hash;};
+    src = final.verify.developerId pin {
+      team = "W5364U7YZB";
+      paths = ["Tailscale.app"];
+    };
 
     sourceRoot = ".";
 

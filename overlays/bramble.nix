@@ -3,7 +3,10 @@ pin: final: _: {
     pname = "bramble";
     inherit (pin) version;
 
-    src = final.fetchurl {inherit (pin) url hash;};
+    src = final.verify.developerId pin {
+      team = "BHGR3PP64J";
+      paths = ["Bramble.app"];
+    };
 
     sourceRoot = ".";
 

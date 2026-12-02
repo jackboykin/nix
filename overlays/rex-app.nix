@@ -3,7 +3,10 @@ pin: final: _: {
     pname = "rex-app";
     inherit (pin) version;
 
-    src = final.fetchurl {inherit (pin) url hash;};
+    src = final.verify.developerId pin {
+      team = "AG92C3PT77";
+      paths = ["Rex/Rex.app"];
+    };
 
     sourceRoot = ".";
 

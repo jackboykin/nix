@@ -3,7 +3,10 @@ pin: final: _: {
     pname = "zed-editor";
     inherit (pin) version;
 
-    src = final.fetchurl {inherit (pin) url hash;};
+    src = final.verify.developerId pin {
+      team = "MQ55VZLNZQ";
+      paths = ["*.app"];
+    };
 
     sourceRoot = ".";
 

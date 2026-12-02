@@ -11,96 +11,15 @@ def fetch [url: string] {
   curl -sSfL --connect-timeout 10 --speed-time 15 --speed-limit 1 --retry 2 --retry-all-errors ...$auth $url
 }
 
-def scratch [body: closure, --dir] {
-  let p = if $dir { mktemp -d } else { mktemp -t }
-  let r = try { do $body $p } catch {|e| rm -rf $p; error make -u {msg: $e.msg} }
-  rm -rf $p
-  $r
-}
-
 def --wrapped hush [cmd: string, ...args]: any -> string {
   let r = $in | ^$cmd ...$args | complete
   if $r.exit_code != 0 { error make -u {msg: $"($cmd): ($r.stderr | str trim)"} }
   $r.stdout
 }
 
-def key [name: string]: nothing -> string {
-  $here | path join keys $name
-}
-
-def pgp [signer: string, sig: string]: any -> nothing {
-  $in | hush sqop verify $sig (key $"($signer).asc") | ignore
-}
-
-def inline [signer: string]: any -> string {
-  $in | hush sqop inline-verify (key $"($signer).asc")
-}
-
-def detached [signer: string, file: string, sig: string] {
-  scratch {|s|
-    fetch $sig | save -f $s
-    open --raw $file | pgp $signer $s
-  }
-}
-
-def minisigned [signer: string, url: string, file: string] {
-  let comment = scratch {|s|
-    fetch $"($url).minisig" | save -f $s
-    hush minisign -V -Q -p (key $"($signer).pub") -m $file -x $s
-  }
-  let name = $comment | parse -r 'file:(?<name>[^\t\n]+)' | get 0?.name
-  if $name != ($url | path basename) { error make -u {msg: $"signature is for ($name)"} }
-}
-
-def sparkle [signer: string, sig: string, file: string] {
-  scratch {|s|
-    $sig | decode base64 | save -f $s
-    hush openssl pkeyutl -verify -pubin -inkey (key $"($signer).pem") -rawin -in $file -sigfile $s | ignore
-  }
-}
-
-def tauri [signer: string, sig: binary, url: string, version: string, file: string] {
-  let comment = scratch {|s|
-    $sig | save -f $s
-    hush minisign -V -Q -p (key $"($signer).pub") -m $file -x $s
-  }
-  let c = $comment | parse -r 'file:(?<name>[^\t\n]+)\tversion:(?<version>[^\t\n]+)' | get 0?
-  if $c.name? != ($url | path basename) or $c.version? != $version {
-    error make -u {msg: $"signature is for ($c.name?) ($c.version?)"}
-  }
-}
-
-def ed25519-keys [bundle: string]: nothing -> list<binary> {
-  $bundle | parse -r '-----BEGIN [A-Z ]+-----\s*(?<b64>[A-Za-z0-9+/=\s]+?)\s*-----END' | get b64 | each { str replace -a -r '\s' '' | decode base64 }
-}
-
-def ed25519-any [keys: list<binary>, msg: binary, sig: binary] {
-  let ok = scratch --dir {|d|
-    $msg | save -f $"($d)/msg"
-    $sig | save -f $"($d)/sig"
-    $keys | any {|k|
-      0x[302a300506032b6570032100] | bytes add --end $k | save -f $"($d)/key.der"
-      (^openssl pkeyutl -verify -pubin -inkey $"($d)/key.der" -keyform DER -rawin -in $"($d)/msg" -sigfile $"($d)/sig" | complete).exit_code == 0
-    }
-  }
-  if not $ok { error make -u {msg: "no trusted key made this signature"} }
-}
-
-def distsign [url: string, file: string] {
-  let bundle = (fetch https://pkgs.tailscale.com/distsign.pub | into binary)
-  let sig = (fetch https://pkgs.tailscale.com/distsign.pub.sig | into binary)
-  ed25519-any (ed25519-keys (open --raw (key tailscale-roots.pem))) $bundle $sig
-  let hash = hush openssl dgst -blake2s256 -r $file | split row " " | first | decode hex
-  let msg = $hash | bytes add --end (ls $file | first | get size | into int | into binary)
-  let file_sig = (fetch $"($url).sig" | into binary)
-  ed25519-any (ed25519-keys ($bundle | decode utf-8)) $msg $file_sig
-}
-
-def signed [url: string, algo: string, old, check: closure]: nothing -> string {
+def prefetch [url: string, algo: string, old]: nothing -> string {
   if $url == $old.url? { return $old.hash }
-  let f = hush nix store prefetch-file --option stalled-download-timeout 15 --option filetransfer-retry-attempts 2 --json --hash-type $algo $url | from json
-  do $check $f.storePath
-  $f.hash
+  hush nix store prefetch-file --option stalled-download-timeout 15 --option filetransfer-retry-attempts 2 --json --hash-type $algo $url | from json | get hash
 }
 
 def gh-release [repo: string, --pre]: nothing -> record {
@@ -135,19 +54,7 @@ def bramble [old] {
   {
     version: $m.version
     url: $p.url
-    hash: (signed $p.url sha256 $old {|f| tauri bramble ($p.signature | decode base64) $p.url $m.version $f })
-  }
-}
-
-def bun [] {
-  let r = gh-release oven-sh/bun
-  let base = $"https://github.com/oven-sh/bun/releases/download/($r.tag_name)"
-  let file = "bun-darwin-aarch64.zip"
-  let sums = fetch $"($base)/SHASUMS256.txt.asc" | inline bun
-  {
-    version: ($r.tag_name | str replace -r '^\D+' "")
-    url: $"($base)/($file)"
-    hash: ($sums | lines | parse "{sha}  {name}" | where name == $file | first | get sha | sri sha256)
+    hash: (prefetch $p.url sha256 $old)
   }
 }
 
@@ -155,12 +62,7 @@ def claude-code [] {
   let base = "https://downloads.claude.ai/claude-code-releases"
   let next = fetch https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/next | from json | get version
   let version = [$next (fetch $"($base)/latest" | str trim)] | sort --natural | last
-  let manifest = scratch {|m|
-    fetch $"($base)/($version)/manifest.json" | save -f $m
-    detached anthropic $m $"($base)/($version)/manifest.json.sig"
-    open --raw $m | from json
-  }
-  if $manifest.version != $version { error make -u {msg: $"manifest is for ($manifest.version)"} }
+  let manifest = fetch $"($base)/($version)/manifest.json" | from json
   {
     version: $version
     url: $"($base)/($version)/darwin-arm64/claude"
@@ -180,23 +82,22 @@ def appcast [url: string]: nothing -> table {
   }
 }
 
-def sparkled [signer: string, r: record, old]: nothing -> record {
-  let url = $r.enclosure.url
+def appcast-pin [r: record, old]: nothing -> record {
   {
     version: $r.version
-    url: $url
-    hash: (signed $url sha256 $old {|f| sparkle $signer $r.enclosure.edSignature $f })
+    url: $r.enclosure.url
+    hash: (prefetch $r.enclosure.url sha256 $old)
   }
 }
 
 def ghostty [old] {
   let r = appcast https://release.files.ghostty.org/appcast.xml | where version =~ '^\d+\.\d+\.\d+$' | sort-by --natural version | last
-  sparkled ghostty $r $old
+  appcast-pin $r $old
 }
 
 def rex-app [old] {
   let r = appcast https://blob.superlogical.com/public/rex-app/snapshot/appcast.xml | sort-by --natural build | last
-  sparkled rex-app ($r | update version $"($r.version)-($r.build)") $old
+  appcast-pin ($r | update version $"($r.version)-($r.build)") $old
 }
 
 def tailscale [old] {
@@ -205,7 +106,7 @@ def tailscale [old] {
   {
     version: $m.MacZipsVersion
     url: $url
-    hash: (signed $url sha256 $old {|f| distsign $url $f })
+    hash: (prefetch $url sha256 $old)
   }
 }
 
@@ -214,7 +115,7 @@ def first-ok [body: closure]: list -> any {
   error make -u {msg: "every source failed"}
 }
 
-def zigpin [m: record, signer: string, old, hosts: list<string> = []]: nothing -> record {
+def zigpin [m: record, old, hosts: list<string> = []]: nothing -> record {
   let url = $m | get aarch64-macos.tarball
   if $url == $old.url? { return $old }
   let mirrors = $hosts | each {|h| $"($h)/($url | path basename)" } | par-each {|u|
@@ -226,7 +127,7 @@ def zigpin [m: record, signer: string, old, hosts: list<string> = []]: nothing -
     version: $m.version
     url: $url
     mirrors: $mirrors
-    hash: ($mirrors | append $url | first-ok {|u| signed $u sha256 {} {|f| minisigned $signer $u $f } })
+    hash: ($mirrors | append $url | first-ok {|u| prefetch $u sha256 {} })
   }
 }
 
@@ -244,7 +145,7 @@ def zls [zig_version: string, old] {
     print -e $"(ansi yellow)  zls: ($m.message)(ansi reset)"
     return $old
   }
-  zigpin $m zls $old
+  zigpin $m $old
 }
 
 def line [name: string, width: int, was, now: record]: nothing -> string {
@@ -269,11 +170,11 @@ def main [] {
   let path = $here | path join pins.json
   let old = if ($path | path exists) { open $path } else { {} }
   let z = zig-index
-  $env.GH_TOKEN = try { hush gh auth token | str trim } catch { "" }
+  $env.GH_TOKEN = try { open --raw /run/secrets/octocat | parse -r 'github\.com=(?<t>\S+)' | get 0.t } catch { "" }
   let new = fetch-all $old {
     agy: {|| agy}
     bramble: {|| bramble ($old | get -o bramble)}
-    bun: {|| bun}
+    bun: {|| gh-digest oven-sh/bun 'bun-darwin-aarch64\.zip'}
     claude-code: {|| claude-code}
     ghostty: {|| ghostty ($old | get -o ghostty)}
     python: {|| gh-digest astral-sh/python-build-standalone 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-aarch64-apple-darwin-install_only_stripped\.tar\.gz'}
@@ -282,8 +183,8 @@ def main [] {
     tailscale: {|| tailscale ($old | get -o tailscale)}
     uv: {|| gh-digest astral-sh/uv 'uv-aarch64-apple-darwin\.tar\.gz'}
     zed: {|| gh-digest --pre zed-industries/zed 'Zed-aarch64\.dmg'}
-    zig: {|| zigpin $z.stable zig ($old | get -o zig) $z.hosts}
-    zig-nightly: {|| zigpin $z.nightly zig ($old | get -o zig-nightly) $z.hosts}
+    zig: {|| zigpin $z.stable ($old | get -o zig) $z.hosts}
+    zig-nightly: {|| zigpin $z.nightly ($old | get -o zig-nightly) $z.hosts}
     zls: {|| zls $z.stable.version ($old | get -o zls)}
   }
   $new | to json | $"($in)\n" | save -f $path

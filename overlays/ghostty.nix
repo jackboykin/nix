@@ -3,7 +3,10 @@ pin: final: _: {
     pname = "ghostty";
     inherit (pin) version;
 
-    src = final.fetchurl {inherit (pin) url hash;};
+    src = final.verify.developerId pin {
+      team = "24VZTF6M5V";
+      paths = ["Ghostty.app"];
+    };
 
     sourceRoot = ".";
 

@@ -3,7 +3,11 @@ pin: final: _: {
     pname = "claude-code";
     inherit (pin) version;
 
-    src = final.fetchurl {inherit (pin) url hash;};
+    src = final.verify.pgpManifest pin {
+      manifest = "https://downloads.claude.ai/claude-code-releases/${pin.version}/manifest.json";
+      key = ./keys/anthropic.asc;
+      checksum = ".platforms.\"darwin-arm64\".checksum";
+    };
 
     nativeBuildInputs = [final.makeBinaryWrapper];
 
