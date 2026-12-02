@@ -1,0 +1,81 @@
+{pkgs, ...}: {
+  imports = [
+    ./castle.nix
+    ./bramble.nix
+    ./btop.nix
+    ./carapace.nix
+    ./claude-code.nix
+    ./ghostty.nix
+    ./git.nix
+    ./helix.nix
+    ./hunk.nix
+    ./nushell.nix
+    ./quarry.nix
+    ./rex.nix
+    ./ssh.nix
+    ./tailscale.nix
+    ./uv.nix
+    ./zed.nix
+    ./zoxide.nix
+  ];
+
+  users.users.jack = {
+    home = "/Users/jack";
+    packages = with pkgs; [
+      agy
+      aspell
+      aspellDicts.en
+      bun
+      eza
+      fd
+      file
+      gh
+      hyperfine
+      jq
+      minisign
+      nh
+      onefetch
+      openssl
+      poppler-utils
+      ripgrep
+      sequoia-sop
+      socat
+      yazi
+      libfido2
+
+      go
+      python-release
+      (rust-bin.stable.latest.minimal.override {
+        extensions = ["clippy" "rustfmt" "rust-analyzer" "rust-src"];
+      })
+      typescript
+      zigpkgs.stable
+      zigpkgs.nightly
+      zigpkgs.zls
+
+      alejandra
+      ast-grep
+      bash-language-server
+      nixd
+      ruff
+      ty
+      tombi
+      vscode-langservers-extracted
+      yaml-language-server
+      zig-zlint
+
+      cadical
+      drat-trim
+      elan
+      kissat
+      lean-lsp-mcp
+      nauty
+
+      dnsutils
+      nmap
+      rustnet
+    ];
+  };
+
+  castle.links.".npmrc" = pkgs.writeText "npmrc" "ignore-scripts=true\n";
+}
