@@ -1,7 +1,6 @@
 {pkgs, ...}: {
   imports = [
     ./castle.nix
-    ./bramble.nix
     ./btop.nix
     ./carapace.nix
     ./claude-code.nix
@@ -75,6 +74,10 @@
       rustnet
     ];
   };
+
+  environment.systemPackages = with pkgs; [
+    bramble
+  ];
 
   castle.dirs = ["Developer"];
   castle.links.".npmrc" = pkgs.writeText "npmrc" "ignore-scripts=true\n";
