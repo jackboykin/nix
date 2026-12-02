@@ -45,4 +45,14 @@ in {
       }
     ];
   };
+
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (subject.user == "jack" && [
+        "org.freedesktop.login1.set-reboot-to-boot-loader-entry",
+        "org.freedesktop.login1.reboot",
+        "org.freedesktop.login1.reboot-multiple-sessions",
+      ].indexOf(action.id) >= 0) return polkit.Result.YES;
+    });
+  '';
 }
