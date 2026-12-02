@@ -24,11 +24,11 @@
     "nixos-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1796188639,
-        "narHash": "sha256-G8p7RHN5E0Ug3Xa67foODLEyfao0slqjhzZ7GR5mo4k=",
+        "lastModified": 1796192336,
+        "narHash": "sha256-g6qmjhBMSoD3t/Uf7aIhOfCW0r/5RVoBhQH+H4ovwYE=",
         "owner": "jackboykin",
         "repo": "nixos-config",
-        "rev": "2830844619dc84c6b29747e1e458476fd093f771",
+        "rev": "469341cbf6452fdbac6f924e7a49b0a8d6023ee6",
         "type": "github"
       },
       "original": {
