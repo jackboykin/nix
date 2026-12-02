@@ -23,8 +23,7 @@
     home = "/Users/jack";
     packages = with pkgs; [
       agy
-      aspell
-      aspellDicts.en
+      (aspellWithDicts (d: [d.en]))
       bun
       eza
       fd
