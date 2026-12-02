@@ -22,6 +22,23 @@
     };
   };
 
+  systemd.user.services.rex-resume = {
+    description = "Programs in Rex terminals, started again after a restart";
+    wantedBy = ["default.target"];
+    wants = ["rex.service"];
+    after = ["rex.service"];
+    path = [pkgs.rex];
+    unitConfig.ConditionUser = "jack";
+    serviceConfig = {
+      ExecStart = "${lib.getExe pkgs.nushell} ${./rex-resume.nu}";
+      ExecStop = "${lib.getExe pkgs.nushell} ${./rex-resume.nu} save";
+      StateDirectory = "rex-resume";
+      StateDirectoryMode = "0700";
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+  };
+
   nix.settings.netrc-file = config.sops.templates.rex-netrc.path;
 
   sops = {
