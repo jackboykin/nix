@@ -83,6 +83,9 @@
     casks = [
       "spotify"
     ];
+    masApps = {
+      wBlock = 6746388723;
+    };
   };
 
   castle.dirs = ["Developer"];

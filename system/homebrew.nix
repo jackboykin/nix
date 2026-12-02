@@ -20,6 +20,7 @@ inputs: {config, ...}: {
 
   homebrew = {
     enable = true;
+    brews = ["mas"];
     taps = builtins.attrNames config.nix-homebrew.taps;
     onActivation = {
       cleanup = "zap";
