@@ -14,6 +14,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+
+    homebrew-core = {
+      url = "github:homebrew/homebrew-core";
+      flake = false;
+    };
+
+    homebrew-cask = {
+      url = "github:homebrew/homebrew-cask";
+      flake = false;
+    };
+
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -44,6 +56,7 @@
       modules = [
         ./system
         ./user
+        (import ./system/homebrew.nix inputs)
         {
           nixpkgs.overlays = import ./overlays inputs;
           sops.defaultSopsFile = "${inputs.nixos-config}/secrets/secrets.yaml";
