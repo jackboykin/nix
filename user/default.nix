@@ -22,6 +22,7 @@ in {
     ./box.nix
     ./btop.nix
     ./carapace.nix
+    ./claude-code.nix
     ./fetch.nix
     ./firefox.nix
     ./git.nix
@@ -39,6 +40,7 @@ in {
     ./ssh.nix
     ./uv.nix
     ./vesktop.nix
+    ./zed.nix
     ./zoxide.nix
   ];
 
@@ -55,7 +57,6 @@ in {
       ];
       packages = with pkgs; [
         obsidian
-        zed-editor
 
         agy
         aspell
@@ -63,7 +64,6 @@ in {
         bc
         bubblewrap
         bun
-        claude-code
         eza
         fd
         ffmpeg-release

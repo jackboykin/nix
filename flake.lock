@@ -203,11 +203,11 @@
     "stel": {
       "flake": false,
       "locked": {
-        "lastModified": 1796175433,
-        "narHash": "sha256-Mug204gTmi569XY/MQmbOVObLTz1wJJPPKM/9MelgJU=",
+        "lastModified": 1796180480,
+        "narHash": "sha256-2FS/9mQ6ndA0ZrVT5wI4AbEYB9S1g9BoL73vmhRdDzw=",
         "ref": "master",
-        "rev": "38523eb50cb32904e44dfbdc41277602244eb360",
-        "revCount": 454,
+        "rev": "4febd6a598fe1a1faa2380b269278ca65ec22f09",
+        "revCount": 478,
         "type": "git",
         "url": "file:///home/jack/Projects/stel"
       },
