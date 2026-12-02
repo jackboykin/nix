@@ -90,5 +90,11 @@
   };
 
   castle.dirs = ["Developer"];
-  castle.links.".npmrc" = pkgs.writeText "npmrc" "ignore-scripts=true\n";
+  castle.links = {
+    ".npmrc" = pkgs.writeText "npmrc" "ignore-scripts=true\n";
+    ".claude/CLAUDE.md" = "/Users/jack/.grimoire/rules.md";
+    ".gemini/GEMINI.md" = "/Users/jack/.grimoire/rules.md";
+    ".claude/skills" = "/Users/jack/.grimoire/skills";
+    ".gemini/config/skills" = "/Users/jack/.grimoire/skills";
+  };
 }
