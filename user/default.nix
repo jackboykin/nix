@@ -79,6 +79,12 @@
     bramble
   ];
 
+  homebrew = {
+    casks = [
+      "spotify"
+    ];
+  };
+
   castle.dirs = ["Developer"];
   castle.links.".npmrc" = pkgs.writeText "npmrc" "ignore-scripts=true\n";
 }
