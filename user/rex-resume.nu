@@ -27,10 +27,14 @@ def save-records [] {
   }
 }
 
+const told = {
+  claude: "The machine restarted and this session was started again by itself. If you were in the middle of work, go on with it. If not, say so and wait."
+}
+
 def typed [text: string] { $text !~ "['\\x00-\\x1f]" }
 
 def line [record] {
-  let words = $record.command
+  let words = $record.command | append ($told | get --optional ($record.command.0 | path basename) | default [])
   if ($words.0 !~ '^[A-Za-z0-9_./-]+$') or ($words | any {|w| not (typed $w) }) { return null }
   let dir = if $record.cwd != null and (typed $record.cwd) { [$"cd '($record.cwd)';"] } else { [] }
   [...$dir $words.0 ...($words | skip 1 | each {|w| $"'($w)'" })] | str join " "
