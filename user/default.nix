@@ -58,6 +58,7 @@ in {
       packages = with pkgs; [
         obsidian
 
+        ago
         agy
         aspell
         aspellDicts.en

@@ -28,6 +28,11 @@
       flake = false;
     };
 
+    ago = {
+      url = "github:jackboykin/ago";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     quarry = {
       url = "github:jackboykin/quarry";
       inputs.nixpkgs.follows = "nixpkgs";

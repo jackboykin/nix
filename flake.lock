@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "ago": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796266180,
+        "narHash": "sha256-JO8GfTSpZCVmBdxa3ieT5Adx/C0GhceD5RsqAaF36og=",
+        "owner": "jackboykin",
+        "repo": "ago",
+        "rev": "540d05d090e6cd544892472ba40645ac247f9d59",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jackboykin",
+        "repo": "ago",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1793836618,
@@ -128,6 +148,7 @@
     },
     "root": {
       "inputs": {
+        "ago": "ago",
         "ffmpeg": "ffmpeg",
         "laminix": "laminix",
         "lanzaboote": "lanzaboote",

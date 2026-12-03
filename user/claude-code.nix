@@ -67,6 +67,12 @@ in {
       }
     ];
 
+    enabledPlugins."ago@ago" = true;
+    extraKnownMarketplaces.ago.source = {
+      source = "directory";
+      path = "/home/jack/Projects/ago";
+    };
+
     enabledPlugins."quarry@quarry" = true;
     extraKnownMarketplaces.quarry.source = {
       source = "directory";
