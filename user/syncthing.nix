@@ -35,18 +35,13 @@ in {
         devices = builtins.attrNames peers;
       };
       core = {
-        path = "${home}/Documents/core";
+        path = "${home}/core";
         devices = builtins.attrNames peers;
         versioning = kept;
         ignorePatterns = [
           ".obsidian/workspace.json"
           ".obsidian/workspace-mobile.json"
         ];
-      };
-      grimoire = {
-        path = "${home}/.grimoire";
-        devices = builtins.attrNames peers;
-        versioning = kept;
       };
     };
   };

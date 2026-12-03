@@ -4,6 +4,7 @@
   ...
 }: let
   inherit (config.users.users.jack) home;
+  grimoire = "${home}/core/grimoire";
 in {
   imports = [
     ./castle.nix
@@ -80,10 +81,10 @@ in {
   castle.links = {
     ".npmrc" = pkgs.writeText "npmrc" "ignore-scripts=true\n";
 
-    ".claude/CLAUDE.md" = "${home}/.grimoire/rules.md";
-    ".claude/settings.json" = "${home}/.grimoire/settings.json";
-    ".gemini/GEMINI.md" = "${home}/.grimoire/rules.md";
-    ".claude/skills" = "${home}/.grimoire/skills";
-    ".gemini/config/skills" = "${home}/.grimoire/skills";
+    ".claude/CLAUDE.md" = "${grimoire}/rules.md";
+    ".claude/settings.json" = "${grimoire}/settings.json";
+    ".gemini/GEMINI.md" = "${grimoire}/rules.md";
+    ".claude/skills" = "${grimoire}/skills";
+    ".gemini/config/skills" = "${grimoire}/skills";
   };
 }

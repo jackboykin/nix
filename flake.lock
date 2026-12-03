@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796266180,
-        "narHash": "sha256-JO8GfTSpZCVmBdxa3ieT5Adx/C0GhceD5RsqAaF36og=",
+        "lastModified": 1796275631,
+        "narHash": "sha256-/PNzfXq2r5fypZed2J1fSWmIHZLzDBQYRPrDJtGrL44=",
         "owner": "jackboykin",
         "repo": "ago",
-        "rev": "540d05d090e6cd544892472ba40645ac247f9d59",
+        "rev": "e28d7a3724942c42390f12ead00fbacfa2f884c8",
         "type": "github"
       },
       "original": {
