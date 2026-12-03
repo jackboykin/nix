@@ -2,6 +2,7 @@
   environment.systemPackages = [pkgs.rex-app];
 
   system.defaults.CustomUserPreferences."com.superlogical.rex" = {
+    RexAppUpdateAutomation = "notify";
     SUEnableAutomaticChecks = false;
     SUAutomaticallyUpdate = false;
   };
