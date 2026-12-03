@@ -5,10 +5,11 @@
 }: {
   imports = [
     ../../user/castle.nix
-    ./btop.nix
+    ../../user/btop.nix
     ../../user/carapace.nix
     ./claude-code.nix
     ./ghostty.nix
+    ../../user/git.nix
     ./git.nix
     ../../user/helix.nix
     ../../user/hunk.nix
