@@ -58,7 +58,6 @@ in {
       ];
       packages = with pkgs; [
         obsidian
-        zed-editor
 
         bc
         bubblewrap

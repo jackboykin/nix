@@ -16,6 +16,8 @@
     "..."
   ];
 in {
+  environment.systemPackages = [pkgs.zed-editor];
+
   castle.links.".config/zed/settings.json" = json.generate "settings.json" {
     buffer_font_size = 13;
     diff_view_style = "unified";
