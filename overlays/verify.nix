@@ -32,8 +32,15 @@ in {
       fetch pin {
         nativeBuildInputs = with final; [_7zz gnutar unzip];
         check = ''
+          req='anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = "${team}"'
+          notarized=' and notarized'
           case ${lib.escapeShellArg (baseNameOf pin.url)} in
-            *.dmg) 7zz x -bso0 -bsp0 -snld -y "$downloadedFile" ;;
+            *.dmg)
+              if /usr/bin/codesign --verify --strict -R="$req and notarized" "$downloadedFile" 2>/dev/null; then
+                notarized=
+              fi
+              7zz x -bso0 -bsp0 -snld -y "$downloadedFile"
+              ;;
             *.zip) unzip -q "$downloadedFile" ;;
             *.tar.* | *.tgz) tar -xf "$downloadedFile" ;;
             *) cp "$downloadedFile" ${lib.escapeShellArg (baseNameOf pin.url)} ;;
@@ -46,9 +53,7 @@ in {
               exit 1
             fi
             for code in "''${found[@]}"; do
-              /usr/bin/codesign --verify --strict --deep \
-                -R='anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = "${team}" and notarized' \
-                "$code"
+              /usr/bin/codesign --verify --strict --deep -R="$req$notarized" "$code"
             done
           done
         '';
