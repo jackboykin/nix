@@ -1,5 +1,4 @@
 {pkgs, ...}: {
-  # nixos asserts this for a login shell; the config itself lives in user/
   programs.nushell.enable = true;
 
   nushell.autoloads = [

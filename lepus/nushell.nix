@@ -5,7 +5,6 @@
   ...
 }: {
   nushell = {
-    # launchd starts login shells with a bare environment, so env.nu carries it
     path = [
       "/etc/profiles/per-user/jack/bin"
       "/run/current-system/sw/bin"

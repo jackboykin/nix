@@ -45,17 +45,19 @@
 in {
   users.users.jack.packages = [pkgs.git pkgs.b4 pkgs.msmtp pkgs.jujutsu];
 
-  castle.links.".config/git/config" = pkgs.writeText "gitconfig" (lib.generators.toGitINI settings);
+  castle.links = {
+    ".config/git/config" = pkgs.writeText "gitconfig" (lib.generators.toGitINI settings);
 
-  castle.links.".config/jj/config.toml" = toml.generate "config.toml" {
-    user = {inherit (settings.user) name email;};
-    ui = {
-      diff-formatter = ":git";
-      pager = [(lib.getExe pkgs.hunk) "pager"];
+    ".config/jj/config.toml" = toml.generate "config.toml" {
+      user = {inherit (settings.user) name email;};
+      ui = {
+        diff-formatter = ":git";
+        pager = [(lib.getExe pkgs.hunk) "pager"];
+      };
     };
-  };
 
-  castle.links.".config/msmtp/config" = config.sops.templates.msmtp.path;
+    ".config/msmtp/config" = config.sops.templates.msmtp.path;
+  };
 
   sops = {
     secrets = {

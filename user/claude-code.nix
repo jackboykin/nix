@@ -35,7 +35,6 @@ in {
   config = {
     users.users.jack.packages = [pkgs.claude-code];
 
-    # settings.json lives in the grimoire and names this path
     castle.links =
       {".claude/marketplace" = marketplace;}
       // lib.mapAttrs' (repo: checkout:

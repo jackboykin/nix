@@ -97,56 +97,58 @@ in {
     environment.shells = [pkgs.nushell];
     environment.systemPackages = [pkgs.nushell];
 
-    castle.links."${dir}/autoload" = pkgs.symlinkJoin {
-      name = "nushell-autoload";
-      paths = map (p: "${p}/share/nushell/vendor/autoload") config.nushell.autoloads;
+    castle.links = {
+      "${dir}/autoload" = pkgs.symlinkJoin {
+        name = "nushell-autoload";
+        paths = map (p: "${p}/share/nushell/vendor/autoload") config.nushell.autoloads;
+      };
+
+      "${dir}/env.nu" = pkgs.writeText "env.nu" ''
+        $env.PATH = ($env.PATH? | default [] | prepend ${builtins.toJSON (["${home}/.local/bin"] ++ config.nushell.path)} | uniq)
+        ${lib.concatLines (lib.mapAttrsToList (k: v: "$env.${k} = ${builtins.toJSON v}") config.nushell.env)}
+      '';
+
+      "${dir}/config.nu" = pkgs.writeText "config.nu" ''
+        $env.config.show_banner = false
+        $env.config.history.file_format = "sqlite"
+        $env.config.completions.algorithm = "fuzzy"
+        $env.config.highlight_resolved_externals = true
+
+        $env.config.color_config = ($env.config.color_config | merge {
+        ${lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "    ${k}: ${toNu v}") colorConfig)}
+        })
+
+        $env.PROMPT_COMMAND = {||
+            let dir = if ($env.PWD | str starts-with $nu.home-dir) {
+                $env.PWD | str replace $nu.home-dir "~"
+            } else { $env.PWD }
+            let branch = (try { jj log --ignore-working-copy --no-graph --color never -r 'heads(::@ & bookmarks())' -T 'local_bookmarks.join(" ")' err> /dev/null } catch { try { git --no-optional-locks symbolic-ref --quiet --short HEAD err> /dev/null } } | default "" | str trim)
+            let git = if $branch == "" { "" } else { $" (ansi --escape {fg: "${colors.surface2}"})($branch)" }
+            $"(ansi --escape {fg: "${colors.blue}"})($dir)($git)(ansi reset)"
+        }
+        $env.PROMPT_COMMAND_RIGHT = ""
+        $env.PROMPT_INDICATOR = {||
+            let color = if $env.LAST_EXIT_CODE == 0 { "${colors.magenta}" } else { "${colors.red}" }
+            $" (ansi --escape {fg: ($color)})❯(ansi reset) "
+        }
+
+        ${lib.concatStringsSep "\n" (
+          lib.mapAttrsToList (k: v: ''alias "${k}" = ${lib.removeSuffix " " v}'') aliases
+        )}
+        def nf [] { nu ($env.NH_FLAKE | path join fmt.nu) }
+
+        alias nr = ${nh} switch
+        def nup [] {
+            nu ($env.NH_FLAKE | path join overlays up.nu)
+            let lock = open --raw ($env.NH_FLAKE | path join flake.lock) | from json
+            let here = $lock.nodes.root.inputs | transpose name node | where {|i|
+                let url = $lock.nodes | get $i.node | get original.url? | default ""
+                not ($url | str starts-with "file://") or ($url | str substring 7.. | path exists)
+            }
+            nix flake update --flake $env.NH_FLAKE ...$here.name
+        }
+        def nru [] { nup; ${nh} switch }
+      '';
     };
-
-    castle.links."${dir}/env.nu" = pkgs.writeText "env.nu" ''
-      $env.PATH = ($env.PATH? | default [] | prepend ${builtins.toJSON (["${home}/.local/bin"] ++ config.nushell.path)} | uniq)
-      ${lib.concatLines (lib.mapAttrsToList (k: v: "$env.${k} = ${builtins.toJSON v}") config.nushell.env)}
-    '';
-
-    castle.links."${dir}/config.nu" = pkgs.writeText "config.nu" ''
-      $env.config.show_banner = false
-      $env.config.history.file_format = "sqlite"
-      $env.config.completions.algorithm = "fuzzy"
-      $env.config.highlight_resolved_externals = true
-
-      $env.config.color_config = ($env.config.color_config | merge {
-      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "    ${k}: ${toNu v}") colorConfig)}
-      })
-
-      $env.PROMPT_COMMAND = {||
-          let dir = if ($env.PWD | str starts-with $nu.home-dir) {
-              $env.PWD | str replace $nu.home-dir "~"
-          } else { $env.PWD }
-          let branch = (try { jj log --ignore-working-copy --no-graph --color never -r 'heads(::@ & bookmarks())' -T 'local_bookmarks.join(" ")' err> /dev/null } catch { try { git --no-optional-locks symbolic-ref --quiet --short HEAD err> /dev/null } } | default "" | str trim)
-          let git = if $branch == "" { "" } else { $" (ansi --escape {fg: "${colors.surface2}"})($branch)" }
-          $"(ansi --escape {fg: "${colors.blue}"})($dir)($git)(ansi reset)"
-      }
-      $env.PROMPT_COMMAND_RIGHT = ""
-      $env.PROMPT_INDICATOR = {||
-          let color = if $env.LAST_EXIT_CODE == 0 { "${colors.magenta}" } else { "${colors.red}" }
-          $" (ansi --escape {fg: ($color)})❯(ansi reset) "
-      }
-
-      ${lib.concatStringsSep "\n" (
-        lib.mapAttrsToList (k: v: ''alias "${k}" = ${lib.removeSuffix " " v}'') aliases
-      )}
-      def nf [] { nu ($env.NH_FLAKE | path join fmt.nu) }
-
-      alias nr = ${nh} switch
-      def nup [] {
-          nu ($env.NH_FLAKE | path join overlays up.nu)
-          let lock = open --raw ($env.NH_FLAKE | path join flake.lock) | from json
-          let here = $lock.nodes.root.inputs | transpose name node | where {|i|
-              let url = $lock.nodes | get $i.node | get original.url? | default ""
-              not ($url | str starts-with "file://") or ($url | str substring 7.. | path exists)
-          }
-          nix flake update --flake $env.NH_FLAKE ...$here.name
-      }
-      def nru [] { nup; ${nh} switch }
-    '';
   };
 }
