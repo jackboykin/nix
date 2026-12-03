@@ -116,6 +116,7 @@
         "${inputs.stel}/hosts/linux/session.nix"
         ./system
         ./user
+        ./orion
         {
           nixpkgs.overlays = overlays;
           system.extraDependencies = inputSources;

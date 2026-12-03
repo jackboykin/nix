@@ -19,28 +19,18 @@
 in {
   imports = [
     ./castle.nix
-    ./box.nix
     ./btop.nix
     ./carapace.nix
     ./claude-code.nix
-    ./fetch.nix
-    ./firefox.nix
     ./git.nix
     ./helix.nix
-    ./himalaya.nix
     ./hunk.nix
-    ./konsole.nix
-    ./mpv.nix
     ./nushell.nix
-    ./perf.nix
     ./quarry.nix
     ./rex.nix
-    ./run0.nix
-    ./spotify.nix
     ./ssh.nix
     ./syncthing.nix
     ./uv.nix
-    ./vesktop.nix
     ./zed.nix
     ./zoxide.nix
   ];
