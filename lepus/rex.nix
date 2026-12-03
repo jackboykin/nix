@@ -1,11 +1,7 @@
 {pkgs, ...}: {
   environment.systemPackages = [pkgs.rex-app];
 
-  system.defaults.CustomUserPreferences."com.superlogical.rex" = {
-    RexAppUpdateAutomation = "notify";
-    SUEnableAutomaticChecks = false;
-    SUAutomaticallyUpdate = false;
-  };
+  system.defaults.CustomUserPreferences."com.superlogical.rex".RexAppUpdateAutomation = "notify";
 
   castle.links = {
     ".terminfo/78/xterm-rex" = "${pkgs.rex}/share/terminfo/78/xterm-rex";
