@@ -1,4 +1,4 @@
-_: {
+{config, ...}: {
   imports = [
     ./base.nix
     ./nix.nix
@@ -23,6 +23,12 @@ _: {
     ./spotify.nix
     ./vesktop.nix
   ];
+
+  system.userActivationScripts.castle = ''
+    if [ "$HOME" = ${config.users.users.jack.home} ]; then
+      ${config.castle.apply}
+    fi
+  '';
 
   networking.hostName = "nixos-orion";
   system.stateVersion = "26.05";

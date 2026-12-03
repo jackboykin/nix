@@ -1,6 +1,10 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   imports = [
-    ./castle.nix
+    ../../user/castle.nix
     ./btop.nix
     ../../user/carapace.nix
     ./claude-code.nix
@@ -88,6 +92,10 @@
       wBlock = 6746388723;
     };
   };
+
+  system.activationScripts.postActivation.text = ''
+    /usr/bin/sudo -u ${config.system.primaryUser} -H ${config.castle.apply}
+  '';
 
   castle.dirs = ["Developer"];
   castle.links = {
