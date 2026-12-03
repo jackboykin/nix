@@ -4,11 +4,9 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
 
-    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/master";
-      inputs.nixpkgs.follows = "nixpkgs-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
@@ -90,7 +88,6 @@
     inherit (nixpkgs) lib;
 
     darwin = [
-      "nixpkgs-darwin"
       "nix-darwin"
       "nix-homebrew"
       "homebrew-core"

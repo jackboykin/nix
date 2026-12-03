@@ -6,8 +6,8 @@ in [
   (import ./verify.nix)
   inputs.rust-overlay.overlays.default
   inputs.run0-tty.overlays.default
-  (import ./input.nix inputs.ago "ago")
-  (import ./input.nix inputs.quarry "quarry")
+  inputs.ago.overlays.default
+  inputs.quarry.overlays.default
   (_: _: {
     ago-src = inputs.ago;
     quarry-src = inputs.quarry;
