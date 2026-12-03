@@ -18,15 +18,40 @@
     ]
     | join(" · ")
   '';
+
+  marketplace = pkgs.runCommand "claude-plugins" {} ''
+    mkdir -p $out/.claude-plugin
+    cp ${json.generate "marketplace.json" {
+      name = "nix";
+      owner.name = "jack";
+      plugins = map (name: {
+        inherit name;
+        source = "./${name}";
+      }) (lib.attrNames config.claude.plugins);
+    }} $out/.claude-plugin/marketplace.json
+    ${lib.concatLines (lib.mapAttrsToList (name: src: "cp -r ${src} $out/${name}") config.claude.plugins)}
+  '';
 in {
-  options.claude.settings = lib.mkOption {
-    inherit (json) type;
+  options.claude = {
+    settings = lib.mkOption {
+      inherit (json) type;
+    };
+
+    plugins = lib.mkOption {
+      type = lib.types.attrsOf lib.types.path;
+      default = {};
+    };
   };
 
   config = {
     users.users.jack.packages = [pkgs.claude-code];
 
     castle.links.".claude/settings.json" = json.generate "settings.json" config.claude.settings;
+
+    claude.plugins = {
+      ago = "${pkgs.ago-src}/plugin";
+      quarry = "${pkgs.quarry-src}/plugin";
+    };
 
     claude.settings = {
       model = "opus";
@@ -66,11 +91,11 @@ in {
         command = "${lib.getExe pkgs.jq} -rf ${statusLine}";
       };
 
-      enabledPlugins = {
-        "ago@ago" = true;
-        "quarry@quarry" = true;
+      enabledPlugins = lib.mapAttrs' (name: _: lib.nameValuePair "${name}@nix" true) config.claude.plugins;
+      extraKnownMarketplaces.nix.source = {
+        source = "directory";
+        path = "${marketplace}";
       };
-      extraKnownMarketplaces = lib.genAttrs ["ago" "quarry"] (_: {source.source = "directory";});
 
       env = {
         CLAUDE_CODE_DISABLE_CRON = "1";

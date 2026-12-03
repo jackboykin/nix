@@ -99,11 +99,6 @@ in {
     fi
   '';
 
-  claude.settings.extraKnownMarketplaces = {
-    ago.source.path = "${home}/Projects/ago";
-    quarry.source.path = "${home}/Projects/quarry";
-  };
-
   programs.ssh.extraConfig = lib.mkAfter ''
     Host *
       ControlPath /run/user/%i/ssh-%C

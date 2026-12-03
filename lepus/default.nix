@@ -68,11 +68,6 @@
 
   castle.dirs = ["Developer"];
 
-  claude.settings.extraKnownMarketplaces = {
-    ago.source.path = "${pkgs.ago-src}";
-    quarry.source.path = "${pkgs.quarry-src}";
-  };
-
   programs.ssh.extraConfig = lib.mkAfter ''
     Host *
       ControlPath ~/.ssh/control-%C
