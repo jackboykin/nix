@@ -1,20 +1,20 @@
 {
   "agy": {
     "x86_64-linux": {
-      "version": "1.5.22",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.22-6202842676068352/linux-x64-musl/cli_linux_x64_musl.tar.gz",
-      "hash": "sha512-Ckkn/0NXrk3UU/11pWPVy0thagbsKQ/HEa+GpSAeuR95oYTO/w+iKQSs4WfmpSMW9Xpfc1iW2s77okpWooQXTg=="
+      "version": "1.5.24",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.24-6142427317272576/linux-x64-musl/cli_linux_x64_musl.tar.gz",
+      "hash": "sha512-GpcH+p3D4rnaOX6XcSxbW8g1XiFb41zlKRY8VeQUJUsK2V7Tf9vqPPcLAUcJF0bNc+3ydxHuW6hGgTlu5GasOA=="
     },
     "aarch64-darwin": {
-      "version": "1.5.23",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.23-6025801641099264/darwin-arm/cli_mac_arm64.tar.gz",
-      "hash": "sha512-OeRCb+BmsxzfkaobikeT1hVSR1aiGqTmDvV8Te0wfVMxij5UX1J9GgWmuM3b8ymE3wyG8lQOnT71EBa92NPANg=="
+      "version": "1.5.24",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.24-6142427317272576/darwin-arm/cli_mac_arm64.tar.gz",
+      "hash": "sha512-3wIhL/NVJA6fMHKF+R3uunyFHwbZwznWTkCJkLMqJulruiHfthjXRKeazZdBv8j6gVob7jlnHnkcw5OMJ6iq5Q=="
     }
   },
   "bramble": {
-    "version": "0.23.0",
-    "url": "https://github.com/bramble-sh/bramble/releases/download/0.23.0-desktop/Bramble.app.tar.gz",
-    "hash": "sha256-Icx0iXrPR0EJzlCWkzNAvlPcIJscDoSOYLn3uTEV2Z0="
+    "version": "0.24.0",
+    "url": "https://github.com/bramble-sh/bramble/releases/download/0.24.0-desktop/Bramble.app.tar.gz",
+    "hash": "sha256-F7+HLR0GGzQJ2sv0wmjdqoksmOeMnOEKmjj7ae6TTpQ="
   },
   "bun": {
     "x86_64-linux": {
@@ -30,20 +30,20 @@
   },
   "claude-code": {
     "x86_64-linux": {
-      "version": "2.1.334",
-      "url": "https://downloads.claude.ai/claude-code-releases/2.1.334/linux-x64/claude",
-      "hash": "sha256-OPibWszgxljNAUWttTsnvNJvoEbwaNhY8t+YyfBGewU="
+      "version": "2.1.336",
+      "url": "https://downloads.claude.ai/claude-code-releases/2.1.336/linux-x64/claude",
+      "hash": "sha256-XTQEFl284nmeUjdTYaNwQVHJJ82xx9K0LseEeqIfJto="
     },
     "aarch64-darwin": {
-      "version": "2.1.335",
-      "url": "https://downloads.claude.ai/claude-code-releases/2.1.335/darwin-arm64/claude",
-      "hash": "sha256-t2+rBDjH7sr7VGHRG+wfoDgmjzk3lb7ZMvOxJLsS0nw="
+      "version": "2.1.336",
+      "url": "https://downloads.claude.ai/claude-code-releases/2.1.336/darwin-arm64/claude",
+      "hash": "sha256-X/fRMuprTHvteebVHWF1hafj3SS2m+xVkE++1oXkd3I="
     }
   },
   "firefox": {
-    "version": "163.0a1",
-    "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-01-09-09-53-mozilla-central/firefox-163.0a1.en-US.linux-x86_64.tar.xz",
-    "hash": "sha512-4VHPchBdkuni8hl87tmHnk1Vl1YdYTtjQvGxr8e2+KcxCvZOKXkVW1FdKWBXiBxykR3n2x7cqhLpLbCZ/1MQ9g=="
+    "version": "164.0a1",
+    "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-03-15-29-14-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
+    "hash": "sha512-ThSpXL7GYfkfgdcUTMk4MwjohjIsRVNYojfGF3cfQOSiN//mYqFj1Tvs4LhCDsM7hPd1RZboQEga5N6uS5ZiVQ=="
   },
   "ghostty": {
     "version": "1.4.0",
@@ -67,9 +67,9 @@
     "hash": "sha1-muTPyAOxkOwW/pOMShMVlug3M3I="
   },
   "llvm": {
-    "version": "23.1.6",
-    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/LLVM-23.1.6-Linux-X64.tar.zst",
-    "hash": "sha256-WeFCNPFFkn+YK1Bifouvry/KUBUbfZc9agtAeW3c/po="
+    "version": "23.1.7",
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/LLVM-23.1.7-Linux-X64.tar.zst",
+    "hash": "sha256-v+4q5sUEollZIU9K97+qfim0qu9U+Y9Z2qM4VEnFuvA="
   },
   "mesa": {
     "version": "26.3.1",
@@ -95,9 +95,9 @@
     }
   },
   "rex-app": {
-    "version": "1.0.0-2253",
-    "url": "https://blob.superlogical.com/public/rex-app/snapshot/Rex-1.0.0-2253.dmg",
-    "hash": "sha256-r91xn3JIROIVdTezXlDIFnaVyjtZ0rryhjGznqq2PeY="
+    "version": "1.0.1-2278",
+    "url": "https://blob.superlogical.com/public/rex-app/snapshot/Rex-1.0.1-2278.dmg",
+    "hash": "sha256-ivzXYhT5XBtZGG7irMm76r3KHVTtWBr+trvqA5wxaaU="
   },
   "rustnet": {
     "version": "1.8.0",
@@ -106,9 +106,9 @@
   },
   "uv": {
     "x86_64-linux": {
-      "version": "0.13.11",
-      "url": "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-x86_64-unknown-linux-musl.tar.gz",
-      "hash": "sha256-9s24rLVm2db6GnAOxK2N418rajqP4g2PKHdKGXLKaU8="
+      "version": "0.13.12",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-unknown-linux-musl.tar.gz",
+      "hash": "sha256-AWGuZSitr16dRSC9vo1V+I3jWj7m4ewtttqbA1joWfE="
     },
     "aarch64-darwin": {
       "version": "0.13.12",
@@ -118,9 +118,9 @@
   },
   "zed": {
     "x86_64-linux": {
-      "version": "1.31.0-pre",
-      "url": "https://github.com/zed-industries/zed/releases/download/v1.31.0-pre/zed-linux-x86_64.tar.gz",
-      "hash": "sha256-7y3blmEhbHZ+usBQrv0M5qwrLk4jgg3Lfhg6FmYBEXQ="
+      "version": "1.32.0-pre",
+      "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0-pre/zed-linux-x86_64.tar.gz",
+      "hash": "sha256-ZEo21n3Tsr7FDFx+X7Vnw1exqB+R7Fr6aZx/9SQyBGQ="
     },
     "aarch64-darwin": {
       "version": "1.32.0-pre",
@@ -152,24 +152,24 @@
   },
   "zig-nightly": {
     "x86_64-linux": {
-      "version": "0.18.0-dev.1373+7d78b5fb5",
-      "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.1373+7d78b5fb5.tar.xz",
+      "version": "0.18.0-dev.1385+f20d3fbca",
+      "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.1385+f20d3fbca.tar.xz",
       "mirrors": [
-        "https://zig.vortan.dev/zig/zig-x86_64-linux-0.18.0-dev.1373+7d78b5fb5.tar.xz",
-        "https://zig.chainsafe.dev/zig-x86_64-linux-0.18.0-dev.1373+7d78b5fb5.tar.xz",
-        "https://pkg.earth/zig/zig-x86_64-linux-0.18.0-dev.1373+7d78b5fb5.tar.xz"
+        "https://zig.vortan.dev/zig/zig-x86_64-linux-0.18.0-dev.1385+f20d3fbca.tar.xz",
+        "https://zig.linus.dev/zig/zig-x86_64-linux-0.18.0-dev.1385+f20d3fbca.tar.xz",
+        "https://pkg.earth/zig/zig-x86_64-linux-0.18.0-dev.1385+f20d3fbca.tar.xz"
       ],
-      "hash": "sha256-i9AnUbbE1353zEmTYWLVzWeGIE+zibRwdF4AVSlaYK8="
+      "hash": "sha256-DzCcxCCewj0n2ldVoYfXfu6InDw46rnz4wki1x5JTDQ="
     },
     "aarch64-darwin": {
-      "version": "0.18.0-dev.1374+ee68fbe0c",
-      "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.1374+ee68fbe0c.tar.xz",
+      "version": "0.18.0-dev.1385+f20d3fbca",
+      "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.1385+f20d3fbca.tar.xz",
       "mirrors": [
-        "https://zig.vortan.dev/zig/zig-aarch64-macos-0.18.0-dev.1374+ee68fbe0c.tar.xz",
-        "https://zig.bcr.ist/zig-aarch64-macos-0.18.0-dev.1374+ee68fbe0c.tar.xz",
-        "https://zig.squirl.dev/zig-aarch64-macos-0.18.0-dev.1374+ee68fbe0c.tar.xz"
+        "https://zig.vortan.dev/zig/zig-aarch64-macos-0.18.0-dev.1385+f20d3fbca.tar.xz",
+        "https://zig.linus.dev/zig/zig-aarch64-macos-0.18.0-dev.1385+f20d3fbca.tar.xz",
+        "https://zig.chainsafe.dev/zig-aarch64-macos-0.18.0-dev.1385+f20d3fbca.tar.xz"
       ],
-      "hash": "sha256-SDS5lNCJV1FMi2NCKewnr9MknD2IWyRANliVvHh5nd8="
+      "hash": "sha256-ztrcCJUpzYfzxSz6ausnIp+b9ixWdcdBZIfAwqkytO4="
     }
   },
   "zls": {
