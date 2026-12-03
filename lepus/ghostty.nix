@@ -3,7 +3,7 @@
   pkgs,
   ...
 }: let
-  theme = import ../../theme.nix;
+  theme = import ../theme.nix;
   inherit (theme) colors ui;
 
   settings =

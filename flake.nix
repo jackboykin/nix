@@ -129,9 +129,10 @@
 
     darwinConfigurations.lepus = nix-darwin.lib.darwinSystem {
       modules = [
-        ./lepus/system
-        ./lepus/user
-        (import ./lepus/system/homebrew.nix inputs)
+        ./system
+        ./user
+        ./lepus
+        (import ./lepus/homebrew.nix inputs)
         {nixpkgs.overlays = import ./lepus/overlays inputs;}
         sops-nix.darwinModules.sops
       ];
