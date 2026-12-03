@@ -1,4 +1,8 @@
-{config, ...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   imports = [
     ./base.nix
     ./nix.nix
@@ -20,6 +24,7 @@
     ./mpv.nix
     ./nushell.nix
     ./perf.nix
+    ./rex.nix
     ./run0.nix
     ./spotify.nix
     ./vesktop.nix
@@ -35,6 +40,11 @@
     ago.source.path = "${config.users.users.jack.home}/Projects/ago";
     quarry.source.path = "${config.users.users.jack.home}/Projects/quarry";
   };
+
+  programs.ssh.extraConfig = lib.mkAfter ''
+    Host *
+      ControlPath /run/user/%i/ssh-%C
+  '';
 
   networking.hostName = "nixos-orion";
   system.stateVersion = "26.05";

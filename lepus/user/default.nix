@@ -16,7 +16,9 @@
     ../../user/nushell.nix
     ./nushell.nix
     ../../user/quarry.nix
+    ../../user/rex.nix
     ./rex.nix
+    ../../user/ssh.nix
     ./ssh.nix
     ./uv.nix
     ./zed.nix

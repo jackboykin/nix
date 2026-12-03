@@ -1,18 +1,30 @@
 _: {
-  programs.ssh.extraConfig = ''
-    HostKeyAlgorithms -rsa-sha2-*
+  programs.ssh = {
+    knownHosts = {
+      github-ed25519 = {
+        hostNames = ["github.com"];
+        publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
+      };
+      github-ecdsa = {
+        hostNames = ["github.com"];
+        publicKey = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=";
+      };
+    };
 
-    Host opnsense
-      HostName 100.95.157.64
-      User root
+    extraConfig = ''
+      HostKeyAlgorithms -rsa-sha2-*
 
-    Host greta
-      HostName 100.81.179.95
-      User greta
+      Host opnsense
+        HostName 100.95.157.64
+        User root
 
-    Host opnsense greta
-      ControlMaster auto
-      ControlPath /run/user/%i/ssh-%C
-      ControlPersist 2h
-  '';
+      Host greta
+        HostName 100.81.179.95
+        User greta
+
+      Host opnsense greta
+        ControlMaster auto
+        ControlPersist 2h
+    '';
+  };
 }
