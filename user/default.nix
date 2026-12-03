@@ -81,6 +81,7 @@ in {
     ".npmrc" = pkgs.writeText "npmrc" "ignore-scripts=true\n";
 
     ".claude/CLAUDE.md" = "${home}/.grimoire/rules.md";
+    ".claude/settings.json" = "${home}/.grimoire/settings.json";
     ".gemini/GEMINI.md" = "${home}/.grimoire/rules.md";
     ".claude/skills" = "${home}/.grimoire/skills";
     ".gemini/config/skills" = "${home}/.grimoire/skills";
