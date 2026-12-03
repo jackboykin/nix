@@ -38,6 +38,7 @@ in {
     ./mpv.nix
     ./nushell.nix
     ./perf.nix
+    ./prune.nix
     ./rex.nix
     ./run0.nix
     ./spotify.nix
