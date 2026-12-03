@@ -39,6 +39,18 @@
     };
   };
 
+  claude.settings.hooks.SessionStart = [
+    {
+      hooks = [
+        {
+          type = "command";
+          command = "rex __internal session-start --agent claude --feature-session-naming=false > /dev/null 2>&1 || true";
+          timeout = 5;
+        }
+      ];
+    }
+  ];
+
   nix.settings.netrc-file = config.sops.templates.rex-netrc.path;
 
   sops = {

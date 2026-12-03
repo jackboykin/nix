@@ -7,7 +7,7 @@
     ../../user/castle.nix
     ../../user/btop.nix
     ../../user/carapace.nix
-    ./claude-code.nix
+    ../../user/claude-code.nix
     ./ghostty.nix
     ../../user/git.nix
     ./git.nix
@@ -25,6 +25,7 @@
   users.users.jack = {
     home = "/Users/jack";
     packages = with pkgs; [
+      ago
       agy
       (aspellWithDicts (d: [d.en]))
       bun
@@ -97,6 +98,11 @@
   system.activationScripts.postActivation.text = ''
     /usr/bin/sudo -u ${config.system.primaryUser} -H ${config.castle.apply}
   '';
+
+  claude.settings.extraKnownMarketplaces = {
+    ago.source.path = "${pkgs.ago-src}";
+    quarry.source.path = "${pkgs.quarry-src}";
+  };
 
   castle.dirs = ["Developer"];
   castle.links = {

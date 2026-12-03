@@ -1,4 +1,9 @@
-{pkgs, ...}: let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
   json = pkgs.formats.json {};
 
   statusLine = pkgs.writeText "statusline.jq" ''
@@ -14,82 +19,72 @@
     | join(" · ")
   '';
 in {
-  users.users.jack.packages = [pkgs.claude-code];
+  options.claude.settings = lib.mkOption {
+    inherit (json) type;
+  };
 
-  castle.links.".claude/settings.json" = json.generate "settings.json" {
-    model = "opus";
-    theme = "dark";
-    viewMode = "default";
-    cleanupPeriodDays = 120;
-    autoMemoryEnabled = false;
+  config = {
+    users.users.jack.packages = [pkgs.claude-code];
 
-    permissions.defaultMode = "bypassPermissions";
-    skipDangerousModePermissionPrompt = true;
-    skipAutoPermissionPrompt = true;
+    castle.links.".claude/settings.json" = json.generate "settings.json" config.claude.settings;
 
-    includeGitInstructions = false;
-    attribution = {
-      commit = "";
-      pr = "";
-      sessionUrl = false;
-    };
+    claude.settings = {
+      model = "opus";
+      theme = "dark";
+      viewMode = "default";
+      cleanupPeriodDays = 120;
+      autoMemoryEnabled = false;
 
-    disableBundledSkills = true;
-    disableWorkflows = true;
-    syncClaudeAiSkills = false;
-    enableArtifact = false;
-    idleCompaction = false;
-    switchModelsOnFlag = false;
-    promptSuggestionEnabled = false;
-    awaySummaryEnabled = false;
-    remoteControlAtStartup = false;
-    agentPushNotifEnabled = true;
+      permissions.defaultMode = "bypassPermissions";
+      skipDangerousModePermissionPrompt = true;
+      skipAutoPermissionPrompt = true;
 
-    spellcheck = {
-      enabled = true;
-      checker = "aspell";
-    };
+      includeGitInstructions = false;
+      attribution = {
+        commit = "";
+        pr = "";
+        sessionUrl = false;
+      };
 
-    statusLine = {
-      type = "command";
-      command = "jq -rf ${statusLine}";
-    };
+      disableBundledSkills = true;
+      disableWorkflows = true;
+      syncClaudeAiSkills = false;
+      enableArtifact = false;
+      idleCompaction = false;
+      switchModelsOnFlag = false;
+      promptSuggestionEnabled = false;
+      awaySummaryEnabled = false;
+      remoteControlAtStartup = false;
+      agentPushNotifEnabled = true;
 
-    hooks.SessionStart = [
-      {
-        hooks = [
-          {
-            type = "command";
-            command = "rex __internal session-start --agent claude --feature-session-naming=false > /dev/null 2>&1 || true";
-            timeout = 5;
-          }
-        ];
-      }
-    ];
+      spellcheck = {
+        enabled = true;
+        checker = "aspell";
+      };
 
-    enabledPlugins."ago@ago" = true;
-    extraKnownMarketplaces.ago.source = {
-      source = "directory";
-      path = "/home/jack/Projects/ago";
-    };
+      statusLine = {
+        type = "command";
+        command = "${lib.getExe pkgs.jq} -rf ${statusLine}";
+      };
 
-    enabledPlugins."quarry@quarry" = true;
-    extraKnownMarketplaces.quarry.source = {
-      source = "directory";
-      path = "/home/jack/Projects/quarry";
-    };
+      enabledPlugins = {
+        "ago@ago" = true;
+        "quarry@quarry" = true;
+      };
+      extraKnownMarketplaces = lib.genAttrs ["ago" "quarry"] (_: {source.source = "directory";});
 
-    env = {
-      CLAUDE_CODE_DISABLE_CRON = "1";
-      CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS = "1";
-      CLAUDE_CODE_DISABLE_TERMINAL_TITLE = "1";
-      CLAUDE_CODE_NONBLOCKING_STDOUT = "1";
-      CLAUDE_CODE_SCROLL_SPEED = "3";
-      CLAUDE_CODE_SILENT_TURN_REMINDER = "0";
-      CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT = "1";
-      CLAUDE_CODE_SUPPRESS_SESSION_ATTRIBUTION = "1";
-      CLAUDE_CODE_TODO_REMINDER_MODE = "off";
-      CLAUDE_CODE_TOTAL_TOKENS_REMINDER = "off";
+      env = {
+        CLAUDE_CODE_DISABLE_CRON = "1";
+        CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS = "1";
+        CLAUDE_CODE_DISABLE_TERMINAL_TITLE = "1";
+        CLAUDE_CODE_NONBLOCKING_STDOUT = "1";
+        CLAUDE_CODE_SCROLL_SPEED = "3";
+        CLAUDE_CODE_SILENT_TURN_REMINDER = "0";
+        CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT = "1";
+        CLAUDE_CODE_SUPPRESS_SESSION_ATTRIBUTION = "1";
+        CLAUDE_CODE_TODO_REMINDER_MODE = "off";
+        CLAUDE_CODE_TOTAL_TOKENS_REMINDER = "off";
+      };
     };
   };
 }

@@ -30,6 +30,11 @@
     fi
   '';
 
+  claude.settings.extraKnownMarketplaces = {
+    ago.source.path = "${config.users.users.jack.home}/Projects/ago";
+    quarry.source.path = "${config.users.users.jack.home}/Projects/quarry";
+  };
+
   networking.hostName = "nixos-orion";
   system.stateVersion = "26.05";
 }
