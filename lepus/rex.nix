@@ -1,7 +1,10 @@
 {pkgs, ...}: {
-  environment.systemPackages = [pkgs.rex-app];
+  homebrew.casks = ["rex-app"];
 
-  system.defaults.CustomUserPreferences."com.superlogical.rex".RexAppUpdateAutomation = "notify";
+  system.defaults.CustomUserPreferences."com.superlogical.rex" = {
+    RexAppUpdateAutomation = "install";
+    RexAppUpdateChannel = "snapshot";
+  };
 
   castle.links = {
     ".terminfo/78/xterm-rex" = "${pkgs.rex}/share/terminfo/78/xterm-rex";

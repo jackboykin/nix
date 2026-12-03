@@ -28,7 +28,6 @@ in [
   (use ./mpv.nix pins.mpv)
   (use ./python.nix pins.python)
   (import ./rex.nix inputs.rex)
-  (use ./rex-app.nix pins.rex-app)
   (use ./rustnet.nix pins.rustnet)
   (use ./uv.nix pins.uv)
   (use ./zed.nix pins.zed)

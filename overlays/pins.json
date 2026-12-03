@@ -94,11 +94,6 @@
       "hash": "sha256-rJDJ4YIGft4qDR1wCQAqEIY9PDri7Rpr+JM1xbBVRVw="
     }
   },
-  "rex-app": {
-    "version": "1.0.1-2278",
-    "url": "https://blob.superlogical.com/public/rex-app/snapshot/Rex-1.0.1-2278.dmg",
-    "hash": "sha256-ivzXYhT5XBtZGG7irMm76r3KHVTtWBr+trvqA5wxaaU="
-  },
   "rustnet": {
     "version": "1.8.0",
     "url": "https://github.com/domcyrus/rustnet/releases/download/v1.8.0/rustnet-v1.8.0-aarch64-apple-darwin.tar.gz",

@@ -183,11 +183,6 @@ def ghostty [old] {
   appcast-pin $r $old
 }
 
-def rex-app [old] {
-  let r = appcast https://blob.superlogical.com/public/rex-app/snapshot/appcast.xml | sort-by --natural build | last
-  appcast-pin ($r | update version $"($r.version)-($r.build)") $old
-}
-
 def firefox [old] {
   let root = "https://archive.mozilla.org/pub/firefox/nightly"
   let version = fetch https://product-details.mozilla.org/1.0/firefox_versions.json | from json | get FIREFOX_NIGHTLY
@@ -314,7 +309,6 @@ def main [] {
     mesa: {|| mesa ($old | get -o mesa)}
     mpv: {|| gh-tag mpv-player/mpv mpv ($old | get -o mpv)}
     python: {|| systems {x86_64-linux: 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-x86_64_v4-unknown-linux-gnu-install_only_stripped\.tar\.gz', aarch64-darwin: 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-aarch64-apple-darwin-install_only_stripped\.tar\.gz'} {|asset| gh-digest astral-sh/python-build-standalone $asset } }
-    rex-app: {|| rex-app ($old | get -o rex-app)}
     rustnet: {|| gh-digest domcyrus/rustnet 'rustnet-v(?<v>[\d.]+)-aarch64-apple-darwin\.tar\.gz'}
     uv: {|| systems {x86_64-linux: 'uv-x86_64-unknown-linux-musl\.tar\.gz', aarch64-darwin: 'uv-aarch64-apple-darwin\.tar\.gz'} {|asset| gh-digest astral-sh/uv $asset } }
     zed: {|| systems {x86_64-linux: 'zed-linux-x86_64\.tar\.gz', aarch64-darwin: 'Zed-aarch64\.dmg'} {|asset| gh-digest --pre zed-industries/zed $asset } }
