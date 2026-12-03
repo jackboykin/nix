@@ -132,10 +132,7 @@
         ./lepus/system
         ./lepus/user
         (import ./lepus/system/homebrew.nix inputs)
-        {
-          nixpkgs.overlays = import ./lepus/overlays inputs;
-          sops.defaultSopsFile = ./secrets/secrets.yaml;
-        }
+        {nixpkgs.overlays = import ./lepus/overlays inputs;}
         sops-nix.darwinModules.sops
       ];
     };

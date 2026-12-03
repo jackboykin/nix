@@ -1,30 +1,8 @@
 {config, ...}: {
   nix = {
-    channel.enable = false;
-
-    settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-        "git-hashing"
-      ];
-      allowed-users = [
-        "root"
-        "@admin"
-      ];
-      flake-registry = "";
-      use-xdg-base-directories = true;
-      keep-outputs = true;
-      max-jobs = 2;
-    };
-
+    settings.allowed-users = ["@admin"];
     optimise.automatic = true;
-    extraOptions = "!include ${config.sops.secrets.octocat.path}";
   };
-
-  sops.secrets.octocat.owner = "jack";
-
-  nixpkgs.config.allowUnfree = true;
 
   environment.variables.NH_FLAKE = "/Users/jack/nix";
 

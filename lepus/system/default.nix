@@ -1,5 +1,6 @@
 _: {
   imports = [
+    ../../system
     ./base.nix
     ./nix.nix
   ];
