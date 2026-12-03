@@ -133,7 +133,7 @@
         ./user
         ./lepus
         (import ./lepus/homebrew.nix inputs)
-        {nixpkgs.overlays = import ./lepus/overlays inputs;}
+        {nixpkgs.overlays = overlays;}
         sops-nix.darwinModules.sops
       ];
     };

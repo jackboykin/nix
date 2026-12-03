@@ -9,6 +9,8 @@ pin: final: _: {
 
     nativeBuildInputs = [final.makeBinaryWrapper];
 
+    dontFixup = true;
+
     installPhase = ''
       runHook preInstall
       install -Dm755 antigravity $out/libexec/agy

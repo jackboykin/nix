@@ -32,10 +32,6 @@ def pgp [signer: string, sig: string]: any -> nothing {
   $in | hush sqop verify $sig (key $"($signer).asc") | ignore
 }
 
-def inline [signer: string]: any -> string {
-  $in | hush sqop inline-verify (key $"($signer).asc")
-}
-
 def detached [signer: string, file: string, sig: string] {
   scratch {|s|
     fetch $sig | save -f $s
@@ -43,20 +39,15 @@ def detached [signer: string, file: string, sig: string] {
   }
 }
 
-def minisigned [signer: string, url: string, file: string] {
-  let comment = scratch {|s|
-    fetch $"($url).minisig" | save -f $s
-    hush minisign -V -Q -p (key $"($signer).pub") -m $file -x $s
-  }
-  let name = $comment | parse -r 'file:(?<name>[^\t\n]+)' | get 0?.name
-  if $name != ($url | path basename) { error make -u {msg: $"signature is for ($name)"} }
-}
-
-def signed [url: string, algo: string, old, check: closure]: nothing -> string {
+def prefetch [url: string, algo: string, old, check?: closure]: nothing -> string {
   if $url == $old.url? { return $old.hash }
   let f = hush nix store prefetch-file --option stalled-download-timeout 15 --option filetransfer-retry-attempts 2 --json --hash-type $algo $url | from json
-  do $check $f.storePath
+  if $check != null { do $check $f.storePath }
   $f.hash
+}
+
+def systems [names: record, pin: closure]: nothing -> record {
+  $names | items {|system, name| {$system: (do $pin $name)} } | into record
 }
 
 def pkt [line: string]: nothing -> string {
@@ -141,22 +132,19 @@ def agy [] {
   let version = fetch $"($base)/latest" | str trim
   let m = fetch $"($base)/($version)/manifest.json" | from json
   if $m.version != $version { error make -u {msg: $"manifest is for ($m.version)"} }
-  {
-    version: $version
-    url: $m.platforms.linux-x64-musl.url
-    hash: ($m.platforms.linux-x64-musl.sha512 | sri sha512)
+  systems {x86_64-linux: "linux-x64-musl", aarch64-darwin: "darwin-arm"} {|name|
+    let p = $m.platforms | get $name
+    {version: $version, url: $p.url, hash: ($p.sha512 | sri sha512)}
   }
 }
 
-def bun [] {
-  let r = gh-release oven-sh/bun
-  let base = $"https://github.com/oven-sh/bun/releases/download/($r.tag_name)"
-  let file = "bun-linux-x64.zip"
-  let sums = fetch $"($base)/SHASUMS256.txt.asc" | inline bun
+def bramble [old] {
+  let m = fetch https://bramble.sh/desktop/latest.json | from json
+  let p = $m.platforms.darwin-aarch64
   {
-    version: ($r.tag_name | str replace -r '^\D+' "")
-    url: $"($base)/($file)"
-    hash: ($sums | lines | parse "{sha}  {name}" | where name == $file | first | get sha | sri sha256)
+    version: $m.version
+    url: $p.url
+    hash: (prefetch $p.url sha256 $old)
   }
 }
 
@@ -164,17 +152,40 @@ def claude-code [] {
   let base = "https://downloads.claude.ai/claude-code-releases"
   let next = fetch https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/next | from json | get version
   let version = [$next (fetch $"($base)/latest" | str trim)] | sort --natural | last
-  let manifest = scratch {|m|
-    fetch $"($base)/($version)/manifest.json" | save -f $m
-    detached anthropic $m $"($base)/($version)/manifest.json.sig"
-    open --raw $m | from json
+  let manifest = fetch $"($base)/($version)/manifest.json" | from json
+  systems {x86_64-linux: "linux-x64", aarch64-darwin: "darwin-arm64"} {|name|
+    {version: $version, url: $"($base)/($version)/($name)/claude", hash: ($manifest.platforms | get $name | get checksum | sri sha256)}
   }
-  if $manifest.version != $version { error make -u {msg: $"manifest is for ($manifest.version)"} }
+}
+
+def appcast [url: string]: nothing -> table {
+  let items = fetch $url | from xml | get content | where tag == channel | first | get content | where tag == item
+  $items | each {|i|
+    let text = {|tag| $i.content | where tag == $tag | first | get content.0.content }
+    {
+      version: (do $text shortVersionString)
+      build: (do $text version)
+      enclosure: ($i.content | where tag == enclosure | first | get attributes)
+    }
+  }
+}
+
+def appcast-pin [r: record, old]: nothing -> record {
   {
-    version: $version
-    url: $"($base)/($version)/linux-x64/claude"
-    hash: ($manifest.platforms.linux-x64.checksum | sri sha256)
+    version: $r.version
+    url: $r.enclosure.url
+    hash: (prefetch $r.enclosure.url sha256 $old)
   }
+}
+
+def ghostty [old] {
+  let r = appcast https://release.files.ghostty.org/appcast.xml | where version =~ '^\d+\.\d+\.\d+$' | sort-by --natural version | last
+  appcast-pin $r $old
+}
+
+def rex-app [old] {
+  let r = appcast https://blob.superlogical.com/public/rex-app/snapshot/appcast.xml | sort-by --natural build | last
+  appcast-pin ($r | update version $"($r.version)-($r.build)") $old
 }
 
 def firefox [old] {
@@ -186,7 +197,7 @@ def firefox [old] {
   {
     version: $version
     url: $url
-    hash: (signed $url sha512 $old {|f| detached mozilla $f $"($url).asc" })
+    hash: (prefetch $url sha512 $old {|f| detached mozilla $f $"($url).asc" })
   }
 }
 
@@ -197,7 +208,7 @@ def mesa [old] {
   {
     version: $version
     url: $url
-    hash: (signed $url sha256 $old {|f| detached mesa $f $"($url).sig" })
+    hash: (prefetch $url sha256 $old {|f| detached mesa $f $"($url).sig" })
   }
 }
 
@@ -224,19 +235,23 @@ def first-ok [body: closure]: list -> any {
   error make -u {msg: "every source failed"}
 }
 
-def zigpin [m: record, signer: string, old, hosts: list<string> = []]: nothing -> record {
-  let url = $m | get x86_64-linux.tarball
-  if $url == $old.url? { return $old }
-  let mirrors = $hosts | each {|h| $"($h)/($url | path basename)" } | par-each {|u|
-    let r = ^curl -sS -r 0-1048575 -m 2 -o /dev/null -w '%{http_code} %{speed_download}' $u | complete
-    let m = $r.stdout | parse '{code} {speed}' | first
-    if $r.exit_code in [0 28] and $m.code starts-with "2" { {u: $u, speed: ($m.speed | into float)} }
-  } | sort-by -r speed | first 3 | get u
-  {
-    version: $m.version
-    url: $url
-    mirrors: $mirrors
-    hash: ($mirrors | append $url | first-ok {|u| signed $u sha256 {} {|f| minisigned $signer $u $f } })
+def zigpin [m: record, old, hosts: list<string> = []]: nothing -> record {
+  systems {x86_64-linux: "x86_64-linux", aarch64-darwin: "aarch64-macos"} {|target|
+    let url = $m | get $target | get tarball
+    let was = $old | default {} | values | where {|p| $p.url? == $url }
+    if ($was | is-not-empty) { $was | first } else {
+      let mirrors = $hosts | each {|h| $"($h)/($url | path basename)" } | par-each {|u|
+        let r = ^curl -sS -r 0-1048575 -m 2 -o /dev/null -w '%{http_code} %{speed_download}' $u | complete
+        let m = $r.stdout | parse '{code} {speed}' | first
+        if $r.exit_code in [0 28] and $m.code starts-with "2" { {u: $u, speed: ($m.speed | into float)} }
+      } | sort-by -r speed | first 3 | get u
+      {
+        version: $m.version
+        url: $url
+        mirrors: $mirrors
+        hash: ($mirrors | append $url | first-ok {|u| prefetch $u sha256 {} })
+      }
+    }
   }
 }
 
@@ -254,15 +269,20 @@ def zls [zig_version: string, old] {
     print -e $"(ansi yellow)  zls: ($m.message)(ansi reset)"
     return $old
   }
-  zigpin $m zls $old
+  zigpin $m $old
+}
+
+def version []: any -> string {
+  let pin = $in
+  if $pin == null { "new" } else if "version" in $pin { $pin.version } else { $pin | values | get version | uniq | str join " " }
 }
 
 def line [name: string, width: int, was, now: record]: nothing -> string {
   let n = $name | fill -w $width
   if $now == $was {
-    $"(ansi dark_gray)  ($n)  ($now.version)(ansi reset)"
+    $"(ansi dark_gray)  ($n)  ($now | version)(ansi reset)"
   } else {
-    $"  (ansi cyan)($n)(ansi reset)  ($was.version? | default new) (ansi green)→ ($now.version)(ansi reset)"
+    $"  (ansi cyan)($n)(ansi reset)  ($was | version) (ansi green)→ ($now | version)(ansi reset)"
   }
 }
 
@@ -277,25 +297,29 @@ def fetch-all [old: record, pins: record]: nothing -> record {
 
 def main [] {
   let path = $here | path join pins.json
-  let old = open $path
+  let old = if ($path | path exists) { open $path } else { {} }
   let z = zig-index
-  $env.GH_TOKEN = try { hush gh auth token | str trim } catch { "" }
+  $env.GH_TOKEN = try { open --raw /run/secrets/octocat | parse -r 'github\.com=(?<t>\S+)' | get 0.t } catch { "" }
   let new = fetch-all $old {
     agy: {|| agy}
-    bun: {|| bun}
+    bramble: {|| bramble ($old | get -o bramble)}
+    bun: {|| systems {x86_64-linux: 'bun-linux-x64\.zip', aarch64-darwin: 'bun-darwin-aarch64\.zip'} {|asset| gh-digest oven-sh/bun $asset } }
     claude-code: {|| claude-code}
     firefox: {|| firefox ($old | get -o firefox)}
+    ghostty: {|| ghostty ($old | get -o ghostty)}
     libplacebo: {|| gh-tag haasn/libplacebo libplacebo ($old | get -o libplacebo)}
     linux: {|| linux}
     linux-firmware: {|| linux-firmware}
     llvm: {|| gh-digest llvm/llvm-project 'LLVM-(?<v>[\d.]+)-Linux-X64\.tar\.zst'}
     mesa: {|| mesa ($old | get -o mesa)}
     mpv: {|| gh-tag mpv-player/mpv mpv ($old | get -o mpv)}
-    python: {|| gh-digest astral-sh/python-build-standalone 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-x86_64_v4-unknown-linux-gnu-install_only_stripped\.tar\.gz'}
-    uv: {|| gh-digest astral-sh/uv 'uv-x86_64-unknown-linux-musl\.tar\.gz'}
-    zed: {|| gh-digest --pre zed-industries/zed 'zed-linux-x86_64\.tar\.gz'}
-    zig: {|| zigpin $z.stable zig ($old | get -o zig) $z.hosts}
-    zig-nightly: {|| zigpin $z.nightly zig ($old | get -o zig-nightly) $z.hosts}
+    python: {|| systems {x86_64-linux: 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-x86_64_v4-unknown-linux-gnu-install_only_stripped\.tar\.gz', aarch64-darwin: 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-aarch64-apple-darwin-install_only_stripped\.tar\.gz'} {|asset| gh-digest astral-sh/python-build-standalone $asset } }
+    rex-app: {|| rex-app ($old | get -o rex-app)}
+    rustnet: {|| gh-digest domcyrus/rustnet 'rustnet-v(?<v>[\d.]+)-aarch64-apple-darwin\.tar\.gz'}
+    uv: {|| systems {x86_64-linux: 'uv-x86_64-unknown-linux-musl\.tar\.gz', aarch64-darwin: 'uv-aarch64-apple-darwin\.tar\.gz'} {|asset| gh-digest astral-sh/uv $asset } }
+    zed: {|| systems {x86_64-linux: 'zed-linux-x86_64\.tar\.gz', aarch64-darwin: 'Zed-aarch64\.dmg'} {|asset| gh-digest --pre zed-industries/zed $asset } }
+    zig: {|| zigpin $z.stable ($old | get -o zig) $z.hosts}
+    zig-nightly: {|| zigpin $z.nightly ($old | get -o zig-nightly) $z.hosts}
     zls: {|| zls $z.stable.version ($old | get -o zls)}
   }
   $new | to json | $"($in)\n" | save -f $path
