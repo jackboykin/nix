@@ -42,7 +42,7 @@ in {
     };
 
     syncthing-settings = {
-      path = [pkgs.curl pkgs.libxml2];
+      path = [pkgs.curl pkgs.jq pkgs.libxml2];
       script = ''
         set -euo pipefail
         config="$HOME/Library/Application Support/Syncthing/config.xml"
@@ -58,6 +58,8 @@ in {
 
         api config/devices -X PUT -d @${json.generate "devices.json" devices}
         api config/folders -X PUT -d @${json.generate "folders.json" folders}
+        api config/folders | jq -r '.[].id | select(IN(${lib.concatMapStringsSep ", " builtins.toJSON (lib.attrNames settings.folders)}) | not)' \
+          | while read -r id; do api "config/folders/$id" -X DELETE; done
         api config/options -X PATCH -d @${json.generate "options.json" settings.options}
         ${lib.concatLines ignores}
         if api config/restart-required | grep -q true; then
