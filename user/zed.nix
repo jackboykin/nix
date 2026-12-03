@@ -1,11 +1,12 @@
 {
+  config,
   lib,
   pkgs,
   ...
 }: let
   json = pkgs.formats.json {};
 
-  flake = ''(builtins.getFlake "/home/jack/nixos-config")'';
+  host = ''(with builtins.getFlake "${config.environment.sessionVariables.NH_FLAKE}"; nixosConfigurations // darwinConfigurations).${config.networking.hostName}'';
 
   tsLang.language_servers = [
     "typescript-ls"
@@ -15,8 +16,6 @@
     "..."
   ];
 in {
-  users.users.jack.packages = [pkgs.zed-editor];
-
   castle.links.".config/zed/settings.json" = json.generate "settings.json" {
     buffer_font_size = 13;
     diff_view_style = "unified";
@@ -53,8 +52,8 @@ in {
         arguments = ["--lsp" "--stdio"];
       };
       nixd.settings = {
-        nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
-        options.nixos.expr = "${flake}.nixosConfigurations.nixos-orion.options";
+        nixpkgs.expr = "${host}.pkgs";
+        options.host.expr = "${host}.options";
       };
     };
   };

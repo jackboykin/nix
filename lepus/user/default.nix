@@ -20,7 +20,8 @@
     ./rex.nix
     ../../user/ssh.nix
     ./ssh.nix
-    ./uv.nix
+    ../../user/uv.nix
+    ../../user/zed.nix
     ./zed.nix
     ../../user/zoxide.nix
   ];
@@ -56,6 +57,7 @@
         extensions = ["clippy" "rustfmt" "rust-analyzer" "rust-src"];
       })
       typescript
+      uv-release
       zigpkgs.stable
       zigpkgs.nightly
       zigpkgs.zls

@@ -164,6 +164,13 @@ in {
         env = ["COLORTERM" "EDITOR" "PAGER" "SHELL" "VISUAL"];
         net = "own";
       };
+
+      uv = {
+        package = pkgs.uv-release;
+        use = ["jail"];
+        rw = [".cache/uv"];
+        fhs = true;
+      };
     };
 
     users.users.jack.packages =

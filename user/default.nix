@@ -81,6 +81,7 @@ in {
           extensions = ["clippy" "rustfmt" "rust-analyzer" "rust-src"];
         })
         typescript
+        zed-editor
         zigpkgs.stable
         zigpkgs.nightly
         zigpkgs.zls
