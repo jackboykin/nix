@@ -29,7 +29,12 @@ in {
         (pkgs.writeTextDir "share/nushell/vendor/autoload/20-lepus.nu" ''
           alias nr = nh darwin switch
           alias np = sudo launchctl kickstart system/org.nixos.nix-prune
-          def nru [] { nu ($env.NH_FLAKE | path join overlays up.nu); nh darwin switch -u }
+          def nru [] {
+            nu ($env.NH_FLAKE | path join overlays up.nu)
+            let lock = open --raw ($env.NH_FLAKE | path join flake.lock) | from json
+            nix flake update --flake $env.NH_FLAKE ...($lock.nodes.root.inputs | columns | where $it != stel)
+            nh darwin switch
+          }
         '')
       ];
     };
