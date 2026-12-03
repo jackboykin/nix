@@ -67,16 +67,10 @@
     theme[process_mid]="${colors.magenta}"
     theme[process_end]="${colors.magenta}"
   '';
-
-  btop = pkgs.btop.overrideAttrs (old: {
-    postInstall =
-      (old.postInstall or "")
-      + ''
-        install -Dm444 ${themeFile} $out/share/btop/themes/bellatrix.theme
-      '';
-  });
 in {
-  users.users.jack.packages = [btop];
+  users.users.jack.packages = [pkgs.btop];
+
+  castle.links.".config/btop/themes/bellatrix.theme" = themeFile;
 
   castle.links.".config/btop/btop.conf" =
     pkgs.writeText "btop.conf"
