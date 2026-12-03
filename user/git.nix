@@ -7,6 +7,7 @@
   inherit (import ../theme.nix) colors;
 
   msmtp = lib.getExe pkgs.msmtp;
+  toml = pkgs.formats.toml {};
 
   settings = {
     user = {
@@ -42,11 +43,19 @@
     };
   };
 in {
-  users.users.jack.packages = [pkgs.b4 pkgs.msmtp];
+  users.users.jack.packages = [pkgs.b4 pkgs.msmtp pkgs.jujutsu];
 
   programs.git = {
     enable = true;
     config = settings;
+  };
+
+  castle.links.".config/jj/config.toml" = toml.generate "config.toml" {
+    user = {inherit (settings.user) name email;};
+    ui = {
+      diff-formatter = ":git";
+      pager = [(lib.getExe pkgs.hunk) "pager"];
+    };
   };
 
   castle.links.".config/msmtp/config" = config.sops.templates.msmtp.path;

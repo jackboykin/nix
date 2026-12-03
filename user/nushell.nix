@@ -86,7 +86,7 @@ in {
           let dir = if ($env.PWD | str starts-with $nu.home-dir) {
               $env.PWD | str replace $nu.home-dir "~"
           } else { $env.PWD }
-          let branch = (try { git --no-optional-locks symbolic-ref --quiet --short HEAD err> /dev/null } | default "" | str trim)
+          let branch = (try { jj log --ignore-working-copy --no-graph --color never -r 'heads(::@ & bookmarks())' -T 'local_bookmarks.join(" ")' err> /dev/null } catch { try { git --no-optional-locks symbolic-ref --quiet --short HEAD err> /dev/null } } | default "" | str trim)
           let git = if $branch == "" { "" } else { $" (ansi --escape {fg: "${colors.surface2}"})($branch)" }
           $"(ansi --escape {fg: "${colors.blue}"})($dir)($git)(ansi reset)"
       }
