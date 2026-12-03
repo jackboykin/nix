@@ -10,7 +10,6 @@
     systemPackages = [pkgs.sbctl];
     defaultPackages = [];
     etc."ssl/cert.pem".source = config.security.pki.caBundle;
-    sessionVariables.SOPS_AGE_KEY_CMD = "sh -c 'run0 cat ${config.sops.age.keyFile} </dev/tty'";
   };
 
   programs.nano.enable = false;

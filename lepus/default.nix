@@ -44,12 +44,7 @@
     ];
   };
 
-  environment = {
-    systemPackages = with pkgs; [
-      bramble
-    ];
-    variables.SOPS_AGE_KEY_CMD = "sudo cat ${config.sops.age.keyFile}";
-  };
+  environment.systemPackages = [pkgs.bramble];
 
   homebrew = {
     casks = [
