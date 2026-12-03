@@ -64,15 +64,50 @@
     lr = "eza --icons -laR --git-ignore --git --no-user --no-time --no-permissions --group-directories-first";
     t = "eza --icons --tree --git-ignore";
   };
+
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
+  inherit (config.users.users.jack) home;
+  dir =
+    if isDarwin
+    then "Library/Application Support/nushell"
+    else ".config/nushell";
+  nh =
+    if isDarwin
+    then "nh darwin"
+    else "nh os";
 in {
-  options.programs.nushell.configDir = lib.mkOption {
-    type = lib.types.str;
+  options.nushell = {
+    path = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+    };
+
+    env = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      default = {};
+    };
+
+    autoloads = lib.mkOption {
+      type = lib.types.listOf lib.types.package;
+      default = [];
+    };
   };
 
   config = {
     environment.shells = [pkgs.nushell];
+    environment.systemPackages = [pkgs.nushell];
 
-    castle.links."${config.programs.nushell.configDir}/config.nu" = pkgs.writeText "config.nu" ''
+    castle.links."${dir}/autoload" = pkgs.symlinkJoin {
+      name = "nushell-autoload";
+      paths = map (p: "${p}/share/nushell/vendor/autoload") config.nushell.autoloads;
+    };
+
+    castle.links."${dir}/env.nu" = pkgs.writeText "env.nu" ''
+      $env.PATH = ($env.PATH? | default [] | prepend ${builtins.toJSON (["${home}/.local/bin"] ++ config.nushell.path)} | uniq)
+      ${lib.concatLines (lib.mapAttrsToList (k: v: "$env.${k} = ${builtins.toJSON v}") config.nushell.env)}
+    '';
+
+    castle.links."${dir}/config.nu" = pkgs.writeText "config.nu" ''
       $env.config.show_banner = false
       $env.config.history.file_format = "sqlite"
       $env.config.completions.algorithm = "fuzzy"
@@ -100,6 +135,18 @@ in {
         lib.mapAttrsToList (k: v: ''alias "${k}" = ${lib.removeSuffix " " v}'') aliases
       )}
       def nf [] { nu ($env.NH_FLAKE | path join fmt.nu) }
+
+      alias nr = ${nh} switch
+      def nup [] {
+          nu ($env.NH_FLAKE | path join overlays up.nu)
+          let lock = open --raw ($env.NH_FLAKE | path join flake.lock) | from json
+          let here = $lock.nodes.root.inputs | transpose name node | where {|i|
+              let url = $lock.nodes | get $i.node | get original.url? | default ""
+              not ($url | str starts-with "file://") or ($url | str substring 7.. | path exists)
+          }
+          nix flake update --flake $env.NH_FLAKE ...$here.name
+      }
+      def nru [] { nup; ${nh} switch }
     '';
   };
 }

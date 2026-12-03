@@ -5,7 +5,7 @@
 }: {
   users.users.jack.packages = [pkgs.carapace];
 
-  programs.nushell.autoloads = [
+  nushell.autoloads = [
     (pkgs.runCommand "carapace-nushell" {} ''
       mkdir -p $out/share/nushell/vendor/autoload
       ${lib.getExe pkgs.carapace} _carapace nushell \
