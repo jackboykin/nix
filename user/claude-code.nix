@@ -21,6 +21,7 @@ in {
     theme = "dark";
     viewMode = "default";
     cleanupPeriodDays = 120;
+    autoMemoryEnabled = false;
 
     permissions.defaultMode = "bypassPermissions";
     skipDangerousModePermissionPrompt = true;
