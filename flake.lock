@@ -20,6 +20,23 @@
         "type": "github"
       }
     },
+    "brew-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795051546,
+        "narHash": "sha256-8qp8StbMuOtXNqnfLa2ABjB+pIdHJBax5LJCs2eMhKQ=",
+        "owner": "Homebrew",
+        "repo": "brew",
+        "rev": "3e47189a707c739ee1278a28a3b845f5834574e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Homebrew",
+        "ref": "7.0.15",
+        "repo": "brew",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1793836618,
@@ -50,6 +67,38 @@
         "shallow": true,
         "type": "git",
         "url": "https://git.ffmpeg.org/ffmpeg.git"
+      }
+    },
+    "homebrew-cask": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796254592,
+        "narHash": "sha256-0fkEmyO0CXMzmRmpPxAFDBkUS90owdoi2wgVTF5Hrzw=",
+        "owner": "homebrew",
+        "repo": "homebrew-cask",
+        "rev": "24066a2ec37f22ebdd5ec5b7263cf1a051aeb0d1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "homebrew",
+        "repo": "homebrew-cask",
+        "type": "github"
+      }
+    },
+    "homebrew-core": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796254864,
+        "narHash": "sha256-JMocqg0Fx+X6qy/Kzlqksf3hXUU/VfQuaiWNTndXRYg=",
+        "owner": "homebrew",
+        "repo": "homebrew-core",
+        "rev": "c56afb55df96c8ced3de8d7fbb40016cd3483c17",
+        "type": "github"
+      },
+      "original": {
+        "owner": "homebrew",
+        "repo": "homebrew-core",
+        "type": "github"
       }
     },
     "laminix": {
@@ -97,6 +146,45 @@
         "type": "github"
       }
     },
+    "nix-darwin": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-darwin"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796097184,
+        "narHash": "sha256-ODt8fCTzG7Ijfja5S9j9Ea9Gle0XJrbeVRwuCG58ut8=",
+        "owner": "nix-darwin",
+        "repo": "nix-darwin",
+        "rev": "1722c669c27ac41528d73e4933f4bbede026f34b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-darwin",
+        "ref": "master",
+        "repo": "nix-darwin",
+        "type": "github"
+      }
+    },
+    "nix-homebrew": {
+      "inputs": {
+        "brew-src": "brew-src"
+      },
+      "locked": {
+        "lastModified": 1795755327,
+        "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
+        "owner": "zhaofengli",
+        "repo": "nix-homebrew",
+        "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zhaofengli",
+        "repo": "nix-homebrew",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796120664,
@@ -109,6 +197,22 @@
       "original": {
         "owner": "NixOS",
         "ref": "nixos-unstable-small",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-darwin": {
+      "locked": {
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -136,10 +240,10 @@
     "rex": {
       "flake": false,
       "locked": {
-        "lastModified": 1796153596,
-        "narHash": "sha256-AdyZNL+YinHOB0BzCkCj8KcGE0l9DYRzPAmPAZDYcwA=",
+        "lastModified": 1796249372,
+        "narHash": "sha256-jZCdj0nYiwJ1kw82wg98UyK3Uqxu2NF92f1SEhRBN3M=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/0.1.0-snapshot.2852.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.0-snapshot.2892.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -150,9 +254,14 @@
       "inputs": {
         "ago": "ago",
         "ffmpeg": "ffmpeg",
+        "homebrew-cask": "homebrew-cask",
+        "homebrew-core": "homebrew-core",
         "laminix": "laminix",
         "lanzaboote": "lanzaboote",
+        "nix-darwin": "nix-darwin",
+        "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-darwin": "nixpkgs-darwin",
         "quarry": "quarry",
         "rex": "rex",
         "run0-tty": "run0-tty",

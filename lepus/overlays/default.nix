@@ -3,7 +3,7 @@ inputs: let
 in [
   (import ./verify.nix)
   inputs.rust-overlay.overlays.default
-  inputs.quarry.overlays.default
+  (import ../../overlays/input.nix inputs.quarry "quarry")
   (import ./agy.nix pins.agy)
   (import ./bramble.nix pins.bramble)
   (import ./bun.nix pins.bun)
@@ -11,7 +11,7 @@ in [
   (import ./ghostty.nix pins.ghostty)
   (import ./python.nix pins.python)
   (_: _: {quarry-src = inputs.quarry;})
-  (final: _: {inherit (inputs.rex.packages.${final.stdenv.hostPlatform.system}) rex;})
+  (import ../../overlays/rex.nix inputs.rex)
   (import ./rex-app.nix pins.rex-app)
   (import ./rustnet.nix pins.rustnet)
   (import ./uv.nix pins.uv)

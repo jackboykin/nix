@@ -1,8 +1,27 @@
 {
-  description = "Modular NixOS Configuration";
+  description = "Modular NixOS and nix-darwin Configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+
+    homebrew-core = {
+      url = "github:homebrew/homebrew-core";
+      flake = false;
+    };
+
+    homebrew-cask = {
+      url = "github:homebrew/homebrew-cask";
+      flake = false;
+    };
 
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
@@ -62,6 +81,7 @@
   outputs = inputs @ {
     self,
     nixpkgs,
+    nix-darwin,
     lanzaboote,
     sops-nix,
     laminix,
@@ -69,14 +89,22 @@
   }: let
     inherit (nixpkgs) lib;
 
+    darwin = [
+      "nixpkgs-darwin"
+      "nix-darwin"
+      "nix-homebrew"
+      "homebrew-core"
+      "homebrew-cask"
+    ];
+
     inputSources = let
       node = i: {
         key = i.outPath;
-        children = lib.attrValues (i.inputs or {});
+        children = lib.attrValues (removeAttrs (i.inputs or {}) darwin);
       };
     in
       lib.remove self.outPath (map (n: n.key) (builtins.genericClosure {
-        startSet = map node (lib.attrValues inputs);
+        startSet = [(node self)];
         operator = n: map node n.children;
       }));
 
@@ -95,6 +123,19 @@
         lanzaboote.nixosModules.lanzaboote
         sops-nix.nixosModules.sops
         laminix.nixosModules.default
+      ];
+    };
+
+    darwinConfigurations.lepus = nix-darwin.lib.darwinSystem {
+      modules = [
+        ./lepus/system
+        ./lepus/user
+        (import ./lepus/system/homebrew.nix inputs)
+        {
+          nixpkgs.overlays = import ./lepus/overlays inputs;
+          sops.defaultSopsFile = ./secrets/secrets.yaml;
+        }
+        sops-nix.darwinModules.sops
       ];
     };
   };
