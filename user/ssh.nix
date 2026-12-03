@@ -25,6 +25,9 @@ _: {
       Host opnsense greta
         ControlMaster auto
         ControlPersist 2h
+
+      Host *
+        ControlPath ~/.ssh/control-%C
     '';
   };
 }

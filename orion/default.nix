@@ -99,11 +99,6 @@ in {
     fi
   '';
 
-  programs.ssh.extraConfig = lib.mkAfter ''
-    Host *
-      ControlPath /run/user/%i/ssh-%C
-  '';
-
   networking.hostName = "nixos-orion";
   system.stateVersion = "26.05";
 }
