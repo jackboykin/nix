@@ -11,6 +11,7 @@
     ./git.nix
     ./nushell.nix
     ./rex.nix
+    ./syncthing.nix
     ./zed.nix
   ];
 

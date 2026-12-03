@@ -17,6 +17,7 @@ in {
     ./quarry.nix
     ./rex.nix
     ./ssh.nix
+    ./syncthing.nix
     ./uv.nix
     ./zed.nix
     ./zoxide.nix
