@@ -62,6 +62,8 @@
 
   castle.dirs = ["Developer"];
 
+  claude.memory.stel = "Developer/stel";
+
   programs.ssh.extraConfig = lib.mkAfter ''
     Host *
       IdentityFile ~/.ssh/id_ecdsa_sk_rk_lepus-ssh

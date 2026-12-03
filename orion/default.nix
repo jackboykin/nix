@@ -77,6 +77,11 @@ in {
   sops.secrets.user-password.neededForUsers = true;
 
   castle.dirs = builtins.attrValues userDirs;
+
+  claude.memory = {
+    hark = "Projects/hark";
+    stel = "Projects/stel";
+  };
   castle.links = {
     ".config/user-dirs.conf" = pkgs.writeText "user-dirs.conf" "enabled=False\n";
 

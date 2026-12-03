@@ -86,6 +86,5 @@ in {
     ".gemini/GEMINI.md" = "${grimoire}/rules.md";
     ".claude/skills" = "${grimoire}/skills";
     ".gemini/config/skills" = "${grimoire}/skills";
-    ".claude/projects/${builtins.replaceStrings ["/"] ["-"] "${home}/nix"}/memory" = "${grimoire}/nix";
   };
 }
