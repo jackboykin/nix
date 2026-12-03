@@ -4,7 +4,7 @@ const here = path self .
 
 cd $here
 let lint = nix eval --json --file ast-grep.nix | from json
-let dir = $env.XDG_RUNTIME_DIR | path join ast-grep
+let dir = mktemp -d -t ast-grep.XXXXXX
 let write = {|file, docs|
   $docs | each { to json --raw } | str join "\n---\n" | save --force ($dir | path join $file)
 }
@@ -22,3 +22,4 @@ alejandra --quiet .
 ast-grep scan --rule ($dir | path join fixes.yml) --update-all .
 alejandra --quiet .
 ast-grep scan --rule ($dir | path join rules/all.yml) .
+rm -rf $dir

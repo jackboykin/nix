@@ -140,11 +140,24 @@ let
     comment = {
       message = "a comment marks a workaround: `<link>; drop once <condition>`";
       rule = {
-        kind = "comment";
+        any = [
+          {kind = "comment";}
+          {
+            kind = "string_fragment";
+            inside.kind = "indented_string_expression";
+            regex = "\n[ \t]*#([ \t]|\n|$)";
+          }
+        ];
         not.regex = "drop once";
       };
-      valid = ["# example.org/pull/1; drop once merged\n1"];
-      invalid = ["# adds one\nx + 1"];
+      valid = [
+        "# example.org/pull/1; drop once merged\n1"
+        "''\n  #!/bin/sh\n  echo ''\${#a[@]}\n''"
+      ];
+      invalid = [
+        "# adds one\nx + 1"
+        "''\n  # adds one\n  x=1\n''"
+      ];
     };
 
     block = let
