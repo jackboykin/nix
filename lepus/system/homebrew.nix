@@ -1,0 +1,30 @@
+inputs: {config, ...}: {
+  imports = [inputs.nix-homebrew.darwinModules.nix-homebrew];
+
+  nix-homebrew = {
+    enable = true;
+    user = config.system.primaryUser;
+    mutableTaps = false;
+    taps = {
+      "homebrew/homebrew-core" = inputs.homebrew-core;
+      "homebrew/homebrew-cask" = inputs.homebrew-cask;
+    };
+    extraEnv = {
+      HOMEBREW_NO_ANALYTICS = "1";
+      HOMEBREW_NO_ENV_HINTS = "1";
+    };
+    enableBashIntegration = false;
+    enableFishIntegration = false;
+    enableZshIntegration = false;
+  };
+
+  homebrew = {
+    enable = true;
+    brews = ["mas"];
+    taps = builtins.attrNames config.nix-homebrew.taps;
+    onActivation = {
+      cleanup = "zap";
+      upgrade = true;
+    };
+  };
+}
