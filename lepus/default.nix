@@ -8,7 +8,6 @@
     (lib.mkAliasOptionModule ["environment" "sessionVariables"] ["environment" "variables"])
     ./nix.nix
     ./ghostty.nix
-    ./git.nix
     ./nushell.nix
     ./rex.nix
     ./syncthing.nix

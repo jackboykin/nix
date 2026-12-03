@@ -43,12 +43,9 @@
     };
   };
 in {
-  users.users.jack.packages = [pkgs.b4 pkgs.msmtp pkgs.jujutsu];
+  users.users.jack.packages = [pkgs.git pkgs.b4 pkgs.msmtp pkgs.jujutsu];
 
-  programs.git = {
-    enable = true;
-    config = settings;
-  };
+  castle.links.".config/git/config" = pkgs.writeText "gitconfig" (lib.generators.toGitINI settings);
 
   castle.links.".config/jj/config.toml" = toml.generate "config.toml" {
     user = {inherit (settings.user) name email;};
