@@ -114,7 +114,6 @@ in {
 
   services.userborn.enable = true;
   sops.secrets.user-password.neededForUsers = true;
-  environment.shells = [pkgs.nushell];
 
   castle.dirs = builtins.attrValues userDirs;
   castle.links = {

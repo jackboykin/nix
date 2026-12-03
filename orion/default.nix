@@ -18,6 +18,7 @@
     ./himalaya.nix
     ./konsole.nix
     ./mpv.nix
+    ./nushell.nix
     ./perf.nix
     ./run0.nix
     ./spotify.nix

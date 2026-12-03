@@ -13,6 +13,7 @@
     ./git.nix
     ../../user/helix.nix
     ../../user/hunk.nix
+    ../../user/nushell.nix
     ./nushell.nix
     ../../user/quarry.nix
     ./rex.nix

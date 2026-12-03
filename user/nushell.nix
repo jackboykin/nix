@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -56,9 +57,6 @@
     else ''"${v}"'';
 
   aliases = {
-    nr = "nh os switch";
-    nb = "nh os boot";
-    np = "run0 systemctl start nix-prune";
     cf = ''claude --system-prompt=""'';
     cfw = ''claude --system-prompt="" --settings '{"disableWorkflows": false}' '';
     eza = "eza --icons auto --git";
@@ -67,14 +65,14 @@
     t = "eza --icons --tree --git-ignore";
   };
 in {
-  programs.nushell.enable = true;
+  options.programs.nushell.configDir = lib.mkOption {
+    type = lib.types.str;
+  };
 
-  castle.links = {
-    ".config/nushell/env.nu" = pkgs.writeText "env.nu" ''
-      $env.PATH = ($env.PATH | append $"($env.HOME)/.local/bin" | uniq)
-    '';
+  config = {
+    environment.shells = [pkgs.nushell];
 
-    ".config/nushell/config.nu" = pkgs.writeText "config.nu" ''
+    castle.links."${config.programs.nushell.configDir}/config.nu" = pkgs.writeText "config.nu" ''
       $env.config.show_banner = false
       $env.config.history.file_format = "sqlite"
       $env.config.completions.algorithm = "fuzzy"
@@ -101,12 +99,7 @@ in {
       ${lib.concatStringsSep "\n" (
         lib.mapAttrsToList (k: v: ''alias "${k}" = ${lib.removeSuffix " " v}'') aliases
       )}
-      def nru [] { nu ($env.NH_FLAKE | path join overlays up.nu); nh os switch -u }
-      def nbu [] { nu ($env.NH_FLAKE | path join overlays up.nu); nh os boot -u }
       def nf [] { nu ($env.NH_FLAKE | path join fmt.nu) }
-      def boot-once [name] { systemctl reboot --boot-loader-entry=(systemctl reboot --boot-loader-entry=help | lines | where $it =~ $'-specialisation-($name)-[a-z0-9]+\.efi$' | first) }
-      def stel-boot [] { boot-once stel }
-      def stel-dev [] { boot-once stel-dev }
     '';
   };
 }
