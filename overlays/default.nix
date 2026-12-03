@@ -2,8 +2,8 @@ inputs: let
   pins = builtins.fromJSON (builtins.readFile ./pins.json);
 in [
   inputs.rust-overlay.overlays.default
-  inputs.ago.overlays.default
-  inputs.quarry.overlays.default
+  (import ./input.nix inputs.ago "ago")
+  (import ./input.nix inputs.quarry "quarry")
   inputs.run0-tty.overlays.default
   (import ./agy.nix pins.agy)
   (import ./bun.nix pins.bun)
