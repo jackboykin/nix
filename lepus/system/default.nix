@@ -1,5 +1,6 @@
-_: {
+{lib, ...}: {
   imports = [
+    (lib.mkAliasOptionModule ["environment" "sessionVariables"] ["environment" "variables"])
     ../../system
     ./base.nix
     ./nix.nix

@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: let
-  inherit (import ../theme.nix) colors;
+  inherit (import ../../theme.nix) colors;
 
   dir = "Library/Application Support/nushell";
 

@@ -2,19 +2,19 @@
   imports = [
     ./castle.nix
     ./btop.nix
-    ./carapace.nix
+    ../../user/carapace.nix
     ./claude-code.nix
     ./ghostty.nix
     ./git.nix
-    ./helix.nix
-    ./hunk.nix
+    ../../user/helix.nix
+    ../../user/hunk.nix
     ./nushell.nix
-    ./quarry.nix
+    ../../user/quarry.nix
     ./rex.nix
     ./ssh.nix
     ./uv.nix
     ./zed.nix
-    ./zoxide.nix
+    ../../user/zoxide.nix
   ];
 
   users.users.jack = {

@@ -3,7 +3,7 @@
   pkgs,
   ...
 }: let
-  inherit (import ../theme.nix) colors;
+  inherit (import ../../theme.nix) colors;
 
   settings = {
     color_theme = ''"bellatrix"'';
