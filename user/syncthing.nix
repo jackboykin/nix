@@ -1,5 +1,10 @@
-{config, ...}: let
+{
+  config,
+  lib,
+  ...
+}: let
   inherit (config.users.users.jack) home;
+  inherit (config.networking) hostName;
 
   devices = {
     nixos-orion = {
@@ -10,8 +15,12 @@
       id = "CJT2HIX-J66ANLE-GZMFQOT-BPJFRCF-4A3RIA4-PJ5Q7EN-SNXN7MA-TJHHJQF";
       addresses = ["tcp://100.110.102.28:22000"];
     };
+    aether = {
+      id = "SV2HF2N-MASAYVR-V6DHAIA-PWAQR4K-YRNPADF-G5AGNXP-2XKTEHU-GNHT7AH";
+      addresses = ["tcp://100.81.185.71:22000"];
+    };
   };
-  peers = removeAttrs devices [config.networking.hostName];
+  computers = lib.remove hostName ["nixos-orion" "lepus"];
 
   kept = {
     type = "trashcan";
@@ -27,16 +36,16 @@ in {
       urAccepted = -1;
     };
 
-    devices = peers;
+    devices = removeAttrs devices [hostName];
 
     folders = {
       ago = {
         path = "${home}/.local/share/ago";
-        devices = builtins.attrNames peers;
+        devices = computers;
       };
       core = {
         path = "${home}/core";
-        devices = builtins.attrNames peers;
+        devices = computers ++ ["aether"];
         versioning = kept;
         ignorePatterns = [
           ".obsidian/workspace.json"
