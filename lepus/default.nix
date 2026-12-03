@@ -37,7 +37,6 @@
   users.users.jack = {
     home = "/Users/jack";
     packages = with pkgs; [
-      nh
       openssh
       openssl
       (writeShellScriptBin "tailscale" ''exec /Applications/Tailscale.app/Contents/MacOS/Tailscale "$@"'')

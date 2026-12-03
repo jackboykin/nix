@@ -34,6 +34,7 @@ in {
     hyperfine
     jq
     minisign
+    nh
     onefetch
     poppler-utils
     ripgrep

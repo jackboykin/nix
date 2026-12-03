@@ -4,8 +4,6 @@
     optimise.automatic = true;
   };
 
-  environment.variables.NH_FLAKE = "/Users/jack/nix";
-
   launchd.daemons.nix-prune = {
     path = [config.nix.package];
     script = ''

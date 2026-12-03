@@ -3,12 +3,12 @@
 # NixOS Installation Script
 # Automated reinstall from a live NixOS ISO
 #
-# Usage: bash <(curl -sL https://raw.githubusercontent.com/jackboykin/nixos-config/refs/heads/master/install.sh)
+# Usage: bash <(curl -sL https://raw.githubusercontent.com/jackboykin/nix/refs/heads/master/orion/install.sh)
 #
 
 set -euo pipefail
 
-REPO_URL="https://github.com/jackboykin/nixos-config"
+REPO_URL="https://github.com/jackboykin/nix"
 FLAKE_HOST="nixos-orion"
 USERNAME="jack"
 
@@ -176,10 +176,10 @@ clone_config() {
     info "Cloning NixOS configuration..."
 
     mkdir -p "/mnt/home/$USERNAME"
-    git clone "$REPO_URL" "/mnt/home/$USERNAME/nixos-config"
-    success "Configuration cloned to /mnt/home/$USERNAME/nixos-config"
+    git clone "$REPO_URL" "/mnt/home/$USERNAME/nix"
+    success "Configuration cloned to /mnt/home/$USERNAME/nix"
 
-    CONFIG_DIR="/mnt/home/$USERNAME/nixos-config"
+    CONFIG_DIR="/mnt/home/$USERNAME/nix"
 
     info "Patching filesystem UUIDs into hardware configuration..."
     ROOT_UUID=$(blkid -s UUID -o value "$ROOT_PART")
@@ -306,7 +306,7 @@ install_nixos() {
     echo ""
 
     nixos-install \
-        --flake "/mnt/home/$USERNAME/nixos-config#$FLAKE_HOST" \
+        --flake "/mnt/home/$USERNAME/nix#$FLAKE_HOST" \
         --no-root-passwd
 
     success "NixOS installation complete!"
@@ -346,7 +346,7 @@ post_install() {
     echo "  4. Reboot, change Secure Boot from Setup Mode to Enabled"
     echo "  5. Verify with: sbctl status"
     echo ""
-    info "Your configuration is at: /home/$USERNAME/nixos-config"
+    info "Your configuration is at: /home/$USERNAME/nix"
     echo ""
 }
 

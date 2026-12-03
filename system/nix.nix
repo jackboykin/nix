@@ -20,4 +20,6 @@
   sops.secrets.octocat.owner = "jack";
 
   nixpkgs.config.allowUnfree = true;
+
+  environment.sessionVariables.NH_FLAKE = "${config.users.users.jack.home}/nix";
 }
