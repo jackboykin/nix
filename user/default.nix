@@ -38,6 +38,7 @@ in {
     ./run0.nix
     ./spotify.nix
     ./ssh.nix
+    ./syncthing.nix
     ./uv.nix
     ./vesktop.nix
     ./zed.nix
