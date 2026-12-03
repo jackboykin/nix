@@ -56,10 +56,15 @@ in {
             | curl -K - -sSf --retry 60 --retry-delay 1 --retry-all-errors "http://$address/rest/$1" "''${@:2}"
         }
 
+        prune() {
+          api "config/$1" | jq -r --argjson keep "$3" ".[].$2 | select(IN(\$keep[]) | not)" \
+            | while read -r id; do api "config/$1/$id" -X DELETE; done
+        }
+
         api config/devices -X PUT -d @${json.generate "devices.json" devices}
         api config/folders -X PUT -d @${json.generate "folders.json" folders}
-        api config/folders | jq -r '.[].id | select(IN(${lib.concatMapStringsSep ", " builtins.toJSON (lib.attrNames settings.folders)}) | not)' \
-          | while read -r id; do api "config/folders/$id" -X DELETE; done
+        prune folders id '${builtins.toJSON (lib.attrNames settings.folders)}'
+        prune devices deviceID "$(api system/status | jq -c '[.myID] + ${builtins.toJSON (map (d: d.deviceID) devices)}')"
         api config/options -X PATCH -d @${json.generate "options.json" settings.options}
         ${lib.concatLines ignores}
         if api config/restart-required | grep -q true; then
