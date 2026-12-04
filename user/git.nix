@@ -24,6 +24,7 @@
     merge.conflictStyle = "zdiff3";
     diff.algorithm = "histogram";
     diff.colorMoved = "default";
+    alias.octopush = ''!git -c credential.helper= -c "credential.helper=!gh auth git-credential" -c url.https://github.com/.pushInsteadOf=git@github.com: push'';
 
     sendemail = {
       sendmailCmd = msmtp;
