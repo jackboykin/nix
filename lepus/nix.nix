@@ -4,6 +4,11 @@
     optimise.automatic = true;
   };
 
+  system = {
+    systemBuilderCommands = "mkdir $out/fseventsd && touch $out/fseventsd/ignore";
+    activationScripts.postActivation.text = "ln -sfn ${config.system.profile}/fseventsd /nix/.fseventsd";
+  };
+
   launchd.daemons.nix-prune = {
     path = [config.nix.package];
     script = ''
