@@ -57,12 +57,24 @@ in {
     };
 
     ".config/msmtp/config" = config.sops.templates.msmtp.path;
+    ".config/gh/hosts.yml" = config.sops.templates.gh-hosts.path;
   };
 
   sops = {
     secrets = {
       fastmail = {};
       fastmail-smtp = {};
+    };
+    templates.gh-hosts = {
+      owner = "jack";
+      content = builtins.toJSON {
+        "github.com" = {
+          user = "jackboykin";
+          users.jackboykin = null;
+          oauth_token = config.sops.placeholder.octocat;
+          git_protocol = "ssh";
+        };
+      };
     };
     templates.msmtp = {
       owner = "jack";

@@ -14,10 +14,16 @@
       keep-outputs = true;
       max-jobs = 2;
     };
-    extraOptions = "!include ${config.sops.secrets.octocat.path}";
+    extraOptions = "!include ${config.sops.templates.nix-access-tokens.path}";
   };
 
-  sops.secrets.octocat.owner = "jack";
+  sops = {
+    secrets.octocat = {};
+    templates.nix-access-tokens = {
+      owner = "jack";
+      content = "access-tokens = github.com=${config.sops.placeholder.octocat}\n";
+    };
+  };
 
   nixpkgs.config.allowUnfree = true;
 
