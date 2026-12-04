@@ -50,6 +50,7 @@ in {
     mutableUsers = false;
     users.jack = {
       isNormalUser = true;
+      linger = true;
       description = "jack";
       shell = pkgs.nushell;
       hashedPasswordFile = config.sops.secrets.user-password.path;
