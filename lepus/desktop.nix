@@ -18,7 +18,7 @@ _: {
       persistent-others = [];
       persistent-apps = [
         "/System/Applications/Apps.app"
-        "/Applications/Safari.app"
+        "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app"
         "/System/Applications/Messages.app"
         "/Applications/Spotify.app"
         "/System/Applications/Mail.app"
