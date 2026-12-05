@@ -70,6 +70,11 @@ in {
 
   ui.selection = mixColors colors.surface2 colors.background 0.6;
 
+  terminal = {
+    columns = 143;
+    rows = 41;
+  };
+
   fonts = {
     size = 10;
     sans = "Inter";

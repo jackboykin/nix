@@ -4,7 +4,7 @@
   ...
 }: let
   theme = import ../theme.nix;
-  inherit (theme) colors ui;
+  inherit (theme) colors terminal ui;
 
   settings =
     [
@@ -12,8 +12,8 @@
       ["font-feature" "-calt"]
       ["font-feature" "-liga"]
       ["font-feature" "-dlig"]
-      ["window-width" "143"]
-      ["window-height" "41"]
+      ["window-width" (toString terminal.columns)]
+      ["window-height" (toString terminal.rows)]
       ["macos-option-as-alt" "left"]
 
       ["background" colors.background]

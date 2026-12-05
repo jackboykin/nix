@@ -41,8 +41,8 @@
     Name=Bellatrix
     Parent=FALLBACK/
     ShowTerminalSizeHint=false
-    TerminalColumns=143
-    TerminalRows=41
+    TerminalColumns=${toString theme.terminal.columns}
+    TerminalRows=${toString theme.terminal.rows}
 
     [Appearance]
     ColorScheme=Bellatrix
