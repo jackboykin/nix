@@ -32,6 +32,7 @@
       };
       CustomUserPreferences.NSGlobalDomain.AppleActionOnDoubleClick = "Fill";
       WindowManager.EnableTiledWindowMargins = false;
+      dock.tilesize = 56;
       finder = {
         AppleShowAllFiles = true;
         FXPreferredViewStyle = "Nlsv";
