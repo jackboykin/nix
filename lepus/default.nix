@@ -25,6 +25,10 @@
   system = {
     primaryUser = "jack";
     stateVersion = 7;
+    defaults.NSGlobalDomain = {
+      InitialKeyRepeat = 15;
+      KeyRepeat = 1;
+    };
   };
 
   security.pam.services.sudo_local.touchIdAuth = true;
