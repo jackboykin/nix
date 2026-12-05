@@ -20,26 +20,30 @@
   };
 
   boot = {
-    initrd.availableKernelModules = [
-      "nvme"
-      "xhci_pci"
-      "usbhid"
-      "hid_generic"
-      "usb_storage"
-      "sd_mod"
-    ];
+    initrd = {
+      availableKernelModules = [
+        "nvme"
+        "xhci_pci"
+        "usbhid"
+        "hid_generic"
+        "usb_storage"
+        "sd_mod"
+      ];
+      luks = {
+        devices.root = {
+          device = "/dev/disk/by-partuuid/35e93472-9615-448f-a971-705f868d6d58";
+          allowDiscards = true;
+          bypassWorkqueues = true;
+          crypttabExtraOpts = ["tpm2-device=auto"];
+        };
+        cryptoModules = [
+          "aesni_intel"
+          "xts"
+        ];
+      };
+    };
     kernelParams = [
       "processor.bm_check_disable=1"
-    ];
-    initrd.luks.devices.root = {
-      device = "/dev/disk/by-partuuid/35e93472-9615-448f-a971-705f868d6d58";
-      allowDiscards = true;
-      bypassWorkqueues = true;
-      crypttabExtraOpts = ["tpm2-device=auto"];
-    };
-    initrd.luks.cryptoModules = [
-      "aesni_intel"
-      "xts"
     ];
     # https://github.com/koverstreet/bcachefs-tools/issues/1237; drop once lookup returns its errors
     bcachefs.modulePackage =
