@@ -25,9 +25,13 @@
   system = {
     primaryUser = "jack";
     stateVersion = 7;
-    defaults.NSGlobalDomain = {
-      InitialKeyRepeat = 15;
-      KeyRepeat = 1;
+    defaults = {
+      NSGlobalDomain = {
+        InitialKeyRepeat = 15;
+        KeyRepeat = 1;
+      };
+      CustomUserPreferences.NSGlobalDomain.AppleActionOnDoubleClick = "Fill";
+      WindowManager.EnableTiledWindowMargins = false;
     };
   };
 
