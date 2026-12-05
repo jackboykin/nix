@@ -137,8 +137,8 @@ in {
         def nf [] { nu ($env.NH_FILE | path join lint fmt.nu) }
 
         alias nr = ${nh} switch
-        def nup [] { nu ($env.NH_FILE | path join up.nu) }
-        def nru [] { nup; ${nh} switch }
+        def --wrapped nup [...args] { nu ($env.NH_FILE | path join up.nu) ...$args }
+        def --wrapped nru [...args] { nup ...$args; ${nh} switch }
       '';
     };
   };
