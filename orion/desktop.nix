@@ -1,8 +1,11 @@
 {
+  inputs,
   lib,
   pkgs,
   ...
 }: {
+  imports = [inputs.laminix.nixosModules.default];
+
   services = {
     displayManager.plasma-login-manager.enable = true;
     desktopManager.plasma6.enable = true;

@@ -8,11 +8,6 @@ in [
   inputs.run0-tty.overlays.default
   inputs.ago.overlays.default
   inputs.quarry.overlays.default
-  (_: _: {
-    ago-src = inputs.ago;
-    quarry-src = inputs.quarry;
-    stel-src = inputs.stel;
-  })
   (use ./agy.nix pins.agy)
   (use ./bramble.nix pins.bramble)
   (use ./bun.nix pins.bun)

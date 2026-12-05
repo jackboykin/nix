@@ -1,8 +1,11 @@
 {
+  inputs,
   lib,
   pkgs,
   ...
 }: {
+  imports = [inputs.lanzaboote.nixosModules.lanzaboote];
+
   boot = {
     kernelPackages = pkgs.linuxPackagesFor pkgs.linux-orion;
     kernelParams = [

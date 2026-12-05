@@ -1,4 +1,27 @@
-_: {
+{
+  inputs,
+  lib,
+  ...
+}: let
+  darwin = [
+    "nix-darwin"
+    "nix-homebrew"
+    "homebrew-core"
+    "homebrew-cask"
+  ];
+
+  node = input: {
+    key = input.outPath;
+    children = lib.attrValues (removeAttrs (input.inputs or {}) darwin);
+  };
+
+  sources = lib.remove inputs.self.outPath (map (n: n.key) (builtins.genericClosure {
+    startSet = [(node inputs.self)];
+    operator = n: map node n.children;
+  }));
+in {
+  system.extraDependencies = sources;
+
   nix.settings = {
     experimental-features = [
       "cgroups"

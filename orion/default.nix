@@ -17,35 +17,6 @@
     VIDEOS = "Videos";
   };
 in {
-  imports = [
-    ./base.nix
-    ./nix.nix
-    ./hardware.nix
-    ./stel.nix
-    ./boot.nix
-    ./sysctl.nix
-    ./nss.nix
-    ./networking.nix
-    ./ntp.nix
-    ./desktop.nix
-    ./audio.nix
-    ./fonts.nix
-    ./box.nix
-    ./fetch.nix
-    ./firefox.nix
-    ./himalaya.nix
-    ./konsole.nix
-    ./mpv.nix
-    ./nushell.nix
-    ./perf.nix
-    ./prune.nix
-    ./rex.nix
-    ./run0.nix
-    ./spotify.nix
-    ./syncthing.nix
-    ./vesktop.nix
-  ];
-
   users = {
     mutableUsers = false;
     users.jack = {

@@ -6,13 +6,6 @@
 }: {
   imports = [
     (lib.mkAliasOptionModule ["environment" "sessionVariables"] ["environment" "variables"])
-    ./nix.nix
-    ./desktop.nix
-    ./ghostty.nix
-    ./nushell.nix
-    ./rex.nix
-    ./syncthing.nix
-    ./zed.nix
   ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
@@ -38,7 +31,6 @@
   users.users.jack = {
     home = "/Users/jack";
     packages = with pkgs; [
-      openssh
       openssl
       (writeShellScriptBin "tailscale" ''exec /Applications/Tailscale.app/Contents/MacOS/Tailscale "$@"'')
       uv-release
@@ -64,10 +56,4 @@
   castle.dirs = ["Developer"];
 
   claude.memory.stel = "Developer/stel";
-
-  programs.ssh.extraConfig = lib.mkAfter ''
-    Host *
-      IdentityFile ~/.ssh/id_ecdsa_sk_rk_lepus-ssh
-      SecurityKeyProvider /usr/lib/ssh-keychain.dylib
-  '';
 }

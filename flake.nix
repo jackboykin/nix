@@ -89,64 +89,37 @@
   };
 
   outputs = inputs @ {
-    self,
     nixpkgs,
     nix-darwin,
-    lanzaboote,
     sops-nix,
-    laminix,
-    bcachefs,
     ...
   }: let
     inherit (nixpkgs) lib;
 
-    darwin = [
-      "nix-darwin"
-      "nix-homebrew"
-      "homebrew-core"
-      "homebrew-cask"
-    ];
+    build = {
+      nixos = lib.nixosSystem;
+      darwin = nix-darwin.lib.darwinSystem;
+    };
 
-    inputSources = let
-      node = i: {
-        key = i.outPath;
-        children = lib.attrValues (removeAttrs (i.inputs or {}) darwin);
-      };
-    in
-      lib.remove self.outPath (map (n: n.key) (builtins.genericClosure {
-        startSet = [(node self)];
-        operator = n: map node n.children;
-      }));
+    modules = dir:
+      map (name: dir + "/${name}")
+      (lib.filter (lib.hasSuffix ".nix") (lib.attrNames (builtins.readDir dir)));
 
-    overlays = import ./overlays inputs;
+    configurations = class:
+      lib.mapAttrs (name: _:
+        build.${class} {
+          specialArgs = {inherit inputs;};
+          modules =
+            modules ./all
+            ++ modules ./${name}
+            ++ [
+              sops-nix."${class}Modules".sops
+              {nixpkgs.overlays = import ./overlays inputs;}
+            ];
+        })
+      (lib.filterAttrs (_: host: host.class or null == class) (import ./hosts.nix));
   in {
-    nixosConfigurations.orion = lib.nixosSystem {
-      modules = [
-        "${inputs.stel}/scripts/vfio-lend.nix"
-        "${inputs.stel}/hosts/linux/session.nix"
-        ./system
-        ./user
-        ./orion
-        {
-          nixpkgs.overlays = overlays;
-          system.extraDependencies = inputSources;
-        }
-        lanzaboote.nixosModules.lanzaboote
-        sops-nix.nixosModules.sops
-        laminix.nixosModules.default
-        bcachefs.nixosModules.default
-      ];
-    };
-
-    darwinConfigurations.lepus = nix-darwin.lib.darwinSystem {
-      modules = [
-        ./system
-        ./user
-        ./lepus
-        (import ./lepus/homebrew.nix inputs)
-        {nixpkgs.overlays = overlays;}
-        sops-nix.darwinModules.sops
-      ];
-    };
+    nixosConfigurations = configurations "nixos";
+    darwinConfigurations = configurations "darwin";
   };
 }

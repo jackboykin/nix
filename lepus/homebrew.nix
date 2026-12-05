@@ -1,4 +1,8 @@
-inputs: {config, ...}: {
+{
+  config,
+  inputs,
+  ...
+}: {
   imports = [inputs.nix-homebrew.darwinModules.nix-homebrew];
 
   nix-homebrew = {

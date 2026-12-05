@@ -1,4 +1,6 @@
-_: {
+{lib, ...}: let
+  logins = lib.filterAttrs (_: host: host ? user) (import ../hosts.nix);
+in {
   programs.ssh = {
     knownHosts = {
       github-ed25519 = {
@@ -14,15 +16,13 @@ _: {
     extraConfig = ''
       HostKeyAlgorithms -rsa-sha2-*
 
-      Host opnsense
-        HostName 100.95.157.64
-        User root
-
-      Host greta
-        HostName 100.81.179.95
-        User greta
-
-      Host opnsense greta
+      ${lib.concatMapAttrsStringSep "\n" (name: host: ''
+          Host ${name}
+            HostName ${host.address}
+            User ${host.user}
+        '')
+        logins}
+      Host ${toString (lib.attrNames logins)}
         ControlMaster auto
         ControlPersist 2h
 

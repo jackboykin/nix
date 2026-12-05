@@ -1,29 +1,6 @@
-{
-  config,
-  pkgs,
-  ...
-}: let
-  inherit (config.users.users.jack) home;
-  grimoire = "${home}/core/grimoire";
+{pkgs, ...}: let
+  toml = pkgs.formats.toml {};
 in {
-  imports = [
-    ./castle.nix
-    ./btop.nix
-    ./carapace.nix
-    ./claude-code.nix
-    ./git.nix
-    ./helix.nix
-    ./hunk.nix
-    ./nushell.nix
-    ./quarry.nix
-    ./rex.nix
-    ./ssh.nix
-    ./syncthing.nix
-    ./uv.nix
-    ./zed.nix
-    ./zoxide.nix
-  ];
-
   users.users.jack.packages = with pkgs; [
     ago
     agy
@@ -81,10 +58,9 @@ in {
   castle.links = {
     ".npmrc" = pkgs.writeText "npmrc" "ignore-scripts=true\n";
 
-    ".claude/CLAUDE.md" = "${grimoire}/rules.md";
-    ".claude/settings.json" = "${grimoire}/settings.json";
-    ".gemini/GEMINI.md" = "${grimoire}/rules.md";
-    ".claude/skills" = "${grimoire}/skills";
-    ".gemini/config/skills" = "${grimoire}/skills";
+    ".config/uv/uv.toml" = toml.generate "uv.toml" {
+      python-downloads = "never";
+      python-preference = "only-system";
+    };
   };
 }

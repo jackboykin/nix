@@ -1,10 +1,12 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
 }: let
   inherit (config.users.users.jack) home;
+  grimoire = "${home}/core/grimoire";
   json = pkgs.formats.json {};
 
   marketplace = pkgs.runCommand "claude-plugins" {} ''
@@ -36,18 +38,25 @@ in {
     users.users.jack.packages = [pkgs.claude-code];
 
     castle.links =
-      {".claude/marketplace" = marketplace;}
+      {
+        ".claude/marketplace" = marketplace;
+        ".claude/CLAUDE.md" = "${grimoire}/rules.md";
+        ".claude/settings.json" = "${grimoire}/settings.json";
+        ".claude/skills" = "${grimoire}/skills";
+        ".gemini/GEMINI.md" = "${grimoire}/rules.md";
+        ".gemini/config/skills" = "${grimoire}/skills";
+      }
       // lib.mapAttrs' (repo: checkout:
         lib.nameValuePair
         ".claude/projects/${lib.replaceStrings ["/"] ["-"] "${home}/${checkout}"}/memory"
-        "${home}/core/grimoire/${repo}")
+        "${grimoire}/${repo}")
       config.claude.memory;
 
     claude.memory.nix = "nix";
 
     claude.plugins = {
-      ago = "${pkgs.ago-src}/plugin";
-      quarry = "${pkgs.quarry-src}/plugin";
+      ago = "${inputs.ago}/plugin";
+      quarry = "${inputs.quarry}/plugin";
     };
   };
 }

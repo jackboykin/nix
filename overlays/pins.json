@@ -1,20 +1,20 @@
 {
   "agy": {
     "x86_64-linux": {
-      "version": "1.5.24",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.24-6142427317272576/linux-x64-musl/cli_linux_x64_musl.tar.gz",
-      "hash": "sha512-GpcH+p3D4rnaOX6XcSxbW8g1XiFb41zlKRY8VeQUJUsK2V7Tf9vqPPcLAUcJF0bNc+3ydxHuW6hGgTlu5GasOA=="
+      "version": "1.5.25",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.25-4542227695927296/linux-x64-musl/cli_linux_x64_musl.tar.gz",
+      "hash": "sha512-K2FIE3bSGq4b0flAsjsQqEqnwSPn/WwHmDud4YmZaeq9waGaSA1KqUow7tAqt/Sm7vrlkixn9IauqT+4tfiCCg=="
     },
     "aarch64-darwin": {
-      "version": "1.5.24",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.24-6142427317272576/darwin-arm/cli_mac_arm64.tar.gz",
-      "hash": "sha512-3wIhL/NVJA6fMHKF+R3uunyFHwbZwznWTkCJkLMqJulruiHfthjXRKeazZdBv8j6gVob7jlnHnkcw5OMJ6iq5Q=="
+      "version": "1.5.25",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.25-4542227695927296/darwin-arm/cli_mac_arm64.tar.gz",
+      "hash": "sha512-4AdCa2ej+/8UvZVMEGHLg5syKVYnMaWkloRIvdz0powNbVXl7W3gu/BJZz4xpP07UFIoSLbgwUKZbteTUsLkCg=="
     }
   },
   "bramble": {
-    "version": "0.24.0",
-    "url": "https://github.com/bramble-sh/bramble/releases/download/0.24.0-desktop/Bramble.app.tar.gz",
-    "hash": "sha256-F7+HLR0GGzQJ2sv0wmjdqoksmOeMnOEKmjj7ae6TTpQ="
+    "version": "0.25.1",
+    "url": "https://github.com/bramble-sh/bramble/releases/download/0.25.1-desktop/Bramble.app.tar.gz",
+    "hash": "sha256-RI5L9yX6kzoGNdI6jkZpjRw8KmcuMutVccl5mEpjcak="
   },
   "bun": {
     "x86_64-linux": {
@@ -30,20 +30,20 @@
   },
   "claude-code": {
     "x86_64-linux": {
-      "version": "2.1.336",
-      "url": "https://downloads.claude.ai/claude-code-releases/2.1.336/linux-x64/claude",
-      "hash": "sha256-XTQEFl284nmeUjdTYaNwQVHJJ82xx9K0LseEeqIfJto="
+      "version": "2.1.337",
+      "url": "https://downloads.claude.ai/claude-code-releases/2.1.337/linux-x64/claude",
+      "hash": "sha256-4QL1dSAZZXR3oPOfnI7tK6t7+Z5q275L4Q+TmomQ4oI="
     },
     "aarch64-darwin": {
-      "version": "2.1.336",
-      "url": "https://downloads.claude.ai/claude-code-releases/2.1.336/darwin-arm64/claude",
-      "hash": "sha256-X/fRMuprTHvteebVHWF1hafj3SS2m+xVkE++1oXkd3I="
+      "version": "2.1.337",
+      "url": "https://downloads.claude.ai/claude-code-releases/2.1.337/darwin-arm64/claude",
+      "hash": "sha256-dbUan27DQYZZVEeajqIJbkgxIigWcStRuzKs4e5FZX8="
     }
   },
   "firefox": {
     "version": "164.0a1",
-    "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-03-15-29-14-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
-    "hash": "sha512-ThSpXL7GYfkfgdcUTMk4MwjohjIsRVNYojfGF3cfQOSiN//mYqFj1Tvs4LhCDsM7hPd1RZboQEga5N6uS5ZiVQ=="
+    "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-04-21-59-48-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
+    "hash": "sha512-3CI6ff7yDu5SH0+hC8qMsYP0+bRqwdMgbpEscdcw10cPPV8BVBoiVMbZXoZEOhVHpMC4FNdV2VtaWJpQIBEFIw=="
   },
   "ghostty": {
     "version": "1.4.0",
@@ -101,14 +101,14 @@
   },
   "uv": {
     "x86_64-linux": {
-      "version": "0.13.12",
-      "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-unknown-linux-musl.tar.gz",
-      "hash": "sha256-AWGuZSitr16dRSC9vo1V+I3jWj7m4ewtttqbA1joWfE="
+      "version": "0.13.13",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-musl.tar.gz",
+      "hash": "sha256-km0RItQDP8f/DXENZUMNmP2y+tH9Un7n+3itJEkQonE="
     },
     "aarch64-darwin": {
-      "version": "0.13.12",
-      "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-aarch64-apple-darwin.tar.gz",
-      "hash": "sha256-2QXhpkVIJVw+0SNfyTPl99DVtzUdK0WMcV1HV3/hQSw="
+      "version": "0.13.13",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-aarch64-apple-darwin.tar.gz",
+      "hash": "sha256-noWatiqa2aN62PM7tpgv0VKfHWzRZjVbd+sw/scDpeU="
     }
   },
   "zed": {
@@ -147,24 +147,24 @@
   },
   "zig-nightly": {
     "x86_64-linux": {
-      "version": "0.18.0-dev.1385+f20d3fbca",
-      "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.1385+f20d3fbca.tar.xz",
+      "version": "0.18.0-dev.1452+1261d08ff",
+      "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.1452+1261d08ff.tar.xz",
       "mirrors": [
-        "https://zig.vortan.dev/zig/zig-x86_64-linux-0.18.0-dev.1385+f20d3fbca.tar.xz",
-        "https://zig.linus.dev/zig/zig-x86_64-linux-0.18.0-dev.1385+f20d3fbca.tar.xz",
-        "https://pkg.earth/zig/zig-x86_64-linux-0.18.0-dev.1385+f20d3fbca.tar.xz"
+        "https://zig.vortan.dev/zig/zig-x86_64-linux-0.18.0-dev.1452+1261d08ff.tar.xz",
+        "https://pkg.hexops.org/zig/zig-x86_64-linux-0.18.0-dev.1452+1261d08ff.tar.xz",
+        "https://pkg.earth/zig/zig-x86_64-linux-0.18.0-dev.1452+1261d08ff.tar.xz"
       ],
-      "hash": "sha256-DzCcxCCewj0n2ldVoYfXfu6InDw46rnz4wki1x5JTDQ="
+      "hash": "sha256-IkB5z40sAqcMSnj0Qk24S0JdBX8abCvILes4fyWYOr8="
     },
     "aarch64-darwin": {
-      "version": "0.18.0-dev.1385+f20d3fbca",
-      "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.1385+f20d3fbca.tar.xz",
+      "version": "0.18.0-dev.1452+1261d08ff",
+      "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.1452+1261d08ff.tar.xz",
       "mirrors": [
-        "https://zig.vortan.dev/zig/zig-aarch64-macos-0.18.0-dev.1385+f20d3fbca.tar.xz",
-        "https://zig.linus.dev/zig/zig-aarch64-macos-0.18.0-dev.1385+f20d3fbca.tar.xz",
-        "https://zig.chainsafe.dev/zig-aarch64-macos-0.18.0-dev.1385+f20d3fbca.tar.xz"
+        "https://zig.vortan.dev/zig/zig-aarch64-macos-0.18.0-dev.1452+1261d08ff.tar.xz",
+        "https://pkg.hexops.org/zig/zig-aarch64-macos-0.18.0-dev.1452+1261d08ff.tar.xz",
+        "https://zig.linus.dev/zig/zig-aarch64-macos-0.18.0-dev.1452+1261d08ff.tar.xz"
       ],
-      "hash": "sha256-ztrcCJUpzYfzxSz6ausnIp+b9ixWdcdBZIfAwqkytO4="
+      "hash": "sha256-kjj0G+Q3zt+cGFk1Kap5xFofgNtIg2TpK/+FhwJK6xE="
     }
   },
   "zls": {

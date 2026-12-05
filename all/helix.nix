@@ -16,7 +16,7 @@ in {
   };
 
   castle.links.".config/helix" = pkgs.linkFarm "helix-config" {
-    "config.toml" = ./helix-config.toml;
+    "config.toml" = ./helix.toml;
 
     "languages.toml" = toml.generate "languages.toml" {
       language-server = {

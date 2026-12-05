@@ -1,7 +1,7 @@
 {
   config,
+  inputs,
   lib,
-  pkgs,
   ...
 }: let
   address = "0000:03:00.0";
@@ -13,6 +13,11 @@
     };
   };
 in {
+  imports = [
+    "${inputs.stel}/scripts/vfio-lend.nix"
+    "${inputs.stel}/hosts/linux/session.nix"
+  ];
+
   specialisation = {
     stel.configuration = lib.mkMerge [
       lend
@@ -20,7 +25,7 @@ in {
         environment.etc.specialisation.text = "stel";
         boot = {
           extraModulePackages = [
-            (config.boot.kernelPackages.callPackage "${pkgs.stel-src}/hosts/linux" {})
+            (config.boot.kernelPackages.callPackage "${inputs.stel}/hosts/linux" {})
           ];
           extraModprobeConfig = "softdep amdgpu pre: stel";
         };
