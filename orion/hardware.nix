@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   nixpkgs.hostPlatform = "x86_64-linux";
 
   hardware = {
@@ -24,25 +28,34 @@
     kernelParams = [
       "processor.bm_check_disable=1"
     ];
+    initrd.luks.devices.root = {
+      device = "/dev/disk/by-partuuid/35e93472-9615-448f-a971-705f868d6d58";
+      allowDiscards = true;
+      bypassWorkqueues = true;
+      crypttabExtraOpts = ["tpm2-device=auto"];
+    };
+    initrd.luks.cryptoModules = [
+      "aesni_intel"
+      "xts"
+    ];
+    # https://github.com/koverstreet/bcachefs-tools/issues/1237; drop once lookup returns its errors
+    bcachefs.modulePackage =
+      (config.boot.kernelPackages.callPackage config.boot.bcachefs.package.kernelModule {}).overrideAttrs
+      (o: {patches = (o.patches or []) ++ [../overlays/bcachefs-lookup-errors.patch];});
   };
 
   fileSystems = {
     "/" = {
-      device = "/dev/disk/by-uuid/d7dab88b-0bcc-4878-8e42-5c62114864e1";
-      fsType = "ext4";
+      device = "/dev/mapper/root";
+      fsType = "bcachefs";
       options = ["noatime"];
     };
     "/boot" = {
-      device = "/dev/disk/by-uuid/F5E5-BFBC";
+      device = "/dev/disk/by-partuuid/6e01cc4f-fd98-4787-b923-b3043f12b972";
       fsType = "vfat";
       options = ["fmask=0177" "dmask=0077"];
     };
   };
 
-  swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 16 * 1024;
-    }
-  ];
+  zramSwap.enable = true;
 }

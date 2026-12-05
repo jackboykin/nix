@@ -60,6 +60,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    bcachefs = {
+      url = "github:koverstreet/bcachefs-tools/11c35f7035c6becab6132aaeb0d829ade1ce0101";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        rust-overlay.follows = "rust-overlay";
+        crane.follows = "lanzaboote/crane";
+        flake-compat.follows = "";
+        nix-github-actions.follows = "";
+        charon.follows = "";
+      };
+    };
+
     run0-tty = {
       url = "github:jackboykin/run0-tty";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -83,6 +95,7 @@
     lanzaboote,
     sops-nix,
     laminix,
+    bcachefs,
     ...
   }: let
     inherit (nixpkgs) lib;
@@ -121,6 +134,7 @@
         lanzaboote.nixosModules.lanzaboote
         sops-nix.nixosModules.sops
         laminix.nixosModules.default
+        bcachefs.nixosModules.default
       ];
     };
 

@@ -1,0 +1,24 @@
+--- a/src/fs/bcachefs/vfs/namei.rs
++++ b/src/fs/bcachefs/vfs/namei.rs
+@@ -289,14 +289,19 @@
+ impl InodeOps for DirOps {
+     type Inode = InodeInfo;
+ 
+-    /// Any error is a negative dentry, as C had it.
++    /// Only ENOENT is a negative dentry: any other error is returned, not
++    /// cached as the name's absence.
+     fn lookup(dir: &InodeInfo, dentry: Dentry<'_>, _flags: u32) -> *mut c::dentry {
+         let fs = dir.fs();
+ 
+         let Ok(hash) = fs.log().err_fn(str_hash::hash_info_init(fs, &dir.inode())) else {
+             return dentry.splice_alias(None);
+         };
+-        let inode = dir.lookup(&hash, dentry.name()).ok();
++        let inode = match dir.lookup(&hash, dentry.name()) {
++            Ok(inode) => Some(inode),
++            Err(e) if e.matches(c::ENOENT) => None,
++            Err(e) => return e.errno().err_ptr(),
++        };
+ 
+         // No negative dentries in a casefolded directory: one for "blAH" would
+         // still say it isn't there once "BLAH" is created - until the VFS has a

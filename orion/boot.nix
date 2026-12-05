@@ -22,7 +22,7 @@
 
     initrd = {
       includeDefaultModules = false;
-      systemd.tpm2.enable = false;
+      allowMissingModules = true;
     };
     tmp.cleanOnBoot = true;
     kexec.enable = false;
@@ -40,5 +40,4 @@
       serviceConfig.ExecStart = lib.getExe' pkgs.scx.rustscheds "scx_cosmos";
     };
   };
-  services.lvm.enable = false;
 }

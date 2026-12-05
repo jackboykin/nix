@@ -20,6 +20,39 @@
         "type": "github"
       }
     },
+    "bcachefs": {
+      "inputs": {
+        "charon": [],
+        "crane": [
+          "lanzaboote",
+          "crane"
+        ],
+        "flake-compat": [],
+        "flake-parts": "flake-parts",
+        "nix-github-actions": [],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": [
+          "rust-overlay"
+        ],
+        "treefmt-nix": "treefmt-nix"
+      },
+      "locked": {
+        "lastModified": 1796425261,
+        "narHash": "sha256-rqRI8U4uOajGD70X1HRbOTcHR+tyTv12Mvo9Zgiv/yg=",
+        "owner": "koverstreet",
+        "repo": "bcachefs-tools",
+        "rev": "11c35f7035c6becab6132aaeb0d829ade1ce0101",
+        "type": "github"
+      },
+      "original": {
+        "owner": "koverstreet",
+        "repo": "bcachefs-tools",
+        "rev": "11c35f7035c6becab6132aaeb0d829ade1ce0101",
+        "type": "github"
+      }
+    },
     "brew-src": {
       "flake": false,
       "locked": {
@@ -67,6 +100,24 @@
         "shallow": true,
         "type": "git",
         "url": "https://git.ffmpeg.org/ffmpeg.git"
+      }
+    },
+    "flake-parts": {
+      "inputs": {
+        "nixpkgs-lib": "nixpkgs-lib"
+      },
+      "locked": {
+        "lastModified": 1790898470,
+        "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "024633cd702b10285db5cb19b40ad48d2399ba60",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
       }
     },
     "homebrew-cask": {
@@ -201,6 +252,21 @@
         "type": "github"
       }
     },
+    "nixpkgs-lib": {
+      "locked": {
+        "lastModified": 1790477367,
+        "narHash": "sha256-oujbxmVKDhci2E4EM3KyAbRUgp5/IsCoiA/LfEF7OOk=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "f7cd230690d9fc982d06129f9189b101fddcfa3b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
     "quarry": {
       "inputs": {
         "nixpkgs": [
@@ -237,6 +303,7 @@
     "root": {
       "inputs": {
         "ago": "ago",
+        "bcachefs": "bcachefs",
         "ffmpeg": "ffmpeg",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
@@ -316,11 +383,11 @@
     "stel": {
       "flake": false,
       "locked": {
-        "lastModified": 1796226108,
-        "narHash": "sha256-NkNmnK1n23N6VfkZJ27QwJERSrNuSfGLDbhbB69hy+k=",
+        "lastModified": 1796452888,
+        "narHash": "sha256-uNTS29O/3KGIrI9PiiRg8higL/W4zhlX1rBkHsp0aEA=",
         "ref": "master",
-        "rev": "b863561b88b81f96decf66c5a9079fe77f07ff12",
-        "revCount": 507,
+        "rev": "5b2322e5a0e68fc3f257a9f6324169aae5dca548",
+        "revCount": 630,
         "type": "git",
         "url": "file:///home/jack/Projects/stel"
       },
@@ -328,6 +395,27 @@
         "ref": "master",
         "type": "git",
         "url": "file:///home/jack/Projects/stel"
+      }
+    },
+    "treefmt-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "bcachefs",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791885023,
+        "narHash": "sha256-C3alQ2MEt0zVrUSho5NUDo3jmhbff72++bfwoqT9Omo=",
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "rev": "0d6d739a833ba9a9c93034862e4a7b061a062a1c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "type": "github"
       }
     }
   },
