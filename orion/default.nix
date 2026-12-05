@@ -105,6 +105,6 @@ in {
     fi
   '';
 
-  networking.hostName = "nixos-orion";
+  networking.hostName = "orion";
   system.stateVersion = "26.05";
 }

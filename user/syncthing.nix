@@ -7,7 +7,7 @@
   inherit (config.networking) hostName;
 
   devices = {
-    nixos-orion = {
+    orion = {
       id = "DPKTSEQ-TB4RY4F-SXGHKZJ-M4N7JGA-5AWYDB2-D3K6MAS-VFCX2VK-D52QZQW";
       addresses = ["tcp://100.118.194.113:22000"];
     };
@@ -20,7 +20,7 @@
       addresses = ["tcp://100.81.185.71:22000"];
     };
   };
-  computers = lib.remove hostName ["nixos-orion" "lepus"];
+  computers = lib.remove hostName ["orion" "lepus"];
 
   kept = {
     type = "trashcan";
