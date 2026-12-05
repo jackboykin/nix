@@ -32,6 +32,7 @@
       };
       CustomUserPreferences.NSGlobalDomain.AppleActionOnDoubleClick = "Fill";
       WindowManager.EnableTiledWindowMargins = false;
+      finder.AppleShowAllFiles = true;
     };
   };
 
