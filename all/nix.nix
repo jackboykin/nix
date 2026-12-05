@@ -27,5 +27,8 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  environment.sessionVariables.NH_FLAKE = "${config.users.users.jack.home}/nix";
+  environment.sessionVariables = {
+    NH_FILE = "${config.users.users.jack.home}/nix";
+    NH_ATTRP = config.networking.hostName;
+  };
 }

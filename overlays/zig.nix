@@ -5,7 +5,7 @@ pins: final: _: let
     final.stdenvNoCC.mkDerivation {
       inherit pname;
       inherit (pin) version;
-      src = final.verify.minisign pin ./keys/zig.pub;
+      src = final.verify.minisign pin ../keys/zig.pub;
       dontConfigure = true;
       dontBuild = true;
       dontFixup = true;
@@ -25,7 +25,7 @@ in {
     zls = final.stdenvNoCC.mkDerivation {
       pname = "zls";
       inherit (pins.zls) version;
-      src = final.verify.minisign pins.zls ./keys/zls.pub;
+      src = final.verify.minisign pins.zls ../keys/zls.pub;
       sourceRoot = ".";
       dontConfigure = true;
       dontBuild = true;

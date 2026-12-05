@@ -6,7 +6,7 @@
 }: let
   json = pkgs.formats.json {};
 
-  host = ''(with builtins.getFlake "${config.environment.sessionVariables.NH_FLAKE}"; nixosConfigurations // darwinConfigurations).${config.networking.hostName}'';
+  host = "(import ${config.environment.sessionVariables.NH_FILE}).${config.networking.hostName}";
 
   tsLang.language_servers = [
     "typescript-ls"

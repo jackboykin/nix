@@ -267,9 +267,16 @@ def zls [zig_version: string, old] {
   zigpin $m $old
 }
 
+def input [ref: string, old]: nothing -> record {
+  let local = $ref | parse -r '^git\+file://(?<path>[^?]+)' | get 0?.path?
+  if $local != null and not ($local | path exists) { return $old }
+  let f = hush nix flake prefetch --json $ref | from json
+  $f.locked | upsert narHash $f.hash
+}
+
 def version []: any -> string {
   let pin = $in
-  if $pin == null { "new" } else if "version" in $pin { $pin.version } else { $pin | values | get version | uniq | str join " " }
+  if $pin == null { "new" } else if "version" in $pin { $pin.version } else if "rev" in $pin { $pin.rev | str substring 0..<7 } else if "type" in $pin { $pin.url | path basename } else { $pin | values | get version | uniq | str join " " }
 }
 
 def line [name: string, width: int, was, now: record]: nothing -> string {
@@ -292,10 +299,34 @@ def fetch-all [old: record, pins: record]: nothing -> record {
 
 def main [] {
   let path = $here | path join pins.json
-  let old = if ($path | path exists) { open $path } else { {} }
+  let all = open $path
+  let old = $all.packages
+  let lock = {|was, refs|
+    fetch-all $was ($refs | items {|name, ref| {$name: {|| input $ref ($was | get -o $name)}} } | into record)
+  }
+  let flakes = do $lock $all.flakes {
+    ago: "github:jackboykin/ago"
+    bcachefs: "github:koverstreet/bcachefs-tools/11c35f7035c6becab6132aaeb0d829ade1ce0101"
+    laminix: "github:jackboykin/laminix"
+    lanzaboote: "github:nix-community/lanzaboote"
+    nix-darwin: "github:nix-darwin/nix-darwin/master"
+    nix-homebrew: "github:zhaofengli/nix-homebrew"
+    nixpkgs: "github:NixOS/nixpkgs/nixos-unstable-small"
+    quarry: "github:jackboykin/quarry"
+    run0-tty: "github:jackboykin/run0-tty"
+    rust-overlay: "github:oxalica/rust-overlay"
+    sops-nix: "github:Mic92/sops-nix"
+  }
+  let sources = do $lock $all.sources {
+    ffmpeg: "git+https://git.ffmpeg.org/ffmpeg.git?shallow=1"
+    homebrew-cask: "github:homebrew/homebrew-cask"
+    homebrew-core: "github:homebrew/homebrew-core"
+    rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
+    stel: "git+file:///home/jack/Projects/stel?ref=master"
+  }
   let z = zig-index
   $env.GH_TOKEN = try { open --raw /run/secrets/octocat | parse -r 'github\.com=(?<t>\S+)' | get 0.t } catch { "" }
-  let new = fetch-all $old {
+  let packages = fetch-all $old {
     agy: {|| agy}
     bramble: {|| bramble ($old | get -o bramble)}
     bun: {|| systems {x86_64-linux: 'bun-linux-x64\.zip', aarch64-darwin: 'bun-darwin-aarch64\.zip'} {|asset| gh-digest oven-sh/bun $asset } }
@@ -316,5 +347,5 @@ def main [] {
     zig-nightly: {|| zigpin $z.nightly ($old | get -o zig-nightly) $z.hosts}
     zls: {|| zls $z.stable.version ($old | get -o zls)}
   }
-  $new | to json | $"($in)\n" | save -f $path
+  {flakes: $flakes, sources: $sources, packages: $packages} | to json | $"($in)\n" | save -f $path
 }

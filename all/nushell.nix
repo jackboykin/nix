@@ -134,18 +134,10 @@ in {
         ${lib.concatStringsSep "\n" (
           lib.mapAttrsToList (k: v: ''alias "${k}" = ${lib.removeSuffix " " v}'') aliases
         )}
-        def nf [] { nu ($env.NH_FLAKE | path join lint fmt.nu) }
+        def nf [] { nu ($env.NH_FILE | path join lint fmt.nu) }
 
         alias nr = ${nh} switch
-        def nup [] {
-            nu ($env.NH_FLAKE | path join overlays up.nu)
-            let lock = open --raw ($env.NH_FLAKE | path join flake.lock) | from json
-            let here = $lock.nodes.root.inputs | transpose name node | where {|i|
-                let url = $lock.nodes | get $i.node | get original.url? | default ""
-                not ($url | str starts-with "file://") or ($url | str substring 7.. | path exists)
-            }
-            nix flake update --flake $env.NH_FLAKE ...$here.name
-        }
+        def nup [] { nu ($env.NH_FILE | path join up.nu) }
         def nru [] { nup; ${nh} switch }
       '';
     };

@@ -1,5 +1,5 @@
 inputs: let
-  pins = builtins.fromJSON (builtins.readFile ./pins.json);
+  pins = (builtins.fromJSON (builtins.readFile ../pins.json)).packages;
   at = final: pin: pin.${final.stdenv.hostPlatform.system} or pin;
   use = file: pin: final: import file (at final pin) final;
 in [

@@ -31,7 +31,7 @@ in {
 
       src = final.verify.pgpManifest pin {
         manifest = "https://downloads.claude.ai/claude-code-releases/${pin.version}/manifest.json";
-        key = ./keys/anthropic.asc;
+        key = ../keys/anthropic.asc;
         checksum = ".platforms.\"${baseNameOf (dirOf pin.url)}\".checksum";
       };
 

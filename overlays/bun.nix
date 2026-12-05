@@ -3,7 +3,7 @@ pin: final: _: let
     linux = {
       src = final.verify.pgpSums pin {
         sums = "${dirOf pin.url}/SHASUMS256.txt.asc";
-        key = ./keys/bun.asc;
+        key = ../keys/bun.asc;
       };
       nativeBuildInputs = [final.unzip final.autoPatchelfHook];
     };
