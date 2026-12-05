@@ -288,23 +288,27 @@ def line [name: string, width: int, was, now: record]: nothing -> string {
   }
 }
 
-def fetch-all [old: record, pins: record]: nothing -> record {
-  let width = $pins | columns | each { str length } | math max
-  $pins | transpose name fetch | par-each --keep-order {|p|
+def fetch-all [old: record, pins: record, pick: closure]: nothing -> record {
+  let todo = $pins | transpose name fetch | where {|p| do $pick $p.name }
+  let width = $todo | get name | each { str length } | append 0 | math max
+  let new = $todo | par-each --keep-order {|p|
     let v = try { do $p.fetch } catch {|e| error make -u {msg: $"($p.name): ($e.msg)"} }
     print (line $p.name $width ($old | get -o $p.name) $v)
     {$p.name: $v}
   } | into record
+  $old | select -o ...($pins | columns) | merge $new
 }
 
-def main [] {
+const held = [ffmpeg lanzaboote libplacebo linux linux-firmware llvm mesa mpv nix-darwin nixpkgs]
+
+def main [...names: string, --all] {
   let path = $here | path join pins.json
-  let all = open $path
-  let old = $all.packages
-  let lock = {|was, refs|
-    fetch-all $was ($refs | items {|name, ref| {$name: {|| input $ref ($was | get -o $name)}} } | into record)
-  }
-  let flakes = do $lock $all.flakes {
+  let pins = open $path
+  let old = $pins.packages
+  let pinned = $pins.flakes | merge $pins.sources | merge $old
+  let names = $names | each {|n| if $n in [zig zls] { [zig zls] } else { [$n] } } | flatten
+  let pick = {|n| $all or $n not-in $pinned or $n in $names or ($names | is-empty) and $n not-in $held }
+  let flakes = {
     ago: "github:jackboykin/ago"
     bcachefs: "github:koverstreet/bcachefs-tools/11c35f7035c6becab6132aaeb0d829ade1ce0101"
     laminix: "github:jackboykin/laminix"
@@ -317,16 +321,16 @@ def main [] {
     rust-overlay: "github:oxalica/rust-overlay"
     sops-nix: "github:Mic92/sops-nix"
   }
-  let sources = do $lock $all.sources {
+  let sources = {
     ffmpeg: "git+https://git.ffmpeg.org/ffmpeg.git?shallow=1"
     homebrew-cask: "github:homebrew/homebrew-cask"
     homebrew-core: "github:homebrew/homebrew-core"
     rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
     stel: "git+file:///home/jack/Projects/stel?ref=master"
   }
-  let z = zig-index
+  let z = if ([zig zig-nightly zls] | any $pick) { zig-index }
   $env.GH_TOKEN = try { open --raw /run/secrets/octocat | parse -r 'github\.com=(?<t>\S+)' | get 0.t } catch { "" }
-  let packages = fetch-all $old {
+  let packages = {
     agy: {|| agy}
     bramble: {|| bramble ($old | get -o bramble)}
     bun: {|| systems {x86_64-linux: 'bun-linux-x64\.zip', aarch64-darwin: 'bun-darwin-aarch64\.zip'} {|asset| gh-digest oven-sh/bun $asset } }
@@ -347,5 +351,14 @@ def main [] {
     zig-nightly: {|| zigpin $z.nightly ($old | get -o zig-nightly) $z.hosts}
     zls: {|| zls $z.stable.version ($old | get -o zls)}
   }
-  {flakes: $flakes, sources: $sources, packages: $packages} | to json | $"($in)\n" | save -f $path
+  let unknown = $names | where $it not-in ($flakes | merge $sources | merge $packages)
+  if ($unknown | is-not-empty) { error make -u {msg: $"no pin named ($unknown | str join ', ')"} }
+  let lock = {|was, refs|
+    fetch-all $was ($refs | items {|name, ref| {$name: {|| input $ref ($was | get -o $name)}} } | into record) $pick
+  }
+  {
+    flakes: (do $lock $pins.flakes $flakes)
+    sources: (do $lock $pins.sources $sources)
+    packages: (fetch-all $old $packages $pick)
+  } | to json | $"($in)\n" | save -f $path
 }
