@@ -6,11 +6,13 @@
   inherit (config.users.users.jack) home;
   inherit (config.networking) hostName;
 
+  hosts = import ../hosts.nix;
+
   devices = lib.mapAttrs (_: host: {
     id = host.syncthing;
     addresses = ["tcp://${host.address}:22000"];
-  }) (lib.filterAttrs (_: host: host ? syncthing) (import ../hosts.nix));
-  computers = lib.remove hostName ["orion" "lepus"];
+  }) (lib.filterAttrs (_: host: host ? syncthing) hosts);
+  computers = lib.remove hostName (lib.attrNames (lib.filterAttrs (_: host: host ? class) hosts));
 
   kept = {
     type = "trashcan";
