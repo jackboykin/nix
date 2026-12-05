@@ -1,4 +1,8 @@
-{config, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   nix = {
     channel.enable = false;
 
@@ -24,6 +28,8 @@
       content = "access-tokens = github.com=${config.sops.placeholder.octocat}\n";
     };
   };
+
+  castle.links."nix/.git/hooks/pre-commit" = pkgs.writeShellScript "pre-commit" "exec nu lint/fmt.nu --check\n";
 
   nixpkgs.config.allowUnfree = true;
 
