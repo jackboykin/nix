@@ -10,6 +10,29 @@ _: {
       AppleShowAllFiles = true;
       FXPreferredViewStyle = "Nlsv";
     };
-    dock.tilesize = 56;
+    dock = {
+      tilesize = 56;
+      show-recents = false;
+      persistent-others = [];
+      persistent-apps = [
+        "/System/Applications/Apps.app"
+        "/Applications/Safari.app"
+        "/System/Applications/Messages.app"
+        "/Applications/Spotify.app"
+        "/System/Applications/Mail.app"
+        "/System/Applications/Maps.app"
+        "/System/Applications/Photos.app"
+        "/System/Applications/Calendar.app"
+        "/System/Applications/Reminders.app"
+        "/System/Applications/Notes.app"
+        "/System/Applications/TV.app"
+        "/System/Applications/App Store.app"
+        "/System/Applications/System Settings.app"
+        "/Applications/Nix Apps/Ghostty.app"
+        "/Applications/Rex.app"
+        "/Applications/Nix Apps/Zed Preview.app"
+        "/Applications/Nix Apps/Bramble.app"
+      ];
+    };
   };
 }
