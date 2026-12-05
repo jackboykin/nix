@@ -7,6 +7,7 @@
   imports = [
     (lib.mkAliasOptionModule ["environment" "sessionVariables"] ["environment" "variables"])
     ./nix.nix
+    ./desktop.nix
     ./ghostty.nix
     ./nushell.nix
     ./rex.nix
@@ -25,19 +26,6 @@
   system = {
     primaryUser = "jack";
     stateVersion = 7;
-    defaults = {
-      NSGlobalDomain = {
-        InitialKeyRepeat = 15;
-        KeyRepeat = 1;
-      };
-      CustomUserPreferences.NSGlobalDomain.AppleActionOnDoubleClick = "Fill";
-      WindowManager.EnableTiledWindowMargins = false;
-      dock.tilesize = 56;
-      finder = {
-        AppleShowAllFiles = true;
-        FXPreferredViewStyle = "Nlsv";
-      };
-    };
   };
 
   security.pam.services.sudo_local.touchIdAuth = true;
