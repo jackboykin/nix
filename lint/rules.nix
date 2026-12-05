@@ -348,6 +348,47 @@ let
       invalid = ["x: f x" "map (x: lib.id x)"];
     };
 
+    prelude = let
+      names = [
+        "abort"
+        "baseNameOf"
+        "break"
+        "derivation"
+        "dirOf"
+        "fetchGit"
+        "fetchTarball"
+        "fetchTree"
+        "fetchurl"
+        "fromTOML"
+        "import"
+        "isNull"
+        "map"
+        "placeholder"
+        "removeAttrs"
+        "scopedImport"
+        "throw"
+        "toString"
+      ];
+    in {
+      message = "`$NAME` is in scope without `builtins.`";
+      rule = {
+        kind = "select_expression";
+        all = [
+          {
+            has = {
+              field = "expression";
+              kind = "variable_expression";
+              regex = "^builtins$";
+            };
+          }
+          {has = solo "$NAME" // {regex = "^(${builtins.concatStringsSep "|" names})$";};}
+        ];
+      };
+      fix = "$NAME";
+      valid = ["builtins.mapAttrs f x" "lib.map f x" "builtins.map.x"];
+      invalid = ["builtins.map f x" "fetchTree (builtins.removeAttrs pin [\"flake\"])"];
+    };
+
     default = {
       message = "`$SET.$ATTR or …` needs no `if`";
       rule.pattern = "if $SET ? $ATTR then $SET.$ATTR else $ELSE";
