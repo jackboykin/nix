@@ -39,6 +39,11 @@
     })
   ];
 
+  castle.links.".config/baloofilerc" = pkgs.writeText "baloofilerc" ''
+    [Basic Settings]
+    Indexing-Enabled=false
+  '';
+
   programs.kde-pim.enable = false;
   systemd.services."drkonqi-coredump-processor@".wantedBy = lib.mkForce [];
 

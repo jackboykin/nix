@@ -63,11 +63,6 @@ in {
       (lib.concatLines (lib.mapAttrsToList
         (key: dir: ''XDG_${key}_DIR="${home}/${dir}"'')
         userDirs));
-
-    ".config/baloofilerc" = pkgs.writeText "baloofilerc" ''
-      [Basic Settings]
-      Indexing-Enabled=false
-    '';
   };
 
   system.userActivationScripts.castle = ''
