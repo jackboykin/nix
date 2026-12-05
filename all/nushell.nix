@@ -135,7 +135,7 @@ in {
         ${lib.concatStringsSep "\n" (
           lib.mapAttrsToList (k: v: ''alias "${k}" = ${lib.removeSuffix " " v}'') aliases
         )}
-        def nf [] { nu ($env.NH_FLAKE | path join fmt.nu) }
+        def nf [] { nu ($env.NH_FLAKE | path join lint fmt.nu) }
 
         alias nr = ${nh} switch
         def nup [] {

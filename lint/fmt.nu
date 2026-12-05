@@ -1,10 +1,11 @@
 #!/usr/bin/env nu
 
 const here = path self .
+const repo = path self ..
 
-def main [tree: path = $here] {
+def main [tree: path = $repo] {
   cd $tree
-  let lint = nix eval --json --file ($here | path join ast-grep.nix) | from json
+  let lint = nix eval --json --file ($here | path join rules.nix) | from json
   let dir = mktemp -d -t ast-grep.XXXXXX
   let write = {|file, docs|
     $docs | each { to json --raw } | str join "\n---\n" | save --force ($dir | path join $file)
