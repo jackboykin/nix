@@ -4,6 +4,7 @@ _: {
       AppleInterfaceStyle = "Dark";
       InitialKeyRepeat = 15;
       KeyRepeat = 1;
+      NSWindowShouldDragOnGesture = true;
     };
     CustomUserPreferences.NSGlobalDomain.AppleActionOnDoubleClick = "Fill";
     WindowManager.EnableTiledWindowMargins = false;
