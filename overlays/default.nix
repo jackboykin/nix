@@ -16,7 +16,7 @@ in [
   (use ./firefox-nightly.nix pins.firefox)
   (use ./ghostty.nix pins.ghostty)
   (use ./libplacebo.nix pins.libplacebo)
-  (use ./linux.nix pins.linux)
+  (use ../orion/kernel pins.linux)
   (use ./linux-firmware.nix pins.linux-firmware)
   (use ./llvm.nix pins.llvm)
   (use ./mesa.nix pins.mesa)
