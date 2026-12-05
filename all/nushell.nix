@@ -87,9 +87,9 @@ in {
       default = {};
     };
 
-    autoloads = lib.mkOption {
-      type = lib.types.listOf lib.types.package;
-      default = [];
+    autoload = lib.mkOption {
+      type = lib.types.attrsOf lib.types.path;
+      default = {};
     };
   };
 
@@ -98,10 +98,9 @@ in {
     environment.systemPackages = [pkgs.nushell];
 
     castle.links = {
-      "${dir}/autoload" = pkgs.symlinkJoin {
-        name = "nushell-autoload";
-        paths = map (p: "${p}/share/nushell/vendor/autoload") config.nushell.autoloads;
-      };
+      "${dir}/autoload" =
+        pkgs.linkFarm "nushell-autoload"
+        (lib.mapAttrs' (name: lib.nameValuePair "${name}.nu") config.nushell.autoload);
 
       "${dir}/env.nu" = pkgs.writeText "env.nu" ''
         $env.PATH = ($env.PATH? | default [] | prepend ${builtins.toJSON (["${home}/.local/bin"] ++ config.nushell.path)} | uniq)

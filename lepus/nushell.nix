@@ -12,10 +12,8 @@
     ];
     env = lib.filterAttrs (_: v: lib.isString v && !lib.hasInfix "$" v) config.environment.variables;
 
-    autoloads = [
-      (pkgs.writeTextDir "share/nushell/vendor/autoload/20-lepus.nu" ''
-        alias np = sudo launchctl kickstart system/org.nixos.nix-prune
-      '')
-    ];
+    autoload."20-lepus" = pkgs.writeText "lepus.nu" ''
+      alias np = sudo launchctl kickstart system/org.nixos.nix-prune
+    '';
   };
 }
