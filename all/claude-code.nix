@@ -43,8 +43,6 @@ in {
         ".claude/CLAUDE.md" = "${grimoire}/rules.md";
         ".claude/settings.json" = "${grimoire}/settings.json";
         ".claude/skills" = "${grimoire}/skills";
-        ".gemini/GEMINI.md" = "${grimoire}/rules.md";
-        ".gemini/config/skills" = "${grimoire}/skills";
       }
       // lib.mapAttrs' (repo: checkout:
         lib.nameValuePair

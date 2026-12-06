@@ -1,12 +1,12 @@
 {
   "flakes": {
     "ago": {
-      "lastModified": 1796351183,
+      "lastModified": 1796529730,
       "owner": "jackboykin",
       "repo": "ago",
-      "rev": "601ca576b0fadf1f8190a0c4c96d7d5d421c9fac",
+      "rev": "eb0fdb0ad8d0e9dc579efbdac8d494c2b714a888",
       "type": "github",
-      "narHash": "sha256-XNMj5K5QNrOY2KeqnpMNrouk0uMh8JzVv4W6R+NVSyg="
+      "narHash": "sha256-PXCA2F5Xu1H2LxNmNFhsTobaIwtiebn4va5GnjWzI6E="
     },
     "bcachefs": {
       "lastModified": 1796425261,

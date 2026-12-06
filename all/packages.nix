@@ -3,7 +3,6 @@
 in {
   users.users.jack.packages = with pkgs; [
     ago
-    agy
     (aspellWithDicts (d: [d.en]))
     bun
     eza
