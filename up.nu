@@ -183,6 +183,14 @@ def ghostty [old] {
   appcast-pin $r $old
 }
 
+def libghostty-vt [] {
+  let version = hush git ls-remote --tags --refs https://github.com/ghostty-org/ghostty "vt-*" | lines | parse "{sha}\trefs/tags/vt-{v}" | where v =~ '^[\d.]+$' | get v | sort --natural | last
+  let root = $"https://release.files.ghostty.org/libghostty-vt/($version)"
+  let sums = fetch $"($root)/SHA256SUMS" | lines | parse "{hash}  {file}"
+  let pin = {|file| {url: $"($root)/($file)", hash: ($sums | where file == $file | first | get hash | sri sha256)} }
+  {version: $version, ...(do $pin $"libghostty-vt-($version).tar.gz"), deps: (do $pin $"libghostty-vt-($version)-deps.tar.gz")}
+}
+
 def firefox [old] {
   let root = "https://archive.mozilla.org/pub/firefox/nightly"
   let version = fetch https://product-details.mozilla.org/1.0/firefox_versions.json | from json | get FIREFOX_NIGHTLY
@@ -337,6 +345,7 @@ def main [...names: string, --all] {
     claude-code: {|| claude-code}
     firefox: {|| firefox ($old | get -o firefox)}
     ghostty: {|| ghostty ($old | get -o ghostty)}
+    libghostty-vt: {|| libghostty-vt}
     libplacebo: {|| gh-tag haasn/libplacebo libplacebo ($old | get -o libplacebo)}
     linux: {|| linux}
     linux-firmware: {|| linux-firmware}

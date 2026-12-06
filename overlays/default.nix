@@ -15,6 +15,7 @@ in [
   (import ./ffmpeg.nix inputs.ffmpeg)
   (use ./firefox-nightly.nix pins.firefox)
   (use ./ghostty.nix pins.ghostty)
+  (use ./libghostty-vt.nix pins.libghostty-vt)
   (use ./libplacebo.nix pins.libplacebo)
   (use ../orion/kernel pins.linux)
   (use ./linux-firmware.nix pins.linux-firmware)

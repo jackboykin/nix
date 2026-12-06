@@ -183,6 +183,15 @@
       "url": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg",
       "hash": "sha256-OgIHXb0kMY13hCavQd7lUH1T7MRXjt6WkS7Jzm0Y0+g="
     },
+    "libghostty-vt": {
+      "version": "1.0.2",
+      "url": "https://release.files.ghostty.org/libghostty-vt/1.0.2/libghostty-vt-1.0.2.tar.gz",
+      "hash": "sha256-Hcr6ijNX86a79PJpbmHeYRQAxUaVGHFnk9//018Aiz4=",
+      "deps": {
+        "url": "https://release.files.ghostty.org/libghostty-vt/1.0.2/libghostty-vt-1.0.2-deps.tar.gz",
+        "hash": "sha256-xWFW2+qC/fcfE78NcEzfQ5O2oEII1/lpHg1/YMf5yk0="
+      }
+    },
     "libplacebo": {
       "version": "7.387.0",
       "url": "https://github.com/haasn/libplacebo",
