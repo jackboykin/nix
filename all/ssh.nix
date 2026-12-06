@@ -1,5 +1,14 @@
-{lib, ...}: let
+{
+  lib,
+  pkgs,
+  ...
+}: let
   logins = lib.filterAttrs (_: host: host ? user) (import ../hosts.nix);
+  hybrids = pkgs.runCommand "ssh-hybrid-kex" {} ''
+    ${lib.getExe' pkgs.openssh "ssh"} -F none -G localhost \
+      | sed -n 's/^kexalgorithms //p' | tr , '\n' | grep -E 'mlkem|sntrup' | paste -sd, \
+      | sed 's/^/KexAlgorithms /' > $out
+  '';
 in {
   programs.ssh = {
     knownHosts = {
@@ -15,7 +24,7 @@ in {
 
     extraConfig = ''
       HostKeyAlgorithms -rsa-sha2-*
-      KexAlgorithms -curve25519-*,ecdh-*,diffie-hellman-*
+      Include ${hybrids}
 
       ${lib.concatMapAttrsStringSep "\n" (name: host: ''
           Host ${name}
