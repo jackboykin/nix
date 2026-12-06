@@ -38,6 +38,7 @@
 
   kwiterminalrc = ''
     [Appearance]
+    AutoHideTabBar=true
     ColorScheme=konsole:Bellatrix.colorscheme
     FontFamily=${fonts.mono}
     FontPointSize=${toString fonts.size}
