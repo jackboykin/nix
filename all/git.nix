@@ -13,7 +13,7 @@
     user = {
       name = "Jack Boykin";
       email = "jtboykin.jb@gmail.com";
-      signingKey = "~/.ssh/id_ed25519_sk_sign.pub";
+      signingKey = "key::ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBCc5g0YlQLe5qhE7D8g4frRp/FKvPEa5GZNc51Zg4ZumOc53HPmCscAs6UVZwlNtpEoMC/HHBy/U69PU6ySlezD9rZx5bELcQkFOUU/phIegRexWtoqjX06Dl96UoUtiMA==";
     };
     init.defaultBranch = "master";
     pull.rebase = true;
