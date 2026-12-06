@@ -26,19 +26,19 @@
     },
     "lanzaboote": {
       "lastModified": 1794657966,
-      "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
       "owner": "nix-community",
       "repo": "lanzaboote",
       "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
-      "type": "github"
+      "type": "github",
+      "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs="
     },
     "nix-darwin": {
-      "lastModified": 1796352728,
-      "narHash": "sha256-WCJhx2FSyKfD6WUafVV0uQdMSzxHh6deihCY1P5zvRg=",
+      "lastModified": 1796523853,
       "owner": "nix-darwin",
       "repo": "nix-darwin",
-      "rev": "577bc862f3874459327c8b4cdf40c276c7e3f496",
-      "type": "github"
+      "rev": "63721512e2c96f940a270931d83ed79cc5e57497",
+      "type": "github",
+      "narHash": "sha256-us7bWsz1Qd5gEaOZJKHCq27pdTbzyeg4hspXWum5Jhs="
     },
     "nix-homebrew": {
       "lastModified": 1795755327,
@@ -49,12 +49,12 @@
       "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA="
     },
     "nixpkgs": {
-      "lastModified": 1796435975,
-      "narHash": "sha256-y7f80VKACgOZ9oOlsQlp7Ph0W49bxeEIOfX6hXKBq1Q=",
+      "lastModified": 1796497244,
       "owner": "NixOS",
       "repo": "nixpkgs",
-      "rev": "c37168b22a9d0ff8abd114d57c3779ac347656a6",
-      "type": "github"
+      "rev": "d9de78928f73d383d88bf4a88ed919277fad33fb",
+      "type": "github",
+      "narHash": "sha256-GaA1T3133ba67LHkcnSEELOVLJjlrnKm3ZtBelxnkEw="
     },
     "quarry": {
       "lastModified": 1796264584,
@@ -91,29 +91,29 @@
   },
   "sources": {
     "ffmpeg": {
-      "lastModified": 1796457376,
-      "narHash": "sha256-fZSX4UctrVMu1Cv87xj+KTaIhiUkpxS8YZxJ9BlFutM=",
+      "lastModified": 1796524416,
       "ref": "refs/heads/master",
-      "rev": "f9808ae2ce7ecc3d357fea3c94d32e6853217631",
+      "rev": "19d1a6272e06109f048eede882b28f6a0e656f87",
       "shallow": true,
       "type": "git",
-      "url": "https://git.ffmpeg.org/ffmpeg.git"
+      "url": "https://git.ffmpeg.org/ffmpeg.git",
+      "narHash": "sha256-k5OaBitEgp5vCYORm4bHfEOooADWj5aeNPVZHzY/I6c="
     },
     "homebrew-cask": {
-      "lastModified": 1796511349,
+      "lastModified": 1796515007,
       "owner": "homebrew",
       "repo": "homebrew-cask",
-      "rev": "29dc8d0a8f43a26727a4e635e2f9e17306c69cb3",
+      "rev": "16f7102978c03661f912cf1686491d428222667c",
       "type": "github",
-      "narHash": "sha256-xqbQ5l34mbf3pSEEPmd+ZmB93KlKb1o3QZYAKpPtrhw="
+      "narHash": "sha256-1IhsESAEOo/4hsVGc4XtNMj43CkKOhuO9ajupZThzh4="
     },
     "homebrew-core": {
-      "lastModified": 1796506306,
+      "lastModified": 1796524979,
       "owner": "homebrew",
       "repo": "homebrew-core",
-      "rev": "cef2cee00be16391a8b3a4959f0ab6a4d7b0da54",
+      "rev": "2d9704483bebcf630d9db65f7e28d5b4cdbcbe9b",
       "type": "github",
-      "narHash": "sha256-j9TM+6QkgA9Dgr7L8D3f0DZ+FvYc5gDsG2Uujcpicqo="
+      "narHash": "sha256-vele7dO8VuKO0tfuhYDn3/bKrU6UoS0RrSNrLPmdi5c="
     },
     "kwi": {
       "lastModified": 1796519615,
@@ -132,10 +132,10 @@
       "narHash": "sha256-Dq6eCATTAbIfwJb0KOOjDIzJpdVDijOmQ+gBYtOnfnY="
     },
     "rex": {
-      "lastModified": 1796495773,
-      "narHash": "sha256-VjyTlpkYOi29XaXm9t2hR/tLKhtKOP9x1ACIcETbBuE=",
+      "lastModified": 1796512898,
+      "narHash": "sha256-ni6s3g/0urtpfaA3/jT52N8Te1sDADG2ACqOuVj+zSM=",
       "type": "tarball",
-      "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3031.tar.gz"
+      "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3035.tar.gz"
     },
     "stel": {
       "lastModified": 1796452888,
@@ -215,9 +215,9 @@
       "hash": "sha256-PYi21y7uAZUsbn9nqn4ZP8QB9iQ9pRvnIKdOtG0WeIw="
     },
     "linux": {
-      "version": "7.3.7",
-      "url": "https://git.kernel.org/stable/t/linux-7.3.7.tar.gz",
-      "hash": "sha1-eD5EHBrkOw6NUzql4oeCD8IEFu8="
+      "version": "7.3.8",
+      "url": "https://git.kernel.org/stable/t/linux-7.3.8.tar.gz",
+      "hash": "sha1-wH+Sf5CrFLDxYwNfo3I7UOHPatM="
     },
     "linux-firmware": {
       "version": "20261124",
