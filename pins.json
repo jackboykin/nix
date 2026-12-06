@@ -123,6 +123,14 @@
       "type": "github",
       "narHash": "sha256-BALkfCDd7ql1tNjoXDeXuV1GtlSkuTj3McOpPzPigWo="
     },
+    "little-arms": {
+      "lastModified": 1796525201,
+      "owner": "jackboykin",
+      "repo": "little-arms",
+      "rev": "7339934203f045c69069c6c4c37e51ed179c7371",
+      "type": "github",
+      "narHash": "sha256-Dq6eCATTAbIfwJb0KOOjDIzJpdVDijOmQ+gBYtOnfnY="
+    },
     "rex": {
       "lastModified": 1796495773,
       "narHash": "sha256-VjyTlpkYOi29XaXm9t2hR/tLKhtKOP9x1ACIcETbBuE=",

@@ -20,6 +20,7 @@ in [
   (use ./libplacebo.nix pins.libplacebo)
   (use ../orion/kernel pins.linux)
   (use ./linux-firmware.nix pins.linux-firmware)
+  (import ./little-arms.nix inputs.little-arms)
   (use ./llvm.nix pins.llvm)
   (use ./mesa.nix pins.mesa)
   (use ./mpv.nix pins.mpv)

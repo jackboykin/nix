@@ -30,6 +30,7 @@ in {
         "video"
       ];
       packages = with pkgs; [
+        little-arms
         obsidian
 
         bc
