@@ -15,6 +15,7 @@ in {
 
     extraConfig = ''
       HostKeyAlgorithms -rsa-sha2-*
+      KexAlgorithms -curve25519-*,ecdh-*,diffie-hellman-*
 
       ${lib.concatMapAttrsStringSep "\n" (name: host: ''
           Host ${name}
