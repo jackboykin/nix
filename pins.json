@@ -115,6 +115,14 @@
       "type": "github",
       "narHash": "sha256-j9TM+6QkgA9Dgr7L8D3f0DZ+FvYc5gDsG2Uujcpicqo="
     },
+    "kwi": {
+      "lastModified": 1796519615,
+      "owner": "KDE",
+      "repo": "kwi",
+      "rev": "eb837fac29c005a555c20111b7cef6c6b92b15dd",
+      "type": "github",
+      "narHash": "sha256-BALkfCDd7ql1tNjoXDeXuV1GtlSkuTj3McOpPzPigWo="
+    },
     "rex": {
       "lastModified": 1796495773,
       "narHash": "sha256-VjyTlpkYOi29XaXm9t2hR/tLKhtKOP9x1ACIcETbBuE=",

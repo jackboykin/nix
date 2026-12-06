@@ -333,6 +333,7 @@ def main [...names: string, --all] {
     ffmpeg: "git+https://git.ffmpeg.org/ffmpeg.git?shallow=1"
     homebrew-cask: "github:homebrew/homebrew-cask"
     homebrew-core: "github:homebrew/homebrew-core"
+    kwi: "github:KDE/kwi"
     rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
     stel: "git+file:///home/jack/Projects/stel?ref=master"
   }
