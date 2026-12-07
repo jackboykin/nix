@@ -43,10 +43,7 @@ in {
         environment.etc.specialisation.text = "stel-dev";
         boot.blacklistedKernelModules = ["amdgpu"];
         hardware.graphics.enable = lib.mkForce false;
-        services = {
-          desktopManager.plasma6.enable = lib.mkForce false;
-          displayManager.plasma-login-manager.enable = lib.mkForce false;
-        };
+        services.displayManager.plasma-login-manager.enable = lib.mkForce false;
       }
     ];
   };
