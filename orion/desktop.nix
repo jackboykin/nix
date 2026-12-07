@@ -44,8 +44,24 @@
     Indexing-Enabled=false
   '';
 
-  programs.kde-pim.enable = false;
-  systemd.services."drkonqi-coredump-processor@".wantedBy = lib.mkForce [];
+  programs = {
+    kde-pim.enable = false;
+    xwayland.enable = lib.mkForce false;
+  };
+
+  systemd = {
+    services."drkonqi-coredump-processor@".wantedBy = lib.mkForce [];
+    user.services = {
+      plasma-kwin_wayland = {
+        overrideStrategy = "asDropin";
+        enableDefaultPath = false;
+        serviceConfig.ExecStart = ["" (lib.getExe' pkgs.kdePackages.kwin "kwin_wayland_wrapper")];
+      };
+      plasma-gmenudbusmenuproxy.enable = false;
+      plasma-kaccess.enable = false;
+      plasma-xembedsniproxy.enable = false;
+    };
+  };
 
   gtk.iconCache.enable = true;
 }
