@@ -307,7 +307,7 @@ def fetch-all [old: record, pins: record, pick: closure]: nothing -> record {
   $old | select -o ...($pins | columns) | merge $new
 }
 
-const held = [ffmpeg lanzaboote libplacebo linux linux-firmware llvm mesa mpv nix-darwin nixpkgs]
+const held = [bcachefs ffmpeg lanzaboote libplacebo linux linux-firmware llvm mesa mpv nix-darwin nixpkgs]
 
 def main [...names: string, --all] {
   let path = $here | path join pins.json
@@ -318,7 +318,7 @@ def main [...names: string, --all] {
   let pick = {|n| $all or $n not-in $pinned or $n in $names or ($names | is-empty) and $n not-in $held }
   let flakes = {
     ago: "github:jackboykin/ago"
-    bcachefs: "github:koverstreet/bcachefs-tools/11c35f7035c6becab6132aaeb0d829ade1ce0101"
+    bcachefs: "github:koverstreet/bcachefs-tools/master"
     laminix: "github:jackboykin/laminix"
     lanzaboote: "github:nix-community/lanzaboote"
     nix-darwin: "github:nix-darwin/nix-darwin/master"

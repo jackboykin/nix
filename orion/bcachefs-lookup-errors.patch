@@ -16,7 +16,7 @@
 -        let inode = dir.lookup(&hash, dentry.name()).ok();
 +        let inode = match dir.lookup(&hash, dentry.name()) {
 +            Ok(inode) => Some(inode),
-+            Err(e) if e.matches(c::ENOENT) => None,
++            Err(e) if e.matches(Errno::ENOENT) => None,
 +            Err(e) => return e.errno().err_ptr(),
 +        };
  
