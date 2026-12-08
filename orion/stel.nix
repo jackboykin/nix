@@ -2,50 +2,56 @@
   config,
   inputs,
   lib,
+  pkgs,
   ...
 }: let
   address = "0000:03:00.0";
-  lend = {
-    services.stel-vfio-lend = {
-      enable = true;
-      user = "jack";
-      inherit address;
-    };
-  };
 in {
   imports = [
     "${inputs.stel}/scripts/vfio-lend.nix"
     "${inputs.stel}/hosts/linux/session.nix"
   ];
 
+  boot.extraModulePackages = [
+    (config.boot.kernelPackages.callPackage "${inputs.stel}/hosts/linux" {})
+  ];
+  environment.etc."modprobe.d/gpu.conf".text = "blacklist amdgpu\n";
+
+  hardware = {
+    graphics.package = pkgs.mesa-zink;
+    stel-session = {
+      enable = true;
+      inherit address;
+    };
+  };
+
+  services.stel-vfio-lend = {
+    enable = true;
+    user = "jack";
+    inherit address;
+  };
+
   specialisation = {
-    stel.configuration = lib.mkMerge [
-      lend
-      {
-        environment.etc.specialisation.text = "stel";
-        boot = {
-          extraModulePackages = [
-            (config.boot.kernelPackages.callPackage "${inputs.stel}/hosts/linux" {})
-          ];
-          extraModprobeConfig = "softdep amdgpu pre: stel";
-        };
+    mesa.configuration = {
+      environment.etc = {
+        specialisation.text = "mesa";
+        "modprobe.d/gpu.conf".text = lib.mkForce "blacklist stel\n";
+      };
+      hardware = {
+        graphics.package = lib.mkForce pkgs.mesa-amd;
+        stel-session.enable = lib.mkForce false;
+      };
+    };
 
-        hardware.stel-session = {
-          enable = true;
-          inherit address;
-        };
-      }
-    ];
-
-    stel-dev.configuration = lib.mkMerge [
-      lend
-      {
-        environment.etc.specialisation.text = "stel-dev";
-        boot.blacklistedKernelModules = ["amdgpu"];
-        hardware.graphics.enable = lib.mkForce false;
-        services.displayManager.plasma-login-manager.enable = lib.mkForce false;
-      }
-    ];
+    stel-dev.configuration = {
+      environment.etc.specialisation.text = "stel-dev";
+      boot.blacklistedKernelModules = ["stel"];
+      hardware = {
+        graphics.enable = lib.mkForce false;
+        stel-session.enable = lib.mkForce false;
+      };
+      services.displayManager.plasma-login-manager.enable = lib.mkForce false;
+    };
   };
 
   security.polkit.extraConfig = ''
