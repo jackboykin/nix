@@ -8,6 +8,10 @@
     (lib.filterAttrs
       (_: s: builtins.elem (s.serviceConfig.DynamicUser or false) [true "true" "yes" 1])
       config.systemd.services);
+  statics = [
+    "llama-cpp"
+    "ntpd-rs"
+  ];
 in {
   services.nscd.enable = false;
   system.nssModules = lib.mkForce [];
@@ -18,16 +22,18 @@ in {
     hosts = lib.mkForce ["files" "dns"];
   };
 
-  systemd.services.ntpd-rs.serviceConfig = {
-    DynamicUser = lib.mkForce false;
-    User = lib.mkForce "ntpd-rs";
-    Group = lib.mkForce "ntpd-rs";
-  };
-  users.users.ntpd-rs = {
+  systemd.services = lib.genAttrs statics (name: {
+    serviceConfig = {
+      DynamicUser = lib.mkForce false;
+      User = lib.mkForce name;
+      Group = lib.mkForce name;
+    };
+  });
+  users.users = lib.genAttrs statics (name: {
     isSystemUser = true;
-    group = "ntpd-rs";
-  };
-  users.groups.ntpd-rs = {};
+    group = name;
+  });
+  users.groups = lib.genAttrs statics (_: {});
 
   assertions = [
     {
