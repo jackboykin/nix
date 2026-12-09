@@ -8,7 +8,7 @@
     type = lib.types.listOf lib.types.str;
     default = [];
   };
-  nets = ["none" "own" "host"];
+  nets = ["none" "own" "callback" "host"];
 
   closure = name: [config.box.${name}] ++ lib.concatMap closure config.box.${name}.use;
 
@@ -18,6 +18,13 @@
     net = lib.last (lib.filter (net: lib.any (part: part.net == net) parts) nets);
     bus = all "bus";
     fhs = lib.any (part: part.fhs) parts;
+    pasta = "pasta --config-net --quiet --no-map-gw -t none -u none -U none -T";
+    wrap = {
+      none = "";
+      own = "${pasta} none -- ";
+      callback = "${pasta} 32768-60999,auto -- sh -c 'echo 1 >/proc/sys/net/ipv6/conf/lo/disable_ipv6 && ip -6 route add unreachable ::1 && exec \"$@\"' sh ";
+      host = "";
+    };
 
     host = path:
       if lib.hasPrefix "/" path || lib.hasPrefix "$" path
@@ -39,6 +46,7 @@
       name = baseNameOf (lib.getExe box.package);
       runtimeInputs = with pkgs; [
         bubblewrap
+        iproute2
         passt
         xdg-dbus-proxy
       ];
@@ -87,7 +95,7 @@
           trap 'rm "$bus"' EXIT
           args+=(--ro-bind "$bus" "$XDG_RUNTIME_DIR/bus" --setenv DBUS_SESSION_BUS_ADDRESS "unix:path=$XDG_RUNTIME_DIR/bus")
         ''}
-        ${lib.optionalString (bus == []) "exec "}${lib.optionalString (net == "own") "pasta --config-net --quiet --no-map-gw -t none -u none -T none -U none -- "}bwrap \
+        ${lib.optionalString (bus == []) "exec "}${wrap.${net}}bwrap \
           --unshare-all --unshare-user ${lib.optionalString (net != "none") "--share-net"} ${lib.optionalString (!lib.any (part: part.userns) parts) "--disable-userns"} --die-with-parent \
           --uid "$(id -u)" --gid "$(id -g)" --hostname "$HOSTNAME" \
           --clearenv \
