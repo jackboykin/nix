@@ -3,7 +3,6 @@
 
   system.defaults.CustomUserPreferences."com.superlogical.rex" = {
     RexAppUpdateAutomation = "install";
-    RexAppUpdateChannel = "snapshot";
   };
 
   castle.links = {
