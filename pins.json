@@ -57,12 +57,12 @@
       "narHash": "sha256-vieMCQJYo+5GbBPTc14n1w714maPQAzrB9ezzGdR8K4="
     },
     "quarry": {
-      "lastModified": 1796264584,
+      "lastModified": 1796841798,
       "owner": "jackboykin",
       "repo": "quarry",
-      "rev": "f4c8085b6aa76a1e138a60ab1d83c539977dc0a2",
+      "rev": "b26cb3ae10df673614b11dc46fd8a3f2b891b15d",
       "type": "github",
-      "narHash": "sha256-y70wawBK9d8KG0YJzDGwvSYdQ4YfSAO3pdDKkar4jHU="
+      "narHash": "sha256-zSWjbpd+PfEeUDfGHhPengO6Cortn1ICG6MO2w3uvt8="
     },
     "run0-tty": {
       "lastModified": 1794288666,

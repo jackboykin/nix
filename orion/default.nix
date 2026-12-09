@@ -38,6 +38,7 @@ in {
         ffmpeg-release
         strace
         unzip
+        wl-clipboard
 
         clang-release
         clang-tools-release
