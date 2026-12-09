@@ -20,14 +20,8 @@
   };
 
   plugin = pkgs.runCommand "rex-claude-plugin" {} ''
-    mkdir -p $out/hooks $out/skills/rex
+    mkdir -p $out/hooks
     cp ${hooks} $out/hooks/hooks.json
-    {
-      printf '%s\n' --- 'name: rex' \
-        'description: Use the rex CLI to manage Rex sessions, open tabs, arrange panes, run commands, inspect terminal output, and control connected Rex apps.' \
-        --- ""
-      ${rex} --autostart=false __internal skill --feature-session-naming=false
-    } > $out/skills/rex/SKILL.md
   '';
 in {
   users.users.jack.packages = [pkgs.rex];

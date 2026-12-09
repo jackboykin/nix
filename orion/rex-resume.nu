@@ -27,9 +27,8 @@ def save-records [] {
   }
 }
 
-const told = {
-  claude: "The machine restarted and this session was started again by itself. If you were in the middle of work, go on with it. If not, say so and wait."
-}
+const restarted = "The machine restarted and this session was started again by itself. If you were in the middle of work, go on with it. If not, say so and wait."
+const told = {claude: $restarted, pi: $restarted}
 
 def typed [text: string] { $text !~ "['\\x00-\\x1f]" }
 
