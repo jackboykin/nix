@@ -9,8 +9,8 @@
       (_: s: builtins.elem (s.serviceConfig.DynamicUser or false) [true "true" "yes" 1])
       config.systemd.services);
   statics = [
-    "llama-cpp"
     "ntpd-rs"
+    "rustingstrata"
   ];
 in {
   services.nscd.enable = false;

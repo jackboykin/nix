@@ -145,14 +145,22 @@
       "type": "tarball",
       "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3124.tar.gz"
     },
+    "rustingstrata": {
+      "lastModified": 1796918219,
+      "owner": "RustingStudio",
+      "repo": "RustingStrata",
+      "rev": "fb3a3d3527eac8fa6e8b3368494475f0dae5ef15",
+      "type": "github",
+      "narHash": "sha256-kCVAHzoVZi4TK2CfUQcfWtSoX49RqbIqTl4W+UenNmc="
+    },
     "stel": {
-      "lastModified": 1796815229,
+      "lastModified": 1796932633,
       "ref": "master",
-      "rev": "8fd3df3a267c6dce6f5c5f180714b79a03cde781",
-      "revCount": 719,
+      "rev": "6dea40200f52f5a9a47949364d63ebc9b9e5c3e4",
+      "revCount": 722,
       "type": "git",
       "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-RqTagx2wfFau9l+z8+8+iGNJx+vRcW1x9ABlUh1euTQ="
+      "narHash": "sha256-IGXGav+If8iK3a1R3M7CVUohowHgpcURnL1d2qaqce0="
     }
   },
   "packages": {
@@ -187,14 +195,14 @@
     },
     "claude-code": {
       "x86_64-linux": {
-        "version": "2.1.341",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.341/linux-x64/claude",
-        "hash": "sha256-ftV1k3QkdE4kTxZWDXFDjB9Od/PRSHsk0VPSdQ60uqo="
+        "version": "2.1.345",
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.345/linux-x64/claude",
+        "hash": "sha256-rnAOjq0MpUYBdxa7B9cIsTZH3mPgy5IY7tFPPsWROdY="
       },
       "aarch64-darwin": {
-        "version": "2.1.341",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.341/darwin-arm64/claude",
-        "hash": "sha256-2HZKpxTvZKWxHfxWAVWGock/nQE0RMchqG2byLH7680="
+        "version": "2.1.345",
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.345/darwin-arm64/claude",
+        "hash": "sha256-WqSimf5vydAwA8HphoSy8nzLnr8PKf0EZ+mOrNWrc3w="
       }
     },
     "discord-phoenix": {

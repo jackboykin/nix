@@ -25,11 +25,6 @@ in {
     };
   };
 
-  systemd.services.llama-cpp.environment.LLAMA_ARG_DEVICE =
-    if config.hardware.stel-session.enable
-    then "none"
-    else "Vulkan0";
-
   services.stel-vfio-lend = {
     enable = true;
     user = "jack";

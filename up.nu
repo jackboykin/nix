@@ -342,6 +342,7 @@ def main [...names: string, --all] {
     little-arms: "github:jackboykin/little-arms"
     phoenix-patcher: "github:Vendicated/DiscordPhoenixPatcher"
     rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
+    rustingstrata: "github:RustingStudio/RustingStrata"
     stel: "git+file:///home/jack/Projects/stel?ref=master"
   }
   let z = if ([zig zig-nightly zls] | any $pick) { zig-index }
