@@ -1,6 +1,4 @@
 {pkgs, ...}: {
-  programs.nushell.enable = true;
-
   nushell.autoload."20-orion" = pkgs.writeText "orion.nu" ''
     alias nb = nh os boot
     alias np = run0 systemctl start nix-prune
