@@ -57,12 +57,12 @@
       "narHash": "sha256-vieMCQJYo+5GbBPTc14n1w714maPQAzrB9ezzGdR8K4="
     },
     "quarry": {
-      "lastModified": 1796841798,
+      "lastModified": 1796863771,
       "owner": "jackboykin",
       "repo": "quarry",
-      "rev": "b26cb3ae10df673614b11dc46fd8a3f2b891b15d",
+      "rev": "e7450a7b2d36ae677e93b6be2edb7ef6c5b4883d",
       "type": "github",
-      "narHash": "sha256-zSWjbpd+PfEeUDfGHhPengO6Cortn1ICG6MO2w3uvt8="
+      "narHash": "sha256-bB6x0JJqTCYSssxHpxctSTAOy2n5yIxYl8JSWbBw8NI="
     },
     "run0-tty": {
       "lastModified": 1794288666,
@@ -131,6 +131,14 @@
       "type": "github",
       "narHash": "sha256-Dq6eCATTAbIfwJb0KOOjDIzJpdVDijOmQ+gBYtOnfnY="
     },
+    "phoenix-patcher": {
+      "lastModified": 1796821350,
+      "owner": "Vendicated",
+      "repo": "DiscordPhoenixPatcher",
+      "rev": "839a0ad57e7e70b14f6f64bd3693b9b46e478e03",
+      "type": "github",
+      "narHash": "sha256-usV5dQ+7CKx8XOsy/3BLofog3NO3ZAX6UsiBYj0540M="
+    },
     "rex": {
       "lastModified": 1796705055,
       "narHash": "sha256-K+xslF2gFmIvOMWey2a3aasoc1PM9VrMNBxrpXWfC1o=",
@@ -188,6 +196,11 @@
         "url": "https://downloads.claude.ai/claude-code-releases/2.1.339/darwin-arm64/claude",
         "hash": "sha256-DzaBwUJpJsBOL5NV4Tz1dwx3qyKIQtHmy0IMla7aNhQ="
       }
+    },
+    "discord-phoenix": {
+      "version": "2.0.101081",
+      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101081/full.distro",
+      "hash": "sha256-K+P726PTtGfe2AYHEwbVYcjPT+GEY6wFbSVZkd6wTLY="
     },
     "firefox": {
       "version": "164.0a1",

@@ -158,6 +158,11 @@ def claude-code [] {
   }
 }
 
+def discord-phoenix [] {
+  let m = fetch "https://updates.discord.com/distributions/phoenix/manifests/latest?platform=linux&arch=x64&channel=development" | from json | get full
+  {version: ($m.host_version | str join "."), url: $m.url, hash: ($m.package_sha256 | sri sha256)}
+}
+
 def appcast [url: string]: nothing -> table {
   let items = fetch $url | from xml | get content | where tag == channel | first | get content | where tag == item
   $items | each {|i|
@@ -335,6 +340,7 @@ def main [...names: string, --all] {
     homebrew-core: "github:homebrew/homebrew-core"
     kwi: "github:KDE/kwi"
     little-arms: "github:jackboykin/little-arms"
+    phoenix-patcher: "github:Vendicated/DiscordPhoenixPatcher"
     rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
     stel: "git+file:///home/jack/Projects/stel?ref=master"
   }
@@ -345,6 +351,7 @@ def main [...names: string, --all] {
     bramble: {|| bramble ($old | get -o bramble)}
     bun: {|| systems {x86_64-linux: 'bun-linux-x64\.zip', aarch64-darwin: 'bun-darwin-aarch64\.zip'} {|asset| gh-digest oven-sh/bun $asset } }
     claude-code: {|| claude-code}
+    discord-phoenix: {|| discord-phoenix}
     firefox: {|| firefox ($old | get -o firefox)}
     ghostty: {|| ghostty ($old | get -o ghostty)}
     libghostty-vt: {|| libghostty-vt}

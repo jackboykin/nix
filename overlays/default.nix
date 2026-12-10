@@ -12,6 +12,10 @@ in [
   (use ./bramble.nix pins.bramble)
   (use ./bun.nix pins.bun)
   (use ./claude-code.nix pins.claude-code)
+  (import ./discord-phoenix.nix {
+    inherit (inputs) phoenix-patcher;
+    pin = pins.discord-phoenix;
+  })
   (import ./ffmpeg.nix inputs.ffmpeg)
   (use ./firefox-nightly.nix pins.firefox)
   (use ./ghostty.nix pins.ghostty)

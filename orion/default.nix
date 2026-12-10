@@ -30,6 +30,7 @@ in {
         "video"
       ];
       packages = with pkgs; [
+        discord-phoenix
         little-arms
         obsidian
 
