@@ -35,6 +35,7 @@ in {
       XDG_CACHE_HOME = "/var/cache/rustingstrata";
       XDG_DATA_HOME = "/var/cache/rustingstrata";
       STRATA_NO_UPDATE_CHECK = "1";
+      STRATA_VK_PRIORITY = "low";
     };
     serviceConfig = {
       ExecStart = lib.escapeShellArgs [
