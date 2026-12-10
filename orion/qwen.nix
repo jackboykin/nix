@@ -45,6 +45,7 @@ in {
         "--ple=${engram}"
         "--mtp-model=${mtp}"
         "--mtp=2"
+        "--threads=4"
         "--alias=qwen4"
         "--addr=${address}"
         "--ctx=131072"
@@ -56,6 +57,7 @@ in {
         "--no-webui"
       ];
       CacheDirectory = "rustingstrata";
+      CPUAffinity = "8-11 24-27";
     };
   };
 }
