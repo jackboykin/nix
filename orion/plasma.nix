@@ -63,7 +63,6 @@
     "kdegraphics-thumbnailers"
     "kinfocenter"
     "kmenuedit"
-    "konsole"
     "ksystemstats"
     "ktexteditor"
     "libksysguard"
