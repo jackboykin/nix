@@ -5,6 +5,7 @@
 }: {
   nix = {
     channel.enable = false;
+    optimise.automatic = true;
 
     settings = {
       experimental-features = [

@@ -21,7 +21,6 @@
         (( ''${#del[@]} )) && nix-env -p $p --delete-generations "''${del[@]}"
         $p/bin/switch-to-configuration boot
         nix-collect-garbage
-        nix-store --optimise
       '';
     };
     timers.nix-prune.timerConfig.Persistent = true;

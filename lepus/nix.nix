@@ -1,8 +1,5 @@
 {config, ...}: {
-  nix = {
-    settings.allowed-users = ["@admin"];
-    optimise.automatic = true;
-  };
+  nix.settings.allowed-users = ["@admin"];
 
   system = {
     systemBuilderCommands = "mkdir $out/fseventsd && touch $out/fseventsd/ignore";
