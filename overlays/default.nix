@@ -28,6 +28,7 @@ in [
   (use ./llvm.nix pins.llvm)
   (use ./mesa.nix pins.mesa)
   (use ./mpv.nix pins.mpv)
+  (import ./pi.nix inputs.pi)
   (use ./python.nix pins.python)
   (import ./rex.nix inputs.rex)
   (import ./rustingstrata.nix inputs.rustingstrata)

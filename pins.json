@@ -139,6 +139,14 @@
       "type": "github",
       "narHash": "sha256-usV5dQ+7CKx8XOsy/3BLofog3NO3ZAX6UsiBYj0540M="
     },
+    "pi": {
+      "lastModified": 1796937597,
+      "owner": "earendil-works",
+      "repo": "pi",
+      "rev": "cf17cd677be238293f8bd9d9c8d84409213c09d1",
+      "type": "github",
+      "narHash": "sha256-qYQKRfIyUQa9cFP9uW7GS3Ej06rxj195ud00XBUqMgo="
+    },
     "rex": {
       "lastModified": 1796922613,
       "narHash": "sha256-SsfFnnb2UJ9YFGGEuRC2NMx+TvbkT3JesMq8WTl3Kr8=",

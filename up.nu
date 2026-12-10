@@ -346,6 +346,7 @@ def main [...names: string, --all] {
     kwi: "github:KDE/kwi"
     little-arms: "github:jackboykin/little-arms"
     phoenix-patcher: "github:Vendicated/DiscordPhoenixPatcher"
+    pi: "github:earendil-works/pi"
     rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
     rustingstrata: "github:RustingStudio/RustingStrata"
     stel: "git+file:///home/jack/Projects/stel?ref=master"

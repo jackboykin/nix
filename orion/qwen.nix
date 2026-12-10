@@ -15,9 +15,13 @@
   engram = fetch "engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file" "0d6fdae2bf06db3dc0275cc307f147b2b4f74d0c1406f22713a6ee45ce4e31ec";
   mtp = fetch "MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf" "09ee7bbed8eb6e8108c4d5eadbfb34f24e899a74ebae65a6675e7b0d660d7cf6";
 
+  address = "127.0.0.1:9931";
   render = "dev-dri-by\\x2dpath-pci\\x2d${config.hardware.stel-session.address}\\x2drender.device";
 in {
-  environment.systemPackages = [pkgs.rustingstrata];
+  environment = {
+    systemPackages = [pkgs.rustingstrata];
+    sessionVariables.LLAMA_BASE_URL = "http://${address}";
+  };
 
   services.udev.extraRules = ''
     SUBSYSTEM=="drm", KERNEL=="renderD*", TAG+="systemd"
@@ -42,6 +46,7 @@ in {
         "--mtp-model=${mtp}"
         "--mtp=2"
         "--alias=qwen4"
+        "--addr=${address}"
         "--ctx=131072"
         "--kv=q8"
         "--temp=0.6"
