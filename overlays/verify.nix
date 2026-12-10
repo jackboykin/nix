@@ -141,5 +141,28 @@ in {
           fi
         '';
       };
+
+    npmSignature = pin: key: let
+      registry = "https://registry.npmjs.org/";
+      name = lib.head (lib.splitString "/-/" (lib.removePrefix registry pin.url));
+    in
+      fetch pin {
+        nativeBuildInputs = with final; [jq openssl];
+        check = ''
+          curl -sSfL ${lib.escapeShellArg "${registry}${name}/${pin.version}"} -o meta.json
+          integrity=$(jq -r .dist.integrity meta.json)
+          if [ "$integrity" != "sha512-$(openssl dgst -sha512 -binary "$downloadedFile" | base64 -w0)" ]; then
+            echo "verify: file differs from the registry's integrity" >&2
+            exit 1
+          fi
+          printf '%s' ${lib.escapeShellArg "${name}@${pin.version}:"}"$integrity" > message
+          for sig in $(jq -r '.dist.signatures[].sig' meta.json); do
+            echo "$sig" | base64 -d > sig
+            openssl dgst -sha256 -verify ${key} -signature sig message > /dev/null && exit 0
+          done
+          echo "verify: no registry signature matches the key" >&2
+          exit 1
+        '';
+      };
   };
 }

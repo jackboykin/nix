@@ -1,18 +1,14 @@
 pin: final: _: let
   hosts = {
     linux = {
-      src = final.verify.pgpSums pin {
-        sums = "${dirOf pin.url}/SHASUMS256.txt.asc";
-        key = ../keys/bun.asc;
-      };
-      nativeBuildInputs = [final.unzip final.autoPatchelfHook];
+      src = final.verify.npmSignature pin ../keys/npm-registry.pem;
+      nativeBuildInputs = [final.autoPatchelfHook];
     };
     darwin = {
       src = final.verify.developerId pin {
         team = "7FRXF46ZSN";
-        paths = ["bun-darwin-aarch64/bun"];
+        paths = ["package/bin/bun"];
       };
-      nativeBuildInputs = [final.unzip];
       dontFixup = true;
     };
   };
@@ -28,7 +24,7 @@ in {
 
       installPhase = ''
         runHook preInstall
-        install -Dm755 bun $out/bin/bun
+        install -Dm755 bin/bun $out/bin/bun
         ln -s bun $out/bin/bunx
         runHook postInstall
       '';

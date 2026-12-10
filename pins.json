@@ -183,14 +183,14 @@
     },
     "bun": {
       "x86_64-linux": {
-        "version": "1.4.5",
-        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip",
-        "hash": "sha256-lFWbO1KJlaSUUvnyQEzsdPLv19BuCgAKjNIUsCw2Zus="
+        "version": "1.4.5-canary.20261210.1",
+        "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.4.5-canary.20261210.1.tgz",
+        "hash": "sha512-58gaf073JA61CMz8ffcbZKn0ijrOYVi4H2LhZgYCE9lO9bArZZgAH0d1v4LLNB89teaUIe4Tpl0T2pUvoO21UQ=="
       },
       "aarch64-darwin": {
-        "version": "1.4.5",
-        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip",
-        "hash": "sha256-tda8LhPK8U5XyJZh6J79Bz/xYWW0G/5DiCYWQQYJzRA="
+        "version": "1.4.5-canary.20261210.1",
+        "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.4.5-canary.20261210.1.tgz",
+        "hash": "sha512-6tatQeC09LkZpbvT+6ULEXVUilE8NU63aP3muwAVS/PHSAfyTePBRwqpM/G22GSYAq1r7Rjtw0cw7L6PWL03FA=="
       }
     },
     "claude-code": {

@@ -113,6 +113,11 @@ def gh-digest [repo: string, asset: string, --pre]: nothing -> record {
   }
 }
 
+def npm [name: string, tag: string]: nothing -> record {
+  let m = fetch $"https://registry.npmjs.org/($name)/($tag)" | from json
+  {version: $m.version, url: $m.dist.tarball, hash: $m.dist.integrity}
+}
+
 def gh-tag [repo: string, signer: string, old]: nothing -> record {
   let url = $"https://github.com/($repo)"
   let tag = hush git ls-remote --tags --refs --sort=-v:refname $url "v*" | lines | parse "{sha}\trefs/tags/{name}" | where name =~ '^v[\d.]+$' | first
@@ -350,7 +355,7 @@ def main [...names: string, --all] {
   let packages = {
     agy: {|| agy}
     bramble: {|| bramble ($old | get -o bramble)}
-    bun: {|| systems {x86_64-linux: 'bun-linux-x64\.zip', aarch64-darwin: 'bun-darwin-aarch64\.zip'} {|asset| gh-digest oven-sh/bun $asset } }
+    bun: {|| systems {x86_64-linux: '@oven/bun-linux-x64', aarch64-darwin: '@oven/bun-darwin-aarch64'} {|name| npm $name canary } }
     claude-code: {|| claude-code}
     discord-phoenix: {|| discord-phoenix}
     firefox: {|| firefox ($old | get -o firefox)}
