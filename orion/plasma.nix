@@ -12,8 +12,6 @@
     "knighttime"
     "kscreen"
     "kscreenlocker"
-    "kwallet"
-    "kwallet-pam"
     "kwin"
     "libkscreen"
     "milou"
@@ -73,10 +71,6 @@
   ];
 
   plasma = session ++ frameworks ++ look ++ apps;
-  kwallet = {
-    enable = true;
-    package = pkgs.kdePackages.kwallet-pam;
-  };
 
   command = pkgs.writeShellScriptBin "plasma" ''
     case "''${1:-}" in
@@ -114,7 +108,6 @@ in {
     portal = {
       enable = true;
       extraPortals = with pkgs; [
-        kdePackages.kwallet
         kdePackages.xdg-desktop-portal-kde
         xdg-desktop-portal-gtk
       ];
@@ -130,10 +123,6 @@ in {
             action.lookup("unit") == "plasma.service") return polkit.Result.YES;
       });
     '';
-    pam.services = {
-      login.kwallet = kwallet;
-      kde.kwallet = kwallet;
-    };
     wrappers.kwin_wayland = {
       owner = "root";
       group = "root";
