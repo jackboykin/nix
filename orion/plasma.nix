@@ -71,14 +71,6 @@
   ];
 
   plasma = session ++ frameworks ++ look ++ apps;
-
-  command = pkgs.writeShellScriptBin "plasma" ''
-    case "''${1:-}" in
-      "") exec systemctl start plasma ;;
-      off) exec systemctl stop plasma ;;
-      *) echo "usage: plasma [off]" >&2; exit 2 ;;
-    esac
-  '';
 in {
   environment = {
     systemPackages =
@@ -88,8 +80,7 @@ in {
         qtimageformats
         qtsvg
         qtwayland
-      ])
-      ++ [command];
+      ]);
     pathsToLink = ["/share"];
     sessionVariables.XDG_CONFIG_DIRS = ["$HOME/.config/kdedefaults"];
     laminix.packages = map (name: "kdePackages.${name}") plasma;
@@ -117,13 +108,6 @@ in {
 
   security = {
     pam.services.kde = {};
-    polkit.extraConfig = ''
-      polkit.addRule(function(action, subject) {
-        if (subject.user == "jack" &&
-            action.id == "org.freedesktop.systemd1.manage-units" &&
-            action.lookup("unit") == "plasma.service") return polkit.Result.YES;
-      });
-    '';
     wrappers.kwin_wayland = {
       owner = "root";
       group = "root";

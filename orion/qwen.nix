@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   pkgs,
   ...
@@ -16,22 +15,13 @@
   mtp = fetch "MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf" "09ee7bbed8eb6e8108c4d5eadbfb34f24e899a74ebae65a6675e7b0d660d7cf6";
 
   address = "127.0.0.1:9931";
-  render = "dev-dri-by\\x2dpath-pci\\x2d${config.hardware.stel-session.address}\\x2drender.device";
 in {
   environment = {
     systemPackages = [pkgs.rustingstrata];
     sessionVariables.LLAMA_BASE_URL = "http://${address}";
   };
 
-  services.udev.extraRules = ''
-    SUBSYSTEM=="drm", KERNEL=="renderD*", TAG+="systemd"
-  '';
-
   systemd.services.rustingstrata = {
-    wantedBy = [render];
-    bindsTo = [render];
-    after = [render];
-    unitConfig.ConditionPathExists = "/sys/bus/pci/drivers/amdgpu/${config.hardware.stel-session.address}";
     environment = {
       XDG_CACHE_HOME = "/var/cache/rustingstrata";
       XDG_DATA_HOME = "/var/cache/rustingstrata";
