@@ -25,7 +25,7 @@ in {
       "call=org.freedesktop.portal.Desktop=org.freedesktop.portal.Settings.*"
       "broadcast=org.freedesktop.portal.Desktop=org.freedesktop.portal.Settings.*"
     ];
-    net = "callback";
+    net = "host";
     userns = true;
   };
 
