@@ -166,11 +166,17 @@ in {
     };
   };
 
-  castle.links.".config/xdg-desktop-portal-kderc" = pkgs.writeText "xdg-desktop-portal-kderc" ''
-    [KFileDialog Settings]
-    Places Icons Auto-resize=false
-    Places Icons Static Size=22
-  '';
+  castle.links = {
+    ".config/ksmserverrc" = pkgs.writeText "ksmserverrc" ''
+      [General]
+      loginMode=emptySession
+    '';
+    ".config/xdg-desktop-portal-kderc" = pkgs.writeText "xdg-desktop-portal-kderc" ''
+      [KFileDialog Settings]
+      Places Icons Auto-resize=false
+      Places Icons Static Size=22
+    '';
+  };
 
   system.userActivationScripts.ksycoca = ''rm -f "''${XDG_CACHE_HOME:-$HOME/.cache}"/ksycoca*'';
 }
