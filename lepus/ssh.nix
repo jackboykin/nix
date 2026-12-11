@@ -9,5 +9,6 @@
     Host *
       IdentityFile ~/.ssh/id_ecdsa_sk_rk_lepus-ssh
       SecurityKeyProvider /usr/lib/ssh-keychain.dylib
+      AddKeysToAgent yes
   '';
 }
