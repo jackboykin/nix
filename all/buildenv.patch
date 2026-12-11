@@ -1,0 +1,72 @@
+buildEnv: resolve each path once, and merge each directory once
+
+abs_path lstats every component of its path, four times per collision.
+Remembering directories' real paths makes that one lstat per entry.
+
+A directory merged again where it was already merged, at the same
+priority or a worse one, changes nothing, yet each repeat walked it
+whole. Packages that propagate the same dependencies repeat it once per
+package. Equal output, a fraction of the walk: 19.5s to 4.5s on a Plasma
+profile with laminix.
+
+--- a/builder.pl
++++ b/builder.pl
+@@ -97,7 +97,18 @@
+ 
+ sub findFiles;
+ 
++# The best priority each directory was merged at, by where it went. Merging
++# it there again at that priority or a worse one changes nothing, and
++# propagated packages that share dependencies would otherwise each walk them.
++my %merged;
++
+ sub findFilesInDir($relName, $target, $ignoreCollisions, $checkCollisionContents, $priority, $ignoreSingleFileOutputs) {
++    my $real = realPath($target);
++    if (defined $real) {
++        my $best = \$merged{"$relName\0$real"};
++        return if defined $$best && $priority >= $$best;
++        $$best = $priority;
++    }
+     opendir DIR, "$target" or die "cannot open `$target': $!";
+     my @names = readdir DIR;
+     closedir DIR;
+@@ -126,6 +137,25 @@
+     return compare($path1, $path2) == 0;
+ }
+ 
++# abs_path, remembering directories: abs_path lstats every component of
++# its path, and the paths walked differ only in their last.
++my %realDirs = ("/" => "/");
++sub realPath($path) {
++    return $realDirs{$path} if exists $realDirs{$path};
++    my $slash = rindex $path, "/";
++    return abs_path($path) if $slash < 0 || $path =~ m{//|/\.\.?(?:/|$)|/$} || !lstat $path;
++    my $real;
++    if (-l _) {
++        $real = abs_path($path);
++    } else {
++        my $dir = realPath($slash == 0 ? "/" : substr $path, 0, $slash);
++        return undef unless defined $dir;
++        $real = ($dir eq "/" ? "" : $dir) . substr $path, $slash;
++    }
++    $realDirs{$path} = $real if defined $real && -d $real;
++    return $real;
++}
++
+ sub prependDangling($path) {
+     return (-l $path && ! -e $path ? "dangling symlink " : "") . "`$path'";
+ }
+@@ -167,10 +197,10 @@
+     }
+ 
+     # If target already exists and both targets resolves to the same path, skip
++    my $realTarget = $oldTarget ne "" ? realPath($target) : undef;
+     if (
+-        defined $oldTarget && $oldTarget ne "" &&
+-        defined abs_path($target) && defined abs_path($oldTarget) &&
+-        abs_path($target) eq abs_path($oldTarget)
++        defined $realTarget &&
++        $realTarget eq (realPath($oldTarget) // "")
+     ) {
+         # Prefer the target that is not a symlink, if any
+         if (-l $oldTarget && ! -l $target) {
