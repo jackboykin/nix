@@ -5,7 +5,7 @@ inputs: let
 in [
   (import ./verify.nix)
   inputs.rust-overlay.overlays.default
-  inputs.run0-tty.overlays.default
+  inputs.writ.overlays.default
   inputs.ago.overlays.default
   inputs.quarry.overlays.default
   (use ./agy.nix pins.agy)

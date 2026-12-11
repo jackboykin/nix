@@ -64,14 +64,6 @@
       "type": "github",
       "narHash": "sha256-bB6x0JJqTCYSssxHpxctSTAOy2n5yIxYl8JSWbBw8NI="
     },
-    "run0-tty": {
-      "lastModified": 1794288666,
-      "owner": "jackboykin",
-      "repo": "run0-tty",
-      "rev": "0edbda1f38034a5d7590374b7e23dac8af6c4f68",
-      "type": "github",
-      "narHash": "sha256-1koCnlgDiEjOlDRhgtstFyYD0BmnwEYRSWMeDi4k6EM="
-    },
     "rust-overlay": {
       "lastModified": 1796920792,
       "owner": "oxalica",
@@ -87,6 +79,14 @@
       "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
       "type": "github",
       "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc="
+    },
+    "writ": {
+      "lastModified": 1796948986,
+      "owner": "jackboykin",
+      "repo": "writ",
+      "rev": "8e8f5d9ec2be8c95ba4c3829d9f8096ccb8b6aaf",
+      "type": "github",
+      "narHash": "sha256-m/qCbTC7Cwpzx/FqvYhw46R6zoTiLXvSUOP7wZH2crk="
     }
   },
   "sources": {

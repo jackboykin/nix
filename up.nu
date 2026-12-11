@@ -335,9 +335,9 @@ def main [...names: string, --all] {
     nix-homebrew: "github:zhaofengli/nix-homebrew"
     nixpkgs: "github:NixOS/nixpkgs/nixos-unstable-small"
     quarry: "github:jackboykin/quarry"
-    run0-tty: "github:jackboykin/run0-tty"
     rust-overlay: "github:oxalica/rust-overlay"
     sops-nix: "github:Mic92/sops-nix"
+    writ: "github:jackboykin/writ"
   }
   let sources = {
     ffmpeg: "git+https://git.ffmpeg.org/ffmpeg.git?shallow=1"
