@@ -17,7 +17,10 @@ in {
   environment.etc."modprobe.d/gpu.conf".text = "blacklist stel\n";
 
   hardware = {
-    graphics.package = pkgs.mesa-amd;
+    graphics = {
+      enable = true;
+      package = pkgs.mesa-amd;
+    };
     stel-session = {
       enable = true;
       inherit address;
