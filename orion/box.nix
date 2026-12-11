@@ -63,7 +63,9 @@
                 exit 1
                 ;;
             esac
-            if [ -e "$path" ]; then
+            if [ -L "$path" ] && [[ $(readlink -f "$path") == /nix/store/* ]]; then
+              args+=(--symlink "$(readlink -f "$path")" "$path")
+            elif [ -e "$path" ]; then
               args+=("$flag" "$path" "$path")
             fi
           done
