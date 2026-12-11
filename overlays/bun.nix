@@ -1,23 +1,14 @@
 pin: final: _: let
   hosts = {
-    linux = {
-      src = final.verify.npmSignature pin ../keys/npm-registry.pem;
-      nativeBuildInputs = [final.autoPatchelfHook];
-    };
-    darwin = {
-      src = final.verify.developerId pin {
-        team = "7FRXF46ZSN";
-        paths = ["package/bin/bun"];
-      };
-      dontFixup = true;
-    };
+    linux.nativeBuildInputs = [final.autoPatchelfHook];
+    darwin.dontFixup = true;
   };
-  host = hosts.${final.stdenv.hostPlatform.parsed.kernel.name};
 in {
-  bun = final.stdenvNoCC.mkDerivation (host
+  bun = final.stdenvNoCC.mkDerivation (hosts.${final.stdenv.hostPlatform.parsed.kernel.name}
     // {
       pname = "bun";
       inherit (pin) version;
+      src = final.verify.npmSignature pin ../keys/npm-registry.pem;
 
       dontConfigure = true;
       dontBuild = true;
