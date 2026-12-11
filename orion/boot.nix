@@ -10,6 +10,7 @@
     kernelPackages = pkgs.linuxPackagesFor pkgs.linux-orion;
     kernelParams = [
       "SYSTEMD_DEFAULT_MOUNT_RATE_LIMIT_BURST=50"
+      "panic=10"
     ];
 
     loader = {
@@ -37,6 +38,7 @@
   };
 
   systemd = {
+    settings.Manager.RuntimeWatchdogSec = "30s";
     tpm2.enable = false;
     services.scx = {
       wantedBy = ["multi-user.target"];
