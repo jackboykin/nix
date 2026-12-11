@@ -1,7 +1,6 @@
 {
   config,
   inputs,
-  lib,
   pkgs,
   ...
 }: let
@@ -15,10 +14,10 @@ in {
   boot.extraModulePackages = [
     (config.boot.kernelPackages.callPackage "${inputs.stel}/hosts/linux" {})
   ];
-  environment.etc."modprobe.d/gpu.conf".text = "blacklist amdgpu\n";
+  environment.etc."modprobe.d/gpu.conf".text = "blacklist stel\n";
 
   hardware = {
-    graphics.package = pkgs.mesa-zink;
+    graphics.package = pkgs.mesa-amd;
     stel-session = {
       enable = true;
       inherit address;
@@ -30,37 +29,4 @@ in {
     user = "jack";
     inherit address;
   };
-
-  specialisation = {
-    mesa.configuration = {
-      environment.etc = {
-        specialisation.text = "mesa";
-        "modprobe.d/gpu.conf".text = lib.mkForce "blacklist stel\n";
-      };
-      hardware = {
-        graphics.package = lib.mkForce pkgs.mesa-amd;
-        stel-session.enable = lib.mkForce false;
-      };
-    };
-
-    stel-dev.configuration = {
-      environment.etc.specialisation.text = "stel-dev";
-      boot.blacklistedKernelModules = ["stel"];
-      hardware = {
-        graphics.enable = lib.mkForce false;
-        stel-session.enable = lib.mkForce false;
-      };
-      services.displayManager.plasma-login-manager.enable = lib.mkForce false;
-    };
-  };
-
-  security.polkit.extraConfig = ''
-    polkit.addRule(function(action, subject) {
-      if (subject.user == "jack" && [
-        "org.freedesktop.login1.set-reboot-to-boot-loader-entry",
-        "org.freedesktop.login1.reboot",
-        "org.freedesktop.login1.reboot-multiple-sessions",
-      ].indexOf(action.id) >= 0) return polkit.Result.YES;
-    });
-  '';
 }
