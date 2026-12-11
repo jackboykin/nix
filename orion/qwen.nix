@@ -31,6 +31,7 @@ in {
     wantedBy = [render];
     bindsTo = [render];
     after = [render];
+    unitConfig.ConditionPathExists = "/sys/bus/pci/drivers/amdgpu/${config.hardware.stel-session.address}";
     environment = {
       XDG_CACHE_HOME = "/var/cache/rustingstrata";
       XDG_DATA_HOME = "/var/cache/rustingstrata";
