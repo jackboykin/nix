@@ -352,7 +352,7 @@ def main [...names: string, --all] {
     stel: "git+file:///home/jack/Projects/stel?ref=master"
   }
   let z = if ([zig zig-nightly zls] | any $pick) { zig-index }
-  $env.GH_TOKEN = try { open --raw /run/secrets/octocat | parse -r 'github\.com=(?<t>\S+)' | get 0.t } catch { "" }
+  $env.GH_TOKEN = try { gh auth token | str trim } catch { "" }
   let packages = {
     agy: {|| agy}
     bramble: {|| bramble ($old | get -o bramble)}
