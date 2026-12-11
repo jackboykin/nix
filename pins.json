@@ -162,13 +162,13 @@
       "narHash": "sha256-kCVAHzoVZi4TK2CfUQcfWtSoX49RqbIqTl4W+UenNmc="
     },
     "stel": {
-      "lastModified": 1796964834,
+      "lastModified": 1796969974,
       "ref": "master",
-      "rev": "8540bc3a9e4e58bca91a75f240c7d82a7273c36c",
-      "revCount": 723,
+      "rev": "99997a9406755e49d580f8b9d1ee9b0780a889c0",
+      "revCount": 756,
       "type": "git",
       "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-OPOTekr1YTbb4bVBJTYnPbPO+Xoy53m/WTiag9UPUjg="
+      "narHash": "sha256-faTk9t3LGfQwl+xGaJcN2wnnxRqfbr7iLD+SLiaWLkE="
     }
   },
   "packages": {
