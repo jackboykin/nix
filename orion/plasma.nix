@@ -116,6 +116,7 @@ in {
   };
 
   security = {
+    pam.services.kde = {};
     polkit.extraConfig = ''
       polkit.addRule(function(action, subject) {
         if (subject.user == "jack" &&
