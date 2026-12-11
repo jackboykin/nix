@@ -1,6 +1,4 @@
 {pkgs, ...}: {
-  users.users.jack.packages = [pkgs.writ];
-
   security = {
     sudo.enable = false;
     run0.enable = true;
@@ -22,9 +20,6 @@
     '';
   };
 
-  environment = {
-    sessionVariables.SYSTEMD_TINT_BACKGROUND = "0";
-    etc."writ/signers".source = ../keys/psigs.pub;
-  };
+  environment.sessionVariables.SYSTEMD_TINT_BACKGROUND = "0";
   systemd.tmpfiles.rules = ["d /run/grant 0755 jack - -"];
 }

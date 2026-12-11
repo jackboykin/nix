@@ -21,7 +21,15 @@
     stateVersion = 7;
   };
 
-  security.pam.services.sudo_local.touchIdAuth = true;
+  security.pam.services.sudo_local = {
+    touchIdAuth = true;
+    text = lib.mkBefore "auth       sufficient     ${pkgs.writ}/lib/pam/pam_writ.so";
+  };
+
+  launchd.daemons.grant.serviceConfig = {
+    ProgramArguments = ["/usr/bin/install" "-d" "-o" "jack" "-m" "755" "/var/run/grant"];
+    RunAtLoad = true;
+  };
 
   sops = {
     age.sshKeyPaths = [];
