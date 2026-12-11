@@ -5,6 +5,11 @@ pin: final: _: {
 
     src = final.fetchurl {inherit (pin) url hash;};
 
+    # gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/gallium/drivers/zink/zink_screen.c; drop once mesa has both
+    patches = [
+      ./mesa-zink-no-total-memory.patch
+    ];
+
     strictDeps = true;
     separateDebugInfo = true;
     mesonAutoFeatures = "disabled";
