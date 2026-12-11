@@ -1,0 +1,83 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Jack Boykin <jtboykin.jb@gmail.com>
+Date: Fri, 11 Dec 2026 07:54:53 -0600
+Subject: [PATCH] zink: give a lowered yuv format the modifiers its planes
+ share
+
+A planar yuv format with no vulkan format, NV12 among them, was
+reported with no modifiers. EGL then listed it with none, and
+compositors took it to be importable as a plain 2d texture, where it
+samples as its luma plane alone.
+---
+ src/gallium/drivers/zink/zink_screen.c | 49 ++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+
+diff --git a/src/gallium/drivers/zink/zink_screen.c b/src/gallium/drivers/zink/zink_screen.c
+index bd16d18..9f9e996 100644
+--- a/src/gallium/drivers/zink/zink_screen.c
++++ b/src/gallium/drivers/zink/zink_screen.c
+@@ -2257,12 +2257,61 @@ zink_internal_setup_moltenvk(struct zink_screen *screen)
+    return true;
+ }
+ 
++/* A planar YUV format with no Vulkan format of its own is sampled through
++ * its planes, each imported as an image of its plane's format. It takes the
++ * modifiers all its planes take whole, one memory plane each, and is never
++ * drawn to.
++ */
++static void
++init_lowered_modifier_props(struct zink_screen *screen, enum pipe_format pformat)
++{
++   unsigned planes = util_format_get_num_planes(pformat);
++   const struct zink_modifier_props *plane[3];
++   for (unsigned p = 0; p < planes; p++) {
++      enum pipe_format f = util_format_get_plane_format(pformat, p);
++      if (util_format_is_yuv(f))
++         return;
++      plane[p] = zink_get_modifier_props(screen, f);
++   }
++   simple_mtx_lock(&screen->ralloc_lock);
++   VkDrmFormatModifierPropertiesEXT *mods =
++      ralloc_array(screen, VkDrmFormatModifierPropertiesEXT, plane[0]->drmFormatModifierCount);
++   simple_mtx_unlock(&screen->ralloc_lock);
++   unsigned count = 0;
++   for (unsigned i = 0; i < plane[0]->drmFormatModifierCount; i++) {
++      VkDrmFormatModifierPropertiesEXT mod = plane[0]->pDrmFormatModifierProperties[i];
++      bool whole = mod.drmFormatModifierPlaneCount == 1;
++      for (unsigned p = 1; p < planes && whole; p++) {
++         whole = false;
++         for (unsigned j = 0; j < plane[p]->drmFormatModifierCount; j++) {
++            const VkDrmFormatModifierPropertiesEXT *m = &plane[p]->pDrmFormatModifierProperties[j];
++            if (m->drmFormatModifier == mod.drmFormatModifier && m->drmFormatModifierPlaneCount == 1) {
++               mod.drmFormatModifierTilingFeatures &= m->drmFormatModifierTilingFeatures;
++               whole = true;
++            }
++         }
++      }
++      if (!whole)
++         continue;
++      mod.drmFormatModifierPlaneCount = planes;
++      mod.drmFormatModifierTilingFeatures &= ~VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT;
++      mods[count++] = mod;
++   }
++   screen->modifier_props[pformat].drmFormatModifierCount = count;
++   screen->modifier_props[pformat].pDrmFormatModifierProperties = mods;
++}
++
+ void
+ zink_init_format_props(struct zink_screen *screen, enum pipe_format pformat)
+ {
+    VkFormat format;
+ retry:
+    format = zink_get_format(screen, pformat);
++   if (!format && util_format_is_yuv(pformat) && util_format_get_num_planes(pformat) > 1) {
++      init_lowered_modifier_props(screen, pformat);
++      screen->format_props_init[pformat] = true;
++      return;
++   }
+    if (!format)
+       return;
+    if (VKSCR(GetPhysicalDeviceFormatProperties2)) {
+-- 
+2.56.1
+

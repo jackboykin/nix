@@ -8,6 +8,7 @@ pin: final: _: {
     # gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/gallium/drivers/zink/zink_screen.c; drop once mesa has both
     patches = [
       ./mesa-zink-no-total-memory.patch
+      ./mesa-zink-lowered-yuv-modifiers.patch
     ];
 
     strictDeps = true;
