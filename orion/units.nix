@@ -4,7 +4,7 @@
   ...
 }: let
   units = {
-    inf = "rustingstrata";
+    inference = "rustingstrata";
     plasma = "plasma";
   };
   command = name: unit:
