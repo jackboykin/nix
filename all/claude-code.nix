@@ -41,13 +41,13 @@ in {
       {
         ".claude/marketplace" = marketplace;
         ".claude/CLAUDE.md" = "${grimoire}/rules.md";
-        ".claude/settings.json" = "${grimoire}/settings.json";
+        ".claude/settings.json" = "${grimoire}/claude/settings.json";
         ".claude/skills" = "${grimoire}/skills";
       }
       // lib.mapAttrs' (repo: checkout:
         lib.nameValuePair
         ".claude/projects/${lib.replaceStrings ["/"] ["-"] "${home}/${checkout}"}/memory"
-        "${grimoire}/${repo}")
+        "${grimoire}/memory/${repo}")
       config.claude.memory;
 
     claude.memory.nix = "nix";
