@@ -37,6 +37,9 @@
 in {
   systemd.services.inference = {
     description = "radiance serving ${inference.name}";
+    wantedBy = ["amdgpu.target"];
+    bindsTo = ["amdgpu.target"];
+    after = ["amdgpu.target"];
     environment = {
       GPU_MAX_ALLOC_PERCENT = "100";
       GPU_MAX_HEAP_SIZE = "100";
