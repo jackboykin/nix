@@ -7,7 +7,9 @@ src: final: _: let
     url = "https://pi.dev/api/models/revisions/${revision}?types=chat,image,classifier";
     sha256 = lib.removePrefix "sha256-" revision;
   };
-  native = "native/linux/prebuilds/linux-x64";
+  inherit (final.stdenv.hostPlatform.node) arch platform;
+  native = "native/${platform}/prebuilds/${platform}-${arch}";
+  linux = lib.optionals (platform == "linux");
 in {
   pi = final.stdenv.mkDerivation {
     pname = "pi";
@@ -16,14 +18,15 @@ in {
     npmDeps = final.importNpmLock {npmRoot = src;};
     npmRebuildFlags = ["--ignore-scripts"];
 
-    nativeBuildInputs = [
-      final.autoPatchelfHook
-      final.bun
-      final.importNpmLock.npmConfigHook
-      final.makeWrapper
-      final.nodejs
-    ];
-    buildInputs = [
+    nativeBuildInputs =
+      linux [final.autoPatchelfHook]
+      ++ [
+        final.bun
+        final.importNpmLock.npmConfigHook
+        final.makeWrapper
+        final.nodejs
+      ];
+    buildInputs = linux [
       final.libxcb
       final.stdenv.cc.cc.lib
     ];
@@ -50,7 +53,7 @@ in {
       mkdir -p $out/lib/pi/${dirOf native}
       cp -R ../../tui/${native} $out/lib/pi/${native}
       makeWrapper $out/lib/pi/pi $out/bin/pi \
-        --prefix PATH : ${lib.makeBinPath [final.fd final.ripgrep final.wl-clipboard]}
+        --prefix PATH : ${lib.makeBinPath ([final.fd final.ripgrep] ++ linux [final.wl-clipboard])}
       runHook postInstall
     '';
 
