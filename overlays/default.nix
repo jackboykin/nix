@@ -32,6 +32,7 @@ in [
   (use ./python.nix pins.python)
   (import ./rex.nix inputs.rex)
   (import ./rustingstrata.nix inputs.rustingstrata)
+  (use ./splash.nix pins.splash)
   (use ./rustnet.nix pins.rustnet)
   (use ./uv.nix pins.uv)
   (use ./zed.nix pins.zed)
