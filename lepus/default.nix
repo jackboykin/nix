@@ -51,6 +51,7 @@
     casks = [
       "spotify"
       "tailscale-app"
+      "obsidian"
     ];
     masApps = {
       wBlock = 6746388723;

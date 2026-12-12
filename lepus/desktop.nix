@@ -43,6 +43,7 @@ in {
         "/System/Applications/Calendar.app"
         "/System/Applications/Reminders.app"
         "/System/Applications/Notes.app"
+        "/Applications/Obsidian.app"
         "/System/Applications/TV.app"
         "/System/Applications/App Store.app"
         "/System/Applications/System Settings.app"
