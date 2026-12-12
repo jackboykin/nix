@@ -12,13 +12,8 @@
 
   trunk = fetch "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf" "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832";
   engram = fetch "engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file" "0d6fdae2bf06db3dc0275cc307f147b2b4f74d0c1406f22713a6ee45ce4e31ec";
-
-  address = "127.0.0.1:9931";
 in {
-  environment = {
-    systemPackages = [pkgs.rustingstrata];
-    sessionVariables.LLAMA_BASE_URL = "http://${address}";
-  };
+  environment.systemPackages = [pkgs.rustingstrata];
 
   systemd.services.inference = {
     environment = {
@@ -37,7 +32,7 @@ in {
         "--mtp=2"
         "--threads=4"
         "--alias=${lib.removeSuffix "-00001-of-00002.gguf" trunk.name}"
-        "--addr=${address}"
+        "--addr=127.0.0.1:9931"
         "--ctx=131072"
         "--kv=q8"
         "--temp=1.0"
