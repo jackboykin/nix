@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Jack Boykin <jtboykin.jb@gmail.com>
+Date: Sat, 12 Dec 2026 10:50:00 -0600
+Subject: [PATCH] zink: take an implicit dmabuf on stel as linear
+
+stel has no gallium driver of its own, so every dmabuf without a
+modifier on it comes from zink, which allocates those linear. Firefox
+sends its software-drawn popups that way, and kwin killed it for them.
+---
+ src/gallium/drivers/zink/zink_screen.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/src/gallium/drivers/zink/zink_screen.c b/src/gallium/drivers/zink/zink_screen.c
+index 9f9e996..c57bb7f 100644
+--- a/src/gallium/drivers/zink/zink_screen.c
++++ b/src/gallium/drivers/zink/zink_screen.c
+@@ -3258,7 +3258,10 @@ init_driver_workarounds(struct zink_screen *screen)
+    default:
+       break;
+    }
+-   if (zink_driver_is_venus(screen))
++   /* stel has no gallium driver: every implicit dmabuf on it is zink's, and
++    * zink exports those linear.
++    */
++   if (zink_driver_is_venus(screen) || !strcmp(screen->info.driver_props.driverName, "stel"))
+       screen->driver_workarounds.can_do_invalid_linear_modifier = true;
+ 
+    /* these drivers have no difference between unoptimized and optimized shader compilation */
+-- 
+2.56.1
+
