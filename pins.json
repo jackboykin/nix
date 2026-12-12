@@ -162,14 +162,6 @@
       "type": "tarball",
       "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3175.tar.gz"
     },
-    "rustingstrata": {
-      "lastModified": 1797000873,
-      "owner": "RustingStudio",
-      "repo": "RustingStrata",
-      "rev": "ca1ec6f62bf5f8623d67531ed8e1d572570932ba",
-      "type": "github",
-      "narHash": "sha256-5aLvVDwCOh3Dsxf4zm0gnZg88hdqPK7fgSqACkaai+g="
-    },
     "stel": {
       "lastModified": 1797083337,
       "ref": "master",

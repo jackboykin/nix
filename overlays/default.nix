@@ -33,7 +33,6 @@ in [
   (import ./rex.nix inputs.rex)
   (import ./radiance.nix inputs.radiance)
   (use ./rocm.nix pins.rocm)
-  (import ./rustingstrata.nix inputs.rustingstrata)
   (use ./splash.nix pins.splash)
   (use ./rustnet.nix pins.rustnet)
   (use ./uv.nix pins.uv)

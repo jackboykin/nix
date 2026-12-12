@@ -356,7 +356,6 @@ def main [...names: string, --all] {
     pi: "github:earendil-works/pi"
     radiance: "git+https://codeberg.org/StillDeadcode/radiance?shallow=1"
     rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
-    rustingstrata: "github:RustingStudio/RustingStrata"
     stel: "git+file:///home/jack/Projects/stel?ref=master"
   }
   let z = if ([zig zig-nightly zls] | any $pick) { zig-index }
