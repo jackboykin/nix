@@ -26,7 +26,7 @@ in {
     dontUnpack = true;
     dontConfigure = true;
 
-    nativeBuildInputs = [final.nodejs final.autoPatchelfHook];
+    nativeBuildInputs = [final.nodejs final.autoPatchelfHook final.makeBinaryWrapper];
     buildInputs = with final; [
       stdenv.cc.cc.lib
       alsa-lib
@@ -75,9 +75,11 @@ in {
       runHook preInstall
       mkdir $out
       cp -r app $out/libexec
-      ln -s libexec/bin $out/bin
       install -Dm444 -t $out/share/applications ${desktop}/share/applications/*
       install -Dm444 ${icon} $out/share/icons/hicolor/scalable/apps/discord.svg
+      mkdir -p $out/bin
+      makeBinaryWrapper $out/libexec/bin/discord-phoenix $out/bin/discord-phoenix \
+        --add-flags "--secrets file"
       runHook postInstall
     '';
 
