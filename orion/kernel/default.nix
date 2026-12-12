@@ -4,13 +4,13 @@ pin: final: _: let
   stdenv = final.llvmStdenv;
   # git.kernel.org/pub/scm/devel/pahole/pahole.git/log/?id=72b61b0c, rust modules keep their btf under lto; drop once pahole 1.33 is in nixpkgs
   pahole = final.pahole.overrideAttrs (
-    o: {patches = o.patches or [] ++ [./pahole-lang-exclude-lto.patch];}
+    o: {patches = o.patches or [] ++ [../../patches/pahole-lang-exclude-lto.patch];}
   );
 
   configfile = stdenv.mkDerivation {
     pname = "linux-config";
     inherit version src;
-    patches = [./linux-rust-lto-btf.patch];
+    patches = [../../patches/linux-rust-lto-btf.patch];
     nativeBuildInputs = with final; [
       bison
       flex
@@ -44,11 +44,11 @@ in {
       request_key_helper
       {
         name = "ftrace-module-enable";
-        patch = ./linux-ftrace-module-enable.patch;
+        patch = ../../patches/linux-ftrace-module-enable.patch;
       }
       {
         name = "rust-lto-btf";
-        patch = ./linux-rust-lto-btf.patch;
+        patch = ../../patches/linux-rust-lto-btf.patch;
       }
     ];
     config = {

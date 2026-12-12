@@ -6,7 +6,9 @@
   source = pkgs.path + "/pkgs/build-support/buildenv/builder.pl";
   builder = src: "${pkgs.replaceVars src {inherit (builtins) storeDir;}}";
   swap = builtins.replaceStrings [(builder source)] [
-    (builder (pkgs.runCommand "builder.pl" {} "patch -o $out ${source} ${./buildenv.patch}"))
+    (builder (
+      pkgs.runCommand "builder.pl" {} "patch -o $out ${source} ${../patches/buildenv.patch}"
+    ))
   ];
 in {
   options.system.path = lib.mkOption {
