@@ -1,4 +1,5 @@
 {
+  config,
   inference,
   lib,
   pkgs,
@@ -25,6 +26,8 @@
 
   label = "gui/$(id -u)/org.nixos.inference";
 in {
+  inference.context = 131072;
+
   users.users.jack.packages = [
     pkgs.splash
     (pkgs.writeShellScriptBin "inference" ''
@@ -45,7 +48,7 @@ in {
       "--draft-model=${draft}"
       "--served-model-name=${inference.name}"
       "--port=${toString inference.port}"
-      "--max-context=${toString inference.context}"
+      "--max-context=${toString config.inference.context}"
       "--kv-format=bf16"
       "--cached-states=exact"
       "--idle-release=${toString inference.idle}"
