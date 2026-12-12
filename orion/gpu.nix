@@ -14,7 +14,7 @@ in {
         exec basename "$(readlink /sys/bus/pci/devices/${address}/driver || echo none)"
       fi
       exec run0 env PATH=${path} PCI_ADDR=${address} ${pkgs.bash}/bin/bash -c '
-        [ "$1" = amdgpu ] || systemctl stop rustingstrata
+        [ "$1" = amdgpu ] || systemctl stop inference
         exec ${pkgs.bash}/bin/bash ${inputs.stel}/scripts/card.sh bind "$1"
       ' gpu "$1"
     '')

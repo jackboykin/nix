@@ -12,7 +12,6 @@
 
   trunk = fetch "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf" "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832";
   engram = fetch "engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file" "0d6fdae2bf06db3dc0275cc307f147b2b4f74d0c1406f22713a6ee45ce4e31ec";
-  mtp = fetch "MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf" "09ee7bbed8eb6e8108c4d5eadbfb34f24e899a74ebae65a6675e7b0d660d7cf6";
 
   address = "127.0.0.1:9931";
 in {
@@ -21,10 +20,10 @@ in {
     sessionVariables.LLAMA_BASE_URL = "http://${address}";
   };
 
-  systemd.services.rustingstrata = {
+  systemd.services.inference = {
     environment = {
-      XDG_CACHE_HOME = "/var/cache/rustingstrata";
-      XDG_DATA_HOME = "/var/cache/rustingstrata";
+      XDG_CACHE_HOME = "/var/cache/inference";
+      XDG_DATA_HOME = "/var/cache/inference";
       STRATA_NO_UPDATE_CHECK = "1";
       STRATA_VK_PRIORITY = "low";
     };
@@ -35,20 +34,19 @@ in {
         "--gpu"
         "--model=${trunk}"
         "--ple=${engram}"
-        "--mtp-model=${mtp}"
         "--mtp=2"
         "--threads=4"
-        "--alias=qwen4"
+        "--alias=${lib.removeSuffix "-00001-of-00002.gguf" trunk.name}"
         "--addr=${address}"
         "--ctx=131072"
         "--kv=q8"
-        "--temp=0.6"
+        "--temp=1.0"
         "--top-k=20"
         "--top-p=0.95"
         "--auto-unload=900"
         "--no-webui"
       ];
-      CacheDirectory = "rustingstrata";
+      CacheDirectory = "inference";
       CPUAffinity = "8-11 24-27";
     };
   };
