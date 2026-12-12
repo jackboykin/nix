@@ -147,6 +147,15 @@
       "type": "github",
       "narHash": "sha256-g8bEpWs5Wox40yDKEhlpUehFjZ0csitv/u//Hh8a4Zo="
     },
+    "radiance": {
+      "lastModified": 1796917847,
+      "ref": "refs/heads/main",
+      "rev": "acd90986892f8c6da16342989a24fc4850191d2a",
+      "shallow": true,
+      "type": "git",
+      "url": "https://codeberg.org/StillDeadcode/radiance",
+      "narHash": "sha256-ge7jGaQQzvPjjx0MDFJ3UtxA0JXbi4Qh1Rue15sy5iU="
+    },
     "rex": {
       "lastModified": 1797033738,
       "narHash": "sha256-Di5UsftYILzeRBISrX6zw61P/5tYTLnbjQ4LogGDc9I=",
@@ -162,13 +171,13 @@
       "narHash": "sha256-5aLvVDwCOh3Dsxf4zm0gnZg88hdqPK7fgSqACkaai+g="
     },
     "stel": {
-      "lastModified": 1797037419,
+      "lastModified": 1797083337,
       "ref": "master",
-      "rev": "c8f49e3cebc92b81ceb15cb6d99602755a62ceef",
-      "revCount": 830,
+      "rev": "3784606c5dfa68864c43f2bcb7a5c341feb936d2",
+      "revCount": 872,
       "type": "git",
       "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-xc8Bygk7r0yvmgTjcVbUQGUjA7/VX6zoNAIotW9WAF4="
+      "narHash": "sha256-rdJL2gVBfuAbF/Jp2eRAlQEb3RGfRkEHhNZAcjBUzms="
     }
   },
   "packages": {
@@ -280,6 +289,11 @@
         "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3%2B20261211-aarch64-apple-darwin-install_only_stripped.tar.gz",
         "hash": "sha256-3jCPyu1yF8YMo8DEz4r8H3fAf8kpQyEAvrd7KLM9Chs="
       }
+    },
+    "rocm": {
+      "version": "10.1.0",
+      "url": "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-linux-gfx120X-all-10.1.0.tar.gz",
+      "hash": "sha256-mFsPCCaYYppiv9F1n0h0tYthY+397uFM9SlxnJdh3a8="
     },
     "rustnet": {
       "version": "1.8.0",

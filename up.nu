@@ -243,6 +243,13 @@ def linux-firmware [] {
   }
 }
 
+def rocm [old] {
+  let base = "https://stable.repo.amd.com/rocm/core/tarball"
+  let v = fetch $"($base)/" | parse -r 'therock-dist-linux-gfx120X-all-(?<v>[\d.]+)\.tar\.gz' | get v | uniq | sort --natural | last
+  let url = $"($base)/therock-dist-linux-gfx120X-all-($v).tar.gz"
+  {version: $v, url: $url, hash: (prefetch $url sha256 $old)}
+}
+
 def first-ok [body: closure]: list -> any {
   for x in $in { try { return (do $body $x) } }
   error make -u {msg: "every source failed"}
@@ -317,7 +324,7 @@ def fetch-all [old: record, pins: record, pick: closure]: nothing -> record {
   $old | select -o ...($pins | columns) | merge $new
 }
 
-const held = [bcachefs ffmpeg lanzaboote libplacebo linux linux-firmware llvm mesa mpv nix-darwin nixpkgs]
+const held = [bcachefs ffmpeg lanzaboote libplacebo linux linux-firmware llvm mesa mpv nix-darwin nixpkgs rocm]
 
 def main [...names: string, --all] {
   let path = $here | path join pins.json
@@ -347,6 +354,7 @@ def main [...names: string, --all] {
     little-arms: "github:jackboykin/little-arms"
     phoenix-patcher: "github:Vendicated/DiscordPhoenixPatcher"
     pi: "github:earendil-works/pi"
+    radiance: "git+https://codeberg.org/StillDeadcode/radiance?shallow=1"
     rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
     rustingstrata: "github:RustingStudio/RustingStrata"
     stel: "git+file:///home/jack/Projects/stel?ref=master"
@@ -369,6 +377,7 @@ def main [...names: string, --all] {
     mesa: {|| mesa ($old | get -o mesa)}
     mpv: {|| gh-tag mpv-player/mpv mpv ($old | get -o mpv)}
     python: {|| systems {x86_64-linux: 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-x86_64_v4-unknown-linux-gnu-install_only_stripped\.tar\.gz', aarch64-darwin: 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-aarch64-apple-darwin-install_only_stripped\.tar\.gz'} {|asset| gh-digest astral-sh/python-build-standalone $asset } }
+    rocm: {|| rocm ($old | get -o rocm)}
     rustnet: {|| gh-digest domcyrus/rustnet 'rustnet-v(?<v>[\d.]+)-aarch64-apple-darwin\.tar\.gz'}
     splash: {|| gh-digest incoai/splash 'splash-(?<v>[\d.]+)-arm64-macos26\.tar\.gz'}
     uv: {|| systems {x86_64-linux: 'uv-x86_64-unknown-linux-musl\.tar\.gz', aarch64-darwin: 'uv-aarch64-apple-darwin\.tar\.gz'} {|asset| gh-digest astral-sh/uv $asset } }
