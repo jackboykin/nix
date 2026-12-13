@@ -9,12 +9,12 @@
       "narHash": "sha256-PXCA2F5Xu1H2LxNmNFhsTobaIwtiebn4va5GnjWzI6E="
     },
     "bcachefs": {
-      "lastModified": 1797022739,
+      "lastModified": 1797113316,
       "owner": "koverstreet",
       "repo": "bcachefs-tools",
-      "rev": "64a24f4bb24232087c0390bdee27837834343853",
+      "rev": "ef1adad00b2f0117759354010a308f77c376b68b",
       "type": "github",
-      "narHash": "sha256-qzpGKJixjPNLRp2M8/h+JjNZDmRwlm6+sqnhYXWqLfY="
+      "narHash": "sha256-3GIpN+DEZO1t1rv+uzsiG4OxRqyuahaeXObZCORRt8Y="
     },
     "laminix": {
       "lastModified": 1796331463,
@@ -33,12 +33,12 @@
       "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs="
     },
     "nix-darwin": {
-      "lastModified": 1796864769,
+      "lastModified": 1797128794,
       "owner": "nix-darwin",
       "repo": "nix-darwin",
-      "rev": "6aeca6d08f214472307be8f701f398307e2d0567",
+      "rev": "0f13334274c6c670d300fbe7d1fef7d806e43465",
       "type": "github",
-      "narHash": "sha256-XcOK2DSuA0mAGNEpVyW9cffzc0SqEN7YtWn+FU0zV3A="
+      "narHash": "sha256-amLPYDVKrfowdE02xQ+YUFSn2QRn4NUXAwZWQIaOyL4="
     },
     "nix-homebrew": {
       "lastModified": 1795755327,
@@ -49,12 +49,12 @@
       "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA="
     },
     "nixpkgs": {
-      "lastModified": 1797014148,
+      "lastModified": 1797137199,
       "owner": "NixOS",
       "repo": "nixpkgs",
-      "rev": "6d57cd7c390736b607dd1f33c30d4eae94edd86a",
+      "rev": "42119f4a80cf6c17bfbc47da81c7ca3c960ae939",
       "type": "github",
-      "narHash": "sha256-CD+YS1bJV1eLyLaPx2uViPKD0oXUYyfK4SnZ4EzAdhw="
+      "narHash": "sha256-Q7W7bG0Q1k8sK+I9Y+tdmEsVhexjatoDO33QMDyNWEA="
     },
     "quarry": {
       "lastModified": 1797101206,
@@ -91,29 +91,29 @@
   },
   "sources": {
     "ffmpeg": {
-      "lastModified": 1797035201,
+      "lastModified": 1797151676,
       "ref": "refs/heads/master",
-      "rev": "38a0c7b67e85eddfc54a353e8f23dbcdaabd1803",
+      "rev": "e061d2c014da9bb10af4b13179a78c940ec5a70c",
       "shallow": true,
       "type": "git",
       "url": "https://git.ffmpeg.org/ffmpeg.git",
-      "narHash": "sha256-u8KLLYPI1YMvZsVQzcm+tP/efpHFEK2u4cB69/rZTUI="
+      "narHash": "sha256-e95oa3EtQvD2pQsMJkx/F/Zt/mv5qTWGha5iyZ/NzEA="
     },
     "homebrew-cask": {
-      "lastModified": 1797161348,
+      "lastModified": 1797163130,
       "owner": "homebrew",
       "repo": "homebrew-cask",
-      "rev": "584787649495899c08603b5c543b29f0dfe99e1e",
+      "rev": "7a058e01332863d913f96bbc235897a7fb7c1ef3",
       "type": "github",
-      "narHash": "sha256-54Xst5DhW8AWrpMDgU9rLu0gOa1uh0ZrSp4Aoj76Xc0="
+      "narHash": "sha256-jkpETtLEf9A3EFjXOUopRbZ231FCX3uTrGbflri36dE="
     },
     "homebrew-core": {
-      "lastModified": 1797158592,
+      "lastModified": 1797163271,
       "owner": "homebrew",
       "repo": "homebrew-core",
-      "rev": "7497e400c78fd3f9e013ba6017d6bfad2665d065",
+      "rev": "d8be99331de526c72a1fa307bce4aa941bd6fd69",
       "type": "github",
-      "narHash": "sha256-Rk5fgh+7b4sFlRSwYyC/K5Lv5gi1zH1XAFhpPna150k="
+      "narHash": "sha256-+cDjAYmIx8EA15U64PwRJUcl+ZIGnVPKLZahh44arDw="
     },
     "kwi": {
       "lastModified": 1797130658,
@@ -283,9 +283,9 @@
       }
     },
     "rocm": {
-      "version": "10.1.0",
-      "url": "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-linux-gfx120X-all-10.1.0.tar.gz",
-      "hash": "sha256-mFsPCCaYYppiv9F1n0h0tYthY+397uFM9SlxnJdh3a8="
+      "version": "10.2.0",
+      "url": "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-linux-gfx120X-all-10.2.0.tar.gz",
+      "hash": "sha256-z3XKN4htzZAE+ms32kHP804bDIZaR3zLdqNcVTxI8x0="
     },
     "rustnet": {
       "version": "1.8.0",

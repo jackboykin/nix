@@ -29,6 +29,7 @@ def pass [lint: record, dir: path, check: bool] {
 
 def main [tree: path = $repo, --check] {
   cd $tree
+  nu up.nu check
   let lint = nix eval --json --file ($here | path join rules.nix) | from json
   let dir = mktemp -d -t ast-grep.XXXXXX
   try { pass $lint $dir $check } catch {|e|

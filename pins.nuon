@@ -1,0 +1,120 @@
+{
+  held: [
+    bcachefs
+    ffmpeg
+    lanzaboote
+    libplacebo
+    linux
+    linux-firmware
+    llvm
+    mesa
+    mpv
+    nix-darwin
+    nixpkgs
+    rocm
+  ]
+
+  flakes: {
+    ago: "github:jackboykin/ago"
+    bcachefs: "github:koverstreet/bcachefs-tools/master"
+    laminix: "github:jackboykin/laminix"
+    lanzaboote: "github:nix-community/lanzaboote"
+    nix-darwin: "github:nix-darwin/nix-darwin/master"
+    nix-homebrew: "github:zhaofengli/nix-homebrew"
+    nixpkgs: "github:NixOS/nixpkgs/nixos-unstable-small"
+    quarry: "github:jackboykin/quarry"
+    rust-overlay: "github:oxalica/rust-overlay"
+    sops-nix: "github:Mic92/sops-nix"
+    writ: "github:jackboykin/writ"
+  }
+
+  sources: {
+    ffmpeg: "git+https://git.ffmpeg.org/ffmpeg.git?shallow=1"
+    homebrew-cask: "github:homebrew/homebrew-cask"
+    homebrew-core: "github:homebrew/homebrew-core"
+    kwi: "github:KDE/kwi"
+    little-arms: "github:jackboykin/little-arms"
+    phoenix-patcher: "github:Vendicated/DiscordPhoenixPatcher"
+    pi: "github:earendil-works/pi"
+    radiance: "git+https://codeberg.org/StillDeadcode/radiance?shallow=1"
+    rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
+    stel: "git+file:///home/jack/Projects/stel?ref=master"
+  }
+
+  packages: {
+    github-release: {
+      llvm: {repo: "llvm/llvm-project", assets: 'LLVM-(?<v>[\d.]+)-Linux-X64\.tar\.zst'}
+      python: {
+        repo: "astral-sh/python-build-standalone"
+        assets: {
+          x86_64-linux: 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-x86_64_v4-unknown-linux-gnu-install_only_stripped\.tar\.gz'
+          aarch64-darwin: 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-aarch64-apple-darwin-install_only_stripped\.tar\.gz'
+        }
+      }
+      rustnet: {repo: "domcyrus/rustnet", assets: 'rustnet-v(?<v>[\d.]+)-aarch64-apple-darwin\.tar\.gz'}
+      splash: {repo: "incoai/splash", assets: 'splash-(?<v>[\d.]+)-arm64-macos26\.tar\.gz'}
+      uv: {
+        repo: "astral-sh/uv"
+        assets: {
+          x86_64-linux: 'uv-x86_64-unknown-linux-musl\.tar\.gz'
+          aarch64-darwin: 'uv-aarch64-apple-darwin\.tar\.gz'
+        }
+      }
+    }
+
+    github-prerelease: {
+      zed: {
+        repo: "zed-industries/zed"
+        assets: {
+          x86_64-linux: 'zed-linux-x86_64\.tar\.gz'
+          aarch64-darwin: 'Zed-aarch64\.dmg'
+        }
+      }
+    }
+
+    github-tag: {
+      libplacebo: {repo: "haasn/libplacebo", signer: libplacebo}
+      mpv: {repo: "mpv-player/mpv", signer: mpv}
+    }
+
+    kernel-org: {
+      linux: {
+        repo: "stable/linux"
+        signer: linux
+        prefix: v
+        url: "https://git.kernel.org/stable/t/linux-{v}.tar.gz"
+      }
+      linux-firmware: {
+        repo: "firmware/linux-firmware"
+        signer: jwboyer
+        prefix: ""
+        url: "https://gitlab.com/kernel-firmware/linux-firmware/-/archive/{v}/linux-firmware-{v}.tar.gz"
+      }
+    }
+
+    npm: {
+      bun: {
+        tag: canary
+        names: {
+          x86_64-linux: "@oven/bun-linux-x64"
+          aarch64-darwin: "@oven/bun-darwin-aarch64"
+        }
+      }
+    }
+
+    script: [
+      agy
+      bramble
+      claude-code
+      discord-phoenix
+      firefox
+      ghostty
+      libghostty-vt
+      mesa
+      rocm
+      zig
+      zig-nightly
+      zls
+    ]
+  }
+}
