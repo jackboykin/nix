@@ -65,12 +65,12 @@
       "narHash": "sha256-CmQ+PyemDJdiwY/HCCFmibqTwkNap4y+ODU5DIOTWP0="
     },
     "rust-overlay": {
-      "lastModified": 1797011676,
+      "lastModified": 1797093872,
       "owner": "oxalica",
       "repo": "rust-overlay",
-      "rev": "50e7fb59e4cb12a3371e42eebfb392fe9ffc963d",
+      "rev": "4e81a34ecf6f8bb19dd28a404b2682af0ae7f6f3",
       "type": "github",
-      "narHash": "sha256-KXEAssYuJ2WRdhxEYNBnWWFpcAk7MFJwJxNb5y35FHc="
+      "narHash": "sha256-qGbmxE1eJOYSeCiJwKjpc6Szh4Fn/G4E13Gd55hGqew="
     },
     "sops-nix": {
       "lastModified": 1796436265,
@@ -100,28 +100,28 @@
       "narHash": "sha256-u8KLLYPI1YMvZsVQzcm+tP/efpHFEK2u4cB69/rZTUI="
     },
     "homebrew-cask": {
-      "lastModified": 1797037199,
+      "lastModified": 1797161348,
       "owner": "homebrew",
       "repo": "homebrew-cask",
-      "rev": "a487129426e945a1e6bd055409605a98765ba8d3",
+      "rev": "584787649495899c08603b5c543b29f0dfe99e1e",
       "type": "github",
-      "narHash": "sha256-qMWh7Kx0jJSYYNrAK6Qf01tf5YjtKIWwGc7HA4p2qpk="
+      "narHash": "sha256-54Xst5DhW8AWrpMDgU9rLu0gOa1uh0ZrSp4Aoj76Xc0="
     },
     "homebrew-core": {
-      "lastModified": 1797038737,
+      "lastModified": 1797158592,
       "owner": "homebrew",
       "repo": "homebrew-core",
-      "rev": "3c346434fa4c7fee696f4830dfad33fc121a4ce8",
+      "rev": "7497e400c78fd3f9e013ba6017d6bfad2665d065",
       "type": "github",
-      "narHash": "sha256-Qav3oAcfkfDDQw7iOu+PqUk5iHpNi2LhAbpsAeSnMtk="
+      "narHash": "sha256-Rk5fgh+7b4sFlRSwYyC/K5Lv5gi1zH1XAFhpPna150k="
     },
     "kwi": {
-      "lastModified": 1797037685,
+      "lastModified": 1797130658,
       "owner": "KDE",
       "repo": "kwi",
-      "rev": "e7fb4182e3a8310de499ce76046e8351f309808e",
+      "rev": "755d5a37de7aee48c2be45234638e7261d081ce3",
       "type": "github",
-      "narHash": "sha256-rRbLHd17di3gMPyuf8rg2EJ7E78cgih5Xog5DkcgIKc="
+      "narHash": "sha256-VRLUL71tX8MiX9FnQ9N2QNbOSuHyC4gAOG91nnGrul4="
     },
     "little-arms": {
       "lastModified": 1796525201,
@@ -132,20 +132,20 @@
       "narHash": "sha256-Dq6eCATTAbIfwJb0KOOjDIzJpdVDijOmQ+gBYtOnfnY="
     },
     "phoenix-patcher": {
-      "lastModified": 1796821350,
+      "lastModified": 1797159415,
       "owner": "Vendicated",
       "repo": "DiscordPhoenixPatcher",
-      "rev": "839a0ad57e7e70b14f6f64bd3693b9b46e478e03",
+      "rev": "7c23b6f9089541c945c53e6f17e3625af518eba9",
       "type": "github",
-      "narHash": "sha256-usV5dQ+7CKx8XOsy/3BLofog3NO3ZAX6UsiBYj0540M="
+      "narHash": "sha256-IlxO/v4RGfov7Cc2/zUsQ+Yb9w9avz3hDEWGo4sZDtA="
     },
     "pi": {
-      "lastModified": 1797038361,
+      "lastModified": 1797161848,
       "owner": "earendil-works",
       "repo": "pi",
-      "rev": "0eb409d660533162af17712469442f0451c251fc",
+      "rev": "fc3d954ebf0c8de7442e6286dbaadc43d0604263",
       "type": "github",
-      "narHash": "sha256-g8bEpWs5Wox40yDKEhlpUehFjZ0csitv/u//Hh8a4Zo="
+      "narHash": "sha256-3Qdj2EypSv+o2cGG2KhxfYoV3eBiiUFc9Uik42ALumA="
     },
     "radiance": {
       "lastModified": 1796917847,
@@ -157,10 +157,10 @@
       "narHash": "sha256-ge7jGaQQzvPjjx0MDFJ3UtxA0JXbi4Qh1Rue15sy5iU="
     },
     "rex": {
-      "lastModified": 1797033738,
-      "narHash": "sha256-Di5UsftYILzeRBISrX6zw61P/5tYTLnbjQ4LogGDc9I=",
+      "lastModified": 1797113055,
+      "narHash": "sha256-MSyyncKKqs0Cup2TVWGSByKNQfAwkW7IWaURQy4IYhE=",
       "type": "tarball",
-      "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3175.tar.gz"
+      "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3210.tar.gz"
     },
     "stel": {
       "lastModified": 1797083337,
@@ -175,31 +175,31 @@
   "packages": {
     "agy": {
       "x86_64-linux": {
-        "version": "1.5.30",
-        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6516369450205184/linux-x64-musl/cli_linux_x64_musl.tar.gz",
-        "hash": "sha512-7/QHaW2iwiqp6D/D9dnqsg5JAIK7tbhH+8oG+FwAFPI1+bCtkNfVGnVKngrHGyJUrtTZiwQzRBeerf38WG9L5g=="
+        "version": "1.5.31",
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6137101020954624/linux-x64-musl/cli_linux_x64_musl.tar.gz",
+        "hash": "sha512-lJovUqyHUfxInWOIW6sxEBSZPSWfgeZxOKB4FHlTDdEwK6AD/2h4bgq/Xksnr7KQPUUlhAtB/fVZV8n1QyBAFA=="
       },
       "aarch64-darwin": {
-        "version": "1.5.30",
-        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6516369450205184/darwin-arm/cli_mac_arm64.tar.gz",
-        "hash": "sha512-eIQIRqvk7g48OhBFb5wLQNL9KxbsvGth7pz9jeZ7ROxhPgeJ24FZEiZg2ipmjeaBUBsyXdkFEDYWs+ff/cOH+g=="
+        "version": "1.5.31",
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6137101020954624/darwin-arm/cli_mac_arm64.tar.gz",
+        "hash": "sha512-R3eM7BD10ExZR03ZplGtd4N14t92mAb8R3T9EE3+1ieUaQztod3941WWSLk4FJh29DBjPTPeTQxzjqRXmpVrjA=="
       }
     },
     "bramble": {
-      "version": "0.25.1",
-      "url": "https://github.com/bramble-sh/bramble/releases/download/0.25.1-desktop/Bramble.app.tar.gz",
-      "hash": "sha256-RI5L9yX6kzoGNdI6jkZpjRw8KmcuMutVccl5mEpjcak="
+      "version": "0.26.1",
+      "url": "https://github.com/bramble-sh/bramble/releases/download/0.26.1-desktop/Bramble.app.tar.gz",
+      "hash": "sha256-axIEWq0KR6xDoiBuN6mdqZDX6GRFXc5aqLk/T08Te74="
     },
     "bun": {
       "x86_64-linux": {
-        "version": "1.4.5-canary.20261211.1",
-        "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.4.5-canary.20261211.1.tgz",
-        "hash": "sha512-oB9w/YDPao7F3WYIJwowXpVeghbtJz5ejffXK+aqNxx3NkvFvQF2Iv2VvTgIGKsXk0YyjVUIXZaS2TGPYnXSbw=="
+        "version": "1.4.5-canary.20261212.1",
+        "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.4.5-canary.20261212.1.tgz",
+        "hash": "sha512-TpZBHmCiXtOYvm4IHJyfHXDF4OiEYnLHUZMUIo0+e86PgpTUpFcccZNLW6oKc538qt5kTmft20omvIimmD7Kwg=="
       },
       "aarch64-darwin": {
-        "version": "1.4.5-canary.20261211.1",
-        "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.4.5-canary.20261211.1.tgz",
-        "hash": "sha512-j8VtxnFbZaoDKp+OZhjL1ng6oBEzyy+DpNwWu6fKBOYmQEVJ6hI6+x6BO11x6oHVlp7YvYpPznKrCMNyp9BIag=="
+        "version": "1.4.5-canary.20261212.1",
+        "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.4.5-canary.20261212.1.tgz",
+        "hash": "sha512-7OGmozWNnwvp82PNl3Gdz8ffmY+uYvCN/4GLUXkxpNyMyTB/CGVuAZzH7pY5wtfLjpFgp/uGlXvxCpT6rl/yRg=="
       }
     },
     "claude-code": {
@@ -215,14 +215,14 @@
       }
     },
     "discord-phoenix": {
-      "version": "2.0.101081",
-      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101081/full.distro",
-      "hash": "sha256-K+P726PTtGfe2AYHEwbVYcjPT+GEY6wFbSVZkd6wTLY="
+      "version": "2.0.101497",
+      "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101497/full.distro",
+      "hash": "sha256-Eh3GjdHOOxEGz2QMD6GmAACh7ajHamnlWyVaWUVN7sQ="
     },
     "firefox": {
       "version": "164.0a1",
-      "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-12-09-16-10-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
-      "hash": "sha512-P18qc9KKNOZyoemwI5S1Jf7sfopWuDhLlW15behKv0DHCJu/7R0I5kHgWQfHUeDM+XWxT5py2U2IFSBfmpPHDw=="
+      "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-12-21-48-17-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
+      "hash": "sha512-xm+hJxUHt2S7cbcAwnpHnATvQ2h4bSyczVlqvqfYwWlNVOqqcJAGBF4SStCnwY/pUYU4NAdbDr6kDobFh8uG+g=="
     },
     "ghostty": {
       "version": "1.4.0",
@@ -293,20 +293,20 @@
       "hash": "sha256-Ch+s4wF2reeCSjv3Hx5HCNCUSj6pIo3tCdBALBU0Y9Y="
     },
     "splash": {
-      "version": "1.8.0",
-      "url": "https://github.com/incoai/splash/releases/download/1.8.0/splash-1.8.0-arm64-macos26.tar.gz",
-      "hash": "sha256-t8FlRvZjqLpAJwlRJI2w7nxy7EgvZE+ldMrDDoCpJVo="
+      "version": "1.8.1",
+      "url": "https://github.com/incoai/splash/releases/download/1.8.1/splash-1.8.1-arm64-macos26.tar.gz",
+      "hash": "sha256-oIcMI9p/BJQaHrzNvTrGu+mnuvLrWw1Kb18DpDk9CKk="
     },
     "uv": {
       "x86_64-linux": {
-        "version": "0.13.14",
-        "url": "https://github.com/astral-sh/uv/releases/download/0.13.14/uv-x86_64-unknown-linux-musl.tar.gz",
-        "hash": "sha256-nWQ7nXGV23dJlvnR6vajyp4KSN3tIVcgFMwLJO9VHCY="
+        "version": "0.13.15",
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-musl.tar.gz",
+        "hash": "sha256-kxLYGmT8hBN/Ta3NcVnb5dZGq7XR1Amn88Wjui9u7Ts="
       },
       "aarch64-darwin": {
-        "version": "0.13.14",
-        "url": "https://github.com/astral-sh/uv/releases/download/0.13.14/uv-aarch64-apple-darwin.tar.gz",
-        "hash": "sha256-aY2qsIkIkduASFtvQAwZUrMixlHwoqAhPOkz2pHmo2g="
+        "version": "0.13.15",
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz",
+        "hash": "sha256-/V3lnF4ruYfueez8QXaXOgrQvvqKiDPi2/CaF2eKbCE="
       }
     },
     "zed": {

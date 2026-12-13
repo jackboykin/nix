@@ -34,6 +34,7 @@ in {
     buildPhase = ''
       runHook preBuild
       node packages/ai/scripts/hydrate-model-catalog.ts ${catalog}
+      rm packages/ai/src/providers/data-json.d.ts
       npm run build:offline
       cd packages/coding-agent
       bun build --compile --aot --aot-allow-code-from-disk \
