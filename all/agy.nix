@@ -21,7 +21,14 @@ in {
   };
 
   config = {
-    users.users.jack.packages = [pkgs.agy];
+    users.users.jack.packages = [
+      pkgs.agy
+      (pkgs.writeShellScriptBin "agy-api" ''
+        GEMINI_API_KEY=$(< ${config.sops.secrets.gemini-api.path}) exec agy --settings '{"modelProvider":"gemini"}' "$@"
+      '')
+    ];
+
+    sops.secrets.gemini-api.owner = "jack";
 
     castle.links =
       {
