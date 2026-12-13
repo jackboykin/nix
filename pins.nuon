@@ -33,7 +33,7 @@
     homebrew-cask: "github:homebrew/homebrew-cask"
     homebrew-core: "github:homebrew/homebrew-core"
     kwi: "github:KDE/kwi"
-    little-arms: "github:jackboykin/little-arms"
+    little-arms: "github:ryanrhughes/little-arms"
     phoenix-patcher: "github:Vendicated/DiscordPhoenixPatcher"
     pi: "github:earendil-works/pi"
     radiance: "git+https://codeberg.org/StillDeadcode/radiance?shallow=1"

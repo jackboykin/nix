@@ -124,12 +124,12 @@
       "narHash": "sha256-VRLUL71tX8MiX9FnQ9N2QNbOSuHyC4gAOG91nnGrul4="
     },
     "little-arms": {
-      "lastModified": 1796525201,
-      "owner": "jackboykin",
+      "lastModified": 1797185119,
+      "owner": "ryanrhughes",
       "repo": "little-arms",
-      "rev": "7339934203f045c69069c6c4c37e51ed179c7371",
+      "rev": "73449036979135cb496a3084d185518e9f78e8aa",
       "type": "github",
-      "narHash": "sha256-Dq6eCATTAbIfwJb0KOOjDIzJpdVDijOmQ+gBYtOnfnY="
+      "narHash": "sha256-FBf6o0t36ZVI8AG+epXaeEGMzjgBt4m/0eA2JD34/EQ="
     },
     "phoenix-patcher": {
       "lastModified": 1797159415,
@@ -163,13 +163,13 @@
       "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3210.tar.gz"
     },
     "stel": {
-      "lastModified": 1797083337,
+      "lastModified": 1797184852,
       "ref": "master",
-      "rev": "3784606c5dfa68864c43f2bcb7a5c341feb936d2",
-      "revCount": 872,
+      "rev": "edc056deed9b60b8ecdd31596e2d2a2092edfc2d",
+      "revCount": 895,
       "type": "git",
       "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-rdJL2gVBfuAbF/Jp2eRAlQEb3RGfRkEHhNZAcjBUzms="
+      "narHash": "sha256-oiiNG/WMWbWhVY4v0CgO09YgmcK6uqTaSPk9X2V/jNU="
     }
   },
   "packages": {
