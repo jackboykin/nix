@@ -15,20 +15,22 @@
     })
     settings.devices;
 
-  folders = lib.mapAttrsToList (id: folder:
-    removeAttrs folder ["ignorePatterns"]
-    // {
-      inherit id;
-      label = id;
-      devices = map (name: {deviceID = settings.devices.${name}.id;}) folder.devices;
-    })
-  settings.folders;
+  folders =
+    lib.mapAttrsToList (id: folder:
+      removeAttrs folder ["ignorePatterns"]
+      // {
+        inherit id;
+        label = id;
+        devices = map (name: {deviceID = settings.devices.${name}.id;}) folder.devices;
+      })
+    settings.folders;
 
   ignored = lib.filterAttrs (_: folder: folder ? ignorePatterns) settings.folders;
-  ignores = lib.mapAttrsToList (id: folder: let
-    body = json.generate "ignores.json" {ignore = folder.ignorePatterns;};
-  in "api 'db/ignores?folder=${id}' -X POST -d @${body}")
-  ignored;
+  ignores =
+    lib.mapAttrsToList (id: folder: let
+      body = json.generate "ignores.json" {ignore = folder.ignorePatterns;};
+    in "api 'db/ignores?folder=${id}' -X POST -d @${body}")
+    ignored;
 in {
   options.services.syncthing.settings = lib.mkOption {
     inherit (json) type;
