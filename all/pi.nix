@@ -7,12 +7,12 @@
   grimoire = "${config.users.users.jack.home}/core/grimoire";
   models = pkgs.writeText "models.json" (builtins.toJSON {
     providers.local = {
-      baseUrl = "http://127.0.0.1:${toString inference.port}/v1";
-      api = "openai-completions";
+      baseUrl = "http://127.0.0.1:${toString inference.port}";
+      api = "anthropic-messages";
       apiKey = "local";
       compat = {
-        supportsReasoningEffort = true;
-        thinkingFormat = "openai";
+        forceAdaptiveThinking = true;
+        allowEmptySignature = true;
       };
       models = [
         {

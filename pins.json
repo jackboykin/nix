@@ -57,12 +57,12 @@
       "narHash": "sha256-CD+YS1bJV1eLyLaPx2uViPKD0oXUYyfK4SnZ4EzAdhw="
     },
     "quarry": {
-      "lastModified": 1796863771,
+      "lastModified": 1797101206,
       "owner": "jackboykin",
       "repo": "quarry",
-      "rev": "e7450a7b2d36ae677e93b6be2edb7ef6c5b4883d",
+      "rev": "6b348c4d9ba3dc77d9247d7b9314dcc849cc2c6b",
       "type": "github",
-      "narHash": "sha256-bB6x0JJqTCYSssxHpxctSTAOy2n5yIxYl8JSWbBw8NI="
+      "narHash": "sha256-CmQ+PyemDJdiwY/HCCFmibqTwkNap4y+ODU5DIOTWP0="
     },
     "rust-overlay": {
       "lastModified": 1797011676,
@@ -221,8 +221,8 @@
     },
     "firefox": {
       "version": "164.0a1",
-      "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-11-21-46-55-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
-      "hash": "sha512-O4ZKwr7wbhEBUUrDrrxHzHEVoJrI5uK3FpmBm4wd1DkFTMQQnhNgEQuMDqYYnPjIWnb9C13bHSEMXRrU55dfng=="
+      "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-12-09-16-10-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
+      "hash": "sha512-P18qc9KKNOZyoemwI5S1Jf7sfopWuDhLlW15behKv0DHCJu/7R0I5kHgWQfHUeDM+XWxT5py2U2IFSBfmpPHDw=="
     },
     "ghostty": {
       "version": "1.4.0",
