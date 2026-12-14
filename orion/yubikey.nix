@@ -9,6 +9,11 @@ in {
   users.users.jack.packages = [pkgs.yubikey-manager];
 
   services.pcscd.enable = true;
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (subject.user == "jack" && action.id.indexOf("org.debian.pcsc-lite.") == 0) return polkit.Result.YES;
+    });
+  '';
   sops.secrets = {
     yubikey-pin.owner = "jack";
     yubikey-seed.owner = "jack";
