@@ -63,10 +63,12 @@ in {
             | while read -r id; do api "config/$1/$id" -X DELETE; done
         }
 
+        me=$(api system/status | jq -r .myID)
         api config/devices -X PUT -d @${json.generate "devices.json" devices}
+        api "config/devices/$me" -X PATCH -d '{"name":"${config.networking.hostName}"}'
         api config/folders -X PUT -d @${json.generate "folders.json" folders}
         prune folders id '${builtins.toJSON (lib.attrNames settings.folders)}'
-        prune devices deviceID "$(api system/status | jq -c '[.myID] + ${builtins.toJSON (map (d: d.deviceID) devices)}')"
+        prune devices deviceID "$(jq -nc --arg me "$me" '[$me] + ${builtins.toJSON (map (d: d.deviceID) devices)}')"
         api config/options -X PATCH -d @${json.generate "options.json" settings.options}
         ${lib.concatLines ignores}
         if api config/restart-required | jq -e .requiresRestart >/dev/null; then
