@@ -31,7 +31,7 @@ pin: final: prev: let
 
       sourceRoot = ".";
 
-      nativeBuildInputs = [final._7zz final.makeBinaryWrapper];
+      nativeBuildInputs = [final._7zz];
 
       dontFixup = true;
 
@@ -40,7 +40,8 @@ pin: final: prev: let
         app=$(echo *.app)
         mkdir -p $out/Applications
         cp -R "$app" $out/Applications
-        makeWrapper "$out/Applications/$app/Contents/MacOS/cli" $out/bin/zed
+        mkdir $out/bin
+        ln -s "/Applications/$app/Contents/MacOS/cli" $out/bin/zed
         runHook postInstall
       '';
 

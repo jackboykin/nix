@@ -10,7 +10,7 @@ pin: final: _: {
 
     sourceRoot = ".";
 
-    nativeBuildInputs = [final._7zz final.makeBinaryWrapper];
+    nativeBuildInputs = [final._7zz];
 
     dontConfigure = true;
     dontBuild = true;
@@ -20,7 +20,8 @@ pin: final: _: {
       runHook preInstall
       mkdir -p $out/Applications
       cp -R Ghostty.app $out/Applications
-      makeWrapper $out/Applications/Ghostty.app/Contents/MacOS/ghostty $out/bin/ghostty
+      mkdir $out/bin
+      ln -s /Applications/Ghostty.app/Contents/MacOS/ghostty $out/bin/ghostty
       runHook postInstall
     '';
 
