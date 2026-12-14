@@ -31,4 +31,13 @@
       upgrade = true;
     };
   };
+
+  system.activationScripts.extraActivation.text = ''
+    if ! xcode-select -p >/dev/null 2>&1; then
+      flag=/tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+      touch "$flag"
+      softwareupdate -i "$(softwareupdate -l | sed -n 's/^\* Label: \(Command Line Tools.*\)$/\1/p' | tail -1)"
+      rm "$flag"
+    fi
+  '';
 }
