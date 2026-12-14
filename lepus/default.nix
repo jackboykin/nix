@@ -49,7 +49,10 @@
     ];
   };
 
-  programs.zsh.enable = false;
+  programs = {
+    bash.enable = false;
+    zsh.enable = false;
+  };
 
   environment.systemPackages = [pkgs.bramble];
 
