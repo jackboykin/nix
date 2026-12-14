@@ -40,6 +40,7 @@ in {
         devices = computers ++ ["aether"];
         versioning = kept;
         ignorePatterns = [
+          "(?d).DS_Store"
           ".obsidian/workspace.json"
           ".obsidian/workspace-mobile.json"
         ];
