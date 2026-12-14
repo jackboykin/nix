@@ -19,7 +19,7 @@ in {
     NSGlobalDomain = {
       AppleInterfaceStyle = "Dark";
       InitialKeyRepeat = 15;
-      KeyRepeat = 1;
+      KeyRepeat = 2;
       NSWindowShouldDragOnGesture = true;
     };
     CustomUserPreferences.NSGlobalDomain.AppleActionOnDoubleClick = "Fill";
