@@ -3,7 +3,9 @@
   pkgs,
   ...
 }: let
-  logins = lib.filterAttrs (_: host: host ? user) (import ../hosts.nix);
+  hosts = import ../hosts.nix;
+  logins = lib.filterAttrs (_: host: host ? user) hosts;
+  seats = lib.filterAttrs (_: host: host ? class) hosts;
   hybrids = pkgs.runCommand "ssh-hybrid-kex" {} ''
     ${lib.getExe' pkgs.openssh "ssh"} -F none -G localhost \
       | sed -n 's/^kexalgorithms //p' | tr , '\n' | grep -E 'mlkem|sntrup' | paste -sd, \
@@ -32,6 +34,9 @@ in {
             User ${host.user}
         '')
         logins}
+      Host ${toString (lib.attrNames seats)}
+        ForwardAgent yes
+
       Host ${toString (lib.attrNames logins)}
         ControlMaster auto
         ControlPersist 2h
