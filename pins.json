@@ -81,12 +81,12 @@
       "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc="
     },
     "writ": {
-      "lastModified": 1797261112,
+      "lastModified": 1797261839,
       "owner": "jackboykin",
       "repo": "writ",
-      "rev": "b293ed2b0ee2320d7f1d1bedd765e90e8ffd1cec",
+      "rev": "7c8f24d7693345e4808edd07d5058fd6f66600d3",
       "type": "github",
-      "narHash": "sha256-YbOMUvltbHZ4MmPPJFGlcozZxN42jcyiVmVBgN+mx/c="
+      "narHash": "sha256-63KMLUqYAhV1KnA7fwfj10JCSU8BPS/I+soNboiu/Q8="
     }
   },
   "sources": {
