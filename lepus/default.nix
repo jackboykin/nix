@@ -49,6 +49,8 @@
     ];
   };
 
+  programs.zsh.enable = false;
+
   environment.systemPackages = [pkgs.bramble];
 
   homebrew = {
