@@ -44,7 +44,7 @@ in {
     };
 
     syncthing-settings = {
-      path = [pkgs.curl pkgs.jq pkgs.libxml2];
+      path = [pkgs.coreutils pkgs.curl pkgs.jq pkgs.libxml2];
       script = ''
         set -euo pipefail
         config="$HOME/Library/Application Support/Syncthing/config.xml"
@@ -69,7 +69,7 @@ in {
         prune devices deviceID "$(api system/status | jq -c '[.myID] + ${builtins.toJSON (map (d: d.deviceID) devices)}')"
         api config/options -X PATCH -d @${json.generate "options.json" settings.options}
         ${lib.concatLines ignores}
-        if api config/restart-required | grep -q true; then
+        if api config/restart-required | jq -e .requiresRestart >/dev/null; then
           api system/restart -X POST
         fi
       '';
