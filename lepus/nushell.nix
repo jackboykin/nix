@@ -8,6 +8,7 @@
     path = [
       "/etc/profiles/per-user/jack/bin"
       "/run/current-system/sw/bin"
+      "/opt/homebrew/bin"
     ];
     env = lib.filterAttrs (_: v: lib.isString v && !lib.hasInfix "$" v) config.environment.variables;
 
