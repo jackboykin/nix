@@ -36,7 +36,11 @@
     gnupg.sshKeyPaths = [];
   };
 
+  users.knownUsers = ["jack"];
+
   users.users.jack = {
+    uid = 501;
+    shell = pkgs.nushell;
     home = "/Users/jack";
     packages = with pkgs; [
       openssl
