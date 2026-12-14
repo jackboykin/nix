@@ -6,8 +6,8 @@
   };
   lepus = {
     class = "darwin";
-    address = "100.110.102.28";
-    syncthing = "CJT2HIX-J66ANLE-GZMFQOT-BPJFRCF-4A3RIA4-PJ5Q7EN-SNXN7MA-TJHHJQF";
+    address = "100.100.189.41";
+    syncthing = "6TG3AHX-JQ6S4IH-Y77EEXS-M5NJF3A-AEPNOH2-RTJKKZ2-756Q5PC-QQTVOAB";
   };
   aether = {
     address = "100.81.185.71";
