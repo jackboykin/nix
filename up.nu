@@ -201,10 +201,6 @@ def scripts []: nothing -> record {
       let url = $"($root)/($stamp)-mozilla-central/($stem).tar.xz"
       tarball $version $url $old --algo sha512 {|f| detached mozilla $f $"($url).asc" }
     }
-    ghostty: {|old|
-      let r = appcast https://release.files.ghostty.org/appcast.xml | where version =~ '^\d+\.\d+\.\d+$' | sort-by --natural version | last
-      tarball $r.version $r.enclosure.url $old
-    }
     libghostty-vt: {|old|
       let version = git-tags https://github.com/ghostty-org/ghostty "vt-*" | where name =~ '^vt-[\d.]+$' | get name | str replace "vt-" "" | sort --natural | last
       let root = $"https://release.files.ghostty.org/libghostty-vt/($version)"
@@ -261,18 +257,6 @@ def gh-digest [repo: string, assets, --pre]: nothing -> record {
     {version: $a.v, url: $a.browser_download_url, hash: ($a.digest | str replace "sha256:" "" | sri sha256)}
   }
   if ($assets | describe) == "string" { do $pick $assets } else { systems $assets $pick }
-}
-
-def appcast [url: string]: nothing -> table {
-  let items = fetch $url | from xml | get content | where tag == channel | first | get content | where tag == item
-  $items | each {|i|
-    let text = {|tag| $i.content | where tag == $tag | first | get content.0.content }
-    {
-      version: (do $text shortVersionString)
-      build: (do $text version)
-      enclosure: ($i.content | where tag == enclosure | first | get attributes)
-    }
-  }
 }
 
 def zig-index []: nothing -> record {

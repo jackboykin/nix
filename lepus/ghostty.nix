@@ -8,7 +8,6 @@
 
   settings =
     [
-      ["auto-update" "off"]
       ["font-feature" "-calt"]
       ["font-feature" "-liga"]
       ["font-feature" "-dlig"]
@@ -25,7 +24,7 @@
     ]
     ++ lib.imap0 (i: color: ["palette" "${toString i}=${color}"]) theme.ansi;
 in {
-  environment.systemPackages = [pkgs.ghostty];
+  homebrew.casks = ["ghostty"];
 
   castle.links."Library/Application Support/com.mitchellh.ghostty/config.ghostty" =
     pkgs.writeText "config.ghostty"

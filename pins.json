@@ -219,11 +219,6 @@
       "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-14-09-57-40-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
       "hash": "sha512-4SQg9YpYD9cbf5sjSB6aF53BRhbbhZalLXzLZvUQYaOpgZHVxdb4usqkzrcTjYS6F9noqXlsFuzc6hb8reYw+A=="
     },
-    "ghostty": {
-      "version": "1.4.0",
-      "url": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg",
-      "hash": "sha256-OgIHXb0kMY13hCavQd7lUH1T7MRXjt6WkS7Jzm0Y0+g="
-    },
     "libghostty-vt": {
       "version": "1.1.0",
       "url": "https://release.files.ghostty.org/libghostty-vt/1.1.0/libghostty-vt-1.1.0.tar.gz",

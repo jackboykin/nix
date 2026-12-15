@@ -17,7 +17,6 @@ in [
   })
   (import ./ffmpeg.nix inputs.ffmpeg)
   (use ./firefox-nightly.nix pins.firefox)
-  (use ./ghostty.nix pins.ghostty)
   (import ./kwi.nix inputs.kwi)
   (use ./libghostty-vt.nix pins.libghostty-vt)
   (use ./libplacebo.nix pins.libplacebo)
