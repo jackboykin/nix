@@ -25,40 +25,6 @@ final: _: let
   sha256 = ''"$(sha256sum "$downloadedFile" | cut -d" " -f1)"'';
 in {
   verify = {
-    developerId = pin: {
-      team,
-      paths,
-    }:
-      fetch pin {
-        nativeBuildInputs = with final; [_7zz gnutar unzip];
-        check = ''
-          req='anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = "${team}"'
-          notarized=' and notarized'
-          case ${lib.escapeShellArg (baseNameOf pin.url)} in
-            *.dmg)
-              if /usr/bin/codesign --verify --strict -R="$req and notarized" "$downloadedFile" 2>/dev/null; then
-                notarized=
-              fi
-              7zz x -bso0 -bsp0 -snld -y "$downloadedFile"
-              ;;
-            *.zip) unzip -q "$downloadedFile" ;;
-            *.tar.* | *.tgz) tar -xf "$downloadedFile" ;;
-            *) cp "$downloadedFile" ${lib.escapeShellArg (baseNameOf pin.url)} ;;
-          esac
-          shopt -s nullglob
-          for want in ${lib.escapeShellArgs paths}; do
-            found=($want)
-            if [ ''${#found[@]} -eq 0 ]; then
-              echo "verify: $want is missing from the download" >&2
-              exit 1
-            fi
-            for code in "''${found[@]}"; do
-              /usr/bin/codesign --verify --strict --deep -R="$req$notarized" "$code"
-            done
-          done
-        '';
-      };
-
     attested = pin: {
       repo,
       identity,
