@@ -46,7 +46,9 @@
     ];
     # https://github.com/koverstreet/bcachefs-tools/issues/1237; drop once lookup returns its errors
     bcachefs.modulePackage =
-      (config.boot.kernelPackages.callPackage config.boot.bcachefs.package.kernelModule {}).overrideAttrs
+      (config.boot.kernelPackages.callPackage config.boot.bcachefs.package.kernelModule {
+        llvmPackages = pkgs.llvmPackages_latest;
+      }).overrideAttrs
       (o: {patches = (o.patches or []) ++ [../patches/bcachefs-lookup-errors.patch];});
   };
 
