@@ -300,16 +300,9 @@
       }
     },
     "zed": {
-      "x86_64-linux": {
-        "version": "1.33.0-pre",
-        "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0-pre/zed-linux-x86_64.tar.gz",
-        "hash": "sha256-uWZk2Ysi4okg2G0AYXqYmDUcU6bipzyXwz0/3CT2wIc="
-      },
-      "aarch64-darwin": {
-        "version": "1.33.0-pre",
-        "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0-pre/Zed-aarch64.dmg",
-        "hash": "sha256-J8cZ0FnFlhOmLNuXBgyWwjjYUF2RAnOkwi1hztwuZ7Y="
-      }
+      "version": "1.33.0-pre",
+      "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0-pre/zed-linux-x86_64.tar.gz",
+      "hash": "sha256-uWZk2Ysi4okg2G0AYXqYmDUcU6bipzyXwz0/3CT2wIc="
     },
     "zig": {
       "x86_64-linux": {

@@ -65,10 +65,7 @@
     github-prerelease: {
       zed: {
         repo: "zed-industries/zed"
-        assets: {
-          x86_64-linux: 'zed-linux-x86_64\.tar\.gz'
-          aarch64-darwin: 'Zed-aarch64\.dmg'
-        }
+        assets: 'zed-linux-x86_64\.tar\.gz'
       }
     }
 

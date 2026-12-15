@@ -23,4 +23,6 @@
   };
 
   gtk.iconCache.enable = true;
+
+  environment.systemPackages = [pkgs.zed-editor];
 }

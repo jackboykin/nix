@@ -60,6 +60,7 @@
       "tailscale-app"
       "obsidian"
       "bramble"
+      "zed@preview"
     ];
     masApps = {
       wBlock = 6746388723;
