@@ -104,7 +104,6 @@
 
     script: [
       agy
-      bramble
       claude-code
       discord-phoenix
       firefox

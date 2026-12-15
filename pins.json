@@ -185,11 +185,6 @@
         "hash": "sha512-iODC7TxAgbt3dvkLHloWxEmA/HIq3n2bgw0EULP4jbSKBhGBgSF+mhi/uQrSe3EdDUCNrC7JcRqPLf34DHYCKw=="
       }
     },
-    "bramble": {
-      "version": "0.26.1",
-      "url": "https://github.com/bramble-sh/bramble/releases/download/0.26.1-desktop/Bramble.app.tar.gz",
-      "hash": "sha256-axIEWq0KR6xDoiBuN6mdqZDX6GRFXc5aqLk/T08Te74="
-    },
     "bun": {
       "x86_64-linux": {
         "version": "1.4.5-canary.20261214.1",
@@ -204,14 +199,14 @@
     },
     "claude-code": {
       "x86_64-linux": {
-        "version": "2.1.346",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.346/linux-x64/claude",
-        "hash": "sha256-t2377RtzdRpUhbuNROoVMlhUkJrIIBCncUO2IQwiDQY="
+        "version": "2.1.347",
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.347/linux-x64/claude",
+        "hash": "sha256-Tk7qmUym62hKwWG4l+GHGqKG2QC1fNegqBPJbNw5T7k="
       },
       "aarch64-darwin": {
-        "version": "2.1.346",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.346/darwin-arm64/claude",
-        "hash": "sha256-ZfTztscy5CB9KuwzpWJC99VhdN5THHasesWvQC3GITY="
+        "version": "2.1.347",
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.347/darwin-arm64/claude",
+        "hash": "sha256-Xcnaxd7eUmuMn8e4zO68PItzHwv3BbpZtWmJdBKJTlc="
       }
     },
     "discord-phoenix": {

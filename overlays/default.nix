@@ -9,7 +9,6 @@ in [
   inputs.ago.overlays.default
   inputs.quarry.overlays.default
   (use ./agy.nix pins.agy)
-  (use ./bramble.nix pins.bramble)
   (use ./bun.nix pins.bun)
   (use ./claude-code.nix pins.claude-code)
   (import ./discord-phoenix.nix {

@@ -54,13 +54,12 @@
     zsh.enable = false;
   };
 
-  environment.systemPackages = [pkgs.bramble];
-
   homebrew = {
     casks = [
       "spotify"
       "tailscale-app"
       "obsidian"
+      "bramble"
     ];
     masApps = {
       wBlock = 6746388723;

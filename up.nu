@@ -176,10 +176,6 @@ def scripts []: nothing -> record {
         {version: $version, url: $p.url, hash: ($p.sha512 | sri sha512)}
       }
     }
-    bramble: {|old|
-      let m = fetch https://bramble.sh/desktop/latest.json | from json
-      tarball $m.version $m.platforms.darwin-aarch64.url $old
-    }
     claude-code: {|old|
       let base = "https://downloads.claude.ai/claude-code-releases"
       let next = fetch https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/next | from json | get version
