@@ -7,7 +7,6 @@
   address = "0000:03:00.0";
 in {
   imports = [
-    "${inputs.stel}/scripts/vfio-lend.nix"
     "${inputs.stel}/hosts/linux/session.nix"
   ];
 
@@ -25,11 +24,5 @@ in {
       enable = true;
       inherit address;
     };
-  };
-
-  services.stel-vfio-lend = {
-    enable = true;
-    user = "jack";
-    inherit address;
   };
 }

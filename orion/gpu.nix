@@ -31,7 +31,5 @@ in {
     description = "the card on amdgpu";
     bindsTo = ["dev-gpu-amdgpu.device"];
     after = ["dev-gpu-amdgpu.device"];
-    conflicts = ["stel-vfio-lend.service"];
-    before = ["stel-vfio-lend.service"];
   };
 }

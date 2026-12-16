@@ -163,13 +163,13 @@
       "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3293.tar.gz"
     },
     "stel": {
-      "lastModified": 1797337062,
+      "lastModified": 1797429985,
       "ref": "master",
-      "rev": "8a40ae052f214b9cf1d6b489ba7d51161b3b7909",
-      "revCount": 1000,
+      "rev": "4fb25e95a4cb2b2827aa21d76e97e08003524023",
+      "revCount": 1057,
       "type": "git",
       "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-DMq/FLJ4kHVJfaSqPrmuyY9+plD6e/2F9NpireZ49vI="
+      "narHash": "sha256-V6UpCiFOcUvwryN9m4KLQCL3yedsumsZRPouJeJuimI="
     }
   },
   "packages": {
@@ -199,14 +199,14 @@
     },
     "claude-code": {
       "x86_64-linux": {
-        "version": "2.1.347",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.347/linux-x64/claude",
-        "hash": "sha256-Tk7qmUym62hKwWG4l+GHGqKG2QC1fNegqBPJbNw5T7k="
+        "version": "2.1.348",
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.348/linux-x64/claude",
+        "hash": "sha256-S52RxDn+YTZ9BseXqJSlmDi4K4s4FCVmA2HPBM/MUlc="
       },
       "aarch64-darwin": {
-        "version": "2.1.347",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.347/darwin-arm64/claude",
-        "hash": "sha256-Xcnaxd7eUmuMn8e4zO68PItzHwv3BbpZtWmJdBKJTlc="
+        "version": "2.1.348",
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.348/darwin-arm64/claude",
+        "hash": "sha256-qV2x54xryMhVT1uI89uIdrCZD2CUe/w5S/1qqyN97fw="
       }
     },
     "discord-phoenix": {
