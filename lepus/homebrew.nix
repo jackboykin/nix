@@ -25,6 +25,17 @@
   homebrew = {
     enable = true;
     brews = ["mas"];
+    casks = [
+      "spotify"
+      "tailscale-app"
+      "obsidian"
+      "bramble"
+      "tinycast"
+      "zed@preview"
+    ];
+    masApps = {
+      wBlock = 6746388723;
+    };
     taps = builtins.attrNames config.nix-homebrew.taps;
     onActivation = {
       cleanup = "zap";

@@ -54,20 +54,6 @@
     zsh.enable = false;
   };
 
-  homebrew = {
-    casks = [
-      "spotify"
-      "tailscale-app"
-      "obsidian"
-      "bramble"
-      "tinycast"
-      "zed@preview"
-    ];
-    masApps = {
-      wBlock = 6746388723;
-    };
-  };
-
   system.activationScripts.postActivation.text = ''
     /usr/bin/sudo -u ${config.system.primaryUser} -H ${config.castle.apply}
   '';
