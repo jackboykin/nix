@@ -16,10 +16,17 @@ in {
   '';
 
   system.defaults = {
-    NSGlobalDomain.NSWindowShouldDragOnGesture = true;
+    NSGlobalDomain = {
+      AppleInterfaceStyle = "Dark";
+      InitialKeyRepeat = 15;
+      KeyRepeat = 2;
+      NSWindowShouldDragOnGesture = true;
+    };
+    WindowManager.EnableTiledWindowMargins = false;
     finder.AppleShowAllFiles = true;
     dock = {
       autohide = true;
+      show-recents = false;
       autohide-delay = 0.0;
       autohide-time-modifier = 0.25;
     };
