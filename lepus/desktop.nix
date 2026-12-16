@@ -18,5 +18,10 @@ in {
   system.defaults = {
     NSGlobalDomain.NSWindowShouldDragOnGesture = true;
     finder.AppleShowAllFiles = true;
+    dock = {
+      autohide = true;
+      autohide-delay = 0.0;
+      autohide-time-modifier = 0.25;
+    };
   };
 }
