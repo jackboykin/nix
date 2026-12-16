@@ -60,6 +60,7 @@
       "tailscale-app"
       "obsidian"
       "bramble"
+      "tinycast"
       "zed@preview"
     ];
     masApps = {
