@@ -141,7 +141,7 @@ def scripts []: nothing -> record {
     }
     claude-code: {|old|
       let base = "https://downloads.claude.ai/claude-code-releases"
-      let next = fetch https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/next | from json | get version
+      let next = fetch https://registry.npmjs.org/@anthropic-ai/claude-code/next | from json | get version
       let version = [$next (fetch $"($base)/latest" | str trim)] | sort --natural | last
       let manifest = fetch $"($base)/($version)/manifest.json" | from json
       systems {x86_64-linux: "linux-x64", aarch64-darwin: "darwin-arm64"} {|name|
