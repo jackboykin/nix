@@ -66,7 +66,9 @@ in {
         "--disable-doc"
 
         "--disable-autodetect"
-        "--disable-avdevice"
+        "--disable-indevs"
+        "--disable-outdevs"
+        "--enable-indev=lavfi"
         "--disable-iconv"
 
         "--enable-gpl"
