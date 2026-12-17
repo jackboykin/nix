@@ -16,6 +16,14 @@
     icon = "discord";
     categories = ["Network" "InstantMessaging"];
   };
+
+  gst = with final.gst_all_1; [
+    gstreamer
+    gst-plugins-base
+    gst-plugins-good
+    gst-plugins-bad
+    gst-libav
+  ];
 in {
   discord-phoenix = final.stdenvNoCC.mkDerivation {
     pname = "discord-phoenix";
@@ -55,6 +63,9 @@ in {
       (lib.makeLibraryPath (with final; [
         stdenv.cc.cc
         fontconfig
+        gst_all_1.gstreamer
+        gst_all_1.gst-plugins-base
+        gst_all_1.gst-plugins-bad
         libGL
         libva
         pipewire
@@ -79,7 +90,8 @@ in {
       install -Dm444 ${icon} $out/share/icons/hicolor/scalable/apps/discord.svg
       mkdir -p $out/bin
       makeBinaryWrapper $out/libexec/bin/discord-phoenix $out/bin/discord-phoenix \
-        --add-flags "--secrets file"
+        --add-flags "--secrets file" \
+        --set GST_PLUGIN_SYSTEM_PATH_1_0 ${lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gst}
       runHook postInstall
     '';
 
