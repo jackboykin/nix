@@ -153,7 +153,7 @@ def scripts []: nothing -> record {
       }
     }
     discord-phoenix: {|old|
-      let m = fetch "https://updates.discord.com/distributions/phoenix/manifests/latest?platform=linux&arch=x64&channel=development" | from json | get full
+      let m = fetch "https://updates.discord.com/distributions/phoenix/manifests/latest?platform=linux&arch=x64&channel=canary" | from json | get full
       {version: ($m.host_version | str join "."), url: $m.url, hash: ($m.package_sha256 | sri sha256)}
     }
     firefox: {|old|
