@@ -14,7 +14,6 @@ in {
     hyperfine
     imagemagick
     jq
-    minisign
     nh
     onefetch
     openssl
@@ -60,7 +59,6 @@ in {
     nauty
 
     dnsutils
-    nmap
     rustnet
   ];
 
