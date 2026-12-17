@@ -37,45 +37,66 @@ def "main check" [] {
 }
 
 def plan [spec: record]: nothing -> table {
-  let kinds = kinds
-  $spec | columns | exactly [held flakes sources packages] "pins.nuon"
-  $spec.packages | columns | exactly ($kinds | columns | skip 2) "packages"
-  $spec.packages.script | exactly (scripts | columns) "packages.script"
-  $spec.held | exactly ($spec.held | sort) "held"
-  let tree = {
-    flakes: {flakes: $spec.flakes}
-    sources: {sources: $spec.sources}
-    packages: ($spec.packages | update script { each {|name| {$name: $name} } | into record })
+  $spec | only [held flakes sources packages] "pins.nuon"
+  $spec.sources | only [head tag] "sources"
+  $spec.packages | only [github-release github-prerelease github-tag index kernel-org npm script] "packages"
+  let flakes = $spec.flakes | items {|name, ref| {section: flakes, name: $name, fetch: {|old| input $ref $old }} }
+  let sources = [
+    ...($spec.sources.head | items {|name, ref| {section: sources, name: $name, fetch: {|old| input $ref $old }} })
+    ...($spec.sources.tag | items {|name, ref| {section: sources, name: $name, fetch: {|old| input (at-tag $ref) $old }} })
+  ]
+  let p = $spec.packages
+  let release = $p.github-release | items {|name, s|
+    let repo = $s.repo
+    let assets = $s.assets
+    {section: packages, name: $name, fetch: {|old| gh-digest $repo $assets }}
   }
+  let prerelease = $p.github-prerelease | items {|name, s|
+    let repo = $s.repo
+    let assets = $s.assets
+    {section: packages, name: $name, fetch: {|old| gh-digest --pre $repo $assets }}
+  }
+  let tag = $p.github-tag | items {|name, s|
+    let repo = $s.repo
+    let signer = require-key $name $s.signer
+    {section: packages, name: $name, fetch: {|old| gh-tag $repo $signer $old }}
+  }
+  let index = $p.index | items {|name, s|
+    let url = $s.url
+    let file = $s.file
+    let signer = if "signer" in $s { require-key $name $s.signer }
+    {section: packages, name: $name, fetch: {|old| from-index $url $file $old $signer }}
+  }
+  let kernel = $p.kernel-org | items {|name, s|
+    let repo = $s.repo
+    let signer = require-key $name $s.signer
+    let url = $s.url
+    let prefix = $s.prefix? | default ""
+    {section: packages, name: $name, fetch: {|old| kernel-org $repo $signer $url --prefix $prefix }}
+  }
+  let npm_pins = $p.npm | items {|name, s|
+    let tag = $s.tag
+    let names = $s.names
+    {section: packages, name: $name, fetch: {|old| npm $tag $names }}
+  }
+  let fns = scripts
+  $p.script | where $it not-in $fns | refuse "unknown script:"
+  $fns | columns | where $it not-in $p.script | refuse "unlisted script:"
+  let custom = $p.script | each {|name| {section: packages, name: $name, fetch: ($fns | get $name)} }
 
-  let pins = $tree | items {|section, groups|
-    $groups | items {|kind, group|
-      let k = $kinds | get $kind
-      $group | columns | exactly ($group | columns | sort) $kind
-      $group | items {|name, s|
-        {section: $section, name: $name, held: ($name in $spec.held), faults: ($s | misfits $k.needs), fetch: {|old| do $k.fetch $s $old }}
-      }
-    } | flatten
-  } | flatten
-  $pins | where faults != [] | each {|p| $"($p.name) ($p.faults | str join ', ')" } | refuse "pins.nuon:"
+  let pins = $flakes ++ $sources ++ $release ++ $prerelease ++ $tag ++ $index ++ $kernel ++ $npm_pins ++ $custom | insert held {|pin| $pin.name in $spec.held }
   $pins.name | uniq -d | refuse "pinned twice:"
   $spec.held | where $it not-in $pins.name | refuse "held but not pinned:"
   $pins
 }
 
-def misfits [want]: any -> list<string> {
-  let got = $in
-  let type = $got | describe | str replace -r '<.*' ''
-  if ($want | describe) == string {
-    return (if $type =~ $"^\(($want)\)$" { [] } else { [$"is a ($type), not a ($want)"] })
-  }
-  if $type != record { return [$"is a ($type), not a record"] }
-  if ($got | columns) != ($want | columns) { return [$"has ($got | columns | str join ' '), not ($want | columns | str join ' ')"] }
-  $want | items {|field, w| $got | get $field | misfits $w | each {|m| $"($field) ($m)" } } | flatten
+def require-key [name: string, signer: string]: nothing -> string {
+  if not (key $"($signer).asc" | path exists) { error make -u {msg: $"($name): missing keys/($signer).asc"} }
+  $signer
 }
 
-def exactly [want: list, what: string]: list -> nothing {
-  if $in != $want { error make -u {msg: $"($what) must be exactly, in this order: ($want | str join ' ')"} }
+def only [known: list<string>, what: string]: record -> nothing {
+  $in | columns | where $it not-in $known | refuse $"($what) has no group named"
 }
 
 def refuse [what: string]: list<string> -> nothing {
@@ -103,64 +124,6 @@ def version []: any -> string {
     $pin.url | path basename
   } else {
     $pin | values | get version | uniq | str join " "
-  }
-}
-
-def kinds []: nothing -> record {
-  {
-    flakes: {needs: string, fetch: {|ref, old| input $ref $old }}
-    sources: {needs: string, fetch: {|ref, old| input $ref $old }}
-    github-release: {needs: {repo: string, assets: 'string|record'}, fetch: {|s, old| gh-digest $s.repo $s.assets }}
-    github-prerelease: {needs: {repo: string, assets: 'string|record'}, fetch: {|s, old| gh-digest --pre $s.repo $s.assets }}
-    github-tag: {
-      needs: {repo: string, signer: string}
-      fetch: {|s, old|
-        let url = $"https://github.com/($s.repo)"
-        let tag = git-tags $url "v*" | where name =~ '^v[\d.]+$' | first
-        let rev = scratch --dir {|git|
-          hush git init -q $git
-          hush git -C $git fetch -q --depth=1 --filter=tree:0 $url $tag.sha
-          signed-tag $git $tag.sha $tag.name $s.signer
-        }
-        let hash = if $rev == $old.rev? and ($old.hash? | is-not-empty) { $old.hash } else {
-          hush nix flake prefetch --json $"git+($url)?ref=refs/tags/($tag.name)&rev=($rev)&shallow=1" | from json | get hash
-        }
-        {version: ($tag.name | str substring 1..), url: $url, rev: $rev, hash: $hash}
-      }
-    }
-    kernel-org: {
-      needs: {repo: string, signer: string, prefix: string, url: string}
-      fetch: {|s, old|
-        let url = $"https://git.kernel.org/pub/scm/linux/kernel/git/($s.repo).git"
-        let refs = git-tags --peeled $url $"($s.prefix)*" | where name !~ '-rc'
-        let tag = $refs | where name !~ '\^\{\}$' | first
-        let commit = $refs | where name == $"($tag.name)^{}" | first | get sha
-        let hint = fetch $"($url)/commit/?id=($commit)" | parse -r "<th>tree</th><td[^>]*><a[^>]*>(?<sha>[0-9a-f]{40})" | first | get sha
-        let request = [
-          (pkt "command=fetch") "0001" (pkt "deepen 1\n") (pkt "no-progress\n")
-          (pkt $"want ($tag.sha)\n") (pkt $"have ($hint)\n") (pkt "done\n") "0000"
-        ]
-        let pack = $request | str join | ^curl -sSf --max-filesize 1M -H "Content-Type: application/x-git-upload-pack-request" -H "Git-Protocol: version=2" --data-binary @- $"($url)/git-upload-pack" | into binary | unband
-        let tree = scratch --dir {|git|
-          hush git init -q $git
-          $pack | hush git -C $git index-pack --stdin
-          let commit = signed-tag $git $tag.sha $tag.name $s.signer
-          hush git -C $git cat-file commit $commit | lines | first | parse "tree {sha}" | get 0.sha
-        }
-        let version = $tag.name | str replace -r $"^($s.prefix)" ""
-        {version: $version, url: ($s.url | str replace -a "{v}" $version), hash: ($tree | sri sha1)}
-      }
-    }
-    npm: {
-      needs: {tag: string, names: record}
-      fetch: {|s, old|
-        systems $s.names {|name|
-          let m = fetch $"https://registry.npmjs.org/($name)/($s.tag)" | from json
-          {version: $m.version, url: $m.dist.tarball, hash: $m.dist.integrity}
-        }
-      }
-    }
-    script: {needs: string, fetch: {|name, old| do (scripts | get $name) $old }}
   }
 }
 
@@ -208,17 +171,6 @@ def scripts []: nothing -> record {
       let pin = {|file| {url: $"($root)/($file)", hash: ($sums | where file == $file | first | get hash | sri sha256)} }
       {version: $version, ...(do $pin $"libghostty-vt-($version).tar.gz"), deps: (do $pin $"libghostty-vt-($version)-deps.tar.gz")}
     }
-    mesa: {|old|
-      let root = "https://archive.mesa3d.org"
-      let version = fetch $"($root)/" | parse -r 'href="mesa-(?<v>\d+\.\d+\.\d+)\.tar\.xz"' | get v | sort --natural | last
-      let url = $"($root)/mesa-($version).tar.xz"
-      tarball $version $url $old {|f| detached mesa $f $"($url).sig" }
-    }
-    rocm: {|old|
-      let base = "https://stable.repo.amd.com/rocm/core/tarball"
-      let version = fetch $"($base)/" | parse -r 'therock-dist-linux-gfx120X-all-(?<v>[\d.]+)\.tar\.gz' | get v | uniq | sort --natural | last
-      tarball $version $"($base)/therock-dist-linux-gfx120X-all-($version).tar.gz" $old
-    }
     zig: {|old| zig stable $old }
     zig-nightly: {|old| zig nightly $old }
     zls: {|old|
@@ -228,6 +180,41 @@ def scripts []: nothing -> record {
       zigpin $m $old
     }
   }
+}
+
+def from-index [base: string, pattern: string, old, signer?]: nothing -> record {
+  let m = fetch $"($base)/" | parse -r $"\(?<f>($pattern)\)" | uniq | sort-by --natural v | last
+  let url = $"($base)/($m.f)"
+  let check = if $signer != null { {|f| detached $signer $f $"($url).sig" } }
+  tarball $m.v $url $old $check
+}
+
+def npm [tag: string, names: record]: nothing -> record {
+  systems $names {|name|
+    let m = fetch $"https://registry.npmjs.org/($name)/($tag)" | from json
+    {version: $m.version, url: $m.dist.tarball, hash: $m.dist.integrity}
+  }
+}
+
+def kernel-org [repo: string, signer: string, template: string, --prefix: string = ""]: nothing -> record {
+  let url = $"https://git.kernel.org/pub/scm/linux/kernel/git/($repo).git"
+  let refs = git-tags --peeled $url $"($prefix)*" | where name !~ '-rc'
+  let tag = $refs | where name !~ '\^\{\}$' | first
+  let commit = $refs | where name == $"($tag.name)^{}" | first | get sha
+  let hint = fetch $"($url)/commit/?id=($commit)" | parse -r "<th>tree</th><td[^>]*><a[^>]*>(?<sha>[0-9a-f]{40})" | first | get sha
+  let request = [
+    (pkt "command=fetch") "0001" (pkt "deepen 1\n") (pkt "no-progress\n")
+    (pkt $"want ($tag.sha)\n") (pkt $"have ($hint)\n") (pkt "done\n") "0000"
+  ]
+  let pack = $request | str join | ^curl -sSf --max-filesize 1M -H "Content-Type: application/x-git-upload-pack-request" -H "Git-Protocol: version=2" --data-binary @- $"($url)/git-upload-pack" | into binary | unband
+  let tree = scratch --dir {|git|
+    hush git init -q $git
+    $pack | hush git -C $git index-pack --stdin
+    let commit = signed-tag $git $tag.sha $tag.name $signer
+    hush git -C $git cat-file commit $commit | lines | first | parse "tree {sha}" | get 0.sha
+  }
+  let version = $tag.name | str replace -r $"^($prefix)" ""
+  {version: $version, url: ($template | str replace -a "{v}" $version), hash: ($tree | sri sha1)}
 }
 
 def zig [channel: string, old]: nothing -> record {
@@ -242,12 +229,28 @@ def input [ref: string, old]: nothing -> record {
   $f.locked | upsert narHash $f.hash
 }
 
-def gh-release [repo: string, --pre]: nothing -> record {
-  fetch $"https://api.github.com/repos/($repo)/releases?per_page=10" | from json | where prerelease == $pre and draft == false | sort-by --natural tag_name | last
+def at-tag [ref: string]: nothing -> string {
+  let url = $ref | str replace -r '^github:([^/]+/[^/]+)$' 'https://github.com/$1' | str replace -r '^git\+([^?]+).*' '$1'
+  let tag = git-tags $url | where name =~ '^\D*\d+(\.\d+)*$' | first | get name
+  if ($ref | str starts-with "github:") { $"($ref)/($tag)" } else { $"($ref)(if '?' in $ref { '&' } else { '?' })ref=refs/tags/($tag)" }
+}
+
+def gh-tag [repo: string, signer: string, old]: nothing -> record {
+  let url = $"https://github.com/($repo)"
+  let tag = git-tags $url "v*" | where name =~ '^v[\d.]+$' | first
+  let rev = scratch --dir {|git|
+    hush git init -q $git
+    hush git -C $git fetch -q --depth=1 --filter=tree:0 $url $tag.sha
+    signed-tag $git $tag.sha $tag.name $signer
+  }
+  let hash = if $rev == $old.rev? and ($old.hash? | is-not-empty) { $old.hash } else {
+    hush nix flake prefetch --json $"git+($url)?ref=refs/tags/($tag.name)&rev=($rev)&shallow=1" | from json | get hash
+  }
+  {version: ($tag.name | str substring 1..), url: $url, rev: $rev, hash: $hash}
 }
 
 def gh-digest [repo: string, assets, --pre]: nothing -> record {
-  let r = gh-release $repo --pre=$pre
+  let r = fetch $"https://api.github.com/repos/($repo)/releases?per_page=10" | from json | where prerelease == $pre and draft == false | sort-by --natural tag_name | last
   let pick = {|pattern|
     let found = $r.assets | where name =~ $"^($pattern)$"
     if ($found | is-empty) { error make -u {msg: $"($r.tag_name) has no asset matching ($pattern)"} }

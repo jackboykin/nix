@@ -29,21 +29,29 @@
   }
 
   sources: {
-    ffmpeg: "git+https://git.ffmpeg.org/ffmpeg.git?shallow=1"
-    homebrew-cask: "github:homebrew/homebrew-cask"
-    homebrew-core: "github:homebrew/homebrew-core"
-    kwi: "github:KDE/kwi"
-    little-arms: "github:ryanrhughes/little-arms"
-    phoenix-patcher: "github:Vendicated/DiscordPhoenixPatcher"
-    pi: "github:earendil-works/pi"
-    radiance: "git+https://codeberg.org/StillDeadcode/radiance?shallow=1"
-    rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
-    stel: "git+file:///home/jack/Projects/stel?ref=master"
+    head: {
+      ffmpeg: "git+https://git.ffmpeg.org/ffmpeg.git?shallow=1"
+      homebrew-cask: "github:homebrew/homebrew-cask"
+      homebrew-core: "github:homebrew/homebrew-core"
+      phoenix-patcher: "github:Vendicated/DiscordPhoenixPatcher"
+      rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
+      stel: "git+file:///home/jack/Projects/stel?ref=master"
+    }
+
+    tag: {
+      kwi: "github:KDE/kwi"
+      little-arms: "github:ryanrhughes/little-arms"
+      pi: "github:earendil-works/pi"
+      radiance: "git+https://codeberg.org/StillDeadcode/radiance?shallow=1"
+    }
   }
 
   packages: {
     github-release: {
-      llvm: {repo: "llvm/llvm-project", assets: 'LLVM-(?<v>[\d.]+)-Linux-X64\.tar\.zst'}
+      llvm: {repo: "llvm/llvm-project", assets: 'LLVM-[\d.]+-Linux-X64\.tar\.zst'}
+      rustnet: {repo: "domcyrus/rustnet", assets: 'rustnet-v[\d.]+-aarch64-apple-darwin\.tar\.gz'}
+      splash: {repo: "incoai/splash", assets: 'splash-[\d.]+-arm64-macos26\.tar\.gz'}
+
       python: {
         repo: "astral-sh/python-build-standalone"
         assets: {
@@ -51,8 +59,6 @@
           aarch64-darwin: 'cpython-(?<v>\d+\.\d+\.\d+)\+\d+-aarch64-apple-darwin-install_only_stripped\.tar\.gz'
         }
       }
-      rustnet: {repo: "domcyrus/rustnet", assets: 'rustnet-v(?<v>[\d.]+)-aarch64-apple-darwin\.tar\.gz'}
-      splash: {repo: "incoai/splash", assets: 'splash-(?<v>[\d.]+)-arm64-macos26\.tar\.gz'}
       uv: {
         repo: "astral-sh/uv"
         assets: {
@@ -63,15 +69,17 @@
     }
 
     github-prerelease: {
-      zed: {
-        repo: "zed-industries/zed"
-        assets: 'zed-linux-x86_64\.tar\.gz'
-      }
+      zed: {repo: "zed-industries/zed", assets: 'zed-linux-x86_64\.tar\.gz'}
     }
 
     github-tag: {
       libplacebo: {repo: "haasn/libplacebo", signer: libplacebo}
       mpv: {repo: "mpv-player/mpv", signer: mpv}
+    }
+
+    index: {
+      mesa: {url: "https://archive.mesa3d.org", file: 'mesa-(?<v>\d+\.\d+\.\d+)\.tar\.xz', signer: mesa}
+      rocm: {url: "https://stable.repo.amd.com/rocm/core/tarball", file: 'therock-dist-linux-gfx120X-all-(?<v>[\d.]+)\.tar\.gz'}
     }
 
     kernel-org: {
@@ -84,7 +92,6 @@
       linux-firmware: {
         repo: "firmware/linux-firmware"
         signer: jwboyer
-        prefix: ""
         url: "https://gitlab.com/kernel-firmware/linux-firmware/-/archive/{v}/linux-firmware-{v}.tar.gz"
       }
     }
@@ -105,8 +112,6 @@
       discord-phoenix
       firefox
       libghostty-vt
-      mesa
-      rocm
       zig
       zig-nightly
       zls
