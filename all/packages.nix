@@ -9,16 +9,24 @@ in {
     fd
     file
     gh
+    git-absorb
+    graphviz
     hyperfine
+    imagemagick
     jq
     minisign
     nh
     onefetch
+    openssl
     poppler-utils
     ripgrep
     sequoia-sop
+    sequoia-sq
     socat
+    sqlite
+    xxd
     yazi
+    yt-dlp
     libfido2
 
     go
@@ -36,6 +44,8 @@ in {
     bash-language-server
     nixd
     ruff
+    shellcheck
+    shfmt
     ty
     tombi
     vscode-langservers-extracted

@@ -21,6 +21,8 @@ _: {
     };
   };
 
+  programs.mtr.enable = true;
+
   services = {
     tailscale = {
       enable = true;

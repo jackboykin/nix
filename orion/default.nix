@@ -37,14 +37,21 @@ in {
         bc
         bubblewrap
         ffmpeg-release
+        pciutils
+        psmisc
         strace
         unzip
         wl-clipboard
 
         clang-release
         clang-tools-release
+        gdb
+        patchelf
+        valgrind
 
         tcpdump
+        whois
+        wireshark-cli
       ];
     };
   };
