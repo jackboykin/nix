@@ -11,6 +11,7 @@
     mpv
     nix-darwin
     nixpkgs
+    radiance
     rocm
   ]
 

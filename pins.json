@@ -148,13 +148,13 @@
       "narHash": "sha256-ip/MzyjVi29f2MoYCYYPIN3UpeUmAElD2U7D/h5A6KE="
     },
     "radiance": {
-      "lastModified": 1797439321,
-      "ref": "refs/tags/v2.10.1",
-      "rev": "fb0b4a3cfdf4f810592f1bdb3d02dd1f10fa8949",
+      "lastModified": 1796917847,
+      "ref": "refs/tags/v2.9.0",
+      "rev": "acd90986892f8c6da16342989a24fc4850191d2a",
       "shallow": true,
       "type": "git",
       "url": "https://codeberg.org/StillDeadcode/radiance",
-      "narHash": "sha256-uQNVrr6s1XsGuLx3ZbGCosD1MQHF11Cn+5QlarCI/Z8="
+      "narHash": "sha256-ge7jGaQQzvPjjx0MDFJ3UtxA0JXbi4Qh1Rue15sy5iU="
     },
     "rex": {
       "lastModified": 1797504121,
@@ -163,13 +163,13 @@
       "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3391.tar.gz"
     },
     "stel": {
-      "lastModified": 1797520479,
+      "lastModified": 1797555274,
       "ref": "master",
-      "rev": "2b905c108b47023227a4db30c57c6de4a739b22a",
-      "revCount": 1080,
+      "rev": "e164d48f0bacb23c8a7c3bc3a627c82d8cd4e963",
+      "revCount": 1090,
       "type": "git",
       "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-RzzRz0DkpYEVSU30pkZvEnbY97OMMMokUK9rg9zQa5w="
+      "narHash": "sha256-PuBiYg1KBZ8tRumWrqlVEEv1G6SuGHQBJOzg1KRpGns="
     }
   },
   "packages": {
