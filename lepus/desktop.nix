@@ -27,6 +27,7 @@ in {
     };
     WindowManager.EnableTiledWindowMargins = false;
     finder.AppleShowAllFiles = true;
+    CustomUserPreferences."com.apple.universalaccess".SidecarTouchInputDisabled = true;
     dock = {
       autohide = true;
       show-recents = false;
