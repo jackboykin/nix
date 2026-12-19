@@ -20,6 +20,9 @@ in {
       AppleInterfaceStyle = "Dark";
       InitialKeyRepeat = 15;
       KeyRepeat = 2;
+      NSAutomaticCapitalizationEnabled = false;
+      NSAutomaticPeriodSubstitutionEnabled = false;
+      NSAutomaticSpellingCorrectionEnabled = false;
       NSWindowShouldDragOnGesture = true;
     };
     WindowManager.EnableTiledWindowMargins = false;
