@@ -13,7 +13,7 @@ in {
   boot.extraModulePackages = [
     (config.boot.kernelPackages.callPackage "${inputs.stel}/hosts/linux" {})
   ];
-  environment.etc."modprobe.d/gpu.conf".text = "blacklist amdgpu\n";
+  environment.etc."modprobe.d/gpu.conf".text = "blacklist amdgpu\noptions stel host_mib=17408\n";
 
   hardware = {
     graphics = {
