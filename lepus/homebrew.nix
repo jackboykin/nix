@@ -34,6 +34,7 @@
       "zed@preview"
     ];
     masApps = {
+      Xcode = 497799835;
       wBlock = 6746388723;
     };
     taps = builtins.attrNames config.nix-homebrew.taps;
@@ -44,7 +45,10 @@
   };
 
   system.activationScripts.extraActivation.text = ''
-    if ! xcode-select -p >/dev/null 2>&1; then
+    if [ -d /Applications/Xcode.app ]; then
+      xcodebuild -license accept
+      xcodebuild -runFirstLaunch
+    elif ! xcode-select -p >/dev/null 2>&1; then
       flag=/tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
       touch "$flag"
       softwareupdate -i "$(softwareupdate -l | sed -n 's/^\* Label: \(Command Line Tools.*\)$/\1/p' | tail -1)"
