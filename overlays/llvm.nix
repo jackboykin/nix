@@ -110,4 +110,5 @@ in {
   clang-release = clang;
   clang-tools-release = tools;
   llvmStdenv = final.overrideCC final.stdenv clang;
+  tune = lib.genAttrs ["CFLAGS" "CXXFLAGS"] (_: "-march=znver4");
 }

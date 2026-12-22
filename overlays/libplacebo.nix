@@ -7,6 +7,7 @@ pin: final: _: {
       fetchSubmodules = false;
     };
 
+    env = final.tune;
     strictDeps = true;
     mesonBuildType = "release";
     mesonAutoFeatures = "disabled";
