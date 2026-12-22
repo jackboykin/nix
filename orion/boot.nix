@@ -10,6 +10,7 @@
     kernelPackages = pkgs.linuxPackagesFor pkgs.linux-orion;
     kernelParams = [
       "SYSTEMD_DEFAULT_MOUNT_RATE_LIMIT_BURST=50"
+      "boot.panic_on_fail"
       "panic=10"
     ];
 
@@ -22,6 +23,7 @@
     lanzaboote = {
       enable = true;
       pkiBundle = "/var/lib/sbctl";
+      bootCounting.initialTries = 3;
     };
 
     initrd = {
