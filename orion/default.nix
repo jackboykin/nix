@@ -43,7 +43,6 @@ in {
         wl-clipboard
 
         clang-release
-        clang-tools-release
         gdb
         patchelf
         valgrind

@@ -12,7 +12,11 @@ pin: final: _: {
       ../patches/mesa-zink-stel-implicit-linear.patch
     ];
 
+    env =
+      final.lib.mapAttrs (_: flags: "${flags} -g") final.tune
+      // {LDFLAGS = "-Wl,--build-id=sha1";};
     strictDeps = true;
+    mesonBuildType = "release";
     separateDebugInfo = true;
     mesonAutoFeatures = "disabled";
 

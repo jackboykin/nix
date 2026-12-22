@@ -28,31 +28,57 @@ pin: final: prev: let
     "bin/llvm-strip"
     "bin/llvm-symbolizer"
     "lib/clang"
+    "lib/libclang.so"
+    "lib/libclang.so.${lib.versions.majorMinor version}"
+    "lib/libclang.so.${version}"
   ];
-  gnu = {
-    addr2line = "llvm-symbolizer";
-    ar = "llvm-ar";
-    "c++filt" = "llvm-cxxfilt";
-    dwp = "llvm-dwp";
-    ld = "lld";
-    "ld.lld" = "lld";
-    nm = "llvm-nm";
-    objcopy = "llvm-objcopy";
-    objdump = "llvm-objdump";
-    ranlib = "llvm-ar";
-    readelf = "llvm-readobj";
-    size = "llvm-size";
-    strings = "llvm-strings";
-    strip = "llvm-objcopy";
-  };
+  inherit (final.stdenv.cc) libc;
+  gcc = final.stdenv.cc.cc;
+  triple = final.stdenv.hostPlatform.config;
+  cxx = "${gcc}/include/c++/${gcc.version}";
 
-  llvm = final.stdenvNoCC.mkDerivation {
+  config = final.writeText "clang.cfg" ''
+    --gcc-install-dir=${gcc}/lib/gcc/${triple}/${gcc.version}
+    --ld-path=<CFGDIR>/../libexec/ld.lld
+    -fuse-ld=lld
+    -B${libc}/lib
+    -idirafter ${libc.dev}/include
+    $-Wl,-L${libc}/lib
+    $-Wl,-L${gcc.lib}/lib
+    $-Wl,-rpath,${gcc.lib}/lib
+    $-Wl,--dynamic-linker=${libc}/lib/ld-linux-x86-64.so.2
+    $-Wl,-z,now
+  '';
+
+  linker = final.writeScript "ld.lld" ''
+    #!${final.runtimeShell}
+    exec "''${0%/*}/../bin/ld.lld" "$@" ''${LD_RUN_PATH:+-rpath "$LD_RUN_PATH"}
+  '';
+
+  hook = final.writeText "llvm.sh" ''
+    export CC=clang CXX=clang++
+    for tool in ar ld nm objcopy objdump ranlib readelf size strings strip; do
+      export "''${tool^^}=$tool"
+    done
+    for output in $(getAllOutputNames); do
+      export LD_RUN_PATH=''${LD_RUN_PATH:+$LD_RUN_PATH:}''${!output}/lib
+    done
+
+    findLibraries() {
+      addToSearchPath CPATH "$1/include"
+      addToSearchPath LIBRARY_PATH "$1/lib"
+      addToSearchPath LD_RUN_PATH "$1/lib"
+    }
+    addEnvHooks "$targetOffset" findLibraries
+  '';
+in {
+  clang-release = final.stdenvNoCC.mkDerivation (self: {
     pname = "llvm";
     inherit version;
     src = final.fetchurl {inherit (pin) url hash;};
 
-    nativeBuildInputs = [final.autoPatchelfHook final.zstd];
-    buildInputs = [final.stdenv.cc.cc.lib final.zlib];
+    nativeBuildInputs = [final.autoPatchelfHook final.makeBinaryWrapper final.zstd];
+    buildInputs = [gcc.lib final.zlib];
 
     unpackPhase = ''
       zstd -dc --long=31 $src | tar x ${lib.escapeShellArgs (map (p: "${root}/${p}") shipped)}
@@ -66,49 +92,43 @@ pin: final: prev: let
       runHook preInstall
       mkdir $out
       cp -a ${root}/bin ${root}/lib $out
+      install -D ${linker} $out/libexec/ld.lld
+      install -Dm644 ${hook} $out/nix-support/setup-hook
+
+      cd $out/bin
+      cp ${config} ${triple}.cfg
+      ln -s clang cc
+      ln -s clang++ c++
+      ln -s clang-cpp cpp
+      ln -s lld ld
+      ln -s lld ld.lld
+      ln -s llvm-cxxfilt c++filt
+      for tool in addr2line ar dwp nm objcopy objdump ranlib readelf size strings strip; do
+        ln -s llvm-$tool $tool
+      done
+      for tool in clangd clang-tidy; do
+        wrapProgram $out/bin/$tool \
+          --suffix C_INCLUDE_PATH : ${libc.dev}/include \
+          --suffix CPLUS_INCLUDE_PATH : ${cxx}:${cxx}/${triple}:${libc.dev}/include
+      done
       runHook postInstall
     '';
 
     passthru = {
+      cc = self.finalPackage;
+      bintools = self.finalPackage;
+      inherit libc;
       isClang = true;
-      langC = true;
-      langCC = true;
-      inherit (final.llvmPackages_latest.clang-unwrapped) hardeningUnsupportedFlagsByTargetPlatform;
+      isLLVM = true;
+      targetPrefix = "";
+      defaultHardeningFlags = [];
     };
 
     meta.mainProgram = "clang";
-  };
+  });
 
-  binutils = final.runCommand "llvm-binutils-${version}" {passthru.isLLVM = true;} ''
-    mkdir -p $out/bin
-    ${lib.concatLines (lib.mapAttrsToList (name: tool: "ln -s ${llvm}/bin/${tool} $out/bin/${name}") gnu)}
-  '';
-
-  clang = final.wrapCCWith {
-    cc = llvm;
-    bintools = final.wrapBintoolsWith {bintools = binutils;};
-  };
-
-  tools = final.runCommand "clang-tools-${version}" {nativeBuildInputs = [final.makeBinaryWrapper];} ''
-    dirs() {
-      local d=
-      while (($#)); do
-        case $1 in -isystem | -cxx-isystem | -idirafter) d+=''${d:+:}$2; shift ;; esac
-        shift
-      done
-      echo $d
-    }
-    c=$(dirs $(< ${clang}/nix-support/libc-cflags))
-    cxx=$(dirs $(< ${clang}/nix-support/libcxx-cxxflags) $(< ${clang}/nix-support/libc-cflags))
-    mkdir -p $out/bin
-    for tool in clangd clang-tidy; do
-      makeWrapper ${llvm}/bin/$tool $out/bin/$tool --suffix C_INCLUDE_PATH : $c --suffix CPLUS_INCLUDE_PATH : $cxx
-    done
-    ln -s ${llvm}/bin/clang-format $out/bin/clang-format
-  '';
-in {
-  clang-release = clang;
-  clang-tools-release = tools;
-  llvmStdenv = final.overrideCC final.stdenv clang;
-  tune = lib.genAttrs ["CFLAGS" "CXXFLAGS"] (_: "-march=znver4");
+  llvmStdenv = final.overrideCC final.stdenv final.clang-release;
+  tune = lib.genAttrs ["CFLAGS" "CXXFLAGS"] (
+    _: "-march=znver4 -fstack-protector-strong -D_FORTIFY_SOURCE=3"
+  );
 }
