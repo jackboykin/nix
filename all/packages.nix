@@ -7,6 +7,7 @@ in {
     bun
     eza
     fd
+    ffmpeg-release
     file
     gh
     git-absorb

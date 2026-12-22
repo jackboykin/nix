@@ -36,7 +36,6 @@ in {
 
         bc
         bubblewrap
-        ffmpeg-release
         pciutils
         psmisc
         strace
