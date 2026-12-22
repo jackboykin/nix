@@ -4,7 +4,9 @@
   ...
 }: let
   apps = "${config.system.build.applications}/Applications";
-  owner = "${config.system.primaryUser}:admin";
+  user = config.system.primaryUser;
+  owner = "${user}:admin";
+  lsregister = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister";
 in {
   system.activationScripts.applications.text = lib.mkForce ''
     echo "setting up /Applications..." >&2
@@ -18,6 +20,7 @@ in {
         && xattr -w org.nixos.app "$src" "$new" \
         && { [ ! -e "$dst" ] || mv "$dst" "$old"; } && mv "$new" "$dst"; then
         rm -rf "$old"
+        sudo -u ${user} ${lsregister} -f "$dst"
         echo "placed $dst" >&2
       else
         [ -e "$dst" ] || [ ! -e "$old" ] || mv "$old" "$dst"
