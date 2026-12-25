@@ -56,6 +56,7 @@ in {
         "-Diconv=enabled"
         "-Djpeg=enabled"
         "-Dlcms2=enabled"
+        "-Dlibavdevice=enabled"
         "-Dlibarchive=enabled"
         "-Dlibbluray=enabled"
         "-Dlibcurl=enabled"
