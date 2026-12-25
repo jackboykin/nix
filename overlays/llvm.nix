@@ -52,7 +52,7 @@ pin: final: prev: let
 
   linker = final.writeScript "ld.lld" ''
     #!${final.runtimeShell}
-    exec "''${0%/*}/../bin/ld.lld" "$@" ''${LD_RUN_PATH:+-rpath "$LD_RUN_PATH"}
+    exec "''${0%/*}/../bin/ld.lld" "$@" $NIX_LDFLAGS
   '';
 
   hook = final.writeText "llvm.sh" ''
@@ -60,14 +60,13 @@ pin: final: prev: let
     for tool in ar ld nm objcopy objdump ranlib readelf size strings strip; do
       export "''${tool^^}=$tool"
     done
-    for output in $(getAllOutputNames); do
-      export LD_RUN_PATH=''${LD_RUN_PATH:+$LD_RUN_PATH:}''${!output}/lib
-    done
 
     findLibraries() {
       addToSearchPath CPATH "$1/include"
       addToSearchPath LIBRARY_PATH "$1/lib"
-      addToSearchPath LD_RUN_PATH "$1/lib"
+      if [[ -d $1/lib ]]; then
+        export NIX_LDFLAGS+=" -rpath $1/lib"
+      fi
     }
     addEnvHooks "$targetOffset" findLibraries
   '';
