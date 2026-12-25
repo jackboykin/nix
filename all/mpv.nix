@@ -81,7 +81,7 @@ in {
           cscale=bilinear
         '');
 
-      "input.conf" = pkgs.writeText "input.conf" "MBTN_RIGHT cycle pause\n";
+      "input.conf" = ./mpv-input.conf;
 
       "scripts/uosc" = "${uosc}/share/mpv/scripts/uosc";
       "fonts/uosc_icons.otf" = "${uosc}/share/fonts/opentype/uosc_icons.otf";
