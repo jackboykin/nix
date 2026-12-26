@@ -53,7 +53,7 @@ in {
     claude.memory.nix = "nix";
 
     claude.plugins = {
-      ago = "${inputs.ago}/plugin";
+      memo = "${inputs.memo}/plugin";
       quarry = "${inputs.quarry}/plugin";
     };
   };

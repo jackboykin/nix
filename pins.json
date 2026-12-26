@@ -1,13 +1,5 @@
 {
   "flakes": {
-    "ago": {
-      "lastModified": 1796529730,
-      "owner": "jackboykin",
-      "repo": "ago",
-      "rev": "eb0fdb0ad8d0e9dc579efbdac8d494c2b714a888",
-      "type": "github",
-      "narHash": "sha256-PXCA2F5Xu1H2LxNmNFhsTobaIwtiebn4va5GnjWzI6E="
-    },
     "bcachefs": {
       "lastModified": 1797280140,
       "owner": "koverstreet",
@@ -31,6 +23,14 @@
       "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
       "type": "github",
       "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs="
+    },
+    "memo": {
+      "lastModified": 1798322051,
+      "owner": "jackboykin",
+      "repo": "memo",
+      "rev": "78c03426544fba00568ce493244547cdeb2827dc",
+      "type": "github",
+      "narHash": "sha256-EX2q42siqw8CiMi28Eeg6ejGPZTQ0Wdgko74LuDlCj4="
     },
     "nix-darwin": {
       "lastModified": 1797294600,

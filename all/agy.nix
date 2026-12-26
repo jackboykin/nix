@@ -39,17 +39,11 @@ in {
       // lib.mapAttrs' (name: lib.nameValuePair ".gemini/config/plugins/${name}") config.agy.plugins;
 
     agy.hooks = {
-      ago = {
+      memo = {
         SessionStart = [
           {
             type = "command";
-            command = "ago --hook agy 2>/dev/null || echo '{}'";
-          }
-        ];
-        Stop = [
-          {
-            type = "command";
-            command = "ago -k 2>/dev/null; echo '{\"decision\":\"allow\"}'";
+            command = "memo 2>/dev/null | jq -Rs '{injectSteps: [{systemMessage: {systemMessage: .}}]}'";
           }
         ];
       };

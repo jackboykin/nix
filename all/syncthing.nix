@@ -31,10 +31,6 @@ in {
     devices = removeAttrs devices [hostName];
 
     folders = {
-      ago = {
-        path = "${home}/.local/share/ago";
-        devices = computers;
-      };
       core = {
         path = "${home}/core";
         devices = computers ++ ["aether"];

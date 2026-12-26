@@ -6,7 +6,7 @@ in [
   (import ./verify.nix)
   inputs.rust-overlay.overlays.default
   inputs.writ.overlays.default
-  inputs.ago.overlays.default
+  inputs.memo.overlays.default
   inputs.quarry.overlays.default
   (use ./agy.nix pins.agy)
   (use ./bun.nix pins.bun)

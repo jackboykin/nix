@@ -16,10 +16,10 @@
   ]
 
   flakes: {
-    ago: "github:jackboykin/ago"
     bcachefs: "github:koverstreet/bcachefs-tools/master"
     laminix: "github:jackboykin/laminix"
     lanzaboote: "github:nix-community/lanzaboote"
+    memo: "github:jackboykin/memo"
     nix-darwin: "github:nix-darwin/nix-darwin/master"
     nix-homebrew: "github:zhaofengli/nix-homebrew"
     nixpkgs: "github:NixOS/nixpkgs/nixos-unstable-small"

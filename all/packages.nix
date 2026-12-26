@@ -2,7 +2,6 @@
   toml = pkgs.formats.toml {};
 in {
   users.users.jack.packages = with pkgs; [
-    ago
     (aspellWithDicts (d: [d.en]))
     bun
     eza
@@ -15,6 +14,7 @@ in {
     hyperfine
     imagemagick
     jq
+    memo
     nh
     onefetch
     openssl
