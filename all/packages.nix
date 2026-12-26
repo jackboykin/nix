@@ -14,7 +14,6 @@ in {
     hyperfine
     imagemagick
     jq
-    memo
     nh
     onefetch
     openssl

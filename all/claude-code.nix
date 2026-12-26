@@ -50,8 +50,6 @@ in {
         "${grimoire}/memory/${repo}")
       config.claude.memory;
 
-    claude.memory.nix = "nix";
-
     claude.plugins = {
       memo = "${inputs.memo}/plugin";
       quarry = "${inputs.quarry}/plugin";

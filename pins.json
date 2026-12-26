@@ -25,12 +25,12 @@
       "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs="
     },
     "memo": {
-      "lastModified": 1798322051,
+      "lastModified": 1798322663,
       "owner": "jackboykin",
       "repo": "memo",
-      "rev": "78c03426544fba00568ce493244547cdeb2827dc",
+      "rev": "508d670f08e0637980d94ae7eef167b7cb84c8c7",
       "type": "github",
-      "narHash": "sha256-EX2q42siqw8CiMi28Eeg6ejGPZTQ0Wdgko74LuDlCj4="
+      "narHash": "sha256-967zGovo+u2pU+hNZx4O4lBnh2zxBXEON5Va6euXxFE="
     },
     "nix-darwin": {
       "lastModified": 1797294600,
