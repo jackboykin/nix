@@ -3,15 +3,13 @@
   pkgs,
   ...
 }: let
-  rex = lib.getExe pkgs.rex;
-
   hooks = (pkgs.formats.json {}).generate "hooks.json" {
     hooks.SessionStart = [
       {
         hooks = [
           {
             type = "command";
-            command = "${rex} __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true";
+            command = ''[ -z "$REX_BLOCK" ] || echo "You're in Rex, and \$REX_BLOCK is your pane. The guide is /rex."'';
             timeout = 5;
           }
         ];
