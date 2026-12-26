@@ -225,7 +225,7 @@ def zig [channel: string, old]: nothing -> record {
 def input [ref: string, old]: nothing -> record {
   let local = $ref | parse -r '^git\+file://(?<path>[^?]+)' | get 0?.path?
   if $local != null and not ($local | path exists) { return $old }
-  let f = hush nix flake prefetch --json $ref | from json
+  let f = hush nix flake prefetch --refresh --json $ref | from json
   $f.locked | upsert narHash $f.hash
 }
 
