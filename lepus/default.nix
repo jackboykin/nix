@@ -59,6 +59,4 @@
   '';
 
   castle.dirs = ["Developer"];
-
-  claude.memory.stel = "Developer/stel";
 }

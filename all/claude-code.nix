@@ -27,28 +27,17 @@ in {
       type = lib.types.attrsOf lib.types.path;
       default = {};
     };
-
-    memory = lib.mkOption {
-      type = lib.types.attrsOf lib.types.str;
-      default = {};
-    };
   };
 
   config = {
     users.users.jack.packages = [pkgs.claude-code];
 
-    castle.links =
-      {
-        ".claude/marketplace" = marketplace;
-        ".claude/CLAUDE.md" = "${grimoire}/rules.md";
-        ".claude/settings.json" = "${grimoire}/claude/settings.json";
-        ".claude/skills" = "${grimoire}/skills";
-      }
-      // lib.mapAttrs' (repo: checkout:
-        lib.nameValuePair
-        ".claude/projects/${lib.replaceStrings ["/"] ["-"] "${home}/${checkout}"}/memory"
-        "${grimoire}/memory/${repo}")
-      config.claude.memory;
+    castle.links = {
+      ".claude/marketplace" = marketplace;
+      ".claude/CLAUDE.md" = "${grimoire}/rules.md";
+      ".claude/settings.json" = "${grimoire}/claude/settings.json";
+      ".claude/skills" = "${grimoire}/skills";
+    };
 
     claude.plugins = {
       memo = "${inputs.memo}/plugin";
