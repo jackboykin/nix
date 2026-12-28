@@ -1,0 +1,225 @@
+From 977f314ab3a1d59addad0eadcde827a514d47170 Mon Sep 17 00:00:00 2001
+From: Jack Boykin <jtboykin.jb@gmail.com>
+Date: Mon, 28 Dec 2026 12:52:22 -0600
+Subject: [PATCH 1/2] zink: fence all of a batch's dma-bufs with one sync file
+
+Every image plane got a semaphore of its own, and each was exported
+as a sync file of its own, though all of them signal at the end of
+the same submission.
+---
+ src/gallium/drivers/zink/zink_batch.c  | 41 +++++++------------
+ src/gallium/drivers/zink/zink_screen.c | 54 ++++++++++++--------------
+ src/gallium/drivers/zink/zink_screen.h |  4 +-
+ src/gallium/drivers/zink/zink_types.h  |  2 +-
+ 4 files changed, 42 insertions(+), 59 deletions(-)
+
+diff --git a/src/gallium/drivers/zink/zink_batch.c b/src/gallium/drivers/zink/zink_batch.c
+index ad1093a..164cc0c 100644
+--- a/src/gallium/drivers/zink/zink_batch.c
++++ b/src/gallium/drivers/zink/zink_batch.c
+@@ -131,10 +131,11 @@ reset_batch_state_internal(struct zink_screen *screen, struct zink_batch_state *
+       util_dynarray_clear(&bs->tracked_semaphores);
+       simple_mtx_unlock(&screen->semaphores_lock);
+    }
+-   if (util_dynarray_contains(&bs->signal_semaphores, VkSemaphore) || util_dynarray_contains(&bs->fd_wait_semaphores, VkSemaphore)) {
++   if (bs->dmabuf_semaphore || util_dynarray_contains(&bs->fd_wait_semaphores, VkSemaphore)) {
+       simple_mtx_lock(&screen->semaphores_lock);
+-      util_dynarray_append_dynarray(&screen->fd_semaphores, &bs->signal_semaphores);
+-      util_dynarray_clear(&bs->signal_semaphores);
++      if (bs->dmabuf_semaphore)
++         util_dynarray_append(&screen->fd_semaphores, bs->dmabuf_semaphore);
++      bs->dmabuf_semaphore = VK_NULL_HANDLE;
+       util_dynarray_append_dynarray(&screen->fd_semaphores, &bs->fd_wait_semaphores);
+       util_dynarray_clear(&bs->fd_wait_semaphores);
+       simple_mtx_unlock(&screen->semaphores_lock);
+@@ -260,7 +261,6 @@ zink_batch_state_destroy(struct zink_screen *screen, struct zink_batch_state *bs
+    util_dynarray_fini(&bs->zombie_samplers);
+    util_dynarray_fini(&bs->bindless_unrefs);
+    util_dynarray_fini(&bs->acquires);
+-   util_dynarray_fini(&bs->signal_semaphores);
+    util_dynarray_fini(&bs->user_signal_semaphores);
+    util_dynarray_fini(&bs->user_signal_semaphore_values);
+    util_dynarray_fini(&bs->wait_semaphores);
+@@ -365,7 +365,6 @@ create_batch_state(struct zink_context *ctx)
+    SET_CREATE(&bs->programs);
+    SET_CREATE(&bs->active_queries);
+    _mesa_hash_table_init(&bs->dmabuf_exports, bs, _mesa_hash_pointer, _mesa_key_pointer_equal);
+-   bs->signal_semaphores = UTIL_DYNARRAY_INIT;
+    bs->user_signal_semaphores = UTIL_DYNARRAY_INIT;
+    bs->user_signal_semaphore_values = UTIL_DYNARRAY_INIT;
+    bs->wait_semaphores = UTIL_DYNARRAY_INIT;
+@@ -731,9 +730,8 @@ submit_queue(void *data, void *gdata, int thread_index)
+       cmdbufs[c++] = bs->cmdbuf;
+    si[ZINK_SUBMIT_CMDBUF].pCommandBuffers = cmdbufs;
+    si[ZINK_SUBMIT_CMDBUF].commandBufferCount = c;
+-   /* assorted signal submit from wsi/externals */
+-   si[ZINK_SUBMIT_CMDBUF].signalSemaphoreCount = util_dynarray_num_elements(&bs->signal_semaphores, VkSemaphore);
+-   si[ZINK_SUBMIT_CMDBUF].pSignalSemaphores = bs->signal_semaphores.data;
++   si[ZINK_SUBMIT_CMDBUF].signalSemaphoreCount = !!bs->dmabuf_semaphore;
++   si[ZINK_SUBMIT_CMDBUF].pSignalSemaphores = &bs->dmabuf_semaphore;
+ 
+    /* then the signal submit with the timeline (fence) semaphore */
+    VkSemaphore signals[ZINK_MAX_SIGNALS];
+@@ -826,19 +824,9 @@ submit_queue(void *data, void *gdata, int thread_index)
+    );
+    simple_mtx_unlock(screen->queue_lock);
+ 
+-   unsigned i = 0;
+-   VkSemaphore *sem = bs->signal_semaphores.data;
++   if (result == VK_SUCCESS)
++      zink_screen_fence_dmabufs(screen, bs);
+    hash_table_foreach(&bs->dmabuf_exports, entry) {
+-      struct zink_resource *res = (void*)entry->key;
+-      /* Add the batch's fence as a write fence if the batch wrote the image,
+-       * otherwise as a read fence, which only later writers wait for.
+-       */
+-      if (res->obj->exportable_dmabuf) {
+-         bool write = entry->data != NULL;
+-         for (; res; res = zink_resource(res->base.b.next))
+-            zink_screen_import_dmabuf_semaphore(screen, res, sem[i++], write);
+-      }
+-
+       struct pipe_resource *pres = (void*)entry->key;
+       pipe_resource_reference(&pres, NULL);
+    }
+@@ -925,11 +913,13 @@ zink_end_batch(struct zink_context *ctx)
+     * for the write fences if the batch just read the image, but for all of
+     * them if the batch wrote it.
+     */
++   bool has_dmabuf = false;
+    hash_table_foreach(&bs->dmabuf_exports, entry) {
+       struct zink_resource *res = (void*)entry->key;
+       if (!res->obj->exportable_dmabuf)
+          continue;
+       bool write = entry->data != NULL;
++      has_dmabuf = true;
+       for (struct zink_resource *r = res; r; r = zink_resource(r->base.b.next)) {
+          VkSemaphore sem = zink_screen_export_dmabuf_semaphore(screen, r, write);
+          if (sem)
+@@ -981,16 +971,13 @@ zink_end_batch(struct zink_context *ctx)
+          if (res->bind_count[i])
+             _mesa_set_add(ctx->need_barriers[i], res);
+       }
+-
+-      for (; res; res = zink_resource(res->base.b.next)) {
+-         VkSemaphore sem = zink_create_exportable_semaphore(screen);
+-         if (sem) {
+-            util_dynarray_append(&ctx->bs->signal_semaphores, sem);
+-         }
+-      }
+       bs->has_work = true;
+    }
+ 
++   /* everything a batch does ends at once, so one fence serves all its dma-bufs */
++   if (has_dmabuf)
++      bs->dmabuf_semaphore = zink_create_exportable_semaphore(screen);
++
+    util_dynarray_foreach(&bs->fences, struct zink_tc_fence*, mfence)
+       (*mfence)->deferred_ctx = NULL;
+ 
+diff --git a/src/gallium/drivers/zink/zink_screen.c b/src/gallium/drivers/zink/zink_screen.c
+index c57bb7f..832d303 100644
+--- a/src/gallium/drivers/zink/zink_screen.c
++++ b/src/gallium/drivers/zink/zink_screen.c
+@@ -2646,45 +2646,41 @@ zink_screen_export_dmabuf_semaphore(struct zink_screen *screen, struct zink_reso
+    return sem;
+ }
+ 
+-/* Adds sem to the dma-buf's fences: as a write fence if the access wrote
+- * the buffer, otherwise as a read fence.
++/* Adds the batch's fence to each dma-buf it used: as a write fence if the batch
++ * wrote the image, otherwise as a read fence, which only later writers wait for.
+  */
+-bool
+-zink_screen_import_dmabuf_semaphore(struct zink_screen *screen, struct zink_resource *res, VkSemaphore sem, bool write)
++void
++zink_screen_fence_dmabufs(struct zink_screen *screen, struct zink_batch_state *bs)
+ {
+ #if defined(HAVE_LIBDRM) && (DETECT_OS_LINUX || DETECT_OS_BSD)
++   if (!bs->dmabuf_semaphore)
++      return;
+    const VkSemaphoreGetFdInfoKHR get_fd_info = {
+       .sType = VK_STRUCTURE_TYPE_SEMAPHORE_GET_FD_INFO_KHR,
+-      .semaphore = sem,
++      .semaphore = bs->dmabuf_semaphore,
+       .handleType = VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT,
+    };
+-   int sync_file_fd = -1;
+-   VkResult result = VKSCR(GetSemaphoreFdKHR)(screen->dev, &get_fd_info, &sync_file_fd);
+-   if (result != VK_SUCCESS) {
+-      return false;
+-   }
++   struct dma_buf_import_sync_file import = {.fd = -1};
++   VkResult result = VKSCR(GetSemaphoreFdKHR)(screen->dev, &get_fd_info, &import.fd);
++   /* a batch that has already ended may have no sync file, and needs no fence */
++   if (result != VK_SUCCESS || import.fd < 0)
++      return;
+ 
+-   bool ret = false;
+-   int fd = zink_resource_get_dma_buf(screen, res);
+-   if (fd != -1) {
+-      struct dma_buf_import_sync_file import = {
+-         .flags = write ? DMA_BUF_SYNC_RW : DMA_BUF_SYNC_READ,
+-         .fd = sync_file_fd,
+-      };
+-      int ioctl_ret = drmIoctl(fd, DMA_BUF_IOCTL_IMPORT_SYNC_FILE, &import);
+-      if (ioctl_ret) {
+-         if (errno == ENOTTY || errno == EBADF || errno == ENOSYS) {
+-            assert(!"how did this fail?");
+-         } else {
+-            ret = true;
+-         }
++   hash_table_foreach(&bs->dmabuf_exports, entry) {
++      struct zink_resource *res = (void*)entry->key;
++      if (!res->obj->exportable_dmabuf)
++         continue;
++      import.flags = entry->data ? DMA_BUF_SYNC_RW : DMA_BUF_SYNC_READ;
++      for (; res; res = zink_resource(res->base.b.next)) {
++         int fd = zink_resource_get_dma_buf(screen, res);
++         if (fd < 0)
++            continue;
++         if (drmIoctl(fd, DMA_BUF_IOCTL_IMPORT_SYNC_FILE, &import))
++            mesa_loge("ZINK: failed to add a fence to a dma-buf: %s", strerror(errno));
++         close(fd);
+       }
+-      close(fd);
+    }
+-   close(sync_file_fd);
+-   return ret;
+-#else
+-   return true;
++   close(import.fd);
+ #endif
+ }
+ 
+diff --git a/src/gallium/drivers/zink/zink_screen.h b/src/gallium/drivers/zink/zink_screen.h
+index d0d502a..5e30016 100644
+--- a/src/gallium/drivers/zink/zink_screen.h
++++ b/src/gallium/drivers/zink/zink_screen.h
+@@ -156,8 +156,8 @@ VkSemaphore
+ zink_create_exportable_semaphore(struct zink_screen *screen);
+ VkSemaphore
+ zink_screen_export_dmabuf_semaphore(struct zink_screen *screen, struct zink_resource *res, bool write);
+-bool
+-zink_screen_import_dmabuf_semaphore(struct zink_screen *screen, struct zink_resource *res, VkSemaphore sem, bool write);
++void
++zink_screen_fence_dmabufs(struct zink_screen *screen, struct zink_batch_state *bs);
+ 
+ void
+ zink_init_format_props(struct zink_screen *screen, enum pipe_format pformat);
+diff --git a/src/gallium/drivers/zink/zink_types.h b/src/gallium/drivers/zink/zink_types.h
+index 6e57b3d..ad18250 100644
+--- a/src/gallium/drivers/zink/zink_types.h
++++ b/src/gallium/drivers/zink/zink_types.h
+@@ -630,7 +630,7 @@ struct zink_batch_state {
+    VkCommandPool unsynchronized_cmdpool;
+    VkCommandBuffer unsynchronized_cmdbuf;
+    VkSemaphore signal_semaphore; //external signal semaphore
+-   struct util_dynarray signal_semaphores; //internal signal semaphores
++   VkSemaphore dmabuf_semaphore; //signals the fence of every dma-buf used
+    struct util_dynarray user_signal_semaphores; //api signal semaphores
+    struct util_dynarray user_signal_semaphore_values; //api signal semaphores
+    struct util_dynarray wait_semaphores; //external wait semaphores
+-- 
+2.56.1
+

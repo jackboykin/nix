@@ -10,6 +10,8 @@ pin: final: _: {
       ../patches/mesa-zink-no-total-memory.patch
       ../patches/mesa-zink-lowered-yuv-modifiers.patch
       ../patches/mesa-zink-stel-implicit-linear.patch
+      ../patches/mesa-zink-one-fence-a-batch.patch
+      ../patches/mesa-zink-keep-dmabuf.patch
     ];
 
     env =
