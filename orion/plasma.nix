@@ -71,6 +71,11 @@
   ];
 
   plasma = session ++ frameworks ++ look ++ apps;
+
+  # invent.kde.org/plasma/kwin/-/merge_requests/10659; drop once kwin is 6.8.5
+  kwin = pkgs.kdePackages.kwin.overrideAttrs (old: {
+    patches = (old.patches or []) ++ [../patches/kwin-full-primary-modeset.patch];
+  });
 in {
   environment = {
     systemPackages =
@@ -112,7 +117,7 @@ in {
       owner = "root";
       group = "root";
       capabilities = "cap_sys_nice+ep";
-      source = "${lib.getBin pkgs.kdePackages.kwin}/bin/kwin_wayland";
+      source = "${lib.getBin kwin}/bin/kwin_wayland";
     };
   };
 
