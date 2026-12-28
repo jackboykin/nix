@@ -1,12 +1,12 @@
 {
   "flakes": {
     "bcachefs": {
-      "lastModified": 1797280140,
+      "lastModified": 1797373814,
       "owner": "koverstreet",
       "repo": "bcachefs-tools",
-      "rev": "6d846767a939a91d61dbc2df30e05ea60d94017a",
+      "rev": "66f0d4964a367d006e91e6a592eef4785eec3de5",
       "type": "github",
-      "narHash": "sha256-XLChEIugjLRJ6I2NjMeRMN2Hz83JGUUrcvpHZqT7NIo="
+      "narHash": "sha256-z1mmmYbUSUMzrXvc2OHP9fBs8xZgz1aRg3dx3So7oMo="
     },
     "laminix": {
       "lastModified": 1796331463,

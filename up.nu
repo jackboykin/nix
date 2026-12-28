@@ -41,13 +41,16 @@ def "main check" [] {
 
 def plan [spec: record]: nothing -> table {
   $spec | only [held flakes sources packages] "pins.nuon"
+  $spec.flakes | only [head tag] "flakes"
   $spec.sources | only [head tag] "sources"
   $spec.packages | only [github-release github-prerelease github-tag index kernel-org npm script] "packages"
-  let flakes = $spec.flakes | items {|name, ref| {section: flakes, name: $name, fetch: {|old| input $ref $old }} }
-  let sources = [
-    ...($spec.sources.head | items {|name, ref| {section: sources, name: $name, fetch: {|old| input $ref $old }} })
-    ...($spec.sources.tag | items {|name, ref| {section: sources, name: $name, fetch: {|old| input (at-tag $ref) $old }} })
-  ]
+  let inputs = [flakes sources] | each {|section|
+    let refs = $spec | get $section
+    [
+      ...($refs.head | items {|name, ref| {section: $section, name: $name, fetch: {|old| input $ref $old }} })
+      ...($refs.tag | items {|name, ref| {section: $section, name: $name, fetch: {|old| input (at-tag $ref) $old }} })
+    ]
+  } | flatten
   let p = $spec.packages
   let release = $p.github-release | items {|name, s|
     let repo = $s.repo
@@ -87,7 +90,7 @@ def plan [spec: record]: nothing -> table {
   $fns | columns | where $it not-in $p.script | refuse "unlisted script:"
   let custom = $p.script | each {|name| {section: packages, name: $name, fetch: ($fns | get $name)} }
 
-  let pins = $flakes ++ $sources ++ $release ++ $prerelease ++ $tag ++ $index ++ $kernel ++ $npm_pins ++ $custom | insert held {|pin| $pin.name in $spec.held }
+  let pins = $inputs ++ $release ++ $prerelease ++ $tag ++ $index ++ $kernel ++ $npm_pins ++ $custom | insert held {|pin| $pin.name in $spec.held }
   $pins.name | uniq -d | refuse "pinned twice:"
   $spec.held | where $it not-in $pins.name | refuse "held but not pinned:"
   $pins
