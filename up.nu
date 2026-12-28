@@ -6,6 +6,7 @@ def main [...names: string, --all] {
   let path = $here | path join pins.json
   let old = open $path | values | reduce {|section, all| $all | merge $section }
   let pins = plan (open ($here | path join pins.nuon))
+  let kept = $pins.name | where $it in $old | length
   let names = $names | each {|n| if $n in [zig zls] { [zig zls] } else { [$n] } } | flatten | uniq
   $names | where $it not-in $pins.name | refuse "no pin named"
 
@@ -28,9 +29,10 @@ def main [...names: string, --all] {
   } | into record
   let lock = $old | merge $new
 
-  $pins | select section name | group-by section
+  let next = $pins | select section name | group-by section
   | items {|section, group| {$section: ($lock | select ...($group.name | where $it in $lock | sort))} } | into record
-  | to json | $"($in)\n" | save -f $path
+  if ($next | values | each { columns } | flatten | length) < $kept { error make -u {msg: "interrupted, pins.json left alone"} }
+  $next | to json | $"($in)\n" | save -f $path
 }
 
 def "main check" [] {
