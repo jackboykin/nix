@@ -33,7 +33,10 @@
           device = "/dev/disk/by-partuuid/35e93472-9615-448f-a971-705f868d6d58";
           allowDiscards = true;
           bypassWorkqueues = true;
-          crypttabExtraOpts = ["tpm2-device=auto"];
+          crypttabExtraOpts = [
+            "tpm2-device=auto"
+            "timeout=60s"
+          ];
         };
         cryptoModules = [
           "aesni_intel"
