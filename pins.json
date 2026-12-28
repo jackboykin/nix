@@ -148,13 +148,13 @@
       "narHash": "sha256-ip/MzyjVi29f2MoYCYYPIN3UpeUmAElD2U7D/h5A6KE="
     },
     "radiance": {
-      "lastModified": 1796917847,
-      "ref": "refs/tags/v2.9.0",
-      "rev": "acd90986892f8c6da16342989a24fc4850191d2a",
+      "lastModified": 1798013710,
+      "ref": "refs/tags/v2.13.0",
+      "rev": "fdf733d9307ee462d1ac270973b7b7c18fde8609",
       "shallow": true,
       "type": "git",
-      "url": "https://codeberg.org/StillDeadcode/radiance",
-      "narHash": "sha256-ge7jGaQQzvPjjx0MDFJ3UtxA0JXbi4Qh1Rue15sy5iU="
+      "url": "https://git.radiance.stilldeadco.de/radiance/radiance-ro",
+      "narHash": "sha256-+DkdqbSM3W1IE6OpLheOSNMEgH/OHmC/tN8PuxfT7ZQ="
     },
     "rex": {
       "lastModified": 1797504121,

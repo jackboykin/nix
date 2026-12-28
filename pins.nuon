@@ -43,7 +43,8 @@
       kwi: "github:KDE/kwi"
       little-arms: "github:ryanrhughes/little-arms"
       pi: "github:earendil-works/pi"
-      radiance: "git+https://codeberg.org/StillDeadcode/radiance?shallow=1"
+      # codeberg.org/StillDeadcode/radiance is a 404 and this copy is frozen; drop once it has a new home
+      radiance: "git+https://git.radiance.stilldeadco.de/radiance/radiance-ro?shallow=1"
     }
   }
 
