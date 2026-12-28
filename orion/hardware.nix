@@ -38,10 +38,7 @@
             "timeout=60s"
           ];
         };
-        cryptoModules = [
-          "aesni_intel"
-          "xts"
-        ];
+        cryptoModules = ["aes"];
       };
     };
     kernelParams = [
