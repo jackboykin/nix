@@ -12,6 +12,7 @@ def main [...names: string, --all] {
   let todo = $pins | where {|p|
     $all or $p.name not-in $old or $p.name in $names or (($names | is-empty) and not $p.held)
   }
+  $env.GIT_TERMINAL_PROMPT = "0"
   $env.GH_TOKEN = try { gh auth token | str trim } catch { "" }
 
   let width = $todo | get name | each { str length } | append 0 | math max
