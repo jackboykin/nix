@@ -137,7 +137,7 @@ def scripts []: nothing -> record {
       let version = fetch $"($base)/latest" | str trim
       let m = fetch $"($base)/($version)/manifest.json" | from json
       if $m.version != $version { error make -u {msg: $"manifest is for ($m.version)"} }
-      systems {x86_64-linux: "linux-x64-musl", aarch64-darwin: "darwin-arm"} {|name|
+      systems {x86_64-linux: "linux-x64", aarch64-darwin: "darwin-arm"} {|name|
         let p = $m.platforms | get $name
         {version: $version, url: $p.url, hash: ($p.sha512 | sri sha512)}
       }
