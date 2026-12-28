@@ -200,24 +200,10 @@ def npm [tag: string, names: record]: nothing -> record {
 }
 
 def kernel-org [repo: string, signer: string, template: string, --prefix: string = ""]: nothing -> record {
-  let url = $"https://git.kernel.org/pub/scm/linux/kernel/git/($repo).git"
-  let refs = git-tags --peeled $url $"($prefix)*" | where name !~ '-rc'
-  let tag = $refs | where name !~ '\^\{\}$' | first
-  let commit = $refs | where name == $"($tag.name)^{}" | first | get sha
-  let hint = fetch $"($url)/commit/?id=($commit)" | parse -r "<th>tree</th><td[^>]*><a[^>]*>(?<sha>[0-9a-f]{40})" | first | get sha
-  let request = [
-    (pkt "command=fetch") "0001" (pkt "deepen 1\n") (pkt "no-progress\n")
-    (pkt $"want ($tag.sha)\n") (pkt $"have ($hint)\n") (pkt "done\n") "0000"
-  ]
-  let pack = $request | str join | ^curl -sSf --max-filesize 1M -H "Content-Type: application/x-git-upload-pack-request" -H "Git-Protocol: version=2" --data-binary @- $"($url)/git-upload-pack" | into binary | unband
-  let tree = scratch --dir {|git|
-    hush git init -q $git
-    $pack | hush git -C $git index-pack --stdin
-    let commit = signed-tag $git $tag.sha $tag.name $signer
-    hush git -C $git cat-file commit $commit | lines | first | parse "tree {sha}" | get 0.sha
-  }
+  let url = $"https://kernel.googlesource.com/pub/scm/linux/kernel/git/($repo).git"
+  let tag = git-tags $url $"($prefix)*" | where name !~ '-rc' | first
   let version = $tag.name | str replace -r $"^($prefix)" ""
-  {version: $version, url: ($template | str replace -a "{v}" $version), hash: ($tree | sri sha1)}
+  {version: $version, url: ($template | str replace -a "{v}" $version), hash: (signed-commit $url $tag $signer | get tree | sri sha1)}
 }
 
 def zig [channel: string, old]: nothing -> record {
@@ -241,11 +227,7 @@ def at-tag [ref: string]: nothing -> string {
 def gh-tag [repo: string, signer: string, old]: nothing -> record {
   let url = $"https://github.com/($repo)"
   let tag = git-tags $url "v*" | where name =~ '^v[\d.]+$' | first
-  let rev = scratch --dir {|git|
-    hush git init -q $git
-    hush git -C $git fetch -q --depth=1 --filter=tree:0 $url $tag.sha
-    signed-tag $git $tag.sha $tag.name $signer
-  }
+  let rev = signed-commit $url $tag $signer | get rev
   let hash = if $rev == $old.rev? and ($old.hash? | is-not-empty) { $old.hash } else {
     hush nix flake prefetch --json $"git+($url)?ref=refs/tags/($tag.name)&rev=($rev)&shallow=1" | from json | get hash
   }
@@ -319,9 +301,17 @@ def first-ok [body: closure]: list -> any {
   error make -u {msg: "every source failed"}
 }
 
-def git-tags [url: string, pattern: string = "*", --peeled]: nothing -> table {
-  let flags = if $peeled { [] } else { [--refs] }
-  hush git ls-remote --tags ...$flags --sort=-v:refname $url $pattern | lines | parse "{sha}\trefs/tags/{name}"
+def git-tags [url: string, pattern: string = "*"]: nothing -> table {
+  hush git ls-remote --tags --refs --sort=-v:refname $url $pattern | lines | parse "{sha}\trefs/tags/{name}"
+}
+
+def signed-commit [url: string, tag: record, signer: string]: nothing -> record {
+  scratch --dir {|git|
+    hush git init -q $git
+    hush git -C $git fetch -q --depth=1 --filter=tree:0 $url $tag.sha
+    let rev = signed-tag $git $tag.sha $tag.name $signer
+    {rev: $rev, tree: (hush git -C $git cat-file commit $rev | lines | first | parse "tree {sha}" | get 0.sha)}
+  }
 }
 
 def signed-tag [git: string, sha: string, name: string, signer: string]: nothing -> string {
@@ -333,24 +323,6 @@ def signed-tag [git: string, sha: string, name: string, signer: string]: nothing
   let head = $parts.0 | lines | take until { is-empty } | parse "{k} {v}" | transpose -rd
   if $head.tag != $name or $head.type != commit { error make -u {msg: $"($name): signed tag names ($head.type) ($head.tag)"} }
   $head.object
-}
-
-def pkt [line: string]: nothing -> string {
-  let n = ($line | str length) + 4 | format number | get lowerhex | str substring 2..
-  $"($n | fill -a right -c '0' -w 4)($line)"
-}
-
-def unband []: binary -> binary {
-  mut rest = $in
-  mut pack = 0x[]
-  while ($rest | bytes length) >= 4 {
-    let n = $rest | bytes at 0..<4 | decode | into int --radix 16
-    let line = if $n > 4 { $rest | bytes at 4..<$n } else { 0x[] }
-    $rest = $rest | bytes at ([$n 4] | math max)..
-    if ($line | bytes starts-with 0x[01]) { $pack = $pack | bytes add --end ($line | bytes at 1..) }
-    if ($line | bytes starts-with 0x[03]) { error make -u {msg: ($line | bytes at 1.. | decode)} }
-  }
-  $pack
 }
 
 def detached [signer: string, file: string, sig: string] {

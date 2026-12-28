@@ -88,7 +88,7 @@
         repo: "stable/linux"
         signer: linux
         prefix: v
-        url: "https://git.kernel.org/stable/t/linux-{v}.tar.gz"
+        url: "https://github.com/gregkh/linux/archive/refs/tags/v{v}.tar.gz"
       }
       linux-firmware: {
         repo: "firmware/linux-firmware"
