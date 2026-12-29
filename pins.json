@@ -25,12 +25,12 @@
       "narHash": "sha256-8A1nNzhiSSPnWYsQ56PP+N3tlScZNPmRMj/E1y8bkTo="
     },
     "memo": {
-      "lastModified": 1798323664,
+      "lastModified": 1798529605,
       "owner": "jackboykin",
       "repo": "memo",
-      "rev": "d5db0a71832922f50804e553ffc77a5884304dbd",
+      "rev": "dc71d17c05ae46e2df8dcee1339ec2f8f6cdfb6f",
       "type": "github",
-      "narHash": "sha256-aaJj35jiYVqXifZuUwkUZub9BDB/TfeInxzUiTg3jxE="
+      "narHash": "sha256-HpASNCxWlddOCBlfnzbqsm48I+UFkEOBba+WNW/03eM="
     },
     "nix-darwin": {
       "lastModified": 1798120042,
@@ -163,13 +163,13 @@
       "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3842.tar.gz"
     },
     "stel": {
-      "lastModified": 1798493303,
+      "lastModified": 1798527376,
       "ref": "master",
-      "rev": "8956b6a090745db3f25222fcbed8e0dc052de65e",
-      "revCount": 1261,
+      "rev": "926696e576660379aa8637f7c85da5ddcc09084d",
+      "revCount": 1346,
       "type": "git",
       "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-LjCw9M+ipL499W/jjPr1oSvidl7waDbhTUv7ODBNrls="
+      "narHash": "sha256-BdfsFxmRAsezge1WNPs+Fc5SZOmjGBwYu2BIMrqU/zc="
     }
   },
   "packages": {
