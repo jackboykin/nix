@@ -58,34 +58,6 @@ in {
         '';
       };
 
-    pgpSignature = pin: {
-      key,
-      signature ? "${pin.url}.sig",
-    }:
-      fetch pin {
-        nativeBuildInputs = [final.sequoia-sop];
-        check = ''
-          curl -sSfL ${lib.escapeShellArg signature} -o file.sig
-          sqop verify file.sig ${key} < "$downloadedFile" > /dev/null
-        '';
-      };
-
-    pgpSums = pin: {
-      sums,
-      key,
-    }:
-      fetch pin {
-        nativeBuildInputs = [final.sequoia-sop];
-        check = ''
-          curl -sSfL ${lib.escapeShellArg sums} | sqop inline-verify ${key} > sums
-          if ! awk -v sum=${sha256} -v name=${lib.escapeShellArg (baseNameOf pin.url)} \
-            '$1 == sum && ($2 == name || $2 == "*" name) { found = 1 } END { exit !found }' sums; then
-            echo "verify: checksum differs from the signed list" >&2
-            exit 1
-          fi
-        '';
-      };
-
     pgpManifest = pin: {
       manifest,
       key,
