@@ -6,7 +6,6 @@
   systemd.user.services.kite = {
     description = "in yesterday's sky";
     startAt = "hourly";
-    enableDefaultPath = false;
     unitConfig.ConditionUser = "jack";
     serviceConfig = {
       Type = "oneshot";

@@ -3,9 +3,17 @@
   lib,
   pkgs,
   ...
-}: {
-  imports = [inputs.lanzaboote.nixosModules.lanzaboote];
-
+}: let
+  lzbt = inputs.lanzaboote.packages.${pkgs.stdenv.hostPlatform.system}.lzbt;
+  # stel flips only to surfaces of the size the firmware left; drop once stel sets the scaler
+  loader = pkgs.writeText "loader.conf" ''
+    console-mode max
+    default nixos-*
+    editor true
+    timeout 0
+  '';
+  keys = "/var/lib/sbctl/keys/db/db";
+in {
   boot = {
     kernelPackages = pkgs.linuxPackagesFor pkgs.linux-orion;
     kernelParams = [
@@ -13,38 +21,37 @@
       "boot.panic_on_fail"
       "panic=10"
     ];
-
-    loader = {
-      timeout = 0;
-      # stel flips only to surfaces of the size the firmware left; drop once stel sets the scaler
-      systemd-boot.consoleMode = "max";
-    };
-    lanzaboote = {
-      enable = true;
-      pkiBundle = "/var/lib/sbctl";
-      bootCounting.initialTries = 3;
-    };
-
-    initrd = {
-      includeDefaultModules = false;
-      allowMissingModules = true;
-    };
   };
 
-  system = {
-    nixos-init.enable = true;
-    etc.overlay = {
-      enable = true;
-      mutable = false;
-    };
-  };
+  system.installBootLoader = pkgs.writeShellScript "sign-and-install" ''
+    set -e
+    export PATH=${pkgs.systemd}/lib/systemd:$PATH
+    exec ${lib.getExe' lzbt "lzbt"} install \
+      --system ${pkgs.stdenv.hostPlatform.system} \
+      --systemd ${pkgs.systemd} \
+      --systemd-boot-loader-config ${loader} \
+      --configuration-limit 0 \
+      --allow-unsigned false \
+      --bootcounting-initial-tries 3 \
+      --public-key ${keys}.pem \
+      --private-key ${keys}.key \
+      --protected-system /run/booted-system \
+      /boot /nix/var/nix/profiles/system-*-link
+  '';
 
   systemd = {
-    settings.Manager.RuntimeWatchdogSec = "30s";
-    tpm2.enable = false;
-    services.scx = {
-      wantedBy = ["multi-user.target"];
-      serviceConfig.ExecStart = lib.getExe' pkgs.scx.rustscheds "scx_cosmos";
+    conf.system.Manager = {
+      RuntimeWatchdogSec = "30s";
+      DefaultIOAccounting = false;
+      DefaultIPAccounting = false;
+    };
+    services = {
+      systemd-boot-random-seed.serviceConfig.Environment = ["SYSTEMD_ESP_PATH=/boot"];
+      scx = {
+        description = "Scheduler";
+        wantedBy = ["multi-user.target"];
+        serviceConfig.ExecStart = lib.getExe' pkgs.scx.rustscheds "scx_cosmos";
+      };
     };
   };
 }

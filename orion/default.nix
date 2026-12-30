@@ -18,7 +18,6 @@
   };
 in {
   users = {
-    mutableUsers = false;
     users.jack = {
       isNormalUser = true;
       linger = true;
@@ -75,5 +74,4 @@ in {
   '';
 
   networking.hostName = "orion";
-  system.stateVersion = "26.05";
 }

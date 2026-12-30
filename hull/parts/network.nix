@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  opt,
   pkgs,
   ...
 }: let
@@ -9,7 +10,6 @@
   inherit (cfg) firewall;
   nft = lib.getExe pkgs.nftables;
 
-  opt = type: default: lib.mkOption {inherit type default;};
   ports = opt (types.listOf types.port) [];
   set = list: "{ ${lib.concatMapStringsSep ", " toString list} }";
   allow = match: protocol: list: lib.optionalString (list != []) "${match}${protocol} dport ${set list} accept";
@@ -56,22 +56,30 @@ in {
             ::1 localhost
             127.0.0.2 ${cfg.hostName}
           '';
+          "nsswitch.conf".text = lib.concatLines (
+            map (database: "${database}: files") [
+              "ethers"
+              "group"
+              "networks"
+              "passwd"
+              "protocols"
+              "rpc"
+              "services"
+              "shadow"
+            ]
+            ++ ["hosts: files dns"]
+          );
           services.source = "${pkgs.iana-etc}/etc/services";
           protocols.source = "${pkgs.iana-etc}/etc/protocols";
         }
         // lib.mapAttrs' (name: text: lib.nameValuePair "systemd/network/${name}.network" {inherit text;}) cfg.networks;
-      corePackages = with pkgs; [host hostname iproute2 iputils];
+      systemPackages = with pkgs; [host hostname iproute2 iputils nftables];
     };
 
     boot.kernel.sysctl."net.ipv4.ping_group_range" = "0 2147483647";
     users.users.systemd-network = {};
 
     systemd = {
-      additionalUpstreamSystemUnits = [
-        "systemd-networkd.service"
-        "systemd-networkd.socket"
-        "systemd-networkd-persistent-storage.service"
-      ];
       sockets.systemd-networkd.wantedBy = ["sockets.target"];
       services = {
         systemd-networkd = {

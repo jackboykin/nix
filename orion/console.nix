@@ -1,7 +1,9 @@
 {pkgs, ...}: {
   boot.kernelParams = ["consoleblank=600"];
-  services.logind.settings.Login.IdleActionSec = "10min";
-  security.pam.services.physlock = {};
+  systemd.conf.logind.Login = {
+    IdleActionSec = "10min";
+    KillUserProcesses = false;
+  };
 
   systemd.services.console-lock = {
     description = "Lock the consoles when the one in front sits idle";

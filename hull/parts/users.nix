@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  opt,
   pkgs,
   ...
 }: let
@@ -8,10 +9,8 @@
   cfg = config.users;
   ids = lib.importJSON ./ids.json;
 
-  opt = type: default: lib.mkOption {inherit type default;};
   str = opt types.str;
   yes = opt types.bool;
-  maybe = type: opt (types.nullOr type) null;
 
   user = {
     name,
@@ -42,10 +41,8 @@
       );
       packages = opt (types.listOf types.package) [];
       isNormalUser = yes false;
-      isSystemUser = yes false;
       linger = yes false;
-      hashedPassword = maybe types.str;
-      hashedPasswordFile = maybe types.str;
+      hashedPassword = opt (types.nullOr types.str) null;
     };
   };
 
@@ -53,7 +50,6 @@
     options = {
       name = str name;
       gid = opt types.int ids.groups.${name};
-      members = opt (types.listOf types.str) [];
     };
   };
 
@@ -66,9 +62,7 @@
     else user.shell;
   within = group: user: lib.elem group.name user.extraGroups;
   members = group:
-    lib.concatStringsSep "," (
-      lib.unique (group.members ++ map (user: user.name) (lib.filter (within group) users))
-    );
+    lib.concatMapStringsSep "," (user: user.name) (lib.filter (within group) users);
   account = user: [
     user.name
     "x"
@@ -89,7 +83,6 @@ in {
     users = opt (types.attrsOf (types.submodule user)) {};
     groups = opt (types.attrsOf (types.submodule group)) {};
     defaultUserShell = opt (types.either types.shellPackage types.path) pkgs.bashInteractive;
-    mutableUsers = yes false;
   };
 
   config = {
@@ -105,22 +98,20 @@ in {
     };
 
     environment = {
-      profiles = ["/etc/profiles/per-user/$USER"];
-      variables.NIX_PATH = "nixpkgs=flake:nixpkgs";
       etc =
         {
           passwd = file (map account users);
           group = file (map (group: [group.name "x" group.gid (members group)]) groups);
           shadow.source = "/var/lib/shadow/shadow";
-          "tmpfiles.d/credstore.conf".text = "";
         }
         // lib.mapAttrs' (name: user:
           lib.nameValuePair "profiles/per-user/${name}" {
             source = pkgs.buildEnv {
               name = "user-environment";
               paths = user.packages;
-              inherit (config.environment) pathsToLink extraOutputsToInstall;
-              inherit (config.system.path) ignoreCollisions postBuild;
+              inherit (config.environment) pathsToLink;
+              ignoreCollisions = true;
+              postBuild = "find $out/bin -maxdepth 1 -name '.*-wrapped*' -type l -delete";
             };
           }) (lib.filterAttrs (_: user: user.packages != []) cfg.users);
     };
@@ -147,16 +138,10 @@ in {
       '';
     };
 
-    system.activationScripts = lib.genAttrs ["users" "groups"] (_: "");
-
-    boot.initrd.systemd = {
-      dbus.enable = false;
-      contents = {
-        "/etc/passwd".text = "root:x:0:0::/root:/bin/bash\nnobody:x:65534:65534::/var/empty:/bin/false\n";
-        "/etc/group".text = lib.concatLines (
-          lib.mapAttrsToList (name: gid: "${name}:x:${toString gid}:") ids.groups
-        );
-      };
+    sops = {
+      useSystemdActivation = true;
+      age.sshKeyPaths = [];
+      gnupg.sshKeyPaths = [];
     };
 
     sops.templates.shadow = {
@@ -167,7 +152,7 @@ in {
       );
     };
 
-    systemd.tmpfiles.settings.users =
+    systemd.tmpfiles.settings =
       lib.listToAttrs (map (user:
         lib.nameValuePair user.home {
           d = {
@@ -195,10 +180,6 @@ in {
           )
           users;
         message = "users: someone is in a group that does not exist";
-      }
-      {
-        assertion = lib.all (user: user.hashedPasswordFile == null) users;
-        message = "users: give the hash as a sops placeholder in hashedPassword";
       }
     ];
   };

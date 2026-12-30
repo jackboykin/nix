@@ -5,11 +5,6 @@
 }: let
   inherit (config.sops.age) keyFile;
 in {
-  documentation = {
-    doc.enable = false;
-    info.enable = false;
-  };
-
   environment = {
     systemPackages = [
       pkgs.sops

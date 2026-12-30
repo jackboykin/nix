@@ -1,45 +1,20 @@
-{
-  inputs,
-  lib,
-}: args: let
-  root = "${inputs.nixpkgs}/nixos/modules/";
-  path = module: lib.removePrefix root (toString module);
-  listed = lib.importJSON ./modules.json;
-  known = lib.genAttrs listed (_: null);
-
-  stock = import "${root}module-list.nix";
-  named = module: builtins.isPath module || builtins.isString module;
-  kept = lib.filter (module: !named module || known ? ${path module}) stock;
-  stale = lib.subtractLists (map path (lib.filter named stock)) listed;
-
+{lib}: args: let
   parts = map (name: ./parts + "/${name}") (
     lib.filter (lib.hasSuffix ".nix") (lib.attrNames (builtins.readDir ./parts))
   );
-
-  evaluate = extra:
-    lib.nixosSystem {
-      specialArgs = args.specialArgs // extra.specialArgs or {};
-      baseModules = kept;
-      modules = args.modules ++ parts ++ [{_module.check = false;}] ++ extra.modules or [];
-    };
-  system = evaluate {};
-
-  ignored = lib.importJSON ./ignored.json;
-  covered = path: lib.any (prefix: path == prefix || lib.hasPrefix "${prefix}." path) ignored;
-  unclaimed = lib.filter (def: !covered def.path) (
-    import ./unclaimed.nix {inherit lib evaluate system;}
-  );
-  say = def: "  ${def.path}  <- ${path def.file}";
+  system = lib.evalModules {
+    specialArgs =
+      args.specialArgs
+      // {opt = type: default: lib.mkOption {inherit type default;};};
+    modules = args.modules ++ parts;
+  };
+  failed = lib.filter (check: !check.assertion) system.config.assertions;
 in
-  assert lib.assertMsg (stale == []) "hull: nixpkgs no longer has ${toString stale}";
-    system
-    // {
-      inherit unclaimed;
-      config = lib.recursiveUpdateUntil (path: _: _: path == ["system" "build" "toplevel"]) system.config {
-        system.build.toplevel =
-          lib.throwIf (unclaimed != []) ''
-            hull: no module takes these settings. Keep one that does, or name them in ignored.json:
-            ${lib.concatMapStringsSep "\n" say unclaimed}''
-          system.config.system.build.toplevel;
-      };
-    }
+  system
+  // {
+    inherit (system._module.args) pkgs;
+    config =
+      lib.throwIf (failed != []) ''
+        ${lib.concatMapStringsSep "\n" (check: "- ${check.message}") failed}''
+      system.config;
+  }

@@ -5,11 +5,24 @@
   ...
 }: let
   inherit (config.sops) secrets;
+  pcsclite = pkgs.pcscliteWithPolkit;
 in {
-  users.users.jack.packages = [pkgs.yubikey-manager];
+  users.users = {
+    jack.packages = [pkgs.yubikey-manager];
+    pcscd = {};
+  };
 
-  services.pcscd.enable = true;
-  security.polkit.extraConfig = ''
+  system.daemons = [pcsclite];
+  services.udev.packages = [pkgs.ccid];
+  systemd = {
+    sockets.pcscd.wantedBy = ["sockets.target"];
+    services.pcscd = {
+      environment.PCSCLITE_HP_DROPDIR = "${pkgs.ccid}/pcsc/drivers";
+      serviceConfig.ExecStart = ["" "${lib.getExe pcsclite} --foreground --auto-exit"];
+    };
+  };
+
+  security.polkit = ''
     polkit.addRule(function(action, subject) {
       if (subject.user == "jack" && action.id.indexOf("org.debian.pcsc-lite.") == 0) return polkit.Result.YES;
     });

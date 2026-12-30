@@ -8,7 +8,16 @@ _: {
     "vm.dirty_background_bytes" = 67108864;
     "vm.vfs_cache_pressure" = 50;
 
+    "vm.max_map_count" = 1048576;
+    "vm.mmap_rnd_bits" = 32;
+
+    "kernel.kptr_restrict" = 1;
+    "kernel.pid_max" = 4194304;
+    "kernel.printk" = 4;
     "kernel.sysrq" = 496;
+
+    "fs.inotify.max_user_instances" = 524288;
+    "fs.inotify.max_user_watches" = 524288;
 
     "fs.protected_fifos" = 2;
     "fs.protected_regular" = 2;

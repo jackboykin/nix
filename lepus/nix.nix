@@ -1,5 +1,6 @@
 {config, ...}: {
   nix = {
+    channel.enable = false;
     optimise.automatic = true;
     settings.allowed-users = ["@admin"];
   };

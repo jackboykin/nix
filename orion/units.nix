@@ -12,7 +12,7 @@
 in {
   environment.systemPackages = map command units;
 
-  security.polkit.extraConfig = ''
+  security.polkit = ''
     polkit.addRule(function(action, subject) {
       if (subject.user == "jack" &&
           action.id == "org.freedesktop.systemd1.manage-units" &&

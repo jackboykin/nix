@@ -72,6 +72,8 @@
 
   plasma = session ++ frameworks ++ look ++ apps;
 
+  portals = with pkgs; [xdg-desktop-portal xdg-desktop-portal-gtk];
+
   # invent.kde.org/plasma/kwin/-/merge_requests/10659; drop once kwin is 6.8.5
   kwin = pkgs.kdePackages.kwin.overrideAttrs (old: {
     patches = (old.patches or []) ++ [../patches/kwin-full-primary-modeset.patch];
@@ -85,40 +87,19 @@ in {
         qtimageformats
         qtsvg
         qtwayland
-      ]);
-    pathsToLink = ["/share"];
+      ])
+      ++ portals
+      ++ [
+        pkgs.xdg-utils
+        (pkgs.writeTextDir "share/icons/default/index.theme" "[Icon Theme]\nInherits=breeze_cursors\n")
+      ];
     sessionVariables.XDG_CONFIG_DIRS = ["$HOME/.config/kdedefaults"];
     laminix.packages = map (name: "kdePackages.${name}") plasma;
   };
 
-  services = {
-    accounts-daemon.enable = true;
-    udisks2.enable = true;
-    upower.enable = true;
-  };
-
-  qt.enable = true;
-
-  xdg = {
-    icons.fallbackCursorThemes = ["breeze_cursors"];
-    portal = {
-      enable = true;
-      extraPortals = with pkgs; [
-        kdePackages.xdg-desktop-portal-kde
-        xdg-desktop-portal-gtk
-      ];
-      configPackages = [pkgs.kdePackages.plasma-workspace];
-    };
-  };
-
-  security = {
-    pam.services.kde = {};
-    wrappers.kwin_wayland = {
-      owner = "root";
-      group = "root";
-      capabilities = "cap_sys_nice+ep";
-      source = "${lib.getBin kwin}/bin/kwin_wayland";
-    };
+  security.wrappers.kwin_wayland = {
+    capabilities = "cap_sys_nice+ep";
+    source = "${lib.getBin kwin}/bin/kwin_wayland";
   };
 
   systemd = {
@@ -142,11 +123,10 @@ in {
         ExecStop = "+${lib.getExe' pkgs.systemd "systemctl"} --user -M jack@ stop graphical-session.target";
       };
     };
-    services.accounts-daemon.serviceConfig.PrivateTmp = false;
+    user.packages = portals ++ [pkgs.kdePackages.xdg-desktop-portal-kde];
     user.services = {
       plasma-kwin_wayland = {
-        overrideStrategy = "asDropin";
-        enableDefaultPath = false;
+        dropin = true;
         serviceConfig.ExecStart = ["" (lib.getExe' pkgs.kdePackages.kwin "kwin_wayland_wrapper")];
       };
       plasma-gmenudbusmenuproxy.enable = false;

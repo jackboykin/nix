@@ -11,7 +11,6 @@
   });
 in {
   security.wrappers.perf = {
-    owner = "root";
     group = "wheel";
     permissions = "u+rx,g+x";
     source = "${perf}/bin/perf";

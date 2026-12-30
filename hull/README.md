@@ -1,18 +1,16 @@
 # hull
 
-orion on as little of NixOS as it needs.
+orion without a NixOS module. nixpkgs still gives the packages and the module system's own library.
 
-- `hull/modules.json`: the NixOS modules still in use
-- `hull/parts/`: what replaces the rest
-- `hull/parts/absent.json`: answers for modules that ask after a missing one; a setting that disagrees is an error
-- `hull/ignored.json`: settings that may reach no module; any other is an error
+- `hull/default.nix` evaluates `all/`, `orion/` and `hull/parts/`. An option nobody declares is an error.
+- `hull/units.nix` writes systemd units. Where upstream or a package has a unit of that name, ours becomes a drop-in.
+- `hull/upstream.json` names the units taken from systemd itself.
+- `hull/parts/` builds the rest: accounts, `/etc`, the profile, the boot image, the network, login and the system directory.
 
-`orion` in `default.nix` is the system. Building it applies both checks.
+A package in `system.daemons` brings its units, udev rules, D-Bus files and commands with it. What a daemon needs beyond that is in `orion/`.
 
-- `vm/run.sh` boots it, unlocks a disk, logs in and tries the firewall. `vm/run.sh stock-vm` does the same to stock NixOS.
-- `chart/cull.py MODULE...` tries to drop modules.
-- `chart/compare.sh` shows what went with them.
+`/etc` is a read-only image. The machine's id lives in `/var/lib/machine-id`, and the last password file sops wrote in `/var/lib/shadow`.
 
-Run the last two together: evaluation does not notice the loss of what a module gave unasked.
+- `vm/run.sh` boots it from bcachefs on LUKS, logs in, tries the firewall and switches to another system while running.
 
-`/etc` is read-only. The machine's id lives in `/var/lib/machine-id`, and the last password file sops wrote in `/var/lib/shadow`.
+After a systemd update, look at what it ships that `upstream.json` does not name.

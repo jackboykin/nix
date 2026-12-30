@@ -1,28 +1,29 @@
 {
   config,
   inputs,
+  lib,
+  opt,
   pkgs,
   ...
-}: let
-  address = "0000:03:00.0";
-in {
-  imports = [
-    "${inputs.stel}/hosts/linux/session.nix"
-  ];
+}: {
+  imports = ["${inputs.stel}/hosts/linux/session.nix"];
 
-  boot.extraModulePackages = [
-    (config.boot.kernelPackages.callPackage "${inputs.stel}/hosts/linux" {})
-  ];
-  environment.etc."modprobe.d/gpu.conf".text = "blacklist amdgpu\noptions stel host_mib=17408\n";
+  options.hardware.graphics.extraPackages = opt (lib.types.listOf lib.types.package) [];
 
-  hardware = {
-    graphics = {
+  config = {
+    boot.extraModulePackages = [
+      (config.boot.kernelPackages.callPackage "${inputs.stel}/hosts/linux" {})
+    ];
+    environment.etc."modprobe.d/gpu.conf".text = "blacklist amdgpu\noptions stel host_mib=17408\n";
+
+    hardware.stel-session = {
       enable = true;
-      package = pkgs.mesa-amd;
+      address = "0000:03:00.0";
     };
-    stel-session = {
-      enable = true;
-      inherit address;
-    };
+
+    systemd.tmpfiles.settings."/run/opengl-driver"."L+".argument = "${pkgs.buildEnv {
+      name = "graphics-drivers";
+      paths = [pkgs.mesa-amd] ++ config.hardware.graphics.extraPackages;
+    }}";
   };
 }

@@ -48,6 +48,11 @@
     ];
   };
 
+  documentation = {
+    doc.enable = false;
+    info.enable = false;
+  };
+
   programs = {
     bash.enable = false;
     zsh.enable = false;

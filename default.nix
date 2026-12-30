@@ -50,7 +50,7 @@ let
   inherit (inputs.nixpkgs) lib;
 
   build = {
-    nixos = import ./hull {inherit inputs lib;};
+    nixos = import ./hull {inherit lib;};
     darwin = inputs.nix-darwin.lib.darwinSystem;
   };
 
@@ -72,15 +72,9 @@ let
         ++ extra;
     };
 
-  stock =
-    (import (fetchGit {
-      url = ./.;
-      rev = "d23511f8c1d46aea2e6996c7b5dc1f0d3a936c99";
-    })).orion;
+  next = system [./vm {environment.etc.switched.text = "yes";}] "orion" hosts.orion;
 in
   lib.mapAttrs (system []) hosts
   // {
-    vm = system [./vm] "orion" hosts.orion;
-    inherit stock;
-    stock-vm = stock.extendModules {modules = [./vm];};
+    vm = system [./vm {vm.next = next.config.system.build.toplevel;}] "orion" hosts.orion;
   }
