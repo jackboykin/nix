@@ -50,7 +50,7 @@ let
   inherit (inputs.nixpkgs) lib;
 
   build = {
-    nixos = lib.nixosSystem;
+    nixos = import ./hull {inherit inputs lib;};
     darwin = inputs.nix-darwin.lib.darwinSystem;
   };
 
@@ -58,33 +58,29 @@ let
     map (name: dir + "/${name}")
     (lib.filter (lib.hasSuffix ".nix") (lib.attrNames (builtins.readDir dir)));
 
-  first = fetchGit {
-    url = ./.;
-    rev = "d23511f8c1d46aea2e6996c7b5dc1f0d3a936c99";
-  };
-
-  system = src: host: name: extra: {
-    specialArgs = {inherit inputs;};
-    modules =
-      modules (src + "/all")
-      ++ modules (src + "/${name}")
-      ++ [
-        inputs.sops-nix."${host.class}Modules".sops
-        {nixpkgs.overlays = import ./overlays inputs;}
-      ]
-      ++ extra;
-  };
-
   hosts = lib.filterAttrs (_: host: host ? class) (import ./hosts.nix);
-  stock = lib.mapAttrs (name: host: extra: build.${host.class} (system first host name extra)) hosts;
+  system = extra: name: host:
+    build.${host.class} {
+      specialArgs = {inherit inputs;};
+      modules =
+        modules ./all
+        ++ modules ./${name}
+        ++ [
+          inputs.sops-nix."${host.class}Modules".sops
+          {nixpkgs.overlays = import ./overlays inputs;}
+        ]
+        ++ extra;
+    };
 
-  hull = import ./hull {inherit inputs lib;};
-  orion = extra: hull (system ./. hosts.orion "orion" extra);
+  stock =
+    (import (fetchGit {
+      url = ./.;
+      rev = "d23511f8c1d46aea2e6996c7b5dc1f0d3a936c99";
+    })).orion;
 in
-  lib.mapAttrs (_: host: host []) stock
+  lib.mapAttrs (system []) hosts
   // {
-    orion = orion [];
-    vm = orion [./vm];
-    stock = stock.orion [];
-    stock-vm = stock.orion [./vm];
+    vm = system [./vm] "orion" hosts.orion;
+    inherit stock;
+    stock-vm = stock.extendModules {modules = [./vm];};
   }
