@@ -17,12 +17,12 @@
       "narHash": "sha256-98/bW15sZWR7oF4swHdjezSVoaH6MRMfv0iLYDdEtCg="
     },
     "lanzaboote": {
-      "lastModified": 1797969804,
+      "lastModified": 1798508766,
       "owner": "nix-community",
       "repo": "lanzaboote",
-      "rev": "0780d2a09dc4b658c0a18194533eea1458a18e9a",
+      "rev": "14defa82f3cef53e8e19ea8cc2e029844e8776ba",
       "type": "github",
-      "narHash": "sha256-8A1nNzhiSSPnWYsQ56PP+N3tlScZNPmRMj/E1y8bkTo="
+      "narHash": "sha256-+9H+MUvQ5wxvEfkRNBexHj8uH4nTLkWWup/Il8PjzzA="
     },
     "memo": {
       "lastModified": 1798529605,
@@ -33,12 +33,12 @@
       "narHash": "sha256-HpASNCxWlddOCBlfnzbqsm48I+UFkEOBba+WNW/03eM="
     },
     "nix-darwin": {
-      "lastModified": 1798120042,
+      "lastModified": 1798434492,
       "owner": "nix-darwin",
       "repo": "nix-darwin",
-      "rev": "01dde221faa09bec1d8a34520c7dfba645eacb13",
+      "rev": "2f904fcb274fc2a2e3b297779c995e099ec3375e",
       "type": "github",
-      "narHash": "sha256-OF24AGNBAzo46raRPbYagAlIXutoG8zq9kwn0zvukt0="
+      "narHash": "sha256-A9vMSKKByiVxMSOTF5G2j41/QRfhVa3Vaa6WtvkOmMc="
     },
     "nix-homebrew": {
       "lastModified": 1795755327,
@@ -49,12 +49,12 @@
       "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA="
     },
     "nixpkgs": {
-      "lastModified": 1798068300,
+      "lastModified": 1798585877,
       "owner": "NixOS",
       "repo": "nixpkgs",
-      "rev": "4365aeb21ac258ef204a20bb47ad3c797ffdca85",
+      "rev": "acf3676283b53f55f06441b698be32346e6bfe8c",
       "type": "github",
-      "narHash": "sha256-gQyrbvlxBSmtljjImLfVQ4Lwve2byQSWufjuZJlOPIM="
+      "narHash": "sha256-BYu8RkY4Y2VHTNChgMsNYgmCdGK+0fwoUjAEggstdAA="
     },
     "quarry": {
       "lastModified": 1797101206,
@@ -65,12 +65,12 @@
       "narHash": "sha256-CmQ+PyemDJdiwY/HCCFmibqTwkNap4y+ODU5DIOTWP0="
     },
     "rust-overlay": {
-      "lastModified": 1798188568,
+      "lastModified": 1798535976,
       "owner": "oxalica",
       "repo": "rust-overlay",
-      "rev": "cd348bd66904e06aa4b086710f02488146d47b65",
+      "rev": "1f26bb4b0f4cecf7c26719a27b80a581808b037b",
       "type": "github",
-      "narHash": "sha256-zR9G53h4TAvsmN52sMBS+rL/vtlmomckxqg9Fj0D1aY="
+      "narHash": "sha256-s2Rb9doqtgLWQ9nxrZ62fyJp6yvMp1mOjMp8+hIFBgU="
     },
     "sops-nix": {
       "lastModified": 1796704025,
@@ -91,29 +91,29 @@
   },
   "sources": {
     "ffmpeg": {
-      "lastModified": 1798210375,
+      "lastModified": 1798602925,
       "ref": "refs/heads/master",
-      "rev": "19653953bcd66b582377f0efd3a326758beeb444",
+      "rev": "8249ce40aa4a43c993ae5176b6b5acf0e17387c1",
       "shallow": true,
       "type": "git",
       "url": "https://git.ffmpeg.org/ffmpeg.git",
-      "narHash": "sha256-7d/gDrOWfa37DsEGKfAq8Yh0ntU/nj2RgBCYFoA0hU0="
+      "narHash": "sha256-SydWgly3oXbMh8YDJlJ+3WO0pNu7GvG0p9t4J3l3Q48="
     },
     "homebrew-cask": {
-      "lastModified": 1798219748,
+      "lastModified": 1798602741,
       "owner": "homebrew",
       "repo": "homebrew-cask",
-      "rev": "9cb9d82e8d07b52a76e6fc24456e5c519ca94d8f",
+      "rev": "28e8aaebf1246926ba91301b1c78efa849cb98a4",
       "type": "github",
-      "narHash": "sha256-GTG1l8ZAtHrvcZcNpvJuRejMdLqmUaqKKtZmSOs7qGQ="
+      "narHash": "sha256-H/zIMYWa0hcXcOEolaE5v3NOWlB+KjUh0dEoC6IgaKk="
     },
     "homebrew-core": {
-      "lastModified": 1798209880,
+      "lastModified": 1798606721,
       "owner": "homebrew",
       "repo": "homebrew-core",
-      "rev": "3015bc2e6edeeb422ecf2da397eb1fc2145fa876",
+      "rev": "1d53471d9bdf353830d18849997f8d8490e1e7c1",
       "type": "github",
-      "narHash": "sha256-sLnkKHmvYqYtATiTFaW+KOizs0uJryWz7UP1MLkRqbQ="
+      "narHash": "sha256-gbn7E/C76PEdE1zrAcBJ0yvm0jiWtUHalisTNTCRa9s="
     },
     "kwi": {
       "lastModified": 1797973352,
@@ -132,12 +132,12 @@
       "narHash": "sha256-BNklf4Ou56GhRVX35EppTfA1gDB5llARpBskzQ2SBhc="
     },
     "phoenix-patcher": {
-      "lastModified": 1797953167,
+      "lastModified": 1798250254,
       "owner": "Vendicated",
       "repo": "DiscordPhoenixPatcher",
-      "rev": "3dd5e3de52927803ab9c45e96e53b2ee399b73a5",
+      "rev": "3422a81ddeac63ddc6bef7f18d963556732fdd9e",
       "type": "github",
-      "narHash": "sha256-3Yz/w1DAhVlAITP2mvEMnNIlYtFn1HBqv4801y+bpsE="
+      "narHash": "sha256-Nqv2WrIR9jcQlllRlSkriD5BC88u1P8bAq5aAn8RRBI="
     },
     "pi": {
       "lastModified": 1798223198,
@@ -148,19 +148,19 @@
       "narHash": "sha256-ivbJVyL22LtbPofPM7DuOa0G54Vq6iHL6gAtwnRBVfk="
     },
     "radiance": {
-      "lastModified": 1798013710,
-      "ref": "refs/tags/v2.13.0",
-      "rev": "fdf733d9307ee462d1ac270973b7b7c18fde8609",
+      "lastModified": 1798489650,
+      "ref": "refs/tags/v2.14.0",
+      "rev": "9de96b5faed138c869a36611e8f269d229454c4c",
       "shallow": true,
       "type": "git",
       "url": "https://git.radiance.stilldeadco.de/radiance/radiance-ro",
-      "narHash": "sha256-+DkdqbSM3W1IE6OpLheOSNMEgH/OHmC/tN8PuxfT7ZQ="
+      "narHash": "sha256-nS5mkfxFU8MqHMg+/bP7c2Dx/+j0jb72GxEYTv2nZSI="
     },
     "rex": {
-      "lastModified": 1798223007,
-      "narHash": "sha256-1AfVdlbXmXLwl9MOjIBM0mesg9oce+xhQ47Towf0dOM=",
+      "lastModified": 1798599763,
+      "narHash": "sha256-0EdvJAtsOJLRe4q8dv0FyDi6bSBDFIIuVRXektCGoBM=",
       "type": "tarball",
-      "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3842.tar.gz"
+      "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3941.tar.gz"
     },
     "stel": {
       "lastModified": 1798601977,
@@ -175,26 +175,26 @@
   "packages": {
     "agy": {
       "x86_64-linux": {
-        "version": "1.6.5",
-        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.5-6315821237141504/linux-x64/cli_linux_x64.tar.gz",
-        "hash": "sha512-ZapvCHNbkRoAZLMvKDR/MtrghKOOUB8q12ZNLNEceOamnOF70X8o7Iz927mTtqKuYsZGE4FsRl7ApUV2KGWg7A=="
+        "version": "1.6.6",
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.6-5246849309868032/linux-x64/cli_linux_x64.tar.gz",
+        "hash": "sha512-wJS8JvKOX+GAitncaDYssePTuqAt28dDHaha7naiQIh1Vss09BKBDMlThRsy5cuWZwE3ldV0sbz7tjfIn0nJag=="
       },
       "aarch64-darwin": {
-        "version": "1.6.5",
-        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.5-6315821237141504/darwin-arm/cli_mac_arm64.tar.gz",
-        "hash": "sha512-/IcS7ObwLFxSqqoUzn4pre4kQunEnAdeQ7cvqLqfEcQlUOwEn3vx7lZ2QEGpHrBXPigVlOwEWgVNbQ5oZG6X6Q=="
+        "version": "1.6.6",
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.6-5246849309868032/darwin-arm/cli_mac_arm64.tar.gz",
+        "hash": "sha512-ZkFxo5SXTK0/4GjMe7OziFr+Lk+vO7ZfHzwpa50tdkqYTXY8XXkgrRB+vTCkn5/lh2EiK40NW8nDgxXy62mvTA=="
       }
     },
     "bun": {
       "x86_64-linux": {
-        "version": "1.5.0-canary.20261225.1",
-        "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.5.0-canary.20261225.1.tgz",
-        "hash": "sha512-qFy7BnJmHN9tebMsTT4JSJ0ok95CqlKKitycYLmWSRRPkKuXXhkV4B1y9RW5XR4X5t9wME8TxakwUS6ORV6E8Q=="
+        "version": "1.5.0-canary.20261229.1",
+        "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.5.0-canary.20261229.1.tgz",
+        "hash": "sha512-YfpPAhB3Zac6xgFB+2FtJWT6UEIgMccc24JlWx7e8ydzs4ohSlMF/+o4TtaxLD7oRfcIM4oueGhM+L7YRo9DmQ=="
       },
       "aarch64-darwin": {
-        "version": "1.5.0-canary.20261225.1",
-        "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.5.0-canary.20261225.1.tgz",
-        "hash": "sha512-V1XfMZkobUzYEpZ/KfN9bVgp5n7W8gZGK3uGoJiB9B517y62h2/6Xo/jbcx8v0CwIEYXGKXLLE6aY5Z826HNfQ=="
+        "version": "1.5.0-canary.20261229.1",
+        "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.5.0-canary.20261229.1.tgz",
+        "hash": "sha512-KX5vb1wqg/93wMgouNtUXoEvSjlbCqn8T1YUvQ78xwDMBWuqwRuzpNxKCjfKg/2N9h8JO8nRKV+GZssWCcHy7A=="
       }
     },
     "claude-code": {
@@ -210,14 +210,14 @@
       }
     },
     "discord-phoenix": {
-      "version": "2.0.102220",
-      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102220/full.distro",
-      "hash": "sha256-2c61GFZ4azf56y6e/PP6mBCkks6TZyQePI8U+TxrtW4="
+      "version": "2.0.102280",
+      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102280/full.distro",
+      "hash": "sha256-Ae7c7QEffIU4T8tvdzClDUCnjnI5VGM/N9yLEC293HA="
     },
     "firefox": {
       "version": "164.0a1",
-      "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-29-09-43-15-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
-      "hash": "sha512-q9/d/PWHfhcb+dRPsC65TH24cEEiEdovszpvmZQr3yvVUM9KHcB3iFafzeRsGPveX5kgmFGjYUsdFFrU72Zi7w=="
+      "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-29-22-28-36-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
+      "hash": "sha512-xjfqy62Drn4SNryUw7s86w2ii+gjQ3pghD0DNXPEaFFMKrGPbA17dkIywf0DObMRTI8zWd07Bu8KtpLEnBIiNg=="
     },
     "libghostty-vt": {
       "version": "1.1.0",
@@ -278,9 +278,9 @@
       "hash": "sha256-z3XKN4htzZAE+ms32kHP804bDIZaR3zLdqNcVTxI8x0="
     },
     "splash": {
-      "version": "1.9.2",
-      "url": "https://github.com/incoai/splash/releases/download/1.9.2/splash-1.9.2-arm64-macos26.tar.gz",
-      "hash": "sha256-H9lvXk1bITk1VE9+Qq7+Mr0kvlfAzBp4ApJjjlMrQZw="
+      "version": "1.9.3",
+      "url": "https://github.com/incoai/splash/releases/download/1.9.3/splash-1.9.3-arm64-macos26.tar.gz",
+      "hash": "sha256-1q8h7bJpKQsobCcLHl+ehmVh9JxW62X34V4+1tGxl1Y="
     },
     "uv": {
       "x86_64-linux": {
@@ -323,24 +323,24 @@
     },
     "zig-nightly": {
       "x86_64-linux": {
-        "version": "0.18.0-dev.2015+515fccac4",
-        "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.2015+515fccac4.tar.xz",
+        "version": "0.18.0-dev.2038+a539e62dd",
+        "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.2038+a539e62dd.tar.xz",
         "mirrors": [
-          "https://zig.vortan.dev/zig/zig-x86_64-linux-0.18.0-dev.2015+515fccac4.tar.xz",
-          "https://zig-mirror.tsimnet.eu/zig/zig-x86_64-linux-0.18.0-dev.2015+515fccac4.tar.xz",
-          "https://pkg.earth/zig/zig-x86_64-linux-0.18.0-dev.2015+515fccac4.tar.xz"
+          "https://zig.vortan.dev/zig/zig-x86_64-linux-0.18.0-dev.2038+a539e62dd.tar.xz",
+          "https://ziglang.freetls.fastly.net/zig-x86_64-linux-0.18.0-dev.2038+a539e62dd.tar.xz",
+          "https://pkg.earth/zig/zig-x86_64-linux-0.18.0-dev.2038+a539e62dd.tar.xz"
         ],
-        "hash": "sha256-LkVzosXzRPTDKjumFIjboSaq9sLhsXi57Y57ATcLpeo="
+        "hash": "sha256-ni+hPQauGz2LlrvTX9tWubysVU07DfqoLFMF7eLgnk4="
       },
       "aarch64-darwin": {
-        "version": "0.18.0-dev.2015+515fccac4",
-        "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2015+515fccac4.tar.xz",
+        "version": "0.18.0-dev.2038+a539e62dd",
+        "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2038+a539e62dd.tar.xz",
         "mirrors": [
-          "https://zig.vortan.dev/zig/zig-aarch64-macos-0.18.0-dev.2015+515fccac4.tar.xz",
-          "https://pkg.earth/zig/zig-aarch64-macos-0.18.0-dev.2015+515fccac4.tar.xz",
-          "https://zig-mirror.tsimnet.eu/zig/zig-aarch64-macos-0.18.0-dev.2015+515fccac4.tar.xz"
+          "https://zig.vortan.dev/zig/zig-aarch64-macos-0.18.0-dev.2038+a539e62dd.tar.xz",
+          "https://zig-mirror.tsimnet.eu/zig/zig-aarch64-macos-0.18.0-dev.2038+a539e62dd.tar.xz",
+          "https://zig.linus.dev/zig/zig-aarch64-macos-0.18.0-dev.2038+a539e62dd.tar.xz"
         ],
-        "hash": "sha256-uFUkWhAgyFJNnZXqtLh4Tp9pP2VP8ObOyGLM/CPuUfc="
+        "hash": "sha256-nmZwoXwkySCXmgJpkgUKdgCot77uPpmIVs91CLVAicg="
       }
     },
     "zls": {

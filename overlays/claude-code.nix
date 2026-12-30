@@ -1,18 +1,7 @@
 pin: final: _: let
-  # github.com/NixOS/nixpkgs/pull/588093; drop once merged
-  patchelf = final.patchelfUnstable.overrideAttrs {
-    version = "0.19.3";
-    src = final.fetchFromGitHub {
-      owner = "NixOS";
-      repo = "patchelf";
-      tag = "0.19.3";
-      hash = "sha256-jeHuH5wi8yEs148ApY636xkVhp4jT5tRZHTluW4AQtY=";
-    };
-  };
-
   hosts = {
     linux = {
-      nativeBuildInputs = [final.autoPatchelfHook patchelf final.makeBinaryWrapper];
+      nativeBuildInputs = [final.autoPatchelfHook final.patchelf final.makeBinaryWrapper];
       runtimeDependencies = [final.alsa-lib];
       patchelfFlags = ["--force-rpath"];
       dontStrip = true;
