@@ -4,6 +4,7 @@
   pkgs,
   ...
 }: {
+  users.users.jack.packages = [pkgs.rex-wine];
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [7297];
 
   systemd.user.services.rex = {

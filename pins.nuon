@@ -44,7 +44,6 @@
 
     tag: {
       kwi: "github:KDE/kwi"
-      little-arms: "github:ryanrhughes/little-arms"
       pi: "github:earendil-works/pi"
     }
   }
@@ -113,6 +112,7 @@
       discord-phoenix
       firefox
       libghostty-vt
+      rex-wine
       zig
       zig-nightly
       zls

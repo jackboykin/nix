@@ -177,6 +177,11 @@ def scripts []: nothing -> record {
       let pin = {|file| {url: $"($root)/($file)", hash: ($sums | where file == $file | first | get hash | sri sha256)} }
       {version: $version, ...(do $pin $"libghostty-vt-($version).tar.gz"), deps: (do $pin $"libghostty-vt-($version)-deps.tar.gz")}
     }
+    rex-wine: {|old|
+      let url = hush curl -sSfIL -o /dev/null -w '%{url_effective}' https://blob.superlogical.com/download/rex-win32/preview/latest.exe
+      let version = $url | parse -r 'Rex-(?<v>[\d.]+-\d+)-x64\.exe$' | get 0.v
+      tarball $version $url $old
+    }
     zig: {|old| zig stable $old }
     zig-nightly: {|old| zig nightly $old }
     zls: {|old|

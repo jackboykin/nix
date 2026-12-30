@@ -123,14 +123,6 @@
       "type": "github",
       "narHash": "sha256-mgZLAF+HVz9s/7ICJsH1PHwKE8nMMGnidLoXn8qiUi0="
     },
-    "little-arms": {
-      "lastModified": 1797449490,
-      "owner": "ryanrhughes",
-      "repo": "little-arms",
-      "rev": "06d800d477355ffe4202a49f6b799504b6ec4121",
-      "type": "github",
-      "narHash": "sha256-BNklf4Ou56GhRVX35EppTfA1gDB5llARpBskzQ2SBhc="
-    },
     "phoenix-patcher": {
       "lastModified": 1798250254,
       "owner": "Vendicated",
@@ -154,13 +146,13 @@
       "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3941.tar.gz"
     },
     "stel": {
-      "lastModified": 1798601977,
+      "lastModified": 1798661360,
       "ref": "master",
-      "rev": "2e0b9cac32343d9df372aa0282ec9bf5b02b8abf",
-      "revCount": 1366,
+      "rev": "14804cff3db7844393cbcd9f0781d749b55fe2f9",
+      "revCount": 1384,
       "type": "git",
       "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-TJsFL3g2+h7w02uj5jHRK6viPmRGtSmOoxn3zrUk+m0="
+      "narHash": "sha256-h3ncbJMZfw0ig/Gst8lAkcs1lBYjVFaWz2pTCL7VaHI="
     }
   },
   "packages": {
@@ -262,6 +254,11 @@
         "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
         "hash": "sha256-hLJ4+nh7wd9gypi5TnFxcKxmNxjmPgurqld30VJXhkY="
       }
+    },
+    "rex-wine": {
+      "version": "0.1.1-1009",
+      "url": "https://dl.superlogical.com/public/rex-win32/preview/Rex-0.1.1-1009-x64.exe",
+      "hash": "sha256-Ke1LDTE6vjeED9rTjVb5XgVu60uzLd23+aNEaQpheDk="
     },
     "splash": {
       "version": "1.9.3",
