@@ -12,6 +12,7 @@
     editor true
     timeout 0
   '';
+  cosmos = pkgs.runCommand "scx_cosmos" {} "install -D ${pkgs.scx.rustscheds}/bin/scx_cosmos -t $out/bin";
   keys = "/var/lib/sbctl/keys/db/db";
 in {
   boot = {
@@ -50,7 +51,7 @@ in {
       scx = {
         description = "Scheduler";
         wantedBy = ["multi-user.target"];
-        serviceConfig.ExecStart = lib.getExe' pkgs.scx.rustscheds "scx_cosmos";
+        serviceConfig.ExecStart = "${cosmos}/bin/scx_cosmos";
       };
     };
   };
