@@ -1,36 +1,28 @@
 _: {
-  networking = {
-    useDHCP = false;
-    nftables.enable = true;
-    firewall.checkReversePath = false;
-    resolvconf.enable = false;
-  };
+  networking.networks."10-wired" = ''
+    [Match]
+    Name=enp16s0
 
-  systemd.network = {
-    enable = true;
-    wait-online.enable = false;
-    networks."10-wired" = {
-      matchConfig.Name = "enp16s0";
-      networkConfig = {
-        DHCP = "yes";
-        IPv6PrivacyExtensions = "yes";
-      };
-      dhcpV4Config.UseDNS = false;
-      dhcpV6Config.UseDNS = false;
-      ipv6AcceptRAConfig.UseDNS = false;
-    };
-  };
+    [Network]
+    DHCP=yes
+    IPv6PrivacyExtensions=yes
+
+    [DHCPv4]
+    UseDNS=false
+
+    [DHCPv6]
+    UseDNS=false
+
+    [IPv6AcceptRA]
+    UseDNS=false
+  '';
 
   programs.mtr.enable = true;
 
-  services = {
-    tailscale = {
-      enable = true;
-      openFirewall = true;
-      extraSetFlags = ["--accept-dns=false"];
-    };
-
-    resolved.enable = false;
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+    extraSetFlags = ["--accept-dns=false"];
   };
 
   environment.etc."resolv.conf".text = ''

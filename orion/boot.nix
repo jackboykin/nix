@@ -29,13 +29,14 @@
       includeDefaultModules = false;
       allowMissingModules = true;
     };
-    tmp.cleanOnBoot = true;
-    kexec.enable = false;
   };
 
   system = {
     nixos-init.enable = true;
-    etc.overlay.enable = true;
+    etc.overlay = {
+      enable = true;
+      mutable = false;
+    };
   };
 
   systemd = {

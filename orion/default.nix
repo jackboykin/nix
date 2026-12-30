@@ -24,7 +24,7 @@ in {
       linger = true;
       description = "jack";
       shell = pkgs.nushell;
-      hashedPasswordFile = config.sops.secrets.user-password.path;
+      hashedPassword = config.sops.placeholder.user-password;
       extraGroups = [
         "wheel"
         "video"
@@ -54,8 +54,7 @@ in {
     };
   };
 
-  services.userborn.enable = true;
-  sops.secrets.user-password.neededForUsers = true;
+  sops.secrets.user-password = {};
 
   castle.dirs = builtins.attrValues userDirs;
 

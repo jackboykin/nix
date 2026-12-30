@@ -57,16 +57,34 @@ let
   modules = dir:
     map (name: dir + "/${name}")
     (lib.filter (lib.hasSuffix ".nix") (lib.attrNames (builtins.readDir dir)));
+
+  first = fetchGit {
+    url = ./.;
+    rev = "d23511f8c1d46aea2e6996c7b5dc1f0d3a936c99";
+  };
+
+  system = src: host: name: extra: {
+    specialArgs = {inherit inputs;};
+    modules =
+      modules (src + "/all")
+      ++ modules (src + "/${name}")
+      ++ [
+        inputs.sops-nix."${host.class}Modules".sops
+        {nixpkgs.overlays = import ./overlays inputs;}
+      ]
+      ++ extra;
+  };
+
+  hosts = lib.filterAttrs (_: host: host ? class) (import ./hosts.nix);
+  stock = lib.mapAttrs (name: host: extra: build.${host.class} (system first host name extra)) hosts;
+
+  hull = import ./hull {inherit inputs lib;};
+  orion = extra: hull (system ./. hosts.orion "orion" extra);
 in
-  lib.mapAttrs (name: host:
-    build.${host.class} {
-      specialArgs = {inherit inputs;};
-      modules =
-        modules ./all
-        ++ modules ./${name}
-        ++ [
-          inputs.sops-nix."${host.class}Modules".sops
-          {nixpkgs.overlays = import ./overlays inputs;}
-        ];
-    })
-  (lib.filterAttrs (_: host: host ? class) (import ./hosts.nix))
+  lib.mapAttrs (_: host: host []) stock
+  // {
+    orion = orion [];
+    vm = orion [./vm];
+    stock = stock.orion [];
+    stock-vm = stock.orion [./vm];
+  }

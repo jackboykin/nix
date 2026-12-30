@@ -64,6 +64,4 @@
       options = ["fmask=0177" "dmask=0077"];
     };
   };
-
-  zramSwap.enable = true;
 }
