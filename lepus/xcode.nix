@@ -21,7 +21,6 @@ in {
       tune = lib.genAttrs ["CFLAGS" "CXXFLAGS"] (_: "-mcpu=apple-m5 -fstack-protector-strong");
       llvmStdenv = final.stdenvNoCC.override {
         extraNativeBuildInputs = [xcode];
-        extraBuildInputs = [];
       };
     })
   ];

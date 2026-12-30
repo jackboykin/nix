@@ -13,7 +13,6 @@
   networking = {
     hostName = "lepus";
     computerName = "lepus";
-    localHostName = "lepus";
   };
 
   system = {

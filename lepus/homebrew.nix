@@ -17,9 +17,6 @@
       HOMEBREW_NO_ANALYTICS = "1";
       HOMEBREW_NO_ENV_HINTS = "1";
     };
-    enableBashIntegration = false;
-    enableFishIntegration = false;
-    enableZshIntegration = false;
   };
 
   homebrew = {
