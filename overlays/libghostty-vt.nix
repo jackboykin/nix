@@ -11,7 +11,7 @@ in {
     ];
     sourceRoot = "libghostty-vt-${pin.version}";
 
-    nativeBuildInputs = [final.zig_0_17];
+    nativeBuildInputs = [final.removeReferencesTo final.zig_0_17];
 
     dontSetZigDefaultFlags = true;
     zigBuildFlags = [
@@ -20,5 +20,8 @@ in {
       "-Dcpu=baseline"
       "-Doptimize=ReleaseFast"
     ];
+
+    postFixup = "remove-references-to -t ${final.zig_0_17} $out/lib/libghostty-vt.a";
+    disallowedReferences = [final.zig_0_17];
   };
 }
