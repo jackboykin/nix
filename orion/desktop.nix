@@ -10,12 +10,7 @@
     pruneProfiles = true;
   };
 
-  services = {
-    libinput.enable = true;
-    speechd.package = pkgs.speechd.override {
-      espeak = pkgs.espeak.override {mbrolaSupport = false;};
-    };
-  };
+  services.libinput.enable = true;
 
   programs = {
     dconf.enable = true;

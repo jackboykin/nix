@@ -7,7 +7,6 @@
   '';
 in {
   fonts = {
-    enableDefaultPackages = false;
     packages = with pkgs; [
       jetbrains-mono
       julia-mono
