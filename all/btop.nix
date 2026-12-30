@@ -8,7 +8,7 @@
   settings = {
     color_theme = ''"bellatrix"'';
     theme_background = "True";
-    update_ms = "100";
+    update_ms = "200";
     proc_sorting = ''"memory"'';
     show_cpu_watts = "True";
     io_mode = "True";

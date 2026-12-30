@@ -163,13 +163,13 @@
       "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3842.tar.gz"
     },
     "stel": {
-      "lastModified": 1798527376,
+      "lastModified": 1798601977,
       "ref": "master",
-      "rev": "926696e576660379aa8637f7c85da5ddcc09084d",
-      "revCount": 1346,
+      "rev": "2e0b9cac32343d9df372aa0282ec9bf5b02b8abf",
+      "revCount": 1366,
       "type": "git",
       "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-BdfsFxmRAsezge1WNPs+Fc5SZOmjGBwYu2BIMrqU/zc="
+      "narHash": "sha256-TJsFL3g2+h7w02uj5jHRK6viPmRGtSmOoxn3zrUk+m0="
     }
   },
   "packages": {
@@ -216,8 +216,8 @@
     },
     "firefox": {
       "version": "164.0a1",
-      "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-25-09-36-54-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
-      "hash": "sha512-vRYGlkpsvwT/At/1jyHsYoUkKz/DEfPYRZG/3Zm7Vc7qqmiyjcrjtHa0D71OCAUR+9drki82f1+2RbtiFT3/0w=="
+      "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-29-09-43-15-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
+      "hash": "sha512-q9/d/PWHfhcb+dRPsC65TH24cEEiEdovszpvmZQr3yvVUM9KHcB3iFafzeRsGPveX5kgmFGjYUsdFFrU72Zi7w=="
     },
     "libghostty-vt": {
       "version": "1.1.0",
