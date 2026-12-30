@@ -70,6 +70,8 @@ user_pref("browser.urlbar.suggest.quicksuggest.all", false);
 user_pref("browser.urlbar.trending.featureGate", false);
 user_pref("browser.urlbar.trimURLs", false);
 
+user_pref("gfx.color_management.hdr", false);
+
 user_pref("media.eme.enabled", true);
 user_pref("media.hardware-video-decoding-vulkan.direct-export.enabled", true);
 user_pref("media.hardware-video-decoding-vulkan.force-enabled", true);
