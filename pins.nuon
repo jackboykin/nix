@@ -11,8 +11,6 @@
     mpv
     nix-darwin
     nixpkgs
-    radiance
-    rocm
   ]
 
   flakes: {
@@ -48,8 +46,6 @@
       kwi: "github:KDE/kwi"
       little-arms: "github:ryanrhughes/little-arms"
       pi: "github:earendil-works/pi"
-      # codeberg.org/StillDeadcode/radiance is a 404 and this copy is frozen; drop once it has a new home
-      radiance: "git+https://git.radiance.stilldeadco.de/radiance/radiance-ro?shallow=1"
     }
   }
 
@@ -85,7 +81,6 @@
 
     index: {
       mesa: {url: "https://archive.mesa3d.org", file: 'mesa-(?<v>\d+\.\d+\.\d+)\.tar\.xz', signer: mesa}
-      rocm: {url: "https://stable.repo.amd.com/rocm/core/tarball", file: 'therock-dist-linux-gfx120X-all-(?<v>[\d.]+)\.tar\.gz'}
     }
 
     kernel-org: {

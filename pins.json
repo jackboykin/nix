@@ -147,15 +147,6 @@
       "type": "github",
       "narHash": "sha256-ivbJVyL22LtbPofPM7DuOa0G54Vq6iHL6gAtwnRBVfk="
     },
-    "radiance": {
-      "lastModified": 1798489650,
-      "ref": "refs/tags/v2.14.0",
-      "rev": "9de96b5faed138c869a36611e8f269d229454c4c",
-      "shallow": true,
-      "type": "git",
-      "url": "https://git.radiance.stilldeadco.de/radiance/radiance-ro",
-      "narHash": "sha256-nS5mkfxFU8MqHMg+/bP7c2Dx/+j0jb72GxEYTv2nZSI="
-    },
     "rex": {
       "lastModified": 1798599763,
       "narHash": "sha256-0EdvJAtsOJLRe4q8dv0FyDi6bSBDFIIuVRXektCGoBM=",
@@ -271,11 +262,6 @@
         "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
         "hash": "sha256-hLJ4+nh7wd9gypi5TnFxcKxmNxjmPgurqld30VJXhkY="
       }
-    },
-    "rocm": {
-      "version": "10.2.0",
-      "url": "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-linux-gfx120X-all-10.2.0.tar.gz",
-      "hash": "sha256-z3XKN4htzZAE+ms32kHP804bDIZaR3zLdqNcVTxI8x0="
     },
     "splash": {
       "version": "1.9.3",

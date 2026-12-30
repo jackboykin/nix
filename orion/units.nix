@@ -1,6 +1,5 @@
 {pkgs, ...}: let
   units = [
-    "inference"
     "plasma"
   ];
   command = unit:

@@ -1,6 +1,5 @@
 {
  "users": {
-  "inference": 984,
   "jack": 1000,
   "messagebus": 4,
   "nobody": 65534,
@@ -22,7 +21,6 @@
   "dialout": 27,
   "disk": 6,
   "floppy": 18,
-  "inference": 981,
   "input": 174,
   "keys": 96,
   "kmem": 2,

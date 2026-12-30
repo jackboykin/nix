@@ -29,8 +29,6 @@ in [
   (import ./pi.nix inputs.pi)
   (use ./python.nix pins.python)
   (import ./rex.nix inputs.rex)
-  (import ./radiance.nix inputs.radiance)
-  (use ./rocm.nix pins.rocm)
   (use ./splash.nix pins.splash)
   (use ./uv.nix pins.uv)
   (use ./zed.nix pins.zed)

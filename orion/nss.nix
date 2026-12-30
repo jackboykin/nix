@@ -10,7 +10,6 @@
       config.systemd.services);
   statics = [
     "ntpd-rs"
-    "inference"
   ];
 in {
   services.nscd.enable = false;
