@@ -9,7 +9,12 @@
         hooks = [
           {
             type = "command";
-            command = ''[ -z "$REX_BLOCK" ] || echo "You're in Rex, and \$REX_BLOCK is your pane. The guide is /rex."'';
+            command = ''
+              [ -z "$REX_BLOCK" ] || {
+                ${lib.getExe pkgs.rex} __internal session-start --agent claude --feature-session-naming=false > /dev/null 2>&1
+                echo "You're in Rex, and \$REX_BLOCK is your pane. The guide is /rex."
+              }
+            '';
             timeout = 5;
           }
         ];
