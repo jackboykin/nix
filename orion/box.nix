@@ -8,7 +8,7 @@
     type = lib.types.listOf lib.types.str;
     default = [];
   };
-  nets = ["none" "own" "callback" "host"];
+  nets = ["none" "own" "host"];
 
   closure = name: [config.box.${name}] ++ lib.concatMap closure config.box.${name}.use;
 
@@ -22,7 +22,6 @@
     wrap = {
       none = "";
       own = "${pasta} none -- ";
-      callback = "${pasta} 32768-60999,auto -- sh -c 'echo 1 >/proc/sys/net/ipv6/conf/lo/disable_ipv6 && ip -6 route add unreachable ::1 && exec \"$@\"' sh ";
       host = "";
     };
 
