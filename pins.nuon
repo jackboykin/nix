@@ -56,7 +56,6 @@
   packages: {
     github-release: {
       llvm: {repo: "llvm/llvm-project", assets: 'LLVM-[\d.]+-Linux-X64\.tar\.zst'}
-      rustnet: {repo: "domcyrus/rustnet", assets: 'rustnet-v[\d.]+-aarch64-apple-darwin\.tar\.gz'}
       splash: {repo: "incoai/splash", assets: 'splash-[\d.]+-arm64-macos26\.tar\.gz'}
 
       python: {

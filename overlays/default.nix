@@ -32,7 +32,6 @@ in [
   (import ./radiance.nix inputs.radiance)
   (use ./rocm.nix pins.rocm)
   (use ./splash.nix pins.splash)
-  (use ./rustnet.nix pins.rustnet)
   (use ./uv.nix pins.uv)
   (use ./zed.nix pins.zed)
   (final: import ./zig.nix (builtins.mapAttrs (_: at final) {inherit (pins) zig zig-nightly zls;}) final)

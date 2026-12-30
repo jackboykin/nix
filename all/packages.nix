@@ -59,7 +59,6 @@ in {
     nauty
 
     dnsutils
-    rustnet
   ];
 
   castle.links = {
