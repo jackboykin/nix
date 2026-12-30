@@ -4,12 +4,7 @@
 }: args: let
   root = "${inputs.nixpkgs}/nixos/modules/";
   path = module: lib.removePrefix root (toString module);
-  file = builtins.getEnv "KEEP";
-  listed = lib.importJSON (
-    if file == ""
-    then ./modules.json
-    else file
-  );
+  listed = lib.importJSON ./modules.json;
   known = lib.genAttrs listed (_: null);
 
   stock = import "${root}module-list.nix";

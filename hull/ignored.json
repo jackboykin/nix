@@ -1,13 +1,11 @@
 [
  "boot.blacklistedKernelModules",
  "boot.initrd.services.lvm",
- "boot.kexec.enable",
  "boot.loader.grub",
  "boot.loader.systemd-boot.enable",
  "documentation",
  "lib.kernelConfig",
  "networking.dhcpcd",
- "nix.nixPath",
  "nixpkgs.flake.source",
  "programs.fuse.enable",
  "programs.nano",
@@ -20,6 +18,5 @@
  "services.logrotate",
  "services.lvm.enable",
  "services.nscd.enable",
- "services.resolved.enable",
  "system.tools"
 ]

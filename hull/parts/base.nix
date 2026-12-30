@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   pkgs,
   ...
@@ -18,7 +19,10 @@ in {
         packages = [mapper];
         binPackages = [pkgs.lvm2.bin];
       };
-      systemd.initrdBin = [pkgs.lvm2.bin];
+      systemd = {
+        initrdBin = [pkgs.lvm2.bin];
+        storePaths = ["${config.systemd.package}/lib/udev/fido_id"];
+      };
     };
   };
 

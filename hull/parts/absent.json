@@ -6,7 +6,6 @@
     "package": "/nix/store/9pii5d764yi7nwfhhwv7lk1yy1pjwcjn-clevis-24",
     "useTang": false
   },
-  "boot.initrd.network.enable": false,
   "boot.isContainer": false,
   "boot.isNspawnContainer": false,
   "boot.loader.systemd-boot.configurationLimit": null,
@@ -21,9 +20,6 @@
   ],
   "boot.postBootCommands": "",
   "boot.tmp.useTmpfs": false,
-  "documentation.man.cache.enable": false,
-  "documentation.man.cache.generateAtRuntime": false,
-  "documentation.man.enable": true,
   "documentation.nixos.enable": false,
   "hardware.bluetooth.hsphfpd.enable": false,
   "hardware.deviceTree.package": null,
@@ -47,7 +43,6 @@
   "services.timesyncd.enable": false,
   "services.userborn.enable": true,
   "services.xserver.enable": false,
-  "services.xserver.xkb": {},
   "specialisation": {},
   "systemd.sysusers.enable": false
 }
