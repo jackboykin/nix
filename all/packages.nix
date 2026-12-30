@@ -49,14 +49,10 @@ in {
     tombi
     vscode-langservers-extracted
     yaml-language-server
-    zig-zlint
 
     cadical
-    drat-trim
     elan
     kissat
-    lean-lsp-mcp
-    nauty
 
     dnsutils
   ];
