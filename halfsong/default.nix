@@ -107,4 +107,27 @@ in rec {
     libc = [glibc.headers linux.headers];
     libraries = [glibc.libc glibc.loader];
   };
+  cplusplus = import ./cplusplus {
+    kit = by16;
+    cxx = name: flags: file: step name gcc16.cc1plus (["-quiet" "-w"] ++ flags ++ [file "-o" out]);
+    inherit gcc16 include;
+    libc = [glibc.headers linux.headers];
+    libraries = [glibc.libm glibc.libc glibc.loader libgcc.libgcc_s "-if-needed"] ++ glibc.nonshared ++ libgcc.objects;
+    crt = {
+      begin = libgcc.crtbegin;
+      end = libgcc.crtend;
+    };
+  };
+  zlib = zlibOf "${gcc16.source}/zlib";
+  zlibOf = source: import ./zlib {
+    kit = by16;
+    inherit source;
+    headers = [include glibc.headers linux.headers];
+    libraries = [glibc.libc glibc.loader];
+  };
+  usr = usrWith zlib;
+  usrWith = zlib: import ./usr.nix {
+    kit = by16;
+    inherit glibc libgcc cplusplus zlib linux include;
+  };
 }

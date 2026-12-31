@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# build ATTR...: the same as nix build, for thousands of small steps. Nix starts them one at
+# a time for each who asks, so here sixteen ask at once, each for a part of what is missing.
+# One job each: a step of GCC can take 760 MB, and all of them share the machine with you
+cd "$(dirname "$0")/.." || exit
+drvs=$(for a in "$@"; do nix path-info --derivation -f . "$a"; done) || exit
+nix-store -qR $drvs | grep '\.drv$' | grep -E '\.(s|S|o)\.drv$' | shuf >/tmp/chain-steps
+for end in 's|S' o; do grep -E "\.($end)\.drv$" /tmp/chain-steps | sed 's/$/^out/' | xargs -P "${ASK:-16}" -n 60 nix build -j 1 --keep-going --no-link 2>/tmp/chain-errors.$end; done
+nix build -f . -j 8 --keep-going --no-link --print-out-paths "$@"

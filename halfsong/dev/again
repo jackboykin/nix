@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""again ATTR: builds it from the seed in an empty store, and compares every step with the store at hand"""
+import os, shutil, sqlite3, subprocess, sys
+at = "/tmp/chain-again"
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+r = subprocess.run(["dev/build", *sys.argv[1:]], env={**os.environ, "NIX_REMOTE": f"local?root={at}", "ASK": "8"}, stderr=subprocess.DEVNULL)
+new, old = (sqlite3.connect(f"file:{d}/nix/var/nix/db/db.sqlite?mode=ro", uri=True) for d in (at, ""))
+same, differs, unknown = 0, [], 0
+for path, digest in new.execute("select path, hash from ValidPaths where deriver is not null"):
+    was = old.execute("select hash from ValidPaths where path = ?", (path,)).fetchone()
+    if not was: unknown += 1
+    elif was[0] == digest: same += 1
+    else: differs.append(path)
+print("built" if r.returncode == 0 else "NOT FINISHED", f"same {same}, differ {len(differs)}, not here to compare {unknown}", *differs[:10], sep="\n")
+if r.returncode == 0 and not differs:
+    subprocess.run(["chmod", "-R", "u+w", at]); shutil.rmtree(at)
