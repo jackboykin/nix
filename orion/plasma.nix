@@ -129,6 +129,10 @@ in {
         dropin = true;
         serviceConfig.ExecStart = ["" (lib.getExe' pkgs.kdePackages.kwin "kwin_wayland_wrapper")];
       };
+      plasma-plasmashell = {
+        dropin = true;
+        environment.QT_WAYLAND_CLIENT_BUFFER_INTEGRATION = "none";
+      };
       plasma-gmenudbusmenuproxy.enable = false;
       plasma-kaccess.enable = false;
       plasma-xembedsniproxy.enable = false;

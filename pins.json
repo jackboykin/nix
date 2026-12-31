@@ -146,13 +146,13 @@
       "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3941.tar.gz"
     },
     "stel": {
-      "lastModified": 1798688451,
+      "lastModified": 1798690597,
       "ref": "master",
-      "rev": "7ef96ab190e7fe8a43b8b2086c79c3d3b7dfa8f7",
-      "revCount": 1404,
+      "rev": "84c194c8d802350922a1d143d33b107916cd947b",
+      "revCount": 1405,
       "type": "git",
       "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-6TiuY4+gyMVZsVpgXpdVuXMEb3/ea14MqGGmWo4CW3o="
+      "narHash": "sha256-W+KCse0hVDWRRBj8qGgIdrr11Do4ifBEjeNdN4QZ5aM="
     }
   },
   "packages": {
