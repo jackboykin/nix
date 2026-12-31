@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""update: a request gets the newest view when it begins, and keeps it until it ends. Updates a
+running system in the middle of things, and looks for anything that saw two views"""
+import os
+from machine import Booted, KERNEL, built, check, verdict
+
+SAYS = r'''#include <stdio.h>
+#include <zlib.h>
+#ifndef PART
+int main(void) { printf("made with %s, runs with %s\n", ZLIB_VERSION, zlibVersion()); return 0; }
+#else
+const char made_with[] = "part " ZLIB_VERSION;
+#endif
+'''
+MAKE = '''all: $(patsubst %,p%.o,$(shell seq 60)) end
+p%.o: ; @$(ASK) cc -DPART -c says.c -o $@; strings $@ | grep ^part; $(ASK) cc says.c -o q$* -lz; $(ASK) ./q$*; sleep 0.1
+end: $(patsubst %,p%.o,$(shell seq 60)) ; @which gperf || echo no gperf
+'''
+OLD, NEW = "1.3.1", "1.2.13"            # it need not be newer to be an update
+both = lambda v: f"made with {v}, runs with {v}"
+view = lambda which: f"(let s = import ./test/bare.nix c; v = s.{which}; in s.viewWith (v // {{ more = v.more ++ [{KERNEL}]; }}))"
+parts = built(**Booted.parts, a=view("before"), b=view("after"))
+A, B = (os.path.basename(parts[n]) for n in "ab")
+with Booted(parts, parts["a"]) as m:
+    jack, root = m.login().plain(), m.shell()
+    put = lambda name, text: jack(f"cat >{name} <<'EOF'\n{text}EOF")
+    jack("cd"); put("says.c", SAYS); put("Makefile", MAKE)
+    put("work.sh", "w=w.$$; cc says.c -o $w -lz; ./$w; while [ ! -e go ]; do sleep 0.1; done; cc says.c -o $w -lz; ./$w; which gperf || echo no gperf\n"); jack("chmod +x work.sh")
+    check("everything started well", jack("systemctl is-system-running --wait"), "running")
+    check("a program", jack("cc says.c -o first -lz && ./first"), both(OLD))
+    put("more.cc", open("test/more.cc").read())
+    check("one in C++", jack("c++ -std=c++23 more.cc -o more && ./more").split("\n")[-1].strip(), "thread -10")
+    check("a command that is not there yet", jack("gperf --version | head -1"), "-bash: gperf: command not found")
+
+    # one's own services: each says what it is made with, now and when told to
+    user = "systemd-run --user --quiet --working-directory=/home/jack"
+    put("serve.sh", "me=$1; cc says.c -o s-$me -lz; ./s-$me >$me-start; while [ ! -e $me-go ]; do sleep 0.1; done; cc says.c -o s-$me -lz; ./s-$me >$me-end; sleep 1000\n")
+    jack(f"{user} -p Type=exec --unit=stays sh serve.sh stays; {user} -p Type=exec --unit=again sh serve.sh again; {user} -p Type=exec --unit=bound -p NoNewPrivileges=yes sh serve.sh bound")
+    jack("while [ ! -s stays-start -o ! -s again-start -o ! -s bound-start ]; do sleep 0.1; done")
+    units = lambda: jack("for s in early late; do for u in --user --system; do systemctl $u cat $s >/dev/null 2>&1 && echo $s$u; done; busctl --user list --activatable --no-legend | grep -o chain.$s; done")
+    check("services there are", units(), "early--user\nearly--system\nchain.early")
+    check("one that is there", jack("systemctl --user start early; echo $?"), "0")
+
+    def views():                        # who is in which: what /usr is, by its device
+        return root(f"for n in {A} {B}; do [ -e /views/$n ] && echo $n $(stat -c %d /views/$n); done; for p in /proc/[0-9]*; do [ -e $p/exe ] && readlink $p/exe >/dev/null && echo $(basename $p) $(stat -c %d $p/root/usr) $(cat $p/comm); done 2>/dev/null")
+    def told(text):
+        rows = [l.split(maxsplit=2) for l in text.split("\n") if l]
+        names = {r[1]: "ab"[[A, B].index(r[0])] for r in rows if len(r) == 2 and r[0] in (A, B)}     # not of a process that has just ended
+        return {int(r[0]): (names.get(r[1], "?"), r[2]) for r in rows if len(r) == 3}
+    was = told(views())
+    check("views in use before", sorted({v for v, _ in was.values()}), ["a"])
+
+    print("   a build, a script and a line typed at the prompt are at work when the update comes")
+    jack("mkdir n c; cp says.c Makefile n; cp says.c Makefile c")
+    jack("make >built 2>&1 &"); jack("make -C c ASK='/views/enter current' >control 2>&1 &"); jack("./work.sh >worked 2>&1 &"); jack("(while [ ! -e go ]; do sleep 0.1; done; cc says.c -o w3 -lz; ./w3; which gperf || echo no gperf) >sub 2>&1 &"); jack("set +m")
+    jack("while [ $(grep -c part built) -lt 15 ]; do sleep 0.05; done", 60)
+    root(f"switch /nix/store/{B}")
+    done = int(jack("grep -c part built"))
+    check("the build was in the middle", 10 < done < 50, True)
+
+    print("   the same terminal, the next line")
+    check("a program", jack("cc says.c -o second -lz && ./second"), both(NEW))
+    check("the new command", jack("gperf --version | head -1"), "GNU gperf 3.3")
+    check("a script typed as ./this", jack("touch go; ./work.sh"), f"{both(NEW)}\n{both(NEW)}\n/usr/bin/gperf")
+    check("make, for what it starts", jack("make -C n p1.o | grep -v directory"), f"part {NEW}\n{both(NEW)}")
+    check("PATH, for what is started", jack("sh -c 'echo $PATH'"), "/usr/bin")
+
+    jack("wait", 120)
+    print("   what was at work, now that it is done")
+    built = jack("sort built | uniq -c | tr -s ' '").split("\n")
+    check("the build", sorted(l.strip() for l in built), sorted([f"60 part {OLD}", f"60 {both(OLD)}", "1 no gperf"]))
+    check("one that asks anew at each step sees both, so this would tell", jack("grep -o 'runs with.*' control | sort -u"), f"runs with {NEW}\nruns with {OLD}")
+    check("the script", jack("cat worked"), f"{both(OLD)}\n{both(OLD)}\nno gperf")
+
+    check("the line", jack("cat sub"), f"{both(OLD)}\nno gperf")
+
+    print("   everything that runs")
+    now = told(views())
+    check("the first program, and all from before, are where they were", {p: now[p] for p in was if p in now and now[p] != was[p] and was[p][1] not in ("sh", "bash", "stat")}, {})
+    root("systemctl restart systemd-resolved dbus-broker 2>&1; sleep 1")
+    now = told(views())
+    again = [int(p) for p in root("systemctl show -P MainPID systemd-resolved dbus-broker").split()]
+    check("a service that starts again", [now[p][0] for p in again], ["b", "b"])
+    check("the others", {v for v, n in now.values() if n.startswith(("systemd-journal", "systemd-network", "systemd-udevd"))} | {now[1][0]}, {"a"})
+    check("still well", jack("systemctl is-system-running"), "running")
+
+    print("   one's own services")
+    check("the first program of a user", {v for p, (v, n) in now.items() if n == "systemd" and p != 1}, {"a"})
+    check("a new one", jack(f"{user} --pipe --wait sh -c 'cc says.c -o u -lz; ./u'"), both(NEW))
+    check("one that runs", jack("touch stays-go; while [ ! -s stays-end ]; do sleep 0.1; done; cat stays-start stays-end"), f"{both(OLD)}\n{both(OLD)}")
+    check("one that starts again", jack("rm again-start; systemctl --user restart again; while [ ! -s again-start ]; do sleep 0.1; done; cat again-start"), both(NEW))
+    check("services there are", units(), "late--user\nlate--system\nchain.late")
+    check("one that was not there", jack("systemctl --user start late; echo $?"), "0")
+    check("what it is called", jack(f"{user} --pipe --wait cat /proc/self/cmdline | tr '\\0' ' '"), "/usr/bin/cat /proc/self/cmdline")
+    # it may gain no power, so it stays in the view of who started it. All of it
+    check("one that may gain nothing", jack("rm bound-start; systemctl --user restart bound; while [ ! -s bound-start ]; do sleep 0.1; done; cat bound-start"), both(OLD))
+
+    print("   there and back, and by name")
+    check("an older view, for one program", jack(f"/views/enter {A} sh -c 'cc says.c -o o -lz; ./o'"), both(OLD))
+    root("systemd-run --quiet -p Type=exec --uid=jack --working-directory=/home/jack -p NoNewPrivileges=yes sh -c 'while [ ! -e back ]; do sleep 0.1; done; PATH=/views/current/door:$PATH; cc says.c -o np -lz; /views/enter current ./np >powerless 2>&1'")
+    root(f"switch /nix/store/{A}")
+    check("back", jack("cc says.c -o third -lz && ./third"), both(OLD))
+
+    check("one that may not ask, as setuid does nothing for it", jack("touch back; while [ ! -s powerless ]; do sleep 0.1; done; cat powerless"), both(NEW))
+
+    print("   what a setuid program could spoil")
+    check("who I am", jack("id -u; id -ru"), "1000\n1000")
+    check("root's files", jack("cat /etc/shadow 2>&1"), "cat: /etc/shadow: Permission denied")
+    check("a view that is none", jack("/views/enter ../tmp true 2>&1; /views/enter none true 2>&1"), "enter: ../tmp: not the name of a view\nenter: none: there is no such view")
+    check("writing to it", jack("touch /usr/new 2>&1"), "touch: cannot touch '/usr/new': Read-only file system")
+    check("a sandbox", jack("unshare -rm sh -c 'mount -t tmpfs none /tmp && echo works'"), "works")
+    check("a loader's variable", jack("LD_LIBRARY_PATH=/here sh -c 'echo $LD_LIBRARY_PATH'"), "/here")
+    check("a program's own name", jack("cat /proc/self/comm; tr '\\0' ' ' </proc/self/cmdline"), "cat\ntr \\0")
+
+    print("   what it costs")
+    took = lambda ask: int(jack(f"PATH={ask}/usr/bin; s=$EPOCHREALTIME; for i in {{1..500}}; do sync -d /dev/null 2>/dev/null; done; e=$EPOCHREALTIME; echo $(( ${{e/./}} - ${{s/./}} ))")) / 500000
+    without = took(""); print(f"   {took('/views/current/door:') - without:.2f} ms more for each start, which is {without:.2f} ms without")
+verdict()
