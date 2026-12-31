@@ -1,0 +1,397 @@
+{
+  "acl": {
+    "version": "2.4.0",
+    "url": "https://download.savannah.gnu.org/releases/acl/acl-2.4.0.tar.gz",
+    "hash": "sha256-lcJpvXO1O3G7vvtdda8sb2lFesvEnmzqZZLIzhmZDiM="
+  },
+  "alsa-lib": {
+    "version": "1.2.16.1",
+    "url": "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2",
+    "hash": "sha256-JozJGw0ss+QZ7towyMEKnc4W/YTFTaawLzDPD86jyRw="
+  },
+  "attr": {
+    "version": "2.6.0",
+    "url": "https://download.savannah.gnu.org/releases/attr/attr-2.6.0.tar.gz",
+    "hash": "sha256-BuZ7xjt6QmRyHtaINPmGb+pFss4eLSocn4K2znPOx3A="
+  },
+  "cairo": {
+    "version": "1.18.6",
+    "url": "https://cairographics.org/releases/cairo-1.18.6.tar.xz",
+    "hash": "sha256-LWcalDwpuTXrPgFE6zPgmWb+Osrb2oRZud6s5CthS/0="
+  },
+  "curl": {
+    "version": "8.24.0",
+    "url": "https://curl.haxx.se/download/curl-8.24.0.tar.xz",
+    "hash": "sha256-l059aXv6z4lu2r4U7DsNe7uxe+gITcnkWUwDOq1oVro="
+  },
+  "dbus": {
+    "version": "1.16.6",
+    "url": "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.6.tar.xz",
+    "hash": "sha256-RHBqmpTmszBdVgF6DrWCCxTi3R19+31WFBxOtJCtrGg="
+  },
+  "double-conversion": {
+    "version": "3.4.0",
+    "url": "https://github.com/google/double-conversion/archive/refs/tags/v3.4.0.tar.gz",
+    "hash": "sha256-gxaPqQ51RyXZaTHkvh4RBpedPopcRiuWDoT+PPbI1uw="
+  },
+  "duktape": {
+    "version": "2.7.0",
+    "url": "https://duktape.org/duktape-2.7.0.tar.xz",
+    "hash": "sha256-8WcAOpdKiTaz9hRVr/zPDzQzV26CAz8vWCBWvooM5b4="
+  },
+  "fontconfig": {
+    "version": "2.18.4",
+    "url": "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz",
+    "hash": "sha256-ukRPU+WHLt5dBGMQuH0YkQFDgUeKPUBFogF472p3MfQ="
+  },
+  "freetype": {
+    "version": "2.15.0",
+    "url": "https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz",
+    "hash": "sha256-Oxgh1o73v/IQhqQdaEs883skiOrlp3RXw3HiOD7QseM="
+  },
+  "fribidi": {
+    "version": "1.0.18",
+    "url": "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz",
+    "hash": "sha256-PsyNWwJGy4hcj6Ozu9pT/jsSIWlmW9TdbZjz1k1RsWA="
+  },
+  "gettext": {
+    "version": "1.0",
+    "url": "https://ftpmirror.gnu.org/gnu/gettext/gettext-1.0.tar.gz",
+    "hash": "sha256-Uy+G3bG0SD7NZR4uRLf5NWhEhtOSY0ndQMr1WVXGnJk="
+  },
+  "glib": {
+    "version": "2.90.1",
+    "url": "https://download.gnome.org/sources/glib/2.90/glib-2.90.1.tar.xz",
+    "hash": "sha256-SkZGn9lne+gAQE2kroYrwXKGyUffw5T+Rya1KEMYuqI="
+  },
+  "glslang": {
+    "version": "16.6.0",
+    "url": "https://github.com/KhronosGroup/glslang/archive/refs/tags/16.6.0.tar.gz",
+    "hash": "sha256-Dg51nelPWj19Ug1Eo2NFerDoSxEB0mo8VWsRWkNgcn8="
+  },
+  "harfbuzz": {
+    "version": "14.5.1",
+    "url": "https://github.com/harfbuzz/harfbuzz/releases/download/14.5.1/harfbuzz-14.5.1.tar.xz",
+    "hash": "sha256-kq59FmmnIoKT+hMx4UOpI+GBeHW0X/NAjtdK05IO5KM="
+  },
+  "hwdata": {
+    "version": "0.414",
+    "url": "https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.414.tar.gz",
+    "hash": "sha256-6C9F/+JU2n7dbF54mcOCw0b13tcbRvHKIPa2B7/4j20="
+  },
+  "iana-etc": {
+    "version": "20251215",
+    "url": "https://github.com/Mic92/iana-etc/releases/download/20251215/iana-etc-20251215.tar.gz",
+    "hash": "sha256-BUGhVHvWSdFJdqaoPasLt87lTUFVF2B7X7sfigwrJss="
+  },
+  "icu": {
+    "version": "78.3",
+    "url": "https://github.com/unicode-org/icu/releases/download/release-78.3/icu4c-78.3-sources.tgz",
+    "hash": "sha256-CjbI8c8Pve+icym3bZ3MB5CNlFq9dCeDcavrKhelb9o="
+  },
+  "kbd": {
+    "version": "2.9.0",
+    "url": "https://cdn.kernel.org/pub/linux/utils/kbd/kbd-2.9.0.tar.xz",
+    "hash": "sha256-Z9yO8FFB9kEkdK22U9IQwk7jq/12PUy/UUrXkZAg96E="
+  },
+  "lcms2": {
+    "version": "2.19.1",
+    "url": "https://github.com/mm2/Little-CMS/releases/download/lcms2.19.1/lcms2-2.19.1.tar.gz",
+    "hash": "sha256-corFfhHaJrhLo6H82NjRUdorbWgdUASj5P31iDVCDTI="
+  },
+  "libdisplay-info": {
+    "version": "0.4.0",
+    "url": "https://gitlab.freedesktop.org/emersion/libdisplay-info/-/archive/0.4.0/libdisplay-info.tar.gz",
+    "hash": "sha256-5wd7UUYfhlvhAGfWWa/O14Did7pEmhwSMeXiYoYx1vU="
+  },
+  "libdrm": {
+    "version": "2.4.134",
+    "url": "https://dri.freedesktop.org/libdrm/libdrm-2.4.134.tar.xz",
+    "hash": "sha256-btHG+p8FJObTl/k04bDaRb7hclVtyijjLHqrFJ9aIM8="
+  },
+  "libei": {
+    "version": "1.6.0",
+    "url": "https://gitlab.freedesktop.org/libinput/libei/-/archive/1.6.0/libei.tar.gz",
+    "hash": "sha256-fUeMdRK7uoRvgvY3INMorwnTleLrLA5xOeYBFp1qXeI="
+  },
+  "libepoxy": {
+    "version": "1.5.10",
+    "url": "https://github.com/anholt/libepoxy/archive/1.5.10.tar.gz",
+    "hash": "sha256-gZiyPOW2PeTMILcPiUTqPUGRNlMM5mI1z9563v4SgEs="
+  },
+  "libevdev": {
+    "version": "1.14.0",
+    "url": "https://www.freedesktop.org/software/libevdev/libevdev-1.14.0.tar.xz",
+    "hash": "sha256-lHrG5/OTtQFNfAGkp5Nvs98VIXH0If/ZzuWm1NJF4Ks="
+  },
+  "libglvnd": {
+    "version": "1.7.0",
+    "url": "https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v1.7.0/libglvnd.tar.gz",
+    "hash": "sha256-2U9JtpGyP4lbxtVJeP5GUgh5XthloPvFIw28+nldYx8="
+  },
+  "libgudev": {
+    "version": "238",
+    "url": "https://download.gnome.org/sources/libgudev/238/libgudev-238.tar.xz",
+    "hash": "sha256-PSHTq0hA6ejBoCtvNtByqtI5BG2tjaFl/HbFqtZBugc="
+  },
+  "libinput": {
+    "version": "1.33.1",
+    "url": "https://gitlab.freedesktop.org/libinput/libinput/-/archive/1.33.1/libinput.tar.gz",
+    "hash": "sha256-LwAxnx+/nnWavsEXnmYxHkxHukm/wvupmS5enK2ShaA="
+  },
+  "libjpeg-turbo": {
+    "version": "3.2.1",
+    "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/archive/refs/tags/3.2.1.tar.gz",
+    "hash": "sha256-CJFKco3RfZK9QS4Ft16TsFmAxte0j53RgmkWprwIdRE="
+  },
+  "libpng": {
+    "version": "1.6.59",
+    "url": "https://github.com/pnggroup/libpng/archive/refs/tags/v1.6.59.tar.gz",
+    "hash": "sha256-3+wFnGvQxPbK5DepBu0EWqnjEy1UBOUtEsq6+jphHKk="
+  },
+  "libpsl": {
+    "version": "0.23.3",
+    "url": "https://github.com/rockdaboot/libpsl/archive/refs/tags/0.23.3.tar.gz",
+    "hash": "sha256-Me22tepjCn1IvILw/Q286QemXs+B5q/h8xxtUs6bLss="
+  },
+  "libx11": {
+    "version": "1.8.14",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libX11-1.8.14.tar.xz",
+    "hash": "sha256-asZHkQmi5NlmoHt9XNEyWjTX07+0uCm/MZOjnpAd5eQ="
+  },
+  "libxau": {
+    "version": "1.0.12",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXau-1.0.12.tar.xz",
+    "hash": "sha256-ldNBwYMrwb81b4CdiiGxHeD36gPkYm0xCWjg3s6lxZQ="
+  },
+  "libxcb": {
+    "version": "1.17.0",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libxcb-1.17.0.tar.xz",
+    "hash": "sha256-St4hCZIvfNzQcF8LsbhpDjuRLKqUjuAEbD7BoduxkLw="
+  },
+  "libxcomposite": {
+    "version": "0.4.7",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXcomposite-0.4.7.tar.xz",
+    "hash": "sha256-b0HycDV5Xv7Ne4JuXPLzQIioa/cocS4i7GDzih7kagI="
+  },
+  "libxcursor": {
+    "version": "1.2.3",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXcursor-1.2.3.tar.xz",
+    "hash": "sha256-7JklOyjFxoMMRCvHOlNdpC1RIwT/GFZ1akNQuTDu+HA="
+  },
+  "libxdamage": {
+    "version": "1.1.7",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXdamage-1.1.7.tar.xz",
+    "hash": "sha256-pFDLeczx9VjQboanWja8DBU9FIOKFiwIpJhS49D+cr0="
+  },
+  "libxdmcp": {
+    "version": "1.1.5",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXdmcp-1.1.5.tar.xz",
+    "hash": "sha256-SQijaGVfTQxQP9mv98fN2JV+IbzWTDfKa4XFJWmW+7Y="
+  },
+  "libxext": {
+    "version": "1.3.7",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXext-1.3.7.tar.xz",
+    "hash": "sha256-gjvkcdCis4pmWo9B1SAmrCbNljfav7n9HSVm8t+0uaU="
+  },
+  "libxfixes": {
+    "version": "6.0.2",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXfixes-6.0.2.tar.xz",
+    "hash": "sha256-+xG2dHzHAyfhkcTC9rmGyR7H/8zODk7aN0aFpxiqCNo="
+  },
+  "libxi": {
+    "version": "1.8.4",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXi-1.8.4.tar.xz",
+    "hash": "sha256-X1kcA//MA9tdDUX+Ab9qMHadE2TIy4rbgsoTLq3t4dM="
+  },
+  "libxinerama": {
+    "version": "1.1.6",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXinerama-1.1.6.tar.xz",
+    "hash": "sha256-5lqTs1LAqzSy0Tw9gRnzJCOOMjAUcOn3CRjzf2ZeqP0="
+  },
+  "libxkbcommon": {
+    "version": "1.13.2",
+    "url": "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.2.tar.gz",
+    "hash": "sha256-JdS4+HPHDUUOUq5TUX2F5DicHif8wD3cPvMocWhD4S4="
+  },
+  "libxkbfile": {
+    "version": "1.2.0",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libxkbfile-1.2.0.tar.xz",
+    "hash": "sha256-qOlvaD6s7ogGxMuf6lKgoE60JVcvrM04rl4OxlSKP04="
+  },
+  "libxml2": {
+    "version": "2.15.4",
+    "url": "https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.15.4/libxml2.tar.gz",
+    "hash": "sha256-NHk5HIGBRmWwRbX2JMBmMDiIDdee2atZEfhz3QTgcOo="
+  },
+  "libxrandr": {
+    "version": "1.5.5",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXrandr-1.5.5.tar.xz",
+    "hash": "sha256-nYgsH8sPBcWhF0HTDcuHRM1UMA/w1kjdqgWCnp6LsCk="
+  },
+  "libxrender": {
+    "version": "0.9.13",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXrender-0.9.13.tar.xz",
+    "hash": "sha256-y+2LBKAZFF65fUhAPKJubErMbV/98JVt+j6hJbQQCPg="
+  },
+  "libxshmfence": {
+    "version": "1.3.3",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libxshmfence-1.3.3.tar.xz",
+    "hash": "sha256-oD16oHTyoUQktqbji0INYnGza2dkLv9UvfvXJq4kke0="
+  },
+  "libxtst": {
+    "version": "1.2.6",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXtst-1.2.6.tar.xz",
+    "hash": "sha256-9QGZOyAwNphA32KPNxbVyOnPYakCeCZRqNM41/AKVr0="
+  },
+  "libxxf86vm": {
+    "version": "1.1.7",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXxf86vm-1.1.7.tar.xz",
+    "hash": "sha256-tklKdkutdj9fCXh+4H00PbvMW8YcsM6QwmEtEFV7r80="
+  },
+  "lm_sensors": {
+    "version": "3.6.2",
+    "url": "https://github.com/hramrach/lm-sensors/archive/refs/tags/V3-6-2.tar.gz",
+    "hash": "sha256-EmS9H3TQac6bHs2G8t1C2cQNAjN13zPoKDysny6aTFw="
+  },
+  "mako": {
+    "version": "1.4.3",
+    "url": "https://github.com/sqlalchemy/mako/archive/refs/tags/rel_1_4_3.tar.gz",
+    "hash": "sha256-Up7i/jR4r0k2MQiAeoX5FWJpqfHv2PC4cgn+7KisJnI="
+  },
+  "mtdev": {
+    "version": "1.1.7",
+    "url": "https://bitmath.org/code/mtdev/mtdev-1.1.7.tar.bz2",
+    "hash": "sha256-N9T/7rqksf21CPVBkGwAL5Nn/iloQeH2D2ZiPnO9BJk="
+  },
+  "nghttp2": {
+    "version": "1.71.0",
+    "url": "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.bz2",
+    "hash": "sha256-IdtJx4KeGtZJQElOA44tONMZbpmEruYR9cPmS07ZQVk="
+  },
+  "packaging": {
+    "version": "26.3",
+    "url": "https://pypi.io/packages/source/p/packaging/packaging-26.3.tar.gz",
+    "hash": "sha256-fsi79ICnqDdsE9ElZ+mm9nmnfjfBZqsS1e3bXKcM3bo="
+  },
+  "pango": {
+    "version": "1.58.2",
+    "url": "https://download.gnome.org/sources/pango/1.58/pango-1.58.2.tar.xz",
+    "hash": "sha256-2ErC1kwXUOTeyhZq12uDVQ9vwtl7++auOxzHBWqQQTQ="
+  },
+  "pcre2": {
+    "version": "10.49",
+    "url": "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2",
+    "hash": "sha256-2J6PVXYdrSkyxgFCcu4pe/qcwwt49N+9doKY0b3Bwuw="
+  },
+  "pixman": {
+    "version": "0.46.4",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/pixman-0.46.4.tar.gz",
+    "hash": "sha256-SiXzRtCuAkbg4LBFc3USTRwj9qsAtLyfzaDMed8h7Cc="
+  },
+  "procps": {
+    "version": "4.0.7",
+    "url": "https://gitlab.com/procps-ng/procps/-/archive/v4.0.7/procps.tar.gz",
+    "hash": "sha256-QKBt4QZc7IJDlUFV+CZh77Uv3I71S82njQ9t2pu/ong="
+  },
+  "pyyaml": {
+    "version": "6.0.4",
+    "url": "https://github.com/yaml/pyyaml/archive/refs/tags/6.0.4.tar.gz",
+    "hash": "sha256-7EKChsoRuDFyTlemqBNorX6IgoY4wD5n/4QzEMatL1o="
+  },
+  "spirv-headers": {
+    "version": "1.4.363.0",
+    "url": "https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz",
+    "hash": "sha256-PTD3GxQnENDngl6bf9YCmCVmvRgdBZczBosFCOCYEXU="
+  },
+  "spirv-tools": {
+    "version": "1.4.363.0",
+    "url": "https://github.com/KhronosGroup/SPIRV-Tools/archive/vulkan-sdk-1.4.363.0.tar.gz",
+    "hash": "sha256-EYMtZe3gcskWKgJ1VTS89poc/RyuzmcnJiOys5qfrwU="
+  },
+  "sqlite": {
+    "version": "3.54.1",
+    "url": "https://sqlite.org/2026/sqlite-src-3540100.zip",
+    "hash": "sha256-3mEow/+XiGaQeZkU2pXrBhLEUhJip8o1Q/ezDugtVTA="
+  },
+  "tzdata": {
+    "version": "2026f",
+    "url": "https://github.com/eggert/tz/archive/refs/tags/2026f.tar.gz",
+    "hash": "sha256-6xDspaOvCAdSArQtWBhrMrVzFW4CrMzaVPDXBwFrgBI="
+  },
+  "util-macros": {
+    "version": "1.20.2",
+    "url": "https://gitlab.freedesktop.org/xorg/util/macros/-/archive/util-macros-1.20.2/util-macros.tar.gz",
+    "hash": "sha256-COIWe7GMfbk76/QUIRsN5yvjd6MEarI0j0M+Xa0WoKQ="
+  },
+  "vulkan-headers": {
+    "version": "1.4.363.0",
+    "url": "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz",
+    "hash": "sha256-E/SBlMW1oUeUT0MtWzQp0k+OSZLc9ho7g+1oTd7z7+Y="
+  },
+  "vulkan-loader": {
+    "version": "1.4.363.0",
+    "url": "https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz",
+    "hash": "sha256-hm+e1rynOMa9uBGSzmxaYgzR32ZhWV9VC2q961UoCKo="
+  },
+  "wayland": {
+    "version": "1.26.0",
+    "url": "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz",
+    "hash": "sha256-dnaXYcVfc4DfNRsAEL316eSTen9tpf+nuQbActege4E="
+  },
+  "wayland-protocols": {
+    "version": "1.50",
+    "url": "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.50/downloads/wayland-protocols-1.50.tar.xz",
+    "hash": "sha256-LukbpVpSbwLQ6L6thqSULBn/z4Z6wf8I45/y8/+LU9E="
+  },
+  "xcb-proto": {
+    "version": "1.17.0",
+    "url": "https://xorg.freedesktop.org/releases/individual/proto/xcb-proto-1.17.0.tar.xz",
+    "hash": "sha256-JXoKzMESWeuYacyFpoT2RgPtEvd17G8T5Pf86KsOFb8="
+  },
+  "xcb-util": {
+    "version": "0.4.1",
+    "url": "https://xorg.freedesktop.org/releases/individual/xcb/xcb-util-0.4.1.tar.xz",
+    "hash": "sha256-56AVzfvFJnYKs+rxvXm54UKEEokCc1zhhWvUPQ/5eHM="
+  },
+  "xcb-util-cursor": {
+    "version": "0.1.6",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/xcb-util-cursor-0.1.6.tar.xz",
+    "hash": "sha256-yMVJr5U/WAHNcy+Ur01PieDbWPvtoMhPgZuH3A4vMV8="
+  },
+  "xcb-util-image": {
+    "version": "0.4.1",
+    "url": "https://xorg.freedesktop.org/releases/individual/xcb/xcb-util-image-0.4.1.tar.xz",
+    "hash": "sha256-Gk/s7ggIVMKu/FDqeUDEFVJjHIAhc7ZWATlc4Bw/dV0="
+  },
+  "xcb-util-keysyms": {
+    "version": "0.4.1",
+    "url": "https://xorg.freedesktop.org/releases/individual/xcb/xcb-util-keysyms-0.4.1.tar.xz",
+    "hash": "sha256-FDaDq2CF6nCbvzrwHKgdwWzwxBTn+sUoOrbLtrOgtfg="
+  },
+  "xcb-util-renderutil": {
+    "version": "0.3.10",
+    "url": "https://xorg.freedesktop.org/releases/individual/xcb/xcb-util-renderutil-0.3.10.tar.xz",
+    "hash": "sha256-sqYoTf84XFyPGBfEGlW4d7Yg6GnRui+W9kfwb006uHw="
+  },
+  "xcb-util-wm": {
+    "version": "0.4.2",
+    "url": "https://xorg.freedesktop.org/releases/individual/xcb/xcb-util-wm-0.4.2.tar.xz",
+    "hash": "sha256-uWwOrf7gxEUP301NKX9KsXpDPSatAruy5RTnerjpaAE="
+  },
+  "xkeyboard-config": {
+    "version": "2.49",
+    "url": "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/archive/xkeyboard-config-2.49/xkeyboard-config.tar.gz",
+    "hash": "sha256-55CigEgcPNc3YQlwFVKv+fV5W9JYwnsi9ZPgs13Z14w="
+  },
+  "xorgproto": {
+    "version": "2025.1",
+    "url": "https://xorg.freedesktop.org/releases/individual/proto/xorgproto-2025.1.tar.xz",
+    "hash": "sha256-F7jM9iHq+RGLL6Nn6jRYDZzBuF2jc3YroCQ67SrGML4="
+  },
+  "xtrans": {
+    "version": "1.6.0",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/xtrans-1.6.0.tar.xz",
+    "hash": "sha256-A017ID78wiqsYX3f36XdEEU0pUhaDxrFp6tKbVvbS3o="
+  }
+}

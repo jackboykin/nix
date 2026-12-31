@@ -1,0 +1,153 @@
+{
+  "accountsservice": {
+    "version": "26.27.3",
+    "url": "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/archive/26.27.3/accountsservice.tar.gz",
+    "hash": "sha256-/n0YCPZaf1SsTScidFUZcxfJkpv/+Bnb6Z7oKL+clgE="
+  },
+  "at-spi2-core": {
+    "version": "2.62.1",
+    "url": "https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-2.62.1.tar.xz",
+    "hash": "sha256-l6uCBgST+EvokYQrWNqOnqHA0jbVGfPxJamaNFYa9fY="
+  },
+  "bubblewrap": {
+    "version": "0.13.1",
+    "url": "https://github.com/containers/bubblewrap/archive/refs/tags/v0.13.1.tar.gz",
+    "hash": "sha256-sgIATYiBYbHaftA+ShIqfxS3OScz7VurjPciL2WB1oQ="
+  },
+  "cargo-c": {
+    "version": "0.10.26",
+    "url": "https://static.crates.io/crates/cargo-c/cargo-c-0.10.26%2Bcargo-0.100.0.crate",
+    "hash": "sha256-rt7LegE5DEOF/BP7OCSkl8hcziUpz7dJr7kMNDwXw1c="
+  },
+  "dconf": {
+    "version": "51.0",
+    "url": "https://download.gnome.org/sources/dconf/51/dconf-51.0.tar.xz",
+    "hash": "sha256-gFw+mmTfmJ0W019nAnND8PFwJ0BvXvCiS92mr9lavh4="
+  },
+  "desktop-file-utils": {
+    "version": "0.28",
+    "url": "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-0.28.tar.xz",
+    "hash": "sha256-0WoDllaYpRguMeZZrBCMkSJGEtYxoemuWCc+RXvh2Gc="
+  },
+  "font-util": {
+    "version": "1.4.2",
+    "url": "https://xorg.freedesktop.org/releases/individual/font/font-util-1.4.2.tar.xz",
+    "hash": "sha256-ccihs79fwGABa8ydMjaHe9+QGpRa1XrmhF+JGu12cLs="
+  },
+  "fuse3": {
+    "version": "3.18.2",
+    "url": "https://github.com/libfuse/libfuse/archive/refs/tags/fuse-3.18.2.tar.gz",
+    "hash": "sha256-QArQMSStVxwUo6CgU2JlXBdFWjzlGXfZk1AVGLGeE70="
+  },
+  "gdk-pixbuf": {
+    "version": "2.44.8",
+    "url": "https://download.gnome.org/sources/gdk-pixbuf/2.44/gdk-pixbuf-2.44.8.tar.xz",
+    "hash": "sha256-ADR262TyNZjElwklyc8/Bt67F7+0vckLuW7fh8jGzyE="
+  },
+  "gsettings-desktop-schemas": {
+    "version": "51.0",
+    "url": "https://download.gnome.org/sources/gsettings-desktop-schemas/51/gsettings-desktop-schemas-51.0.tar.xz",
+    "hash": "sha256-J+THXdqfAT29eSLP0NHXZ5T8sieeP+01my1MV4nbyXY="
+  },
+  "gtk3": {
+    "version": "3.24.52",
+    "url": "https://download.gnome.org/sources/gtk/3.24/gtk-3.24.52.tar.xz",
+    "hash": "sha256-k0E9yE3VfORB/4JA6ckN7ljFSHkTt6cPaKXiXVYN/KQ="
+  },
+  "gvdb": {
+    "version": "0",
+    "url": "https://gitlab.gnome.org/GNOME/gvdb/-/archive/c6f2359cc1d00f16e0a0e2527fa0bc1882b8b5ab/gvdb.tar.gz",
+    "hash": "sha256-FQPctq+fj6du0sBawaJxtO0PRO0KIHHhdA2jh24Yacw="
+  },
+  "hicolor-icon-theme": {
+    "version": "0.18",
+    "url": "https://gitlab.freedesktop.org/xdg/default-icon-theme/-/archive/v0.18/hicolor-icon-theme.tar.gz",
+    "hash": "sha256-uoB7u/ok7vMxKDl8pINdnV9VsvmsntBcZuz3Q4zGz7M="
+  },
+  "json-glib": {
+    "version": "1.10.8",
+    "url": "https://download.gnome.org/sources/json-glib/1.10/json-glib-1.10.8.tar.xz",
+    "hash": "sha256-YJDSlsAVcbMSecR8JOWdBSanrQBfTRvMrwVyqs2UaZw="
+  },
+  "libfontenc": {
+    "version": "1.1.10",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libfontenc-1.1.10.tar.xz",
+    "hash": "sha256-zUHqMWbU5fpeNH7nuqxfWla5SbrJ2P5mWkD0Fj6ODA4="
+  },
+  "libglnx": {
+    "version": "0",
+    "url": "https://gitlab.gnome.org/GNOME/libglnx/-/archive/ff64d52116ae74f0d25e24f089db28921ea171ff/libglnx.tar.gz",
+    "hash": "sha256-U6+vIU/wxnGGg07FJElQijbV0+jUswdG/lfzhw4wQy0="
+  },
+  "librsvg": {
+    "version": "2.63.4",
+    "url": "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.4.tar.xz",
+    "hash": "sha256-JBySEGwNHwSqkgruEGn0Wv/VqpXf1awrBEUb8GVhlG8="
+  },
+  "libxcvt": {
+    "version": "0.1.3",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libxcvt-0.1.3.tar.xz",
+    "hash": "sha256-zi33uydI/XCKk8PZuRlaHyXFOEX4FkAyzSgB19wXKjE="
+  },
+  "libxfont2": {
+    "version": "2.0.10",
+    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXfont2-2.0.10.tar.xz",
+    "hash": "sha256-bXU3pxlWLC+6oEj1fXwF2spTDy3N6kuyy2yXz7rC5wI="
+  },
+  "lmdb": {
+    "version": "0.9.38",
+    "url": "https://git.openldap.org/openldap/openldap.git",
+    "rev": "ddfd2e0c384b539ca9ee6734bacc99eb3539ce5e",
+    "hash": "sha256-cLmnFy5SBJy56uGcqd8h+CnvJCe4PCWZX083dBsKGOA="
+  },
+  "polkit": {
+    "version": "128",
+    "url": "https://github.com/polkit-org/polkit/archive/128.tar.gz",
+    "hash": "sha256-v9Um2o9/JQQ1LBa/1mtCoiZS3fv8Dif9mdVSwK22EKE="
+  },
+  "rtkit": {
+    "version": "0.14",
+    "url": "https://gitlab.freedesktop.org/pipewire/rtkit/-/archive/v0.14/rtkit.tar.gz",
+    "hash": "sha256-y952SHbUWIjg1BKqenHABVWm0S5d/sBac1zRp9BpXB8="
+  },
+  "shared-mime-info": {
+    "version": "2.5.1",
+    "url": "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/2.5.1/shared-mime-info.tar.gz",
+    "hash": "sha256-FZFrsCYRyLSFWSOlAt+f6jUEVNy52plhEytu+0tFFvU="
+  },
+  "upower": {
+    "version": "1.91.6",
+    "url": "https://gitlab.freedesktop.org/upower/upower/-/archive/v1.91.6/upower.tar.gz",
+    "hash": "sha256-HCAg/lixAYpT0usgJfeGeiX8KwtmC23Q99QCy/Qf+3o="
+  },
+  "xdg-dbus-proxy": {
+    "version": "0.1.9",
+    "url": "https://github.com/flatpak/xdg-dbus-proxy/releases/download/0.1.9/xdg-dbus-proxy-0.1.9.tar.xz",
+    "hash": "sha256-xWihVFkS/JTjiGU4vpcX0ND9dKIDAj99XOjGfQPwZuE="
+  },
+  "xdg-desktop-portal": {
+    "version": "1.22.1",
+    "url": "https://github.com/flatpak/xdg-desktop-portal/archive/refs/tags/1.22.1.tar.gz",
+    "hash": "sha256-GYPc5gFw3vMiDbrw5h6xeU7wupfyWeWq/Vl+vVrX8h0="
+  },
+  "xdg-desktop-portal-gtk": {
+    "version": "1.15.3",
+    "url": "https://github.com/flatpak/xdg-desktop-portal-gtk/archive/1.15.3.tar.gz",
+    "hash": "sha256-aeSm6Wd0EMaZb7tYpnKT/QBt9l/fVyQLgvn5aBqQOAc="
+  },
+  "xdg-utils": {
+    "version": "1.2.1",
+    "url": "https://gitlab.freedesktop.org/xdg/xdg-utils/-/archive/v1.2.1/xdg-utils.tar.gz",
+    "hash": "sha256-58ElbrVlk+13DUODSEHBPcDDt9H+Kuee8Rz9CIcoy0I="
+  },
+  "xkbcomp": {
+    "version": "1.5.0",
+    "url": "https://xorg.freedesktop.org/releases/individual/app/xkbcomp-1.5.0.tar.xz",
+    "hash": "sha256-8wPj/D3xoto3zZJXEoTW/u3WSLqb78cWvtIBkacsgeE="
+  },
+  "xwayland": {
+    "version": "26.1.0",
+    "url": "https://xorg.freedesktop.org/releases/individual/xserver/xwayland-26.1.0.tar.xz",
+    "hash": "sha256-PU/NC+2dkJKkX1wXLFZrNweABW2CI57iSfaXY1ux4XQ="
+  }
+}

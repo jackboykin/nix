@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Jack Boykin <jtboykin.jb@gmail.com>
+Date: Fri, 11 Dec 2026 07:54:31 -0600
+Subject: [PATCH 1/2] zink: start without knowing the total physical memory
+
+The screen kept it and never read it, and failed to start when sysconf
+could not say, as in a sandbox that refuses sysinfo.
+---
+ src/gallium/drivers/zink/zink_screen.c | 6 ------
+ src/gallium/drivers/zink/zink_types.h  | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/src/gallium/drivers/zink/zink_screen.c b/src/gallium/drivers/zink/zink_screen.c
+index d05df40..bd16d18 100644
+--- a/src/gallium/drivers/zink/zink_screen.c
++++ b/src/gallium/drivers/zink/zink_screen.c
+@@ -3779,12 +3779,6 @@ zink_internal_create_screen(const struct pipe_screen_config *config, int64_t dev
+ 
+    screen->total_video_mem = get_video_mem(screen);
+    screen->clamp_video_mem = screen->total_video_mem * 0.8;
+-   if (!os_get_total_physical_memory(&screen->total_mem)) {
+-      if (!screen->driver_name_is_inferred)
+-         mesa_loge("ZINK: failed to get total physical memory");
+-      goto fail;
+-   }
+-
+    if (screen->info.have_EXT_sample_locations) {
+       VkMultisamplePropertiesEXT prop;
+       prop.sType = VK_STRUCTURE_TYPE_MULTISAMPLE_PROPERTIES_EXT;
+diff --git a/src/gallium/drivers/zink/zink_types.h b/src/gallium/drivers/zink/zink_types.h
+index a6cddae..6e57b3d 100644
+--- a/src/gallium/drivers/zink/zink_types.h
++++ b/src/gallium/drivers/zink/zink_types.h
+@@ -1527,7 +1527,6 @@ struct zink_screen {
+ 
+    uint64_t total_video_mem;
+    uint64_t clamp_video_mem;
+-   uint64_t total_mem;
+    uint64_t mapped_vram;
+ 
+    VkInstance instance;
+-- 
+2.56.1
+

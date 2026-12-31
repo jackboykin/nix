@@ -1,0 +1,107 @@
+{
+  "libva": {
+    "version": "2.24.1",
+    "url": "https://github.com/intel/libva/archive/2.24.1.tar.gz",
+    "hash": "sha256-kgFvqyUlBZApc8D2i3BX6bHkUVNon5bL4asZ9myhQEM="
+  },
+  "md4c": {
+    "version": "0.5.3",
+    "url": "https://github.com/mity/md4c/archive/refs/tags/release-0.5.3.tar.gz",
+    "hash": "sha256-rsNJlNLsmTEiAARqQ5TovNWmHNikMiRi8eEyn8o43ao="
+  },
+  "mesa": {
+    "version": "26.3.3",
+    "url": "https://gitlab.freedesktop.org/mesa/mesa/-/archive/mesa-26.3.3/mesa.tar.gz",
+    "hash": "sha256-RM7Va2Y6+VseO6kyV25clarqGbwvU4iqVPb7TQzLHzE="
+  },
+  "qt5compat": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qt5compat-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-tpMhd2X67y4tgkSjeA9emhtkTFux3fqQi93mMWf18ts="
+  },
+  "qtbase": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-Uo2uGMslccHxasd6H+HmHeHt03sgYrBf4MztlgCpuC8="
+  },
+  "qtdeclarative": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtdeclarative-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-cGhYcvrYImR0z6b3qPfwEGFbZ6h/kY0wpTDE63R0T9c="
+  },
+  "qtgraphs": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtgraphs-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-dqM6w1k5DuWxHhrwf9RjUor+xLz4p7fHQMCLbuo4NYA="
+  },
+  "qtimageformats": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtimageformats-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-/RTRoSI6JOGWioSBJLQeCfdov5yTFzBAj3B78gTL8GY="
+  },
+  "qtlanguageserver": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtlanguageserver-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-Ap86oRLM9evnXWitnB7+heleaPhJtG4POMu5IgAA+Bw="
+  },
+  "qtlocation": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtlocation-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-pEb/+LcRuZ+iFSMWq9wawcNFn6HttQWIA1QIvGauiKc="
+  },
+  "qtmultimedia": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtmultimedia-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-pB6p5ILRyq5GqIH8uZKEnOZ27MLOWGOnlm+MEUXEyLo="
+  },
+  "qtpositioning": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtpositioning-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-snKYu/AuX0hP8dl2mAhK7KoFKqs1Ne5p6i8OdVP55UE="
+  },
+  "qtquick3d": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtquick3d-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-MFJQLwXqzyFzlVDgKPWFHyTeq9ylCcarhOeI6wl4u9g="
+  },
+  "qtquicktimeline": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtquicktimeline-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-mebqqvV0RxmIawxudGUsDenJAeQ5imb/awwP8CIitlg="
+  },
+  "qtsensors": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtsensors-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-7wREN53D9J+ummpOrhIpJ7qEGV2fVAwNwLPiasDzUC8="
+  },
+  "qtshadertools": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtshadertools-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-mAaMaIJsWMUshXFkueSEOqgs2B8XNAU0/R7P8sdImdc="
+  },
+  "qtspeech": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtspeech-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-K3nJo4Jxjylf9YvXhVxH+ZQwNcyKeLwFwNxrTDL+waM="
+  },
+  "qtsvg": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtsvg-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-hRamKl4gFGgc+bkrbu7ue8K2oaRdcRG6C8ZvWW3OJQM="
+  },
+  "qttools": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qttools-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-Vs9I7CU/ASK6Wegx1U2S0aXjhAq+LsEpCfSliFgZdaw="
+  },
+  "qtwayland": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwayland-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-h82D6hwoqYZbCDx8zR8/ndYeTXEvGWjpJiu4J7pv9/s="
+  },
+  "qtwebsockets": {
+    "version": "6.12.1",
+    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwebsockets-everywhere-src-6.12.1.tar.xz",
+    "hash": "sha256-kDMAQrA00vimqihl1kFR6zC0ImKC5EWwS9bwaIFgCgU="
+  }
+}
