@@ -62,6 +62,15 @@ user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
 user_pref("browser.newtabpage.activity-stream.showSponsored", false);
 user_pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
 
+user_pref("devtools.chrome.enabled", true);
+user_pref("devtools.debugger.prompt-connection", false);
+user_pref("devtools.debugger.remote-enabled", true);
+user_pref("remote.experimental.dynamicstart.banner.enabled", false);
+user_pref("remote.experimental.dynamicstart.connectionbanner.enabled", false);
+user_pref("remote.experimental.dynamicstart.containerisolation.enabled", false);
+user_pref("remote.experimental.dynamicstart.enabled", true);
+user_pref("remote.experimental.dynamicstart.prompt.enabled", false);
+
 user_pref("browser.urlbar.shortcuts.bookmarks", false);
 user_pref("browser.urlbar.shortcuts.history", false);
 user_pref("browser.urlbar.shortcuts.tabs", false);
