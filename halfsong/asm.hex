@@ -1,0 +1,218 @@
+# asm OUT IN: bytes with names. Reads its source twice: once for the names, once to write.
+
+7F 45 4C 46                    # an ELF file
+02 01 01 00                    # 64-bit, little endian
+00 00 00 00 00 00 00 00
+02 00 3E 00                    # a program, for x86-64
+01 00 00 00
+78 00 40 00 00 00 00 00        # starts at start
+40 00 00 00 00 00 00 00        # one segment, described at 40
+00 00 00 00 00 00 00 00
+00 00 00 00
+40 00 38 00 01 00
+00 00 00 00 00 00
+01 00 00 00                    # load
+07 00 00 00                    # read, write and run
+00 00 00 00 00 00 00 00        # the whole file
+00 00 40 00 00 00 00 00        # at 400000
+00 00 40 00 00 00 00 00
+35 02 00 00 00 00 00 00        # size in the file
+00 00 00 40 00 00 00 00        # size in memory
+00 10 00 00 00 00 00 00
+
+# start:
+58                             # pop rax                   argc
+58                             # pop rax                   our own name
+5D                             # pop rbp                   file to write
+5F                             # pop rdi                   file to read
+55                             # push rbp
+31 ED                          # xor ebp, ebp              rbp: may a name be unknown? the first time, yes
+31 F6                          # xor esi, esi              O_RDONLY
+6A 02                          # push 2
+58                             # pop rax                   open
+0F 05                          # syscall
+97                             # xchg edi, eax             rdi: input
+BE 00 00 00 01                 # mov esi, 0x1000000        rsi: where the source goes
+# load:
+BA 00 00 10 00                 # mov edx, 0x100000
+31 C0                          # xor eax, eax              read
+0F 05                          # syscall
+48 01 C6                       # add rsi, rax
+85 C0                          # test eax, eax
+75 F0                          # jnz load
+BB 00 00 00 03                 # mov ebx, 0x3000000        rbx: end of the names, 24 bytes each: text, length, value
+E8 51 00 00 00                 # call pass                 learn the names
+FF C5                          # inc ebp                   and from now on, no
+E8 4A 00 00 00                 # call pass                 write the bytes
+89 FB                          # mov ebx, edi
+81 EB 00 00 00 02              # sub ebx, 0x2000000        rbx: size of the result
+BE 00 00 40 00                 # mov esi, 0x400000         our own header serves the result too
+BF 00 00 00 02                 # mov edi, 0x2000000
+B9 78 00 00 00                 # mov ecx, 0x78
+F3 A4                          # rep movsb
+48 89 1C 25 60 00 00 02        # mov [0x2000060], rbx      size in the file
+5F                             # pop rdi                   file to write
+BE 41 02 00 00                 # mov esi, 0x241            O_WRONLY | O_CREAT | O_TRUNC
+BA ED 01 00 00                 # mov edx, 0x1ED            rwxr-xr-x
+6A 02                          # push 2
+58                             # pop rax                   open
+0F 05                          # syscall
+97                             # xchg edi, eax
+BE 00 00 00 02                 # mov esi, 0x2000000
+89 DA                          # mov edx, ebx
+6A 01                          # push 1
+58                             # pop rax                   write
+0F 05                          # syscall
+31 FF                          # xor edi, edi
+# exit:
+6A 3C                          # push 60
+58                             # pop rax                   exit
+0F 05                          # syscall
+# fail:
+6A 01                          # push 1
+5F                             # pop rdi
+EB F6                          # jmp exit
+
+# pass:
+BE 00 00 00 01                 # mov esi, 0x1000000        rsi: source
+BF 78 00 00 02                 # mov edi, 0x2000078        rdi: result, after its header
+# next:
+AC                             # lodsb
+84 C0                          # test al, al
+0F 84 B1 00 00 00              # jz return
+3C 20                          # cmp al, 0x20              space and below
+76 F3                          # jbe next
+3C 23                          # cmp al, 0x23              '#' to the end of the line: a remark
+74 3B                          # je skip
+3C 22                          # cmp al, 0x22              '"' to the next one: those bytes
+74 3E                          # je string
+E8 8B 00 00 00                 # call token
+3C 3A                          # cmp al, 0x3A              ':name' stands for this address
+74 3D                          # je label
+3C 3D                          # cmp al, 0x3D              '=name bytes' stands for the bytes after it
+74 47                          # je define
+3C 40                          # cmp al, 0x40              '@name': how far it is from here
+74 4E                          # je relative
+3C 26                          # cmp al, 0x26              '&name': its address
+74 60                          # je absolute
+48 FF CA                       # dec rdx                   none of those, so the first letter counts
+FF C1                          # inc ecx
+E8 97 00 00 00                 # call find
+74 0A                          # jz defined
+49 89 D0                       # mov r8, rdx               no such name: must be bytes
+E8 BC 00 00 00                 # call bytes
+EB C0                          # jmp next
+# defined:
+56                             # push rsi
+49 89 C0                       # mov r8, rax
+E8 B1 00 00 00                 # call bytes
+5E                             # pop rsi
+EB B4                          # jmp next
+# skip:
+AC                             # lodsb
+3C 0A                          # cmp al, 10
+75 FB                          # jne skip
+EB AD                          # jmp next
+# string:
+AC                             # lodsb
+3C 22                          # cmp al, 0x22
+74 A8                          # je next
+AA                             # stosb
+EB F8                          # jmp string
+# label:
+48 8D 87 00 00 40 FE           # lea rax, [rdi - 0x1C00000]
+E8 54 00 00 00                 # call add
+EB 97                          # jmp next
+# define:
+48 8D 46 01                    # lea rax, [rsi + 1]
+E8 49 00 00 00                 # call add
+EB D8                          # jmp skip
+# relative:
+E8 52 00 00 00                 # call find
+75 1C                          # jnz unknown
+48 29 F8                       # sub rax, rdi
+48 05 FC FF BF 01              # add rax, 0x1BFFFFC
+AB                             # stosd
+E9 76 FF FF FF                 # jmp next
+# absolute:
+E8 3C 00 00 00                 # call find
+75 06                          # jnz unknown
+AB                             # stosd
+E9 69 FF FF FF                 # jmp next
+# unknown:
+85 ED                          # test ebp, ebp
+0F 85 52 FF FF FF              # jnz fail
+AB                             # stosd
+E9 5B FF FF FF                 # jmp next
+
+# token:                    # rdx, rcx: the text at rsi, up to a space
+48 89 F2                       # mov rdx, rsi
+# token_more:
+48 FF C6                       # inc rsi
+80 7E FF 20                    # cmp byte ptr [rsi - 1], 0x20
+77 F7                          # ja token_more
+48 FF CE                       # dec rsi
+48 89 F1                       # mov rcx, rsi
+48 29 D1                       # sub rcx, rdx
+# return:
+C3                             # ret
+
+# add:                      # name rdx, rcx is rax
+48 89 13                       # mov [rbx], rdx
+48 89 4B 08                    # mov [rbx + 8], rcx
+48 89 43 10                    # mov [rbx + 16], rax
+48 83 C3 18                    # add rbx, 24
+C3                             # ret
+
+# find:                     # rax: what rdx, rcx stands for; zero flag: found
+56                             # push rsi
+57                             # push rdi
+41 B9 00 00 00 03              # mov r9d, 0x3000000
+# find_next:
+49 39 D9                       # cmp r9, rbx
+73 18                          # jae find_none
+49 39 49 08                    # cmp [r9 + 8], rcx
+75 0C                          # jne find_not
+51                             # push rcx
+48 89 D6                       # mov rsi, rdx
+49 8B 39                       # mov rdi, [r9]
+F3 A6                          # repe cmpsb
+59                             # pop rcx
+74 09                          # je find_done
+# find_not:
+49 83 C1 18                    # add r9, 24
+EB E3                          # jmp find_next
+# find_none:
+48 85 DB                       # test rbx, rbx             clears the zero flag
+# find_done:
+49 8B 41 10                    # mov rax, [r9 + 16]
+5F                             # pop rdi
+5E                             # pop rsi
+C3                             # ret
+
+# bytes:                    # hex pairs from r8 to a space
+4D 89 C1                       # mov r9, r8
+49 89 F0                       # mov r8, rsi
+4C 89 CE                       # mov rsi, r9
+# bytes_next:
+E8 16 00 00 00                 # call digit
+C1 E0 04                       # shl eax, 4
+89 C2                          # mov edx, eax
+E8 0C 00 00 00                 # call digit
+09 D0                          # or eax, edx
+AA                             # stosb
+80 3E 20                       # cmp byte ptr [rsi], 0x20
+77 E9                          # ja bytes_next
+4C 89 C6                       # mov rsi, r8
+C3                             # ret
+# digit:
+31 C0                          # xor eax, eax
+AC                             # lodsb
+2C 30                          # sub al, 0x30
+3C 0A                          # cmp al, 10
+72 93                          # jb return
+2C 11                          # sub al, 0x11              'A' - '0'
+3C 06                          # cmp al, 6
+0F 83 C0 FE FF FF              # jae fail
+04 0A                          # add al, 10
+C3                             # ret

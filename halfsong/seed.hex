@@ -1,0 +1,87 @@
+# seed OUT IN: hex digits to bytes, all else ignored, '#' starts a remark.
+# The program is this file run through itself.
+
+7F 45 4C 46                    # an ELF file
+02 01 01 00                    # 64-bit, little endian
+00 00 00 00 00 00 00 00
+02 00 3E 00                    # a program, for x86-64
+01 00 00 00
+78 00 40 00 00 00 00 00        # starts at start
+40 00 00 00 00 00 00 00        # one segment, described at 40
+00 00 00 00 00 00 00 00
+00 00 00 00
+40 00 38 00 01 00
+00 00 00 00 00 00
+01 00 00 00                    # load
+07 00 00 00                    # read, write and run
+00 00 00 00 00 00 00 00        # the whole file
+00 00 40 00 00 00 00 00        # at 400000
+00 00 40 00 00 00 00 00
+F5 00 00 00 00 00 00 00        # size in the file
+00 10 00 00 00 00 00 00        # size in memory
+00 10 00 00 00 00 00 00
+
+# start:
+58                             # pop rax                   argc
+58                             # pop rax                   our own name
+5F                             # pop rdi                   file to write
+BE 41 02 00 00                 # mov esi, 0x241            O_WRONLY | O_CREAT | O_TRUNC
+BA ED 01 00 00                 # mov edx, 0x1ED            rwxr-xr-x
+6A 02                          # push 2
+58                             # pop rax                   open
+0F 05                          # syscall
+95                             # xchg ebp, eax             rbp: output
+5F                             # pop rdi                   file to read
+31 F6                          # xor esi, esi              O_RDONLY
+6A 02                          # push 2
+58                             # pop rax                   open
+0F 05                          # syscall
+93                             # xchg ebx, eax             rbx: input
+50                             # push rax
+48 89 E6                       # mov rsi, rsp              rsi: a one byte buffer, from here on
+6A 01                          # push 1
+5A                             # pop rdx                   rdx: its length, from here on
+# reset:
+6A 01                          # push 1
+41 58                          # pop r8                    r8: 1, then the digits so far
+# next:
+E8 3D 00 00 00                 # call read
+3C 23                          # cmp al, 0x23              '#'
+74 2E                          # je comment
+2C 30                          # sub al, 0x30              '0'
+3C 0A                          # cmp al, 10
+72 0A                          # jb digit
+0C 20                          # or al, 0x20               A-F and a-f alike
+2C 31                          # sub al, 0x31              'a' - '0'
+3C 06                          # cmp al, 6
+73 E9                          # jae next                  not a digit: skip it
+04 0A                          # add al, 10
+# digit:
+41 C1 E0 04                    # shl r8d, 4
+0F B6 C0                       # movzx eax, al
+41 09 C0                       # or r8d, eax
+41 81 F8 00 01 00 00           # cmp r8d, 0x100            two digits yet?
+72 D4                          # jb next
+44 88 06                       # mov [rsi], r8b
+89 EF                          # mov edi, ebp
+89 D0                          # mov eax, edx              write
+0F 05                          # syscall
+EB C5                          # jmp reset
+# comment:
+E8 06 00 00 00                 # call read
+3C 0A                          # cmp al, 10                end of line
+75 F7                          # jne comment
+EB BE                          # jmp next
+# read:
+89 DF                          # mov edi, ebx
+31 C0                          # xor eax, eax              read
+0F 05                          # syscall
+85 C0                          # test eax, eax
+74 03                          # jz exit
+8A 06                          # mov al, [rsi]
+C3                             # ret
+# exit:
+6A 3C                          # push 60
+58                             # pop rax                   exit
+31 FF                          # xor edi, edi
+0F 05                          # syscall

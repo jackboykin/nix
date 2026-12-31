@@ -1,0 +1,5 @@
+#!/bin/sh
+# stuck X.asm PROG ARGS...: where it is after a second, or where it died
+a=$1; shift
+timeout 20 gdb -q -batch -ex 'python import threading,os,signal,time; threading.Thread(target=lambda:(time.sleep(1.2),os.system("pkill -INT -x '$(basename $1)'")),daemon=True).start()' -ex run -ex 'info registers rip rsi rdi rbx r12 r13 r14 r15 r9 rsp rbp rcx rdx rax' -ex 'x/16gx $rsp' -ex 'x/s $r12' -ex kill --args "$@" 2>&1 </dev/null | tail -26 | tee /tmp/stuck
+grep -oE '0x40[0-9a-f]{4}\b|0x000000000040[0-9a-f]{4}' /tmp/stuck | xargs python3 dev/where.py $a
