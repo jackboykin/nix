@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""as-same OURS THEIRS: whether two object files say the same: bytes, what is left for the linker, symbols"""
+import struct, sys
+
+def load(name):
+    b = open(name, "rb").read()
+    shoff, = struct.unpack_from("<Q", b, 40)
+    n, names = struct.unpack_from("<HH", b, 60)
+    raw = [struct.unpack_from("<IIQQQQIIQQ", b, shoff + 64 * i) for i in range(n)]
+    text = lambda at, i: b[at + i:b.index(b"\0", at + i)].decode("latin1")
+    title = [text(raw[names][4], h[0]) for h in raw]
+    count = {}
+    label = []
+    for t in title:
+        count[t] = count.get(t, 0) + 1
+        label.append(f"{t}#{count[t]}" if count[t] > 1 else t)
+    symtab = next((h for h in raw if h[1] == 2), (0,) * 10)
+    strings = raw[symtab[6]][4]
+    syms = []
+    for i in range(symtab[5] // 24):
+        nm, info, other, shndx, value, size = struct.unpack_from("<IBBHQQ", b, symtab[4] + 24 * i)
+        syms.append((text(strings, nm), info >> 4, info & 15, other, shndx, value, size))
+    where = lambda x: {0: "?", 0xFFF1: "abs", 0xFFF2: "common"}.get(x) or label[x]
+    sections, relas = {}, {}
+    for i, h in enumerate(raw):
+        if h[1] in (0, 2, 3, 17) or title[i] in (".comment", ".note.gnu.property"): continue
+        if h[1] == 4:
+            r = set()
+            for k in range(h[5] // 24):
+                at, kind, s, add = struct.unpack_from("<QIIq", b, h[4] + 24 * k)
+                y = syms[s]
+                # PLT32 and PC32 are one thing here, as is each way to say GOTPCREL
+                kind = {4: 2, 41: 9, 42: 9}.get(kind, kind)
+                local = y[1] == 0 and kind not in (9, 19, 20, 22)
+                r.add((at, kind, where(y[4]), y[5] + add) if local or y[2] == 3 else (at, kind, y[0], add))
+            relas[label[h[7]]] = r
+        else:
+            sections[label[i]] = (h[1], h[2] & ~0x200, h[8], b[h[4]:h[4] + h[5]] if h[1] != 8 else h[5])
+    # what is only mentioned, and never used, does not count
+    used = {r[2] for s in relas.values() for r in s}
+    names = {(y[0], y[1], y[2], y[3], where(y[4]), y[5], y[6]) for y in syms if y[0] and y[2] not in (3, 4) and not y[0].startswith(".L") and (y[4] or y[0] in used)}
+    return sections, relas, names
+
+(s1, r1, n1), (s2, r2, n2) = load(sys.argv[1]), load(sys.argv[2])
+bad = []
+for k in sorted(set(s1) | set(s2)):
+    a, b = s1.get(k), s2.get(k)
+    if a is None or b is None:
+        x = a or b
+        if x[3] in (b"", 0): continue
+        bad.append(f"only {'ours' if a else 'theirs'} has {k}"); continue
+    if a[3] != b[3]:
+        if isinstance(a[3], int) or isinstance(b[3], int):
+            if b[3] - a[3] in range(b[2]): continue
+            bad.append(f"{k}: size {a[3]} for {b[3]}"); continue
+        i = next((i for i, (x, y) in enumerate(zip(a[3], b[3])) if x != y), min(len(a[3]), len(b[3])))
+        if not (len(a[3]) != len(b[3]) and i == min(len(a[3]), len(b[3])) and not any(a[3][i:] + b[3][i:])):
+            bad.append(f"{k}: size {len(a[3])} for {len(b[3])}, at {i:x}: {a[3][max(0, i - 4):i].hex()} {a[3][i:i + 12].hex()} for {b[3][i:i + 12].hex()}")
+    if a[:3] != b[:3] and (a[3] or b[3]): bad.append(f"{k}: kind {a[:3]} for {b[:3]}")
+for k in sorted(set(r1) | set(r2)):
+    a, b = r1.get(k, set()), r2.get(k, set())
+    if a != b: bad.append(f"wanted in {k}: {sorted(map(str, a - b))[:3]} for {sorted(map(str, b - a))[:3]}")
+if n1 != n2: bad.append(f"symbols: {sorted(map(str, n1 - n2))[:4]} for {sorted(map(str, n2 - n1))[:4]}")
+if bad: print("\n".join(bad[:int(sys.argv[3]) if len(sys.argv) > 3 else 4])); sys.exit(1)

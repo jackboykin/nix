@@ -65,4 +65,27 @@ in rec {
     cxx = byGcc gcc5.cc1plus;
     inherit stdcxx math;
   };
+
+  # from GCC 16 on, with an assembler and a linker that know all that it does
+  grown = tool: grownWith tool [] [];
+  grownWith = tool: flags: objects: let
+    parts = {
+    };
+    compile = byGcc gcc16.cc1plus;
+    source = builtins.path {
+      name = "${tool}-source";
+      path = ./grown;
+      filter = file: _: builtins.elem (baseNameOf file) (["${tool}.cc" "base.h" "x86.h"] ++ (parts.${tool} or [])); # a change to one is none to the others
+    };
+  in
+    run tool ld ([by5.start (run "${tool}.o" as [(compile "${tool}.s" (["-std=gnu++23" "-fno-exceptions" "-fno-rtti" "-nostdinc" "-I${./libc/include}"] ++ flags) "${source}/${tool}.cc")])] ++ objects ++ [by5.libc]);
+  by16 = import ./kit.nix {
+    inherit (ours) runner awk;
+    inherit (by5) start libc;
+    as = grown "as";
+    ld = grown "ld";
+    compile = name: flags: file: step name gcc16.cc1 (["-quiet" "-w"] ++ flags ++ [file "-o" out]);
+  } // {
+    ar = grown "ar";
+  };
 }
