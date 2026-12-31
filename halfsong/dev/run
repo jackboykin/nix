@@ -1,0 +1,7 @@
+#!/bin/sh
+# run X.c ARGS...: through our compiler and library, for now with GNU's as and ld
+cd "$(dirname "$0")/.." || exit
+[ /tmp/libc.o -nt libc/libc.c ] && [ /tmp/libc.o -nt /tmp/cc ] || { /tmp/cc /tmp/libc.s -Ilibc/include libc/libc.c && /tmp/as /tmp/libc.o /tmp/libc.s && /tmp/as /tmp/start.o libc/start.s; } || exit 99
+f=$1; shift; o=$(mktemp -d /tmp/run.XXXXXX)
+eval /tmp/cc $o/x.s -Ilibc/include $FLAGS "$f" && /tmp/as $o/x.o $o/x.s && /tmp/ld $o/x /tmp/start.o $o/x.o /tmp/libc.o && timeout 10 $o/x "$@"
+r=$?; rm -r $o; exit $r

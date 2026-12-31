@@ -1,0 +1,6 @@
+#!/bin/sh
+# as-check X.s: our as against GNU's, instruction by instruction
+/tmp/as /tmp/ours.o "$1" || exit
+as -o /tmp/gnu.o "$1" || exit
+for w in ours gnu; do objdump -dr --no-show-raw-insn /tmp/$w.o | sed -E 's/^ *[0-9a-f]+:\t//; s/<.*//; s/[0-9a-f]+ $//; s/^\t+[0-9a-f]+: /  /; s/ +$//; s/(j[a-z]+|call) +[0-9a-f]+/\1/; s/^[0-9a-f]+ $//; s/movabs/mov/; /R_X86_64|file format/d; s/^mov +/mov /; s/^(nop|xchg +%ax,%ax|data16|cs ).*//' | grep . >/tmp/$w.dis; done
+cmp /tmp/ours.dis /tmp/gnu.dis && echo "same, $(wc -l </tmp/gnu.dis) lines" || diff /tmp/gnu.dis /tmp/ours.dis | head -${2:-20}

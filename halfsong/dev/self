@@ -1,0 +1,13 @@
+#!/bin/sh
+# do cc, as and ld, built by themselves, still write the same?
+cd "$(dirname "$0")/.." || exit
+printf '.globl begin\nbegin:\njmp main\n' >/tmp/begin.s
+one=/tmp two=/tmp/self; mkdir -p $two
+for t in cc as ld; do
+  if [ $t = cc ]; then src=cc/cc.c; else src=$two/$t.c; printf '#include "%s/cc/base.c"\n#include "%s/cc/names.c"\n#include "%s/cc/%s.c"\n' "$PWD" "$PWD" "$PWD" $t >$src; fi
+  $one/cc $two/$t.s "-Dchar=unsigned char" $src && for f in $two/$t libc/start /tmp/begin; do $one/as $two/$(basename $f).o $f.s || exit; done
+  $one/ld $two/$t $two/start.o $two/$t.o $two/begin.o || exit
+done
+for t in cc as ld; do
+  $two/cc $two/x.s "-Dchar=unsigned char" $([ $t = cc ] && echo cc/cc.c || echo $two/$t.c) && cmp $two/x.s $two/$t.s && $two/as $two/x.o $two/x.s && cmp $two/x.o $two/$t.o && $two/ld $two/x $two/start.o $two/x.o $two/begin.o && cmp $two/x $two/$t && echo "$t reproduces itself"
+done

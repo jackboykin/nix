@@ -1,0 +1,12 @@
+#!/bin/sh
+# the listings, from what they were assembled from
+cd "$(dirname "$0")/.." || exit
+python3 dev/list.py dev/seed.s 0x1000 "seed OUT IN: hex digits to bytes, all else ignored, '#' starts a remark." "The program is this file run through itself." > seed.hex
+python3 dev/list.py dev/asm.s 0x40000000 "asm OUT IN: bytes with names. Reads its source twice: once for the names, once to write." > asm.hex
+./seed /tmp/s2 seed.hex && cmp seed /tmp/s2 && ./seed /tmp/asm asm.hex
+python3 dev/defs.py mini.asm && /tmp/asm /tmp/mini mini.asm
+CC="cc/base.c cc/names.c cc/read.c cc/type.c cc/tree.c cc/write.c cc/parse.c cc/body.c"
+/tmp/mini /tmp/cc $CC
+/tmp/mini /tmp/as cc/base.c cc/names.c cc/as.c
+/tmp/mini /tmp/ld cc/base.c cc/names.c cc/ld.c
+/tmp/cc /tmp/awk.s -Ilibc/include tools/awk.c && /tmp/as /tmp/awk.o /tmp/awk.s && /tmp/ld /tmp/awk2 /tmp/start.o /tmp/awk.o /tmp/libc.o
