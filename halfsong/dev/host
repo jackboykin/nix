@@ -1,0 +1,5 @@
+#!/bin/sh
+# host OUT FILES...: the same sources through an ordinary compiler, to find mistakes with
+out=$1; shift
+(echo 'long sys(long n, long a, long b, long c) { long r; __asm__ volatile("syscall" : "=a"(r) : "a"(n), "D"(a), "S"(b), "d"(c) : "rcx","r11","memory"); return r; }'
+for f; do echo "#line 1 \"$f\""; cat "$f"; done) | gcc -x c -std=gnu89 -fpermissive -w -g -O1 -no-pie -funsigned-char -fno-builtin -fno-strict-aliasing -o "$out" -
