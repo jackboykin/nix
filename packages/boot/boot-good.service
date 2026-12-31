@@ -1,0 +1,18 @@
+[Unit]
+X-RestartIfChanged=false
+Description=Remember what started well: isco
+DefaultDependencies=no
+Conflicts=shutdown.target
+Before=shutdown.target
+After=boot-complete.target systemd-bless-boot.service
+Requires=boot-complete.target
+# only if it was systemd-boot that started it
+ConditionPathExists=/sys/firmware/efi/efivars/LoaderEntrySelected-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+RequiresMountsFor=/boot
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/boot-good
+# the links are where all see them
+BindReadOnlyPaths=

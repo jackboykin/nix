@@ -1,0 +1,10 @@
+[Unit]
+Description=Lay out the view the system starts in
+DefaultDependencies=no
+RequiresMountsFor=/sysroot
+Before=initrd-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/view/lay /sysroot

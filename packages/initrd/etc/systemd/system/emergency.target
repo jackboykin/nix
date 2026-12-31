@@ -1,0 +1,7 @@
+# There is no shell to be had here: whoever could ask for it would have the disk open. The boot
+# loader counts the tries, and after some takes what was there before, so one that fails has to end
+[Unit]
+Description=Something is wrong. Starting again in half a minute
+DefaultDependencies=no
+AllowIsolate=yes
+Wants=again.timer

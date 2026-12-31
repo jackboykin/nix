@@ -1,0 +1,13 @@
+#!/usr/bin/bash
+# boot-good: the system has started well with this kernel and in this view, so they are what to
+# come back to
+set -eu
+boot=${BOOT:-/boot}
+grep -qw view=good /proc/cmdline && exit
+[ -e "$boot/loader/entries/chain.conf" ] || { echo "chain.conf still has tries to go"; exit 1; }
+{ sed 's/^title .*/title isco/' "$boot/loader/entries/chain.conf"; echo 'profile 1'; } >"$boot/loader/entries/.new"
+sync -f "$boot"
+ln -sfn "$(readlink /views/current)" /views/.good
+mv -T /views/.good /views/good
+mv "$boot/loader/entries/.new" "$boot/loader/entries/good.conf"
+sync -f "$boot"

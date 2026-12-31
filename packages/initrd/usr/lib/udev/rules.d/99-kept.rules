@@ -1,0 +1,2 @@
+# the system's own udev has to know what this one learned of the disks
+SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ACTION=="add|change", OPTIONS+="db_persist"

@@ -1,0 +1,39 @@
+#!/usr/bin/bash
+# boot-next: the machine starts with what the newest view brings from now on. It is signed, and
+# gets three tries; if none goes well, the boot loader takes the last that did.
+# BOOT and KEYS say where the firmware's partition and the keys are, VIEW where another view is
+set -eu
+boot=${BOOT:-/boot} keys=${KEYS:-/var/lib/sbctl/keys/db} lib=${VIEW:-/views/current}/lib
+mkdir -p "$boot"/EFI/{BOOT,chain} "$boot"/loader/entries
+
+# only once for each file, and it is there whole or not at all
+put() { # FILE NAME
+  local at="$boot/EFI/chain/$2"
+  [ ! -e "$at" ] || return 0
+  "$lib/systemd/systemd-sbsign" sign --private-key "$keys/db.key" --certificate "$keys/db.pem" --output "$at.new" "$1"
+  sync -f "$at.new"
+  mv "$at.new" "$at"
+}
+name() { sha256sum "$1" | cut -c1-32; }
+
+loader=boot-$(name "$lib/systemd/boot/efi/systemd-bootx64.efi").efi
+put "$lib/systemd/boot/efi/systemd-bootx64.efi" "$loader"
+if ! cmp -s "$boot/EFI/chain/$loader" "$boot/EFI/BOOT/BOOTX64.EFI"; then
+  cp "$boot/EFI/chain/$loader" "$boot/EFI/BOOT/new"
+  sync -f "$boot/EFI/BOOT/new"
+  mv "$boot/EFI/BOOT/new" "$boot/EFI/BOOT/BOOTX64.EFI"
+fi
+image=$(name "$lib/boot/linux.efi").efi
+put "$lib/boot/linux.efi" "$image"
+
+# `preferred` is skipped once it has no tries left, `default` never
+printf 'preferred chain.conf\ndefault good.conf\ntimeout 0\neditor no\nconsole-mode max\n' >"$boot/loader/loader.conf"
+printf 'title chain\nuki /EFI/chain/%s\n' "$image" >"$boot/loader/entries/.new"
+sync -f "$boot"
+rm -f "$boot"/loader/entries/chain*.conf
+mv "$boot/loader/entries/.new" "$boot/loader/entries/chain+3.conf"
+for f in "$boot"/EFI/chain/*; do
+  f=${f##*/}
+  [ "$f" = "$loader" ] || grep -qs "$f" "$boot"/loader/entries/*.conf || rm "$boot/EFI/chain/$f"
+done
+sync -f "$boot"

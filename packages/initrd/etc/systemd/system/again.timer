@@ -1,0 +1,8 @@
+[Unit]
+Description=Half a minute to read what is wrong
+DefaultDependencies=no
+
+[Timer]
+OnActiveSec=30
+AccuracySec=1
+Unit=reboot.target
