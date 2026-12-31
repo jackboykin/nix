@@ -64,6 +64,7 @@ let
   opt = type: default: lib.mkOption {inherit type default;};
 
   halfsong = import ./halfsong;
+  workshop = import ./packages halfsong;
 
   build = {
     nixos = import ./hull {inherit lib;};
@@ -92,6 +93,6 @@ let
 in
   lib.mapAttrs (system []) hosts
   // {
-    inherit halfsong;
+    inherit halfsong workshop;
     vm = system [./vm {vm.next = next.config.system.build.toplevel;}] "orion" hosts.orion;
   }

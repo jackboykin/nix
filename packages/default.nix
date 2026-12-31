@@ -1,0 +1,84 @@
+# What it takes to build what others wrote the way they build it
+halfsong: let
+  inherit (halfsong) usr grownWith;
+  kit = halfsong.by16;
+  inherit (kit) run step;
+  inherit (builtins) concatMap;
+  tarball = url: sha256: fetchTarball {inherit url sha256;};
+  file = url: hash:
+    derivation {
+      name = baseNameOf url;
+      system = "builtin";
+      builder = "builtin:fetchurl";
+      inherit url;
+      urls = [url];
+      outputHashMode = "flat";
+      outputHash = hash;
+      preferLocalBuild = true;
+      unpack = false;
+      executable = false;
+    };
+
+  # ---- LLVM, as its makers ship it. It comes as .zst, and this much of zstd reads that
+
+  zstd = "${tarball "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz" "sha256-tNFWIT9ydfozB8dWcmTMuZLCQmQudTFJIkSr0aG7S44="}/lib";
+  unpack = grownWith "unpack" ["-I${zstd}"] (map (f:
+      kit.object ["-O2" "-DZSTD_DISABLE_ASM" "-DZSTD_LEGACY_SUPPORT=0" "-DZSTD_MULTITHREAD=0" "-DZSTD_TRACE=0" "-DZSTD_NO_INTRINSICS" "-I${zstd}" "-I${zstd}/common"] "${zstd}/${f}.c") [
+      "common/debug" "common/entropy_common" "common/error_private" "common/fse_decompress" "common/xxhash" "common/zstd_common"
+      "decompress/huf_decompress" "decompress/zstd_ddict" "decompress/zstd_decompress_block" "decompress/zstd_decompress"
+    ]);
+in rec {
+  inherit kit unpack;
+  llvm-shipped = file "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/LLVM-23.1.8-Linux-X64.tar.zst" "sha256-0U07GkqneBPUieeeonyd2PnVYPa+QW7OMH3/r446TAs=";
+  libclang = run "libclang" unpack [llvm-shipped "lib/libclang.so" "lib/libclang.so.23.1" "lib/libclang.so.23.1.8"];
+  # what a person wants of it, and a build does not
+  llvm-tools = run "llvm-tools" unpack ([llvm-shipped] ++ map (b: "bin/${b}") ["clangd" "clang-format" "clang-tidy" "llvm-addr2line" "llvm-dwp" "llvm-profdata" "llvm-symbolizer"]);
+  llvm = run "llvm" unpack ([llvm-shipped]
+    ++ map (b: "bin/${b}") ["clang" "clang++" "clang-23" "clang-cpp" "lld" "llvm-ar" "llvm-ranlib" "llvm-nm" "llvm-objcopy" "llvm-objdump" "llvm-readelf" "llvm-readobj" "llvm-size" "llvm-strings" "llvm-strip" "llvm-cxxfilt"]
+    ++ ["lib/clang"]);
+
+  # runs a command where /usr is only what is said
+  roomWith = things: name: command: step name kit.room (concatMap (t: ["-usr" t]) things ++ command);
+  busybox = busyboxFor null;
+  busyboxFor = import ./busybox {
+    inherit kit;
+    room = roomWith ([usr] ++ compilers);
+    source = tarball "https://busybox.net/downloads/busybox-1.37.0.tar.bz2" "sha256-tDFhcU0GUX3/ct2Hw+Ad8iNyMl0GWovhQynLgooh+qU=";
+  };
+  # the names that build scripts ask for
+  names = kit.tree "compiler-names" (
+    map (n: kit.named "bin/${n.name}" "${llvm}/bin/${n.value}") (builtins.attrValues (builtins.mapAttrs (name: value: {inherit name value;}) {
+      "ld.lld" = "lld";
+      ld = "lld";
+      cc = "clang";
+      gcc = "clang";
+      "c++" = "clang++";
+      "g++" = "clang++";
+      cpp = "clang-cpp";
+      ar = "llvm-ar";
+      nm = "llvm-nm";
+      objcopy = "llvm-objcopy";
+      objdump = "llvm-objdump";
+      ranlib = "llvm-ranlib";
+      readelf = "llvm-readelf";
+      size = "llvm-size";
+      strings = "llvm-strings";
+      strip = "llvm-strip";
+      "c++filt" = "llvm-cxxfilt";
+    }))
+    ++ map (n: kit.text "bin/${n}.cfg" "-fuse-ld=lld\n") ["clang" "clang++"]
+  );
+  compilers = [llvm names];
+  # views merge directories, and a link to one is not one: a package is made of files
+  solid = name: thing: roomWith [busybox usr] name ["/usr/bin/busybox" "cp" "-rL" thing kit.out];
+  # what its makers ship is only put in place: TO=FROM, a directory each
+  shipped = name: parts: roomWith [busybox usr] name (["/usr/bin/sh" "-euc" "export PATH=/usr/bin; for p in \"$@\"; do mkdir -p $0/\${p%%=*}; cp -r \${p#*=}/. $0/\${p%%=*}; chmod -R u+w $0; done" kit.out] ++ parts);
+  ground = solid "ground" usr;
+  base = [ground] ++ compilers ++ [busybox];
+  # packages, and all that they use
+  whole = list:
+    map (p: p.package) (builtins.genericClosure {
+      startSet = map (p: {key = p.drvPath; package = p;}) list;
+      operator = p: map (u: {key = u.drvPath; package = u;}) (p.package.uses or []);
+    });
+}

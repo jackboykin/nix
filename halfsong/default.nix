@@ -70,6 +70,7 @@ in rec {
   grown = tool: grownWith tool [] [];
   grownWith = tool: flags: objects: let
     parts = {
+      room = ["mount.h"];
     };
     compile = byGcc gcc16.cc1plus;
     source = builtins.path {
@@ -87,6 +88,7 @@ in rec {
     compile = name: flags: file: step name gcc16.cc1 (["-quiet" "-w"] ++ flags ++ [file "-o" out]);
   } // {
     ar = grown "ar";
+    room = grown "room";
   };
   include = import ./gcc16/include.nix {
     kit = by16;
