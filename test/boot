@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""boot: orion on a disk as the real one has it (LUKS, bcachefs), started by the firmware with Secure Boot, a passphrase and
+a chip (TPM): the next view, winnow, and the last good one after three bad starts. The keys are made here, good for nothing"""
+import os, re, shutil, subprocess, tempfile, time
+from machine import Booted, Machine, built, check, light, run, verdict
+p = built(**Booted.parts, a=light("a"), b=light("b"), line='p.writeText "line" (toString c.orion.config.boot.line)', fstab="c.orion.config.environment.etc.fstab.source",
+    swtpm="p.swtpm", mtools="p.mtools", util="p.util-linux.bin", ssl="p.openssl.bin", vars="p.python3Packages.virt-firmware", ovmf="p.OVMFFull.fd")
+told = open(p["line"]).read() + open(p["fstab"]).read()
+LOCKED, BOOT = re.search("rd.luks.name=([^=]+)=", told)[1], re.search("by-partuuid/([^ ]+)", told)[1]
+a, b = (os.path.basename(os.path.realpath(f"{p[n]}/view")) for n in "ab")
+at = tempfile.mkdtemp(prefix="chain-boot.", dir="/var/tmp")
+disk, given = f"{at}/disk", f"{at}/given"
+SHARED = ["-drive", f"file={disk},format=raw,if=virtio,discard=unmap", "-virtfs", f"local,path={given},security_model=none,mount_tag=given"]
+GIVEN = "mkdir -p /run/given && mount -t 9p -o trans=virtio given /run/given"
+
+def firmware():
+    """a machine that only starts what is signed, with its chip"""
+    os.makedirs(f"{at}/chip", exist_ok=True)
+    subprocess.Popen([f"{p['swtpm']}/bin/swtpm", "socket", "--tpm2", "--tpmstate", f"dir={at}/chip", "--ctrl", f"type=unixio,path={at}/chip.sock", "--terminate"], stderr=subprocess.DEVNULL)
+    while not os.path.exists(f"{at}/chip.sock"): time.sleep(0.05)
+    return Machine(p["qemu"], "-machine", "q35,smm=on", "-global", "driver=cfi.pflash01,property=secure,value=on", "-drive", f"if=pflash,format=raw,unit=0,readonly=on,file={code}", "-drive", f"if=pflash,format=raw,unit=1,file={at}/vars",
+        "-chardev", f"socket,id=chip,path={at}/chip.sock", "-tpmdev", "emulator,id=tpm0,chardev=chip", "-device", "tpm-crb,tpmdev=tpm0", *SHARED, memory=5)
+def start(how, which, asks=False):
+    m = firmware()
+    if asks: m.console.until("assphrase for disk", 200); m.console.say("right")
+    root = m.shell()
+    print(f"---- {how}: a shell after {time.time() - m.began:.0f} s")
+    check("it is well", root("systemctl is-system-running --wait; systemctl --failed --plain --no-legend", 400), "running")
+    check("the view", root("readlink /views/current; cat /usr/share/which"), f"{a if which == 'a' else b}\n{which}")
+    check("remembered as good", root("systemctl is-active boot-good; readlink /views/good"), re.compile(f"active\n{a if which == 'a' else b}"))
+    root.must(GIVEN)
+    return m, root
+switch = lambda top: f"nix-env -p /nix/var/nix/profiles/system --set {top} && systemd-run --quiet --collect --wait --pipe --service-type=exec {top}/bin/switch-to-configuration boot 2>&1"
+
+try:
+    os.mkdir(given)
+    paths = run("nix-store", "-qR", p["a"], p["b"]).split()
+    open(f"{given}/paths", "w").write("\n".join(paths) + "\n"); open(f"{given}/db", "w").write(run("nix-store", "--dump-db", *paths) + "\n")
+    os.truncate(os.open(disk, os.O_CREAT | os.O_RDWR), 60 << 30)
+    run(f"{p['util']}/bin/sfdisk", "-q", disk, input=f"label: gpt\nsize=1022M, type=uefi, uuid={BOOT}\ntype=linux\n")
+    run(f"{p['mtools']}/bin/mformat", "-i", f"{disk}@@1M", "-F", "-T", str(1022 << 11), "::")
+    for k in ["PK", "KEK", "db"]: run(f"{p['ssl']}/bin/openssl", "req", "-new", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", f"/CN=nobody's {k}/", "-days", "3650", "-keyout", f"{given}/{k}.key", "-out", f"{given}/{k}.pem", stderr=subprocess.DEVNULL)
+    owner, fv = "00000000-0000-4000-8000-000000000001", f"{p['ovmf']}/FV"
+    code = next(f"{fv}/{f}" for f in os.listdir(fv) if re.fullmatch(r"OVMF_CODE.*\.fd", f))
+    run(f"{p['vars']}/bin/virt-fw-vars", "--input", f"{fv}/OVMF_VARS.fd", "--output", f"{at}/vars", "--set-pk", owner, f"{given}/PK.pem", "--add-kek", owner, f"{given}/KEK.pem", "--add-db", owner, f"{given}/db.pem", "--secure-boot", stderr=subprocess.DEVNULL)
+
+    print("---- it is put there by itself, started from elsewhere")
+    with Booted(p, f"{p['a']}/view", *SHARED, memory=5) as m:
+        root = m.shell()
+        root("systemctl is-system-running --wait"); root.must(GIVEN)
+        root.must(f"printf right | cryptsetup luksFormat -q --uuid {LOCKED} --pbkdf-memory 65536 --iter-time 500 /dev/vda2 - && printf right | cryptsetup open --key-file - /dev/vda2 to")
+        root.must("mkfs.bcachefs --quiet /dev/mapper/to && mkdir /tmp/to && mount -t bcachefs /dev/mapper/to /tmp/to && cd /tmp/to && mkdir -p boot views nix/store nix/var/nix/profiles var/lib/sbctl/keys/db && mount -t vfat /dev/vda1 boot")
+        root.must("xargs -a /run/given/paths -P6 -n20 cp -a -t nix/store/", 1800)
+        root.must(f"cp /run/given/db.key /run/given/db.pem var/lib/sbctl/keys/db/ && ln -s {a} views/current && ln -s {p['a']} nix/var/nix/profiles/system-1-link && ln -s system-1-link nix/var/nix/profiles/system")
+        print(root.must("BOOT=$PWD/boot KEYS=$PWD/var/lib/sbctl/keys/db boot-next && ls boot/EFI/chain boot/loader/entries"))
+        root.must("cd / && umount /tmp/to/boot /tmp/to && cryptsetup close to"); m.end()
+
+    m, root = start("signed, with a passphrase", "a", asks=True)
+    check("Secure Boot", root("bootctl status 2>/dev/null | grep -E 'Secure Boot|Measured UKI' | tr -s ' '"), re.compile("enabled"))
+    check("the chip gets a key", root(f"PASSWORD=right systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/{LOCKED} 2>&1 | tail -1"), re.compile("enrolled"))
+    root.must("nix-store --load-db </run/given/db"); m.end("reboot"); m.off()
+
+    m, root = start("by the chip", "a")
+    root.must("cd /root; for i in 1 2 3 4; do mkdir -p g$i; echo $i >g$i/this; nix-env -p /nix/var/nix/profiles/system --set $(nix-store --add g$i); done")
+    print(root.must(switch(p["b"])))
+    check("what runs is as it was", root("systemctl is-system-running; readlink /views/current /views/next"), f"running\n{a}\n{b}")
+    print("     b is next, a is good, and no generation holds a: then winnow")
+    root(f"nix-store -qR /nix/store/{a} {p['b']} | sort -u >must; ls -d /nix/store/*-* | sort >was; sha256sum /boot/EFI/chain/* >sums")
+    check("winnow", root("systemctl start winnow; systemctl show winnow -P Result; ls -d /nix/store/*-* | sort >is", 1800), "success")
+    check("needed, and missing", root("comm -23 must is"), "")
+    check("gone", root("comm -23 was is | cut -c45-"), re.compile("g1"))
+    check("the firmware's partition", root("sha256sum --quiet -c sums && echo as it was"), "as it was")
+    check("the store", root("nix-store --verify --check-contents 2>&1 | grep -vE '^(checking|reading)'", 1800), "")
+    said = root(f"{p['b']}/bin/switch-to-configuration switch 2>&1; echo $?", 300); print(said)
+    check("an update while it runs", said.split("\n")[-1] + root("systemctl is-system-running; readlink /views/current"), f"0running\n{b}")
+    check("what started well is still a", root("readlink /views/good; ls /boot/loader/entries"), re.compile(f"^{a}\n(?s:.*)good.conf"))
+    m.end("reboot"); m.off()
+
+    m, root = start("the one that was next", "b")
+    print("     now one that cannot start: nobody has its image")
+    root.must("ln -sfn 00000000000000000000000000000000-view /views/next && VIEW=/usr boot-next"); m.end("reboot"); m.off()
+    for i in range(3):
+        m = firmware(); m.vm.wait(200); m.off(); print(f"     bad start {i + 1}: it starts again by itself after {time.time() - m.began:.0f} s")
+    m, root = start("after three bad starts", "b")
+    check("which", root("ls /boot/loader/entries; grep -o view=good /proc/cmdline"), re.compile(r"(?s)chain\+0-3.conf.*view=good")); m.end()
+finally: shutil.rmtree(at, ignore_errors=True)
+verdict()
