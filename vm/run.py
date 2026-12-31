@@ -1,7 +1,6 @@
 """boot a vm script, log in on the serial console as jack, print what the probe says"""
 import atexit,shutil,signal,subprocess,sys,os,re,time,tempfile,select
 def end(*_):
-    # the vm outlives its script, so take the whole session
     try: os.killpg(p.pid,signal.SIGKILL)
     except ProcessLookupError: pass
     shutil.rmtree(home,ignore_errors=True)

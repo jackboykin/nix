@@ -50,6 +50,7 @@ let
     then {inside = top;}
     else {inside = {kind = builtins.head path;} // up (builtins.tail path) top;};
 
+  note = "a comment marks a workaround: `<link>; drop once <condition>`";
   rules = {
     wrap = let
       past = indent: let
@@ -138,7 +139,7 @@ let
     };
 
     comment = {
-      message = "a comment marks a workaround: `<link>; drop once <condition>`";
+      message = note;
       rule = {
         any = [
           {kind = "comment";}
@@ -436,7 +437,27 @@ let
     };
   };
 
-  documents = document: builtins.attrValues (builtins.mapAttrs document rules);
+  comments = builtins.listToAttrs (map (language: let
+      mark =
+        if builtins.elem language ["javascript" "c"]
+        then "//"
+        else "#";
+    in {
+      name = "comment-${language}";
+      value = {
+        inherit language;
+        message = note;
+        rule = {
+          kind = "comment";
+          not.regex = "drop once|^#!";
+        };
+        valid = ["${mark} example.org/pull/1; drop once merged\n"];
+        invalid = ["${mark} adds one\n"];
+      };
+    })
+    ["bash" "c" "javascript" "nu" "python" "toml" "yaml"]);
+
+  documents = document: builtins.attrValues (builtins.mapAttrs document (rules // comments));
 in {
   rules = documents (
     id: rule:

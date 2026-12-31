@@ -9,12 +9,17 @@ def pass [lint: record, dir: path, check: bool] {
   }
 
   mkdir ($dir | path join rules) ($dir | path join tests)
-  do $write sgconfig.yml [{ruleDirs: [rules], testConfigs: [{testDir: tests}]}]
+  let grammars = "with (import ./.).orion.pkgs.tree-sitter-grammars; [tree-sitter-nu tree-sitter-toml]"
+  let languages = nix build --impure --no-link --print-out-paths --expr $grammars
+  | lines
+  | zip [nu toml]
+  | reduce --fold {} {|it, all| $all | insert $it.1 {libraryPath: $"($it.0)/parser", extensions: [$it.1]} }
+  do $write sgconfig.yml [{ruleDirs: [rules], testConfigs: [{testDir: tests}], customLanguages: $languages}]
   do $write rules/all.yml $lint.rules
   do $write tests/all.yml $lint.tests
   do $write fixes.yml ($lint.rules | where fix? != null)
 
-  let tests = ast-grep test --config ($dir | path join sgconfig.yml) --skip-snapshot-tests | complete
+  let tests = ast-grep test --custom-languages allow --config ($dir | path join sgconfig.yml) --skip-snapshot-tests | complete
   if $tests.exit_code != 0 { error make --unspanned {msg: $tests.stdout} }
 
   if $check {
@@ -24,7 +29,7 @@ def pass [lint: record, dir: path, check: bool] {
     ast-grep scan --rule ($dir | path join fixes.yml) --update-all .
     alejandra --quiet .
   }
-  ast-grep scan --rule ($dir | path join rules/all.yml) .
+  ast-grep scan --custom-languages allow --config ($dir | path join sgconfig.yml) .
 }
 
 def main [tree: path = $repo, --check] {
