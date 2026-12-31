@@ -8,10 +8,6 @@ pin: final: _: {
     # gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/gallium/drivers/zink/zink_screen.c; drop once mesa or stel carries them
     patches = [
       ../patches/mesa-zink-no-total-memory.patch
-      ../patches/mesa-zink-lowered-yuv-modifiers.patch
-      ../patches/mesa-zink-stel-implicit-linear.patch
-      ../patches/mesa-zink-one-fence-a-batch.patch
-      ../patches/mesa-zink-keep-dmabuf.patch
     ];
 
     env =
