@@ -27,4 +27,20 @@ in rec {
     libc = run "libc.o" as [(compile "libc.s" ["-I${./libc/include}"] ./libc/libc.c)];
   };
   gcc4 = import ./gcc4 ours;
+
+  # and from the first GCC
+  by4 = import ./kit.nix rec {
+    inherit as ld;
+    inherit (ours) runner awk;
+    compile = byGcc gcc4.cc1;
+    start = run "start.o" as [./libc/start-gcc.s];
+    libc = libcBy compile;
+  };
+  libcBy = compile: run "libc.o" as [(compile "libc.s" ["-fno-builtin" "-I${./libc/include}"] ./libc/libc.c)];
+  byGcc = cc1: name: flags: file:
+    step name cc1 (["-quiet" "-w" "-O2" "-fno-strict-aliasing" "-fno-asynchronous-unwind-tables"] ++ flags ++ [file "-o" out]);
+  gcc5 = import ./gcc5 {
+    kit = by4;
+    cxx = name: flags: byGcc gcc4.cc1plus name (["-frandom-seed=${name}"] ++ flags); # or it makes names up
+  };
 }

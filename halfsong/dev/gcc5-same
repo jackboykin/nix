@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# our GCC 5.5 against the reference one: C on GCC 4.2.4's source, C++ on GCC 5.5's own
+S4=~/Projects/chain-src/gcc-4.2.4 R=~/Projects/chain-src/ref5/gcc S5=~/Projects/chain-src/gcc-5.5.0; export S4 S5 R; cd "$(dirname "$0")/.." || exit
+t=/tmp/same5; mkdir -p $t; rm -f $t/*; export t
+one() { lang=$1; o=$2; f=$3; n=$(echo $f | tr / _ | sed 's/.*gcc_//')$o
+if [ $lang = c ]; then x=cc1; /tmp/link/cc1 -quiet -E -DHAVE_CONFIG_H -DIN_GCC -DBASEVER='"4"' -DDATESTAMP='""' -DDEVPHASE='""' -I$H4 -I$S4/gcc -I$S4/gcc/config -I$S4/include -I$S4/libcpp/include -I$S4/libdecnumber -Ilibc/include $f -o $t/$n.i 2>/dev/null || { echo skip; return; }
+else x=cc1plus; /tmp/link/cc1plus -quiet -E -DIN_GCC -DHAVE_CONFIG_H -DBASEVER='"5.5.0"' -DDATESTAMP='""' -DDEVPHASE='""' -DREVISION='""' -DPKGVERSION='""' -DBUGURL='""' -nostdinc -nostdinc++ -I$H5 -I$S5/gcc -I$S5/gcc/cp -I$S5/gcc/c -I$S5/gcc/c-family -I$S5/include -I$S5/libcpp/include -I$S5/libdecnumber -I$S5/libdecnumber/bid -I$S5/zlib -I$S5/libbacktrace -Igcc5/maths -Igcc5/cxx -Ilibc/include $f -o $t/$n.i 2>/dev/null || { echo skip; return; }; fi
+e="-quiet -w $o -fpreprocessed -fno-exceptions"; [ $x = cc1 ] && e="-quiet -w $o -fpreprocessed -std=gnu90"
+$R/$x $e $t/$n.i -o $t/$n.r 2>$t/$n.re; a=$?; ${N5:-/tmp/link/5}$x $e $t/$n.i -o $t/$n.o 2>$t/$n.oe; b=$?
+if [ $a = $b ] && cmp -s $t/$n.r $t/$n.o; then echo same $x; rm $t/$n.*; else echo "DIFFERS $n $a $b $(grep -m1 rror $t/$n.oe | cut -c1-150)"; fi; }
+export -f one; export H4=$(nix build -f . gcc4.headers --no-link --print-out-paths) H5=$(nix build -f . gcc5.headers.all --no-link --print-out-paths)
+for o in ${*:--O2}; do ls $S4/gcc/*.c $S4/gcc/config/i386/i386.c | sed "s/^/c $o /"; ls $S5/gcc/*.c $S5/gcc/cp/*.c $S5/gcc/config/i386/i386.c $H5/../*-insn-recog.c 2>/dev/null | grep -v auto-profile | sed "s/^/cxx $o /"; done | xargs -P 28 -L 1 bash -c 'one "$@"' _ >/tmp/same5.out
+sed 's/^DIFFERS.*/DIFFERS/' /tmp/same5.out | sort | uniq -c; grep DIFF /tmp/same5.out | head -${N:-12}
