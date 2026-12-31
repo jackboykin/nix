@@ -88,4 +88,23 @@ in rec {
   } // {
     ar = grown "ar";
   };
+  include = import ./gcc16/include.nix {
+    kit = by16;
+    inherit (gcc16) source;
+  };
+  linux = import ./linux {kit = by16;};
+  # two of its objects are compiled from a copy of the whole directory, so to change a word in there is to build
+  # everything again. That it asks the store first is said here instead, until then
+  glibc = scopedImport {fetchTree = t: fetchTarball {inherit (t) url; sha256 = t.narHash;};} ./glibc {
+    kit = by16;
+    inherit include;
+    kernel = linux.headers;
+    builtins' = libgcc.objects;
+  };
+  libgcc = import ./libgcc {
+    kit = by16;
+    inherit gcc16 include;
+    libc = [glibc.headers linux.headers];
+    libraries = [glibc.libc glibc.loader];
+  };
 }

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# An ordinary build of glibc, but with our cc1 inside: what glibc-same, as-sweep and
+# glibc-tests compare with. It keeps every piece of assembly, in $G/asm, and how each was
+# made. Run dev/refs first, for the tools in /tmp/dev
+cd "$(dirname "$0")/.." || exit
+export PATH=/tmp/dev/bin:$PATH NIX_HARDENING_ENABLE= G=${G:-/tmp/gl}; src=${SRC:-~/Projects/chain-src}
+[ -d "$src/glibc-2.44" ] || curl -sfL https://ftpmirror.gnu.org/glibc/glibc-2.44.tar.xz | tar xJ -C "$src" || exit
+mkdir -p "$G"/{bin,asm,build}; as=$(command -v as); headers=$(nix build -f . linux.headers --no-link --print-out-paths) || exit
+for c in cc1 cc1plus; do ln -sfn "$(nix build -f . gcc16.$c --no-link --print-out-paths)" "$G/bin/$c"; done
+cat >"$G/bin/as" <<S
+#!$BASH
+in= out= args=("\$@"); for ((i = 0; i < \${#args[@]}; i++)); do case \${args[i]} in -o) out=\${args[++i]} ;; -*) ;; *) in=\${args[i]} ;; esac; done
+n=\$(echo "\$PWD/\$out" | md5sum | cut -c1-12) t=$G/asm/\$n.s; if [ -z "\$in" ]; then cat >\$t; else cp "\$in" \$t; fi
+printf '%s\t%s\t%s\t%s\n' "\$n" "\$PWD" "\$out" "\$*" >>$G/as.log
+exec $as "\${args[@]/#\$in\$/\$t}" \$([ -z "\$in" ] && echo \$t)
+S
+chmod +x "$G/bin/as"; cd "$G/build" || exit
+"$src"/glibc-2.44/configure --prefix=/usr --host=x86_64-pc-linux-gnu --build=x86_64-pc-linux-gnu --enable-kernel=7.0 --disable-mathvec --disable-nscd --disable-build-nscd --disable-profile \
+  --disable-werror --disable-timezone-tools --with-headers="$headers" CC="gcc -B$G/bin/ -isystem $(gcc -print-file-name=include)" CXX= CFLAGS=-O2 libc_cv_slibdir=/usr/lib libc_cv_rtlddir=/usr/lib >c.log 2>&1 || exit
+rm -f "$G"/asm/* "$G/as.log"
+make -j"$(nproc)" >m.log 2>&1 || exit
+[ "$1" = tests ] && make -C "$src/glibc-2.44" -r PARALLELMFLAGS=-j"$(nproc)" objdir="$PWD" -k check run-built-tests=no >t.log 2>&1
+ls "$G/build/libc.so"

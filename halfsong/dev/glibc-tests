@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# glibc's own tests on our libraries, and on the ordinary ones: which of them only fail on
+# ours. BUILD is an ordinary build of glibc after make -k check run-built-tests=no, OURS a
+# directory with links to our libraries
+export BUILD=${1:?BUILD OURS} OURS=${2:?} S=${SRC:-~/Projects/chain-src}/glibc-2.44 T=/tmp/chain-tests
+rm -rf $T; mkdir -p $T/{ours,theirs}
+export DIRS=$(dirname "$(gcc -print-file-name=libgcc_s.so.1)"):$BUILD:$BUILD/math:$BUILD/elf:$BUILD/dlfcn:$BUILD/nss:$BUILD/nis:$BUILD/rt:$BUILD/resolv:$BUILD/mathvec:$BUILD/support:$BUILD/debug:$BUILD/nptl
+one() {
+  p=$1 r=${1#"$BUILD/"}; n=${r//\//.}; cd "$S/${r%%/*}" 2>/dev/null || exit
+  readelf -lW "$p" 2>/dev/null | grep -q INTERP || exit
+  export GCONV_PATH=$BUILD/iconvdata LOCPATH=$BUILD/localedata LC_ALL=C TIMEOUTFACTOR=1
+  t() { local out=$1; shift; timeout -k 2 40 "$@" >"$out" 2>&1 </dev/null; echo $?; }
+  a=$(t $T/theirs/$n "$BUILD/elf/ld.so" --library-path "$DIRS" "$p"); b=$(t $T/ours/$n "$OURS/ld-linux-x86-64.so.2" --library-path "$OURS:${DIRS#*:}" "$p")
+  echo "$a $b $r"
+}
+export -f one
+find "$BUILD" -type f -perm -100 \( -name 'tst-*' -o -name 'test-*' -o -name 'bug-*' -o -name 'tst_*' -o -name 'basic-*' \) ! -name '*.so' ! -name '*.sh' ! -name '*container*' | xargs -P 14 -I{} bash -c 'one {}' >$T/all
+awk '{k = ($1 == $2 ? "the same" : $1 == 0 ? "only theirs pass" : $2 == 0 ? "only ours pass" : "both fail, not alike") ($1 == $2 ? $1 == 0 ? ": pass" : $1 == 77 ? ": not for here" : ": fail" : ""); c[k]++} END {for (k in c) print c[k], k}' $T/all
+awk '$1 == 0 && $2 != 0' $T/all

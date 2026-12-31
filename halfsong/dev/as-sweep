@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# our assembler against GNU's, on every piece of assembly glibc is made of (dev/glibc-refs)
+cd "$(dirname "$0")/.." || exit
+export PATH=/tmp/dev/bin:$PATH G=${G:-/tmp/gl}; AS=$(nix build -f . by16.as --no-link --print-out-paths) || exit; export AS PWD
+one() { r=$(mktemp -u /tmp/as-sweep.XXXXXX); as --64 -o "$r.g" "$1" && "$AS" "$r.o" "$1" && dev/as-same "$r.o" "$r.g" 1 >"$r.d" 2>&1 && echo same || echo "differs $1 $(head -c 200 "$r.d")"; rm -f "$r".*; }
+export -f one; find "$G/asm" -name '*.s' | xargs -P "$(nproc)" -I{} bash -c 'one {}' 2>&1 | awk '{c[$1]++; if ($1 == "differs" && c[$1] <= '"${1:-20}"') print} END {for (k in c) if (k == "same" || k == "differs") print c[k], k}'
