@@ -63,6 +63,8 @@ let
   inherit (inputs.nixpkgs) lib;
   opt = type: default: lib.mkOption {inherit type default;};
 
+  halfsong = import ./halfsong;
+
   build = {
     nixos = import ./hull {inherit lib;};
     darwin = inputs.nix-darwin.lib.darwinSystem;
@@ -90,5 +92,6 @@ let
 in
   lib.mapAttrs (system []) hosts
   // {
+    inherit halfsong;
     vm = system [./vm {vm.next = next.config.system.build.toplevel;}] "orion" hosts.orion;
   }

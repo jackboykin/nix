@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# our awk against gawk, on the scripts of three GCCs
+A=${A:-/tmp/awk2}; S=~/Projects/chain-src; t=/tmp/awkt; mkdir -p $t
+both() { n=$1; shift; gawk "$@" >$t/g 2>$t/ge; a=$?; $A "$@" >$t/o 2>$t/oe; b=$?; if [ $a = $b ] && cmp -s $t/g $t/o; then echo "same $n ($(wc -l <$t/g) lines)"; else echo "DIFFERS $n $a $b $(head -c 200 $t/oe)"; diff $t/g $t/o | head -4; fi; cp $t/g $t/$n; }
+for v in 4.2.4 5.5.0 16.2.0; do g=$S/gcc-$v/gcc; [ $v = 4.2.4 ] && f="$g/c.opt" || f="$g/c-family/c.opt"
+both gather-$v -f $g/opt-gather.awk $f $g/common.opt $g/config/i386/i386.opt $g/config/linux.opt; l=$t/gather-$v
+r="-f $g/opt-functions.awk $([ $v = 4.2.4 ] || echo -f $g/opt-read.awk)"
+both opth-$v $r -f $g/opth-gen.awk $l; both optc-$v $r -f $g/optc-gen.awk -v header_name="config.h system.h coretypes.h options.h tm.h" $l
+[ $v = 4.2.4 ] && continue
+both save-$v $r -f $g/optc-save-gen.awk -v header_name="config.h system.h" $l
+both types-$v -f $g/config/i386/i386-builtin-types.awk $g/config/i386/i386-builtin-types.def
+if [ $v = 5.5.0 ]; then both passes-$v -f $g/gen-pass-instances.awk $g/passes.def; else both passes-$v -f $g/gen-pass-instances.awk $g/passes.def $g/config/i386/i386-passes.def; both urls -f $g/opt-functions.awk -f $g/opt-read.awk -f $g/optc-gen.awk $l; fi; done
