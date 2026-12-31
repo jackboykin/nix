@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# our GCC 16 against the reference one: C on GCC 4.2.4's source, C++ on GCC 16's own
+S4=~/Projects/chain-src/gcc-4.2.4 S=~/Projects/chain-src/gcc-16.2.0 R=~/Projects/chain-src/ref16/gcc; export S4 S R; cd "$(dirname "$0")/.." || exit
+t=/tmp/same16; mkdir -p $t; rm -f $t/*; export t LD_LIBRARY_PATH=$HOME/Projects/chain-src/math/lib
+one() { lang=$1; o=$2; f=$3; n=$(echo $f | tr / _ | sed 's/.*gcc_//')$o
+if [ $lang = c ]; then x=cc1; /tmp/link/cc1 -quiet -E -DHAVE_CONFIG_H -DIN_GCC -DBASEVER='"4"' -DDATESTAMP='""' -DDEVPHASE='""' -I$H4 -I$S4/gcc -I$S4/gcc/config -I$S4/include -I$S4/libcpp/include -I$S4/libdecnumber -Ilibc/include $f -o $t/$n.i 2>/dev/null || { echo skip; return; }
+else x=cc1plus; /tmp/link/5cc1plus -quiet -E -std=gnu++14 -fno-exceptions -fno-rtti -DIN_GCC -DHAVE_CONFIG_H -DBASEVER='"16.2.0"' -DDATESTAMP='""' -DDEVPHASE='""' -DREVISION='""' -DPKGVERSION='""' -DBUGURL='""' -DCODY_NETWORKING=0 -nostdinc -nostdinc++ -I$H16 -I$S/gcc -I$S/gcc/cp -I$S/gcc/c -I$S/gcc/c-family -I$S/include -I$S/libcpp/include -I$S/libcody -I$S/libdecnumber -I$S/libdecnumber/bid -I$S/zlib -I$S/libbacktrace -I$STD -I$MATH -Ilibc/include $f -o $t/$n.i 2>/dev/null || { echo skip; return; }; fi
+e="-quiet -w $o -fpreprocessed -fno-exceptions -fpermissive"; [ $x = cc1 ] && e="-quiet -w $o -fpreprocessed -std=gnu90 -fpermissive"
+$R/$x $e $t/$n.i -o $t/$n.r 2>$t/$n.re; a=$?; ${N16:-/tmp/link/16}$x $e $t/$n.i -o $t/$n.o 2>$t/$n.oe; b=$?
+if [ $a = $b ] && cmp -s $t/$n.r $t/$n.o; then echo same $x $([ $a = 0 ] || echo "(both refuse)"); rm $t/$n.*; else echo "DIFFERS $n $a $b $(grep -m1 rror $t/$n.oe | cut -c1-150)"; fi; }
+export -f one; b() { nix build -f . $1 --no-link --print-out-paths; }; export H4=$(b gcc4.headers) H16=$(b gcc16.headers.all) STD=$(b stdcxx.headers) MATH=$(b math.headers)
+for o in ${*:--O2}; do ls $S4/gcc/*.c $S4/gcc/config/i386/i386.c | sed "s/^/c $o /"; ls $S/gcc/*.cc $S/gcc/cp/*.cc $S/gcc/analyzer/*.cc $S/gcc/config/i386/i386*.cc | sed "s/^/cxx $o /"; done | xargs -P 26 -L 1 bash -c 'one "$@"' _ >/tmp/same16.out
+sed 's/^DIFFERS.*/DIFFERS/' /tmp/same16.out | sort | uniq -c; grep DIFF /tmp/same16.out | head -${N:-12}

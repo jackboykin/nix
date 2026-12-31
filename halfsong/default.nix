@@ -43,4 +43,26 @@ in rec {
     kit = by4;
     cxx = name: flags: byGcc gcc4.cc1plus name (["-frandom-seed=${name}"] ++ flags); # or it makes names up
   };
+
+  # and from GCC 5, with its own C++ library
+  by5 = import ./kit.nix rec {
+    inherit as ld;
+    inherit (ours) runner awk;
+    compile = byGcc gcc5.cc1;
+    inherit (by4) start;
+    libc = libcBy compile;
+  };
+  math = import ./math by5;
+  stdcxx = {
+    inherit (gcc5) source;
+    headers = import ./stdcxx {
+      kit = ours;
+      inherit (gcc5) source;
+    };
+  };
+  gcc16 = import ./gcc16 {
+    kit = by5;
+    cxx = byGcc gcc5.cc1plus;
+    inherit stdcxx math;
+  };
 }
