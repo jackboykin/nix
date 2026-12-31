@@ -2,6 +2,7 @@
 halfsong: let
   inherit (halfsong) usr grownWith;
   kit = halfsong.by16;
+  linux = halfsong.linux.source;
   inherit (kit) run step;
   inherit (builtins) concatMap;
   tarball = url: sha256: fetchTarball {inherit url sha256;};
@@ -18,6 +19,7 @@ halfsong: let
       unpack = false;
       executable = false;
     };
+  inherit (import ./cargo.nix {inherit kit file;}) crates vendored;
 
   # ---- LLVM, as its makers ship it. It comes as .zst, and this much of zstd reads that
 
@@ -81,4 +83,6 @@ in rec {
       startSet = map (p: {key = p.drvPath; package = p;}) list;
       operator = p: map (u: {key = u.drvPath; package = u;}) (p.package.uses or []);
     });
+  package = import ./package.nix {inherit kit base whole vendored;};
+  packages = import ./recipes.nix {inherit file crates vendored libclang linux llvm-tools compilers package shipped;};
 }

@@ -1,0 +1,106 @@
+# A package: built by its own build scripts, in a room where /usr is what it needs, what
+# those need in turn to run, and the everyday things
+{
+  kit,
+  base, # what every room has
+  whole, # a package, and all that it uses
+  vendored, # those a lock file of cargo names, where cargo looks
+}: {
+  name,
+  version,
+  source ? null, # where it comes from, if it reads anything
+  uses ? [], # it needs these to run, and so does whoever uses it
+  tools ? [], # and these only to be built
+  how ? "configure",
+  flags ? [],
+  build ? null, # a script, when it is not done in one of the usual ways
+  before ? "",
+  after ? "",
+  environment ? {},
+  crate ? ".", # which of a Rust project
+  lock ? "${source}/Cargo.lock", # if it has none
+  git ? {}, # of its crates
+}: let
+  inherit (builtins) concatMap concatStringsSep map toString;
+  read =
+    if source == null
+    then builtins.path {name = "nothing"; path = ./.; filter = _: _: false;}
+    else source;
+  quoted = map (f: "'${builtins.replaceStrings ["'"] ["'\\''"] (toString f)}'") flags;
+  given = concatStringsSep " " quoted;
+  ways = {
+    configure = ''
+      ./configure --prefix=/usr --libdir=/usr/lib --bindir=/usr/bin --sbindir=/usr/bin --libexecdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static ${given}
+      make -j$NIX_BUILD_CORES
+      make install DESTDIR=/build/out
+    '';
+    meson = ''
+      meson setup /build/made --prefix=/usr --libdir=lib --bindir=bin --sbindir=bin --libexecdir=lib --sysconfdir=/etc --localstatedir=/var --buildtype=release --wrap-mode=nodownload ${given}
+      ninja -C /build/made -j$NIX_BUILD_CORES
+      DESTDIR=/build/out meson install -C /build/made --no-rebuild
+    '';
+    cmake = ''
+      cmake -G Ninja -S . -B /build/made -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_LIBEXECDIR=lib -DCMAKE_INSTALL_SYSCONFDIR=/etc -DCMAKE_BUILD_TYPE=Release ${given}
+      ninja -C /build/made -j$NIX_BUILD_CORES
+      DESTDIR=/build/out ninja -C /build/made install
+    '';
+    cargo = ''
+      cargo install --frozen --no-track -j$NIX_BUILD_CORES --path ${crate} --root /build/out/usr ${given}
+    '';
+    make = ''
+      make -j$NIX_BUILD_CORES ${given}
+      make install DESTDIR=/build/out ${given}
+    '';
+  };
+  package =
+    derivation ({
+        name = "${name}-${version}";
+        system = "x86_64-linux";
+        builder = kit.room;
+        args =
+          concatMap (p: ["-usr" p]) (whole (tools ++ uses ++ base))
+          ++ [
+            "/usr/bin/sh"
+            "-euc"
+            ''
+              mkdir -p out/usr
+              cp -rp ${read} work
+              chmod -R u+w work
+              cd work
+              ${before}
+              ${
+                (
+                  if how == "cargo"
+                  then vendored {inherit lock git;}
+                  else ""
+                )
+                + (
+                  if build == null
+                  then ways.${how}
+                  else build
+                )
+              }
+              ${after}
+              . ${./finish.sh}
+            ''
+          ];
+        PATH = "/usr/bin";
+        HOME = "/build";
+        SHELL = "/usr/bin/sh";
+        LC_ALL = "C";
+        SOURCE_DATE_EPOCH = "315532800";
+        CC = "clang";
+        CXX = "clang++";
+        AR = "llvm-ar";
+        NM = "llvm-nm";
+        RANLIB = "llvm-ranlib";
+        STRIP = "llvm-strip";
+        OBJCOPY = "llvm-objcopy";
+        CFLAGS = "-O2";
+        CXXFLAGS = "-O2";
+        LDFLAGS = "-Wl,--undefined-version"; # many list more names than they have
+      }
+      // environment)
+    // {inherit uses version;};
+in
+  package

@@ -1,0 +1,7 @@
+{
+  "glibc-extra": {
+    "version": "2.44",
+    "url": "https://ftpmirror.gnu.org/glibc/glibc-2.44.tar.xz",
+    "hash": "sha256-LwgJyaPJ5D5taNAom+cjrdqgBSS3xzkh/sMfGivWjmo="
+  }
+}

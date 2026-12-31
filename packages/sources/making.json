@@ -1,0 +1,72 @@
+{
+  "bc": {
+    "version": "1.08.2",
+    "url": "https://ftpmirror.gnu.org/gnu/bc/bc-1.08.2.tar.gz",
+    "hash": "sha256-Q0hfBKoBophJbnzmaRu535vPXSp44kEgv40D2G04hAQ="
+  },
+  "bindgen": {
+    "version": "0.73.2",
+    "url": "https://github.com/rust-lang/rust-bindgen/archive/refs/tags/v0.73.2.tar.gz",
+    "hash": "sha256-b+0LM4AbngOsOPp0YjLww3EINHJFSbISLbUa2H/HiaA="
+  },
+  "cargo": {
+    "version": "1.101.0",
+    "url": "https://static.rust-lang.org/dist/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+    "hash": "sha256-ePD2OAos+WwMQYCB/2Gk+rdd7CdDrg9/Boqlq40xwag="
+  },
+  "cmake": {
+    "version": "4.5.2",
+    "url": "https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-linux-x86_64.tar.gz",
+    "hash": "sha256-sI+Q8B0dp1HeS7ZSV8GaL0+Jw6QZ6zeeCHiZsoDLrFE="
+  },
+  "cpio": {
+    "version": "2.15",
+    "url": "https://ftpmirror.gnu.org/gnu/cpio/cpio-2.15.tar.gz",
+    "hash": "sha256-LrpvY4nLeiKUWjzgQI7oBWVCpDUFFrRR4sCh+FEFJZE="
+  },
+  "elfutils": {
+    "version": "0.196",
+    "url": "https://sourceware.org/elfutils/ftp/0.196/elfutils-0.196.tar.bz2",
+    "hash": "sha256-iQR+tgwgUhnrYgVhUclqL5FA6MSry4JlwlAGBPKGgEI="
+  },
+  "libbpf": {
+    "version": "1.8.0",
+    "url": "https://github.com/libbpf/libbpf/archive/refs/tags/v1.8.0.tar.gz",
+    "hash": "sha256-8zUtva+sg88CVyOp7LK3uDLZdggDZkd75LbS6x6BkV0="
+  },
+  "pahole": {
+    "version": "1.32",
+    "url": "https://github.com/acmel/dwarves/archive/refs/tags/v1.32.tar.gz",
+    "hash": "sha256-+vydbVzkM+VUROo3Zo+XJeJMkvwtwEIS/4GgxmqvAZE="
+  },
+  "rust-src": {
+    "version": "1.101.0",
+    "url": "https://static.rust-lang.org/dist/rust-src-1.101.0.tar.xz",
+    "hash": "sha256-Pbmjg0m+H75mJ3RMr82lPUPV8KQw4YkySmjnrVN9N7c="
+  },
+  "rust-std": {
+    "version": "1.101.0",
+    "url": "https://static.rust-lang.org/dist/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+    "hash": "sha256-xw6RFqBhTaWSzJXnC36gidT26/zy1FOPYi0dTHG3law="
+  },
+  "rustc": {
+    "version": "1.101.0",
+    "url": "https://static.rust-lang.org/dist/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+    "hash": "sha256-gGX/zl5+CU+c7QJOkb0ET4zR7f8kRRx02N4LnZ7xT+0="
+  },
+  "tar": {
+    "version": "1.35",
+    "url": "https://ftpmirror.gnu.org/gnu/tar/tar-1.35.tar.xz",
+    "hash": "sha256-HztPW54hxHySvdrzkpMHKyhayOsoLUfDMATshJ95rTI="
+  },
+  "xz": {
+    "version": "5.8.5",
+    "url": "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.xz",
+    "hash": "sha256-JaPUqOMuAXFMP/LpzhY+v4CATKvLeJiALBlB2grFKH8="
+  },
+  "zram-generator": {
+    "version": "1.2.1",
+    "url": "https://github.com/systemd/zram-generator/archive/refs/tags/v1.2.1.tar.gz",
+    "hash": "sha256-aGBvvjGKZ5biruwmJ0ITakqPhTWs9hspRIE9QirqstA="
+  }
+}

@@ -1,0 +1,32 @@
+--- a/src/launch/launcher.c
++++ b/src/launch/launcher.c
+@@ -916,7 +916,7 @@
+                 size_t n;
+ 
+                 data_dirs = getenv("XDG_DATA_DIRS") ?:
+-                            "/usr/local/share:/usr/share";
++                            "/usr/local/share:/views/current/share";
+ 
+                 while (*data_dirs) {
+                         sep = strchr(data_dirs, ':');
+@@ -946,7 +946,7 @@
+                 "/etc",
+                 "/run",
+                 "/usr/local/share",
+-                "/usr/share",
++                "/views/current/share",
+                 "/lib",
+                 NULL,
+         };
+@@ -1033,9 +1033,9 @@
+         if (launcher->configfile)
+                 configfile = launcher->configfile;
+         else if (launcher->user_scope)
+-                configfile = "/usr/share/dbus-1/session.conf";
++                configfile = "/views/current/share/dbus-1/session.conf";
+         else
+-                configfile = "/usr/share/dbus-1/system.conf";
++                configfile = "/views/current/share/dbus-1/system.conf";
+ 
+         config_parser_init(&parser);
+ 

@@ -1,0 +1,86 @@
+--- a/eval.c
++++ b/eval.c
+@@ -52,6 +52,7 @@
+ #  include "jobs.h"
+ #endif
+ 
++extern void new_request (void);
+ static void send_pwd_to_eterm (void);
+ static sighandler alrm_catcher (int);
+ 
+@@ -180,6 +181,8 @@
+ 	      executing = 1;
+ 	      stdin_redir = 0;
+ 
++	      if (interactive)
++		new_request ();
+ 	      execute_command (current_command);
+ 
+ 	    exec_done:
+--- a/execute_cmd.c
++++ b/execute_cmd.c
+@@ -6122,6 +6122,56 @@
+       
+ /* Call execve (), handling interpreting shell scripts, and handling
+    exec failures. */
++/* A line typed here is a request: all of it starts in the view that is newest as it begins.
++   PATH has the door of that view, and programs found by name go through it by themselves;
++   others, ./like/this, are sent. See grown/enter.cc */
++
++static char *
++door_name (char *name)
++{
++  char *path = get_string_value ("PATH"), *end;
++
++  if (path == 0 || strncmp (path, "/views/", 7) || (end = strchr (path + 7, '/')) == 0 || strncmp (end, "/door:", 6) || end - path > 200)
++    return 0;
++  memcpy (name, path + 7, end - path - 7);
++  name[end - path - 7] = 0;
++  return end;
++}
++
++void
++new_request (void)
++{
++  char was[256], now[256], *rest = door_name (was), *path;
++  int n = readlink ("/views/current", now, sizeof now - 1);
++
++  if (rest == 0 || n <= 0)
++    return;
++  now[n] = 0;
++  if (strcmp (was, now) == 0)
++    return;
++  path = (char *)xmalloc (n + strlen (rest) + 8);
++  sprintf (path, "/views/%s%s", now, rest);
++  bind_variable ("PATH", path, 0);
++  stupidly_hack_special_variables ("PATH");
++  free (path);
++}
++
++static void
++ask_anew (char *command, char **args, char **env)
++{
++  char name[256], **a;
++  int n;
++
++  if (door_name (name) == 0 || strncmp (command, "/views/", 7) == 0 || file_isdir (command) || access (command, X_OK))
++    return;
++  for (n = 0; args[n]; n++)
++    ;
++  a = (char **)xmalloc ((n + 3) * sizeof *a);
++  a[0] = args[0]; a[1] = name; a[2] = command;
++  memcpy (a + 3, args + 1, n * sizeof *a);
++  execve ("/views/enter", a, env);
++}
++
+ int
+ shell_execve (char *command, char **args, char **env)
+ {
+@@ -6130,6 +6180,7 @@
+   size_t larray;
+ 
+   SETOSTYPE (0);		/* Some systems use for USG/POSIX semantics */
++  ask_anew (command, args, env);
+   execve (command, args, env);
+   i = errno;			/* error from execve() */
+   CHECK_TERMSIG;

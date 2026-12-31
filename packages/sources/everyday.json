@@ -1,0 +1,67 @@
+{
+  "autoconf": {
+    "version": "2.73",
+    "url": "https://ftpmirror.gnu.org/gnu/autoconf/autoconf-2.73.tar.xz",
+    "hash": "sha256-DgunLhP8sHUPe+v6s1X7OYc29hgVrZ1dWBF8mmYKKzU="
+  },
+  "automake": {
+    "version": "1.20",
+    "url": "https://ftpmirror.gnu.org/gnu/automake/automake-1.20.tar.xz",
+    "hash": "sha256-fZ9KZr+OM9guFmXoEJ+sjYOzh8DwZkZxUCueHQZtUTA="
+  },
+  "diffutils": {
+    "version": "3.12",
+    "url": "https://ftpmirror.gnu.org/gnu/diffutils/diffutils-3.12.tar.xz",
+    "hash": "sha256-loVV9JE2m1jzVNVgfK/8TgGJz1CR9i+8r25Dxp/hZjk="
+  },
+  "findutils": {
+    "version": "4.11.0",
+    "url": "https://ftpmirror.gnu.org/gnu/findutils/findutils-4.11.0.tar.xz",
+    "hash": "sha256-rSuKyVSRN0gxukoMrkjXHo7UeCN356J/Hsz+NhdLhjk="
+  },
+  "gawk": {
+    "version": "5.4.2",
+    "url": "https://ftpmirror.gnu.org/gnu/gawk/gawk-5.4.2.tar.xz",
+    "hash": "sha256-tfhKi8INGVDjQRL7s16vfsm/SkBbLjhjZA7mTEJ+vM4="
+  },
+  "grep": {
+    "version": "3.12",
+    "url": "https://ftpmirror.gnu.org/gnu/grep/grep-3.12.tar.xz",
+    "hash": "sha256-9CQnJn6JSDzD1GR+4FLyTGfmejOh+QEKNsBN1Etypqk="
+  },
+  "gzip": {
+    "version": "1.14",
+    "url": "https://ftpmirror.gnu.org/gnu/gzip/gzip-1.14.tar.xz",
+    "hash": "sha256-sgOAARZKO2fZ1+Lhp5I03keGvgUKSwdvlsBAQmflE8w="
+  },
+  "less": {
+    "version": "692",
+    "url": "https://www.greenwoodsoftware.com/less/less-692.tar.gz",
+    "hash": "sha256-Imc5m0jh85vfsNhA9iqvfBb2MSQul7PYqm1Ppe75UGA="
+  },
+  "libtool": {
+    "version": "2.6.2",
+    "url": "https://ftpmirror.gnu.org/gnu/libtool/libtool-2.6.2.tar.gz",
+    "hash": "sha256-GJwrVcTxinFaKh+wnM5ojp3/LKDBTpWnJ3FZQArF4Ic="
+  },
+  "pamtester": {
+    "version": "0.1.2",
+    "url": "https://downloads.sourceforge.net/project/pamtester/pamtester/0.1.2/pamtester-0.1.2.tar.gz",
+    "hash": "sha256-pVtwi8HQP1ApkITuhPa6yonrjoJwVA8ErGlG59bIhLo="
+  },
+  "patch": {
+    "version": "2.8",
+    "url": "https://ftpmirror.gnu.org/gnu/patch/patch-2.8.tar.xz",
+    "hash": "sha256-YfY8pjZJnu1PyHPeeo4SOC4b9A62W2SavOJgQbCuiGI="
+  },
+  "sed": {
+    "version": "4.10",
+    "url": "https://ftpmirror.gnu.org/gnu/sed/sed-4.10.tar.xz",
+    "hash": "sha256-BABNGaRCbWWTOvAAUkX0mvNWE5/JO0LRghULCwjI3gM="
+  },
+  "which": {
+    "version": "2.23",
+    "url": "https://ftpmirror.gnu.org/gnu/which/which-2.23.tar.gz",
+    "hash": "sha256-LSqI80iQo2amBMb3szUCBzdnp4xyUP4euP9uvUrCa74="
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "bcachefs": {
+    "version": "1.40.2",
+    "url": "https://github.com/koverstreet/bcachefs-tools/archive/66f0d4964a367d006e91e6a592eef4785eec3de5.tar.gz",
+    "hash": "sha256-z1mmmYbUSUMzrXvc2OHP9fBs8xZgz1aRg3dx3So7oMo="
+  },
+  "crate-bitvec": {
+    "version": "2.0.0-rc1",
+    "url": "https://github.com/koverstreet/ferrilab/archive/dd4c18fb01446d3ade2d092008ea252448cbe91f.tar.gz",
+    "hash": "sha256-2FM3UHfgGFURKG7C7pCEDacmwVQ+XMqDmsG99ObNSeM="
+  },
+  "crate-funty": {
+    "version": "2.0.0",
+    "url": "https://github.com/koverstreet/ferrilab/archive/ded21eef82690033055be24b9b0b9e24af2e6ebe.tar.gz",
+    "hash": "sha256-Mxw4uzKQcNPJYWmMnS/I6yPT4OL0XrraUmhbnJJsqFg="
+  },
+  "crate-fuser": {
+    "version": "0.17.0",
+    "url": "https://github.com/koverstreet/fuser/archive/88195892644d78da0f90c84ad52fbe916cbd1886.tar.gz",
+    "hash": "sha256-ncPvPzPNBGTaZ7PDJW8+RkPKtnYuxIm/svRUE3wkunI="
+  },
+  "crate-g2p": {
+    "version": "1.2.2",
+    "url": "https://github.com/koverstreet/g2p/archive/a0bf3f340bf3e29d0cc1203aaa8f8fb3ae691841.tar.gz",
+    "hash": "sha256-JnhkipuL3cIHdX53B9H9qBrG0DrroCpN+KCwT8lTSfw="
+  },
+  "crate-nestify": {
+    "version": "0.3.3",
+    "url": "https://github.com/koverstreet/nestify/archive/49f93fbf42c10d7bffe502f0e51287a0a4e767ad.tar.gz",
+    "hash": "sha256-wsrKB0j2OqH5Vj2ywxEVRzsc6dhNLAIpsaBSkCpNW9k="
+  },
+  "crate-pin-init": {
+    "version": "0.3.0",
+    "url": "https://github.com/Rust-for-Linux/pin-init/archive/1293076ad341d75a7d0a1e9551845f389cca447c.tar.gz",
+    "hash": "sha256-4eoSI02bAf9q0QZdtg2tGIbQ3wFgEmCbF5WG8O1GH4g="
+  },
+  "crate-walkdir": {
+    "version": "3.1.0",
+    "url": "https://github.com/koverstreet/walkdir/archive/a69461cf12b3a54cd1ffbc71a60154c4e4929e6d.tar.gz",
+    "hash": "sha256-kZ1eG4+7JlKqbKlD8ThDdQGW89EaWZhXPmgjRKJOS3s="
+  },
+  "cryptsetup": {
+    "version": "2.8.9",
+    "url": "https://cdn.kernel.org/pub/linux/utils/cryptsetup/v2.8/cryptsetup-2.8.9.tar.xz",
+    "hash": "sha256-8jnyv83kb1Vn2jFmhaDQDZnDVLETmb4nrwgWkr2+8EM="
+  },
+  "json-c": {
+    "version": "0.19",
+    "url": "https://github.com/json-c/json-c/archive/refs/tags/json-c-0.19-20260627.tar.gz",
+    "hash": "sha256-ZfwVOU6PJKHSj7XVZh5BUb3VJ+lHXZVMPdHh5fgrock="
+  },
+  "liburcu": {
+    "version": "0.15.7",
+    "url": "https://lttng.org/files/urcu/userspace-rcu-0.15.7.tar.bz2",
+    "hash": "sha256-Kjd5FCQFI6G3Nqy3pT4IjhELFIzYuXSAof+hiz9ILvo="
+  },
+  "linux-firmware": {
+    "version": "20261224",
+    "url": "https://gitlab.com/kernel-firmware/linux-firmware/-/archive/20261224/linux-firmware-20261224.tar.gz",
+    "hash": "sha256-9gM0yfAMj8i7BuGeY2GWcy0i/WOvCu6ZMxX2Od1E0v8="
+  },
+  "lvm2": {
+    "version": "2.03.41",
+    "url": "https://mirrors.kernel.org/sourceware/lvm2/LVM2.2.03.41.tgz",
+    "hash": "sha256-aPw+zGuGnYoqqSS35UDT1SHz0wUc9WVQu/9jpGbSbjI="
+  },
+  "lz4": {
+    "version": "1.11.1",
+    "url": "https://github.com/lz4/lz4/archive/refs/tags/v1.11.1.tar.gz",
+    "hash": "sha256-ZuizCK3zcF4BEn5g9s0XhHOUvzgEFA4h66BM+bfUDSA="
+  },
+  "pefile": {
+    "version": "2024.8.26",
+    "url": "https://pypi.io/packages/source/p/pefile/pefile-2024.8.26.tar.gz",
+    "hash": "sha256-I0GNv1kXzm+otX/1NfmKVWhSPVyVWcv5pCJIcQPB+PI="
+  },
+  "popt": {
+    "version": "1.19",
+    "url": "https://ftp.osuosl.org/pub/rpm/popt/releases/popt-1.x/popt-1.19.tar.gz",
+    "hash": "sha256-Xni0/E6W/wyBDMiSKIbhLaI4ng7BFPxWTSmWn1nSNzo="
+  },
+  "pyelftools": {
+    "version": "0.32",
+    "url": "https://github.com/eliben/pyelftools/archive/refs/tags/v0.32.tar.gz",
+    "hash": "sha256-58Twjf7ECOPynQ5KPCTDQWdD3nb7ADJZISozWGRGoXM="
+  },
+  "tpm2-tss": {
+    "version": "4.2.3",
+    "url": "https://github.com/tpm2-software/tpm2-tss/releases/download/4.2.3/tpm2-tss-4.2.3.tar.gz",
+    "hash": "sha256-W6asord6OYfBThWsOWf8NCt1FtPS24F1y0DbpRiq8/U="
+  }
+}
