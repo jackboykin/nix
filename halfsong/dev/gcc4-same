@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# does the GCC our tools built write what the reference one writes? On GCC's own source, and C++
+S=~/Projects/chain-src/gcc-4.2.4 R=~/Projects/chain-src/ref/gcc; export S R O=/tmp/link
+mkdir -p /tmp/same; rm -f /tmp/same/*
+one() { n=$(basename $2)$1; $R/cc1 -quiet -E -DHAVE_CONFIG_H -DIN_GCC -DBASEVER='"4"' -DDATESTAMP='""' -DDEVPHASE='""' -I$H4 -I$S/gcc -I$S/gcc/cp -I$S/gcc/config -I$S/include -I$S/libcpp/include -I$S/libdecnumber -I$PWD/libc/include $2 -o /tmp/same/$n.i 2>/dev/null || { echo skip; exit; }
+$R/cc1 -quiet $1 /tmp/same/$n.i -o /tmp/same/$n.r.s 2>/tmp/same/$n.r.e; a=$?; $O/cc1 -quiet $1 /tmp/same/$n.i -o /tmp/same/$n.o.s 2>/tmp/same/$n.o.e; b=$?
+if [ $a = $b ] && cmp -s /tmp/same/$n.r.s /tmp/same/$n.o.s; then echo same; rm /tmp/same/$n.*; else echo "DIFFERS $n $a $b $(head -c 200 /tmp/same/$n.o.e | head -2)"; fi; }
+export -f one; export H4=$(nix build -f "$(dirname "$0")/.." gcc4.headers --no-link --print-out-paths); cd "$(dirname "$0")/.." || exit
+for o in ${*:--O0 -O2 -O3}; do ls $S/gcc/*.c $R/insn-*.c $S/gcc/config/i386/i386.c $S/gcc/cp/*.c | sed "s/^/$o /"; done | xargs -P 28 -L 1 bash -c 'one "$@"' _ >/tmp/same.out
+cut -c1-7 /tmp/same.out | sort | uniq -c; grep DIFF /tmp/same.out | head -${N:-10}

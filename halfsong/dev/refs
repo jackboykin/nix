@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Everything the checks here compare with: ordinary tools in /tmp/dev, GCC's sources and
+# ordinary builds of them in ~/Projects/chain-src (3 GB, some minutes), and links to what
+# the chain built in /tmp/link. Then: export PATH=/tmp/dev/bin:$PATH
+cd "$(dirname "$0")/.." || exit
+here=$PWD src=${SRC:-~/Projects/chain-src}; mkdir -p $src /tmp/link /tmp/torture
+pkgs='let p = import <nixpkgs> {}; in p.buildEnv'
+nix build --impure -o /tmp/dev --expr "$pkgs {name = \"dev\"; paths = [p.gcc p.binutils p.gdb p.python3 p.gnumake p.flex p.bison p.gawk p.perl p.texinfo p.m4]; pathsToLink = [\"/bin\"]; ignoreCollisions = true;}" || exit
+nix build --impure -o $src/math --expr "$pkgs {name = \"math\"; paths = [p.gmp p.gmp.dev p.mpfr p.mpfr.dev p.libmpc]; ignoreCollisions = true;}" || exit
+export PATH=/tmp/dev/bin:$PATH; cd $src || exit
+for f in 4.2.4.tar.bz2 4.7.4.tar.bz2 5.5.0.tar.xz 16.2.0.tar.xz; do v=${f%.tar.*}; [ -d gcc-$v ] || curl -sfL https://ftpmirror.gnu.org/gnu/gcc/gcc-$v/gcc-$f | tar x$([ ${f##*.} = xz ] && echo J || echo j) || exit; done
+off="--build=x86_64-unknown-linux-gnu --enable-languages=c,c++ --disable-multilib --disable-bootstrap --disable-nls --disable-shared --disable-threads --disable-libssp --disable-libgomp --prefix=/usr"
+new="$off --disable-libsanitizer --disable-lto --disable-plugin --enable-checking=release --without-isl --with-gmp=$src/math --with-mpfr=$src/math --with-mpc=$src/math"
+export LD_LIBRARY_PATH=$src/math/lib
+ref() { # DIR VERSION FLAGS: what matters is cc1 and cc1plus; make stops later, and may
+  [ -x $1/gcc/cc1plus ] && return; mkdir -p $1; (cd $1 && ../gcc-$2/configure $3 >c.log 2>&1; make -k -j$(nproc) all-gcc MAKEINFO=missing CFLAGS=-O1 CXXFLAGS=-O1 >m.log 2>&1); ls $1/gcc/cc1 $1/gcc/cc1plus; }
+export CC="gcc -std=gnu89 -w -fcommon -fpermissive" CXX="g++ -std=gnu++98 -w -fpermissive"
+ref ref 4.2.4 "$off --host=x86_64-unknown-linux-gnu --target=x86_64-unknown-linux-gnu --disable-libmudflap --disable-checking"
+ref ref5 5.5.0 "$new --disable-libmpx"
+unset CC CXX
+ref ref16 16.2.0 "$new --disable-libvtv --disable-libquadmath --disable-libatomic --disable-libitm --without-zstd --disable-cet --disable-host-pie"
+cd $here; for g in 4: 5:5 16:16; do for t in cc1 cc1plus; do ln -sfn $(nix build -f . gcc${g%:*}.$t --no-link --print-out-paths) /tmp/link/${g#*:}$t; done; done
+dev/mk

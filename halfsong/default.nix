@@ -26,4 +26,5 @@ in rec {
     start = run "start.o" as [./libc/start.s];
     libc = run "libc.o" as [(compile "libc.s" ["-I${./libc/include}"] ./libc/libc.c)];
   };
+  gcc4 = import ./gcc4 ours;
 }
