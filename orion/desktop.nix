@@ -12,7 +12,6 @@ in {
   system.daemons = with pkgs; [
     accountsservice
     dconf
-    udisks
     upower
   ];
 
@@ -26,7 +25,6 @@ in {
       };
       serviceConfig.PrivateTmp = false;
     };
-    tmpfiles.settings."/var/lib/udisks2".d.mode = "0755";
   };
 
   environment = {
@@ -79,15 +77,6 @@ in {
     '';
 
     etc = {
-      libblockdev.source = "${pkgs.udisks.libblockdev}/etc/libblockdev";
-      "udisks2/udisks2.conf".text = ''
-        [udisks2]
-        modules=*
-        modules_load_preference=ondemand
-
-        [defaults]
-        encryption=luks2
-      '';
       "UPower/UPower.conf".text = ''
         [UPower]
         CriticalPowerAction=HybridSleep
