@@ -69,8 +69,15 @@ in rec {
   # from GCC 16 on, with an assembler and a linker that know all that it does
   grown = tool: grownWith tool [] [];
   grownWith = tool: flags: objects: let
+    view = ["mount.h" "view.h"];
     parts = {
       room = ["mount.h"];
+      enter = view;
+      names = ["tree.h"];
+      pack = ["tree.h"];
+      lay = view;
+      into = view;
+      switch = view;
     };
     compile = byGcc gcc16.cc1plus;
     source = builtins.path {
@@ -89,6 +96,12 @@ in rec {
   } // {
     ar = grown "ar";
     room = grown "room";
+    names = grown "names";
+    pack = grown "pack";
+    enter = grown "enter";
+    switch = grown "switch";
+    lay = grown "lay";
+    into = grown "into";
   };
   include = import ./gcc16/include.nix {
     kit = by16;

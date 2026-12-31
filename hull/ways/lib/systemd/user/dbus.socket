@@ -1,0 +1,6 @@
+[Unit]
+Description=D-Bus for a user
+
+[Socket]
+ListenStream=%t/bus
+ExecStartPost=-/usr/bin/systemctl --user set-environment DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus
