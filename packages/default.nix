@@ -85,4 +85,8 @@ in rec {
     });
   package = import ./package.nix {inherit kit base whole vendored;};
   packages = import ./recipes.nix {inherit file crates vendored libclang linux llvm-tools compilers package shipped;};
+  kernel = import ./kernel.nix {
+    inherit package packages libclang;
+    inherit linux;
+  };
 }
