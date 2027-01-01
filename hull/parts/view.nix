@@ -91,7 +91,7 @@ in {
           cp /var/cache/fontconfig/*.cache-* $out/lib/fontconfig/cache/
 
           mkdir -p hwdb/usr/lib/udev
-          cp -r /usr/lib/udev/hwdb.d hwdb/usr/lib/udev/
+          cp -rL /usr/lib/udev/hwdb.d hwdb/usr/lib/udev/
           systemd-hwdb --root=$PWD/hwdb --usr --strict update
           cp hwdb/usr/lib/udev/hwdb.bin $out/lib/udev/
           udevadm verify --resolve-names=late --no-style /usr/lib/udev/rules.d
