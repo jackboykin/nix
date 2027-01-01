@@ -36,6 +36,7 @@ in {
     '';
   };
   mpv = lean "mpv" {
+    tuned = true;
     uses = [curl ffmpeg lcms2 libarchive libass libbluray libjpeg-turbo libplacebo libva libxkbcommon luajit pipewire uchardet vulkan-loader wayland zimg];
     tools = [docutils python vulkan-headers wayland-protocols];
     flags = ["-Db_lto=true" "-Db_lto_mode=thin" "-Dbuild-date=false" "-Dgl=disabled" "-Dlua=luajit"]

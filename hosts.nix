@@ -1,6 +1,7 @@
 {
   orion = {
     class = "nixos";
+    cpu = "znver4";
     address = "100.118.194.113";
     syncthing = "DPKTSEQ-TB4RY4F-SXGHKZJ-M4N7JGA-5AWYDB2-D3K6MAS-VFCX2VK-D52QZQW";
   };

@@ -2,6 +2,7 @@
 # those need in turn to run, and the everyday things
 {
   kit,
+  cpu,
   base, # what every room has
   whole, # a package, and all that it uses
   vendored, # those a lock file of cargo names, where cargo looks
@@ -18,6 +19,7 @@
   after ? "",
   environment ? {},
   c ? "", # what else its C is compiled with
+  tuned ? false, # for this CPU and no older one. What counts looks for itself at what there is, in most
   crate ? ".", # which of a Rust project
   lock ? "${source}/Cargo.lock", # if it has none
   git ? {}, # of its crates
@@ -30,7 +32,7 @@
   quoted = map (f: "'${builtins.replaceStrings ["'"] ["'\\''"] (toString f)}'") flags;
   given = concatStringsSep " " quoted;
   # and the C library looks where it can whether what is written fits
-  compiled = "-O2 -D_FORTIFY_SOURCE=3";
+  compiled = "-O2 -D_FORTIFY_SOURCE=3${if tuned then " -march=${cpu}" else ""}";
   ways = {
     configure = ''
       ./configure --prefix=/usr --libdir=/usr/lib --bindir=/usr/bin --sbindir=/usr/bin --libexecdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static ${given}

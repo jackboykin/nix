@@ -82,7 +82,10 @@ let
   opt = type: default: lib.mkOption {inherit type default;};
 
   halfsong = import ./halfsong;
-  workshop = import ./packages halfsong;
+  workshop = import ./packages {
+    inherit halfsong;
+    inherit (hosts.orion) cpu;
+  };
 
   build = {
     nixos = import ./hull {inherit lib workshop;};

@@ -145,12 +145,14 @@ in {
     build = "cargo cinstall --release --frozen -j$NIX_BUILD_CORES --library-type cdylib --prefix /usr --libdir /usr/lib --destdir /build/out";
   };
   libplacebo = lean "libplacebo" {
+    tuned = true;
     uses = [lcms2 libdovi shaderc vulkan-loader];
     tools = [python jinja2 vulkan-headers fast-float xxhash];
     before = "sed -i 's/python_env.append/#/' meson.build";
     flags = ["-Ddemos=false" "-Dvulkan=enabled" "-Dvk-proc-addr=enabled" "-Dvulkan-registry=/usr/share/vulkan/registry/vk.xml" "-Dshaderc=enabled" "-Dlcms=enabled" "-Ddovi=enabled" "-Dlibdovi=enabled" "-Dxxhash=enabled"];
   };
   ffmpeg = p "ffmpeg" {
+    tuned = true;
     uses = [dav1d lame libdrm libjxl libplacebo libva libvorbis libwebp libxml2 openssl opus soxr svt-av1 vulkan-loader x264 x265 zimg libass];
     tools = [nasm pkgconf perl shaderc spirv-headers vulkan-headers];
     build = ''

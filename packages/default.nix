@@ -1,5 +1,8 @@
 # What it takes to build what others wrote the way they build it
-halfsong: let
+{
+  halfsong,
+  cpu, # of whom this is for. Only `tuned` packages ask
+}: let
   inherit (halfsong) usr grownWith;
   kit = halfsong.by16;
   inherit (kit) run step;
@@ -91,7 +94,7 @@ in rec {
       startSet = map (p: {key = p.drvPath; package = p;}) list;
       operator = p: map (u: {key = u.drvPath; package = u;}) (p.package.uses or []);
     });
-  package = import ./package.nix {inherit kit base whole vendored;};
+  package = import ./package.nix {inherit kit cpu base whole vendored;};
   packages = import ./recipes.nix {inherit file vendored sources libclang llvm-tools compilers package shipped;};
   initrd = import ./initrd.nix {inherit kit package packages whole roomWith base ground;};
   boot = import ./boot.nix {inherit package packages;};

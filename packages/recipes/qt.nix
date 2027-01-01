@@ -22,6 +22,7 @@ in {
   };
   # what orion's card takes, and softpipe for where there is none
   mesa = p "mesa" {
+    tuned = true;
     how = "meson";
     before = "patch -p1 <${../patches/mesa-zink.patch}"; # drop once mesa or stel carries it
     uses = [libdrm libglvnd expat zstd elfutils wayland libx11 libxcb libxext libxfixes libxshmfence libxxf86vm libxrandr xcb-util-keysyms libdisplay-info lm_sensors vulkan-loader systemd];
