@@ -1,6 +1,6 @@
 {config, ...}: {
   systemd = {
-    services.nix-prune = {
+    services.winnow = {
       startAt = "daily";
       path = [config.nix.package];
       script = ''
@@ -24,6 +24,6 @@
         nix-store --optimise
       '';
     };
-    timers.nix-prune.timerConfig.Persistent = true;
+    timers.winnow.timerConfig.Persistent = true;
   };
 }

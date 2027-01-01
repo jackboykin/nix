@@ -10,7 +10,7 @@
     activationScripts.postActivation.text = "ln -sfn ${config.system.profile}/fseventsd /nix/.fseventsd";
   };
 
-  launchd.daemons.nix-prune = {
+  launchd.daemons.winnow = {
     path = [config.nix.package];
     script = ''
       nix-env -p /nix/var/nix/profiles/system --delete-generations +4

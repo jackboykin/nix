@@ -13,7 +13,7 @@
     env = lib.filterAttrs (_: v: lib.isString v && !lib.hasInfix "$" v) config.environment.variables;
 
     autoload."20-lepus" = pkgs.writeText "lepus.nu" ''
-      alias np = sudo launchctl kickstart system/org.nixos.nix-prune
+      alias np = sudo launchctl kickstart system/org.nixos.winnow
     '';
   };
 }
