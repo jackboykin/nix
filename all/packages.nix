@@ -41,7 +41,7 @@ in {
     alejandra
     ast-grep
     bash-language-server
-    nixd
+    nib
     ruff
     shellcheck
     shfmt

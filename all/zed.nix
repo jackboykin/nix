@@ -6,7 +6,11 @@
 }: let
   json = pkgs.formats.json {};
 
-  host = "(import ${config.environment.sessionVariables.NH_FILE}).${config.networking.hostName}";
+  repo = config.environment.sessionVariables.NH_FILE;
+  data =
+    if pkgs.stdenv.hostPlatform.isDarwin
+    then "Library/Application Support/Zed"
+    else ".local/share/zed";
 
   tsLang.language_servers = [
     "typescript-ls"
@@ -16,44 +20,53 @@
     "..."
   ];
 in {
-  castle.links.".config/zed/settings.json" = json.generate "settings.json" {
-    buffer_font_size = 13;
-    diff_view_style = "unified";
-    project_panel.dock = "left";
-    session.trust_all_worktrees = true;
+  castle.links = {
+    "${data}/extensions/installed/nib" = pkgs.nib-zed;
 
-    theme = {
-      mode = "system";
-      light = "Ayu Light";
-      dark = "Ayu Dark";
-    };
+    ".config/nib/context.nix" = pkgs.writeText "context.nix" ''
+      _: let
+        hosts = import ${repo};
+      in {
+        "${repo}" = hosts.orion;
+        "${repo}/lepus" = hosts.lepus;
+      }
+    '';
 
-    auto_install_extensions = lib.genAttrs [
-      "nix"
-      "nu"
-      "tombi"
-      "toml"
-      "tsgo"
-      "zig"
-    ] (_: true);
+    ".config/zed/settings.json" = json.generate "settings.json" {
+      buffer_font_size = 13;
+      diff_view_style = "unified";
+      project_panel.dock = "left";
+      session.trust_all_worktrees = true;
 
-    languages = {
-      JSON.language_servers = ["..." "!package-version-server"];
-      Nix.language_servers = ["nixd" "!nil"];
-      TOML.language_servers = ["tombi" "!taplo" "..."];
-      TypeScript = tsLang;
-      TSX = tsLang;
-      JavaScript = tsLang;
-    };
-
-    lsp = {
-      typescript-ls.binary = {
-        path = lib.getExe' pkgs.typescript "tsc";
-        arguments = ["--lsp" "--stdio"];
+      theme = {
+        mode = "system";
+        light = "Ayu Light";
+        dark = "Ayu Dark";
       };
-      nixd.settings = {
-        nixpkgs.expr = "${host}.pkgs";
-        options.host.expr = "${host}.options";
+
+      auto_install_extensions = lib.genAttrs [
+        "nix"
+        "nu"
+        "tombi"
+        "toml"
+        "tsgo"
+        "zig"
+      ] (_: true);
+
+      languages = {
+        JSON.language_servers = ["..." "!package-version-server"];
+        Nix.language_servers = ["nib" "!nil" "!nixd"];
+        TOML.language_servers = ["tombi" "!taplo" "..."];
+        TypeScript = tsLang;
+        TSX = tsLang;
+        JavaScript = tsLang;
+      };
+
+      lsp = {
+        typescript-ls.binary = {
+          path = lib.getExe' pkgs.typescript "tsc";
+          arguments = ["--lsp" "--stdio"];
+        };
       };
     };
   };

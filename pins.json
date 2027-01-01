@@ -123,6 +123,14 @@
       "type": "github",
       "narHash": "sha256-mgZLAF+HVz9s/7ICJsH1PHwKE8nMMGnidLoXn8qiUi0="
     },
+    "nib": {
+      "lastModified": 1798752157,
+      "owner": "manic-systems",
+      "repo": "nib",
+      "rev": "ff9ea4b36355346de9dcb79230b1b3e6d4da8e7f",
+      "type": "github",
+      "narHash": "sha256-sGDnkh/JjAXDIOkSdQntqQguYUyWejXZvtviqskubug="
+    },
     "phoenix-patcher": {
       "lastModified": 1798250254,
       "owner": "Vendicated",
