@@ -40,7 +40,7 @@ in {
   # ---- pictures
 
   libpng = p "libpng" {};
-  libjpeg-turbo = p "libjpeg-turbo" {how = "cmake"; flags = ["-DENABLE_STATIC=OFF" "-DWITH_SIMD=OFF" "-DWITH_TOOLS=ON"];};
+  libjpeg-turbo = p "libjpeg-turbo" {how = "cmake"; tools = [nasm]; flags = ["-DENABLE_STATIC=OFF" "-DREQUIRE_SIMD=ON" "-DWITH_TOOLS=ON"];};
   lcms2 = p "lcms2" {};
   freetype = lean "freetype" {uses = [libpng]; flags = ["-Dpng=enabled" "-Dzlib=system"];};
   fontconfig = lean "fontconfig" {uses = [freetype expat]; tools = [gperf]; flags = ["-Ddoc=disabled" "-Dtests=disabled" "-Dcache-build=disabled" "-Dxml-backend=expat"]; after = "mkdir -p /build/out/usr/share/fontconfig; mv /build/out/etc/fonts /build/out/usr/share/fontconfig/etc; rmdir /build/out/etc; rm -rf /build/out/var";};
