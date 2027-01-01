@@ -12,7 +12,8 @@
   "bubblewrap": {
     "version": "0.13.1",
     "url": "https://github.com/containers/bubblewrap/archive/refs/tags/v0.13.1.tar.gz",
-    "hash": "sha256-sgIATYiBYbHaftA+ShIqfxS3OScz7VurjPciL2WB1oQ="
+    "hash": "sha256-sgIATYiBYbHaftA+ShIqfxS3OScz7VurjPciL2WB1oQ=",
+    "signer": "252C6FEA78A69D3BC0AD458A616C5BDC0C29AB04"
   },
   "cargo-c": {
     "version": "0.10.26",
@@ -27,17 +28,20 @@
   "desktop-file-utils": {
     "version": "0.28",
     "url": "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-0.28.tar.xz",
-    "hash": "sha256-0WoDllaYpRguMeZZrBCMkSJGEtYxoemuWCc+RXvh2Gc="
+    "hash": "sha256-0WoDllaYpRguMeZZrBCMkSJGEtYxoemuWCc+RXvh2Gc=",
+    "signer": "C01EDE5BB0D91E26D003662EC76BB9FEEAD12EA7"
   },
   "font-util": {
     "version": "1.4.2",
     "url": "https://xorg.freedesktop.org/releases/individual/font/font-util-1.4.2.tar.xz",
-    "hash": "sha256-ccihs79fwGABa8ydMjaHe9+QGpRa1XrmhF+JGu12cLs="
+    "hash": "sha256-ccihs79fwGABa8ydMjaHe9+QGpRa1XrmhF+JGu12cLs=",
+    "signer": "3AB285232C46AE43D8E192F4DAB0F78EA6E7E2D2"
   },
   "fuse3": {
     "version": "3.18.2",
     "url": "https://github.com/libfuse/libfuse/archive/refs/tags/fuse-3.18.2.tar.gz",
-    "hash": "sha256-QArQMSStVxwUo6CgU2JlXBdFWjzlGXfZk1AVGLGeE70="
+    "hash": "sha256-QArQMSStVxwUo6CgU2JlXBdFWjzlGXfZk1AVGLGeE70=",
+    "signer": "8A18BC3D94FE0E1D26F5AFD732F369EE978D42FC"
   },
   "gdk-pixbuf": {
     "version": "2.44.8",
@@ -52,17 +56,20 @@
   "gtk3": {
     "version": "3.24.52",
     "url": "https://download.gnome.org/sources/gtk/3.24/gtk-3.24.52.tar.xz",
-    "hash": "sha256-k0E9yE3VfORB/4JA6ckN7ljFSHkTt6cPaKXiXVYN/KQ="
+    "hash": "sha256-k0E9yE3VfORB/4JA6ckN7ljFSHkTt6cPaKXiXVYN/KQ=",
+    "line": "3"
   },
   "gvdb": {
     "version": "0",
     "url": "https://gitlab.gnome.org/GNOME/gvdb/-/archive/c6f2359cc1d00f16e0a0e2527fa0bc1882b8b5ab/gvdb.tar.gz",
-    "hash": "sha256-FQPctq+fj6du0sBawaJxtO0PRO0KIHHhdA2jh24Yacw="
+    "hash": "sha256-FQPctq+fj6du0sBawaJxtO0PRO0KIHHhdA2jh24Yacw=",
+    "line": "0"
   },
   "hicolor-icon-theme": {
     "version": "0.18",
     "url": "https://gitlab.freedesktop.org/xdg/default-icon-theme/-/archive/v0.18/hicolor-icon-theme.tar.gz",
-    "hash": "sha256-uoB7u/ok7vMxKDl8pINdnV9VsvmsntBcZuz3Q4zGz7M="
+    "hash": "sha256-uoB7u/ok7vMxKDl8pINdnV9VsvmsntBcZuz3Q4zGz7M=",
+    "signer": "D33A3F0CA16B0ACC51A60738494C8A5FBF4DECEB"
   },
   "json-glib": {
     "version": "1.10.8",
@@ -77,7 +84,8 @@
   "libglnx": {
     "version": "0",
     "url": "https://gitlab.gnome.org/GNOME/libglnx/-/archive/ff64d52116ae74f0d25e24f089db28921ea171ff/libglnx.tar.gz",
-    "hash": "sha256-U6+vIU/wxnGGg07FJElQijbV0+jUswdG/lfzhw4wQy0="
+    "hash": "sha256-U6+vIU/wxnGGg07FJElQijbV0+jUswdG/lfzhw4wQy0=",
+    "line": "0"
   },
   "librsvg": {
     "version": "2.63.4",
@@ -108,7 +116,8 @@
   "rtkit": {
     "version": "0.14",
     "url": "https://gitlab.freedesktop.org/pipewire/rtkit/-/archive/v0.14/rtkit.tar.gz",
-    "hash": "sha256-y952SHbUWIjg1BKqenHABVWm0S5d/sBac1zRp9BpXB8="
+    "hash": "sha256-y952SHbUWIjg1BKqenHABVWm0S5d/sBac1zRp9BpXB8=",
+    "signer": "F18EE40CF34EEB0E589CF23C9CF2A592D0F9DDCC"
   },
   "shared-mime-info": {
     "version": "2.5.1",
@@ -123,7 +132,8 @@
   "xdg-dbus-proxy": {
     "version": "0.1.9",
     "url": "https://github.com/flatpak/xdg-dbus-proxy/releases/download/0.1.9/xdg-dbus-proxy-0.1.9.tar.xz",
-    "hash": "sha256-xWihVFkS/JTjiGU4vpcX0ND9dKIDAj99XOjGfQPwZuE="
+    "hash": "sha256-xWihVFkS/JTjiGU4vpcX0ND9dKIDAj99XOjGfQPwZuE=",
+    "signer": "DA98F25C0871C49A59EAFF2C4DE8FF2A63C7CC90"
   },
   "xdg-desktop-portal": {
     "version": "1.22.1",

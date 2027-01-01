@@ -17,27 +17,32 @@
   "dbus-broker": {
     "version": "37",
     "url": "https://github.com/bus1/dbus-broker/releases/download/v37/dbus-broker-37.tar.xz",
-    "hash": "sha256-ZQ5aI0rhNXasYFnjdZdFCjipQ/eHg5++/oxBx5eKK0A="
+    "hash": "sha256-ZQ5aI0rhNXasYFnjdZdFCjipQ/eHg5++/oxBx5eKK0A=",
+    "signer": "BE5FBC8C9C1C9F60A4F0AEAE7A4F3A09EBDEFF26"
   },
   "expat": {
     "version": "2.11.0",
     "url": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz",
-    "hash": "sha256-Fhh4DTrA9KjkvoPQty64N+e+98hIMCH4t23gbP1Vxek="
+    "hash": "sha256-Fhh4DTrA9KjkvoPQty64N+e+98hIMCH4t23gbP1Vxek=",
+    "signer": "3176EF7DB2367F1FCA4F306B1F9B0E909AF37285"
   },
   "flex": {
     "version": "2.6.4",
     "url": "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz",
-    "hash": "sha256-HBPAUDpqF4HYocMD3YDIk6OaIUrZw8Gk3K59OmHB6xU="
+    "hash": "sha256-HBPAUDpqF4HYocMD3YDIk6OaIUrZw8Gk3K59OmHB6xU=",
+    "signer": "56C67868E93390AA1039AD1CE4B29C8D64885307"
   },
   "gperf": {
     "version": "3.3",
     "url": "https://ftpmirror.gnu.org/gnu/gperf/gperf-3.3.tar.gz",
-    "hash": "sha256-IWZaNoDatJCp9DTaTD4stX8xGENt5KmVtu+00T5DKJo="
+    "hash": "sha256-IWZaNoDatJCp9DTaTD4stX8xGENt5KmVtu+00T5DKJo=",
+    "signer": "E0FFBD975397F77A32AB76ECB6301D9E1BBEAC08"
   },
   "iproute2": {
     "version": "7.3.0",
     "url": "https://cdn.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.3.0.tar.xz",
-    "hash": "sha256-pegEbBHj5umup7MsBikkMvbTiSz3hVmNJ4On4brHWUM="
+    "hash": "sha256-pegEbBHj5umup7MsBikkMvbTiSz3hVmNJ4On4brHWUM=",
+    "signer": "9F6FC345B05BE7E766B83C8F80A77F6095CDE47E"
   },
   "jinja2": {
     "version": "3.1.6",
@@ -62,22 +67,26 @@
   "libseccomp": {
     "version": "2.6.2",
     "url": "https://github.com/seccomp/libseccomp/releases/download/v2.6.2/libseccomp-2.6.2.tar.gz",
-    "hash": "sha256-xyJGwnrhwD2UMfx48adpD2vuvFln/+yBuzgQbxf9Yww="
+    "hash": "sha256-xyJGwnrhwD2UMfx48adpD2vuvFln/+yBuzgQbxf9Yww=",
+    "signer": "47A68FCE37C7D7024FD65E11356CE62C2B524099"
   },
   "libxcrypt": {
     "version": "4.5.2",
     "url": "https://github.com/besser82/libxcrypt/releases/download/v4.5.2/libxcrypt-4.5.2.tar.xz",
-    "hash": "sha256-EPgsI4eMBRAOxApyhgD3GTGGxH5+e/A5nca/ywPFJSw="
+    "hash": "sha256-EPgsI4eMBRAOxApyhgD3GTGGxH5+e/A5nca/ywPFJSw=",
+    "signer": "678CE3FEE430311596DB8C16F52E98007594C21D"
   },
   "m4": {
     "version": "1.4.21",
     "url": "https://ftpmirror.gnu.org/gnu/m4/m4-1.4.21.tar.bz2",
-    "hash": "sha256-I7qN8FE6l8zEz2cZG0M3nlLRmfhWl4xaxivuIvOo55g="
+    "hash": "sha256-I7qN8FE6l8zEz2cZG0M3nlLRmfhWl4xaxivuIvOo55g=",
+    "signer": "71C2CC22B1C4602927D2F3AAA7A16B4A2527436A"
   },
   "make": {
     "version": "4.4.1",
     "url": "https://ftpmirror.gnu.org/gnu/make/make-4.4.1.tar.gz",
-    "hash": "sha256-+Cg7R8wougcWcFf6u5B3lVX6RRgMRYZ1CD+e21URP5A="
+    "hash": "sha256-+Cg7R8wougcWcFf6u5B3lVX6RRgMRYZ1CD+e21URP5A=",
+    "signer": "6D4EEB02AD834703510B117680CB727A20C79BB2"
   },
   "markupsafe": {
     "version": "3.0.4",
@@ -87,12 +96,14 @@
   "meson": {
     "version": "1.12.1",
     "url": "https://github.com/mesonbuild/meson/archive/refs/tags/1.12.1.tar.gz",
-    "hash": "sha256-cQphgkEWNpjjs7DuV5+6KGDhsmQ4x09cH+FU0lfoB0Y="
+    "hash": "sha256-cQphgkEWNpjjs7DuV5+6KGDhsmQ4x09cH+FU0lfoB0Y=",
+    "signer": "19E2D6D9B46D8DAA6288F877C24E631BABB1FE70"
   },
   "ncurses": {
     "version": "6.6",
     "url": "https://ftpmirror.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz",
-    "hash": "sha256-YpXsAx/jqbxBpTLljJBfLEyeG4vSY94K4HYHSqyXYyg="
+    "hash": "sha256-YpXsAx/jqbxBpTLljJBfLEyeG4vSY94K4HYHSqyXYyg=",
+    "signer": "19882D92DDA4C400C22C0D56CC2AF4472167BE03"
   },
   "ninja": {
     "version": "1.13.2",
@@ -102,12 +113,15 @@
   "openssl": {
     "version": "3.5.10",
     "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
-    "hash": "sha256-7lnB+alwP3X//pI2JOgdhjKSLKhgd5Mm7batkJGBcMY="
+    "hash": "sha256-7lnB+alwP3X//pI2JOgdhjKSLKhgd5Mm7batkJGBcMY=",
+    "signer": "B146647E45A7B33947AB226B2A2C87D161692D40",
+    "line": "3.5"
   },
   "pam": {
     "version": "1.7.4",
     "url": "https://github.com/linux-pam/linux-pam/archive/refs/tags/v1.7.4.tar.gz",
-    "hash": "sha256-CttInP+/NmG2tec7AS2MKcSDRAqsCfSVrB36yswDBpg="
+    "hash": "sha256-CttInP+/NmG2tec7AS2MKcSDRAqsCfSVrB36yswDBpg=",
+    "signer": "7BECFE3AF7B280BB52FF77F104BA4521C996DDE1"
   },
   "perl": {
     "version": "5.42.3",
@@ -122,7 +136,8 @@
   "python": {
     "version": "3.14.11",
     "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz",
-    "hash": "sha256-c6QNqpZEMZ6FCTUK66LSWDu6h65YKxh3/SpypGrIKZk="
+    "hash": "sha256-c6QNqpZEMZ6FCTUK66LSWDu6h65YKxh3/SpypGrIKZk=",
+    "line": "3.14"
   },
   "readline": {
     "version": "8.3",
@@ -132,16 +147,19 @@
   "systemd": {
     "version": "262.2",
     "url": "https://github.com/systemd/systemd/archive/refs/tags/v262.2.tar.gz",
-    "hash": "sha256-BNL7ah1mtw4G94Sbuj9RL7/XDliI3lZFi0XBeQcMtqg="
+    "hash": "sha256-BNL7ah1mtw4G94Sbuj9RL7/XDliI3lZFi0XBeQcMtqg=",
+    "signer": "A9EA9081724FFAE0484C35A1A81CEA22BC8C7E2E"
   },
   "util-linux": {
     "version": "2.42.4",
     "url": "https://cdn.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz",
-    "hash": "sha256-Tgr2PEvnQC1oKaSVCXnqhSk1w2r0csdLkFkoCcBFJ6s="
+    "hash": "sha256-Tgr2PEvnQC1oKaSVCXnqhSk1w2r0csdLkFkoCcBFJ6s=",
+    "signer": "B0C64D14301CC6EFAEDF60E4E4B71D5EEC39C284"
   },
   "zstd": {
     "version": "1.6.0",
     "url": "https://github.com/facebook/zstd/archive/refs/tags/v1.6.0.tar.gz",
-    "hash": "sha256-bzIcrgp7uYeJ+LEv6Nb9Nd41jGfJvUvDZ0nxQBu5Tvo="
+    "hash": "sha256-bzIcrgp7uYeJ+LEv6Nb9Nd41jGfJvUvDZ0nxQBu5Tvo=",
+    "signer": "4EF4AC63455FC9F4545D9B7DEF8FE99528B52FFD"
   }
 }

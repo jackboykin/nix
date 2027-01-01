@@ -2,42 +2,50 @@
   "ark": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/ark-26.12.0.tar.xz",
-    "hash": "sha256-kNVzFp/yO+6O4upVwigzBTsCEZU6YL2cznENvBoo2ZY="
+    "hash": "sha256-kNVzFp/yO+6O4upVwigzBTsCEZU6YL2cznENvBoo2ZY=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "attica": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/attica-6.33.0.tar.xz",
-    "hash": "sha256-BoONL2I092Yp63JK082qYcljKD2cCRJ/38cSFxuWTXs="
+    "hash": "sha256-BoONL2I092Yp63JK082qYcljKD2cCRJ/38cSFxuWTXs=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "aurorae": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/aurorae-6.8.4.tar.xz",
-    "hash": "sha256-zroYZ2f9C2vWMw9g4CVeNEZvgaBmioYoOXRtQir2w7M="
+    "hash": "sha256-zroYZ2f9C2vWMw9g4CVeNEZvgaBmioYoOXRtQir2w7M=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "baloo": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/baloo-6.33.0.tar.xz",
-    "hash": "sha256-TAGDbNXzzwjRDXn7INRnrghh9zw3JRO2Q34nWUF7gB4="
+    "hash": "sha256-TAGDbNXzzwjRDXn7INRnrghh9zw3JRO2Q34nWUF7gB4=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "baloo-widgets": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/baloo-widgets-26.12.0.tar.xz",
-    "hash": "sha256-O3jQFwWZ7HAKvdEC6ABuV0Wo/ceDuCPd181/gI5jFrM="
+    "hash": "sha256-O3jQFwWZ7HAKvdEC6ABuV0Wo/ceDuCPd181/gI5jFrM=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "breeze": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/breeze-6.8.4.tar.xz",
-    "hash": "sha256-kSKh42T2KgaebP3u940EoxQ8uBqnSh3jWC+GvxjBfZ8="
+    "hash": "sha256-kSKh42T2KgaebP3u940EoxQ8uBqnSh3jWC+GvxjBfZ8=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "breeze-gtk": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/breeze-gtk-6.8.4.tar.xz",
-    "hash": "sha256-z8ptOIB1ZEZtEzU3ca+RnbV4bubrGOwcTwyCAgqJDnM="
+    "hash": "sha256-z8ptOIB1ZEZtEzU3ca+RnbV4bubrGOwcTwyCAgqJDnM=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "breeze-icons": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/breeze-icons-6.33.0.tar.xz",
-    "hash": "sha256-VKvh5LipKvh3mitDZj0g/dJTVIXml3xYODEgKAHROnM="
+    "hash": "sha256-VKvh5LipKvh3mitDZj0g/dJTVIXml3xYODEgKAHROnM=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "corrosion": {
     "version": "0.6.1",
@@ -47,7 +55,8 @@
   "cxx-rust-cssparser": {
     "version": "1.1.0",
     "url": "https://invent.kde.org/libraries/cxx-rust-cssparser/-/archive/v1.1.0/cxx-rust-cssparser.tar.gz",
-    "hash": "sha256-0GO299lTzKh6YwNytuDHu+JlBT+d9E4R1VDWrXueVlM="
+    "hash": "sha256-0GO299lTzKh6YwNytuDHu+JlBT+d9E4R1VDWrXueVlM=",
+    "signer": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
   },
   "cython": {
     "version": "3.3.2",
@@ -62,7 +71,8 @@
   "dolphin": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/dolphin-26.12.0.tar.xz",
-    "hash": "sha256-LMQ4WWy1pZimOGPLXtyaT1KR3DDeSctrU8cU08gOXy8="
+    "hash": "sha256-LMQ4WWy1pZimOGPLXtyaT1KR3DDeSctrU8cU08gOXy8=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "ebook-tools": {
     "version": "0.2.2",
@@ -72,57 +82,68 @@
   "extra-cmake-modules": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/extra-cmake-modules-6.33.0.tar.xz",
-    "hash": "sha256-OxeM1W27HJou/5WBIaYESik+tXT0cSnlaRAxM/GsRH8="
+    "hash": "sha256-OxeM1W27HJou/5WBIaYESik+tXT0cSnlaRAxM/GsRH8=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "ffmpegthumbs": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/ffmpegthumbs-26.12.0.tar.xz",
-    "hash": "sha256-m4R0Na26ZhM+kOdjTpM/0Y7SWr3iJl0w0XlMHd9KX58="
+    "hash": "sha256-m4R0Na26ZhM+kOdjTpM/0Y7SWr3iJl0w0XlMHd9KX58=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "frameworkintegration": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/frameworkintegration-6.33.0.tar.xz",
-    "hash": "sha256-J9rJxx6pIK7NClrORRJfHUqhEujH8Rr4DTLyUSvmoNw="
+    "hash": "sha256-J9rJxx6pIK7NClrORRJfHUqhEujH8Rr4DTLyUSvmoNw=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "gwenview": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/gwenview-26.12.0.tar.xz",
-    "hash": "sha256-xClkYjYikwBALC1peCCY1FySLNw3tUcOIMoPR6WbU+8="
+    "hash": "sha256-xClkYjYikwBALC1peCCY1FySLNw3tUcOIMoPR6WbU+8=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "kactivitymanagerd": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kactivitymanagerd-6.8.4.tar.xz",
-    "hash": "sha256-ozCVNdikMzsWOuagOsYtW22aI2Fx6aCHth/J6JWN9Qo="
+    "hash": "sha256-ozCVNdikMzsWOuagOsYtW22aI2Fx6aCHth/J6JWN9Qo=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "karchive": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/karchive-6.33.0.tar.xz",
-    "hash": "sha256-oNgCiWEe46i/PSWjGg814iGH8KDOfS2N19JS5rAh0gI="
+    "hash": "sha256-oNgCiWEe46i/PSWjGg814iGH8KDOfS2N19JS5rAh0gI=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kate": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/kate-26.12.0.tar.xz",
-    "hash": "sha256-0ikCbu2BYV4tdWBGSCh5GsiLe8SN5A73IDaJ4/jLyWA="
+    "hash": "sha256-0ikCbu2BYV4tdWBGSCh5GsiLe8SN5A73IDaJ4/jLyWA=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "kauth": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kauth-6.33.0.tar.xz",
-    "hash": "sha256-0lbpcShH3nLTecNXzbmwO4xkTqGRs5dI8YsN8EeIKrA="
+    "hash": "sha256-0lbpcShH3nLTecNXzbmwO4xkTqGRs5dI8YsN8EeIKrA=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kbookmarks": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kbookmarks-6.33.0.tar.xz",
-    "hash": "sha256-vSFWTd3ITXQ61x93EdxqCFyjoTPpW60QCUQbv67nhP0="
+    "hash": "sha256-vSFWTd3ITXQ61x93EdxqCFyjoTPpW60QCUQbv67nhP0=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kcmutils": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kcmutils-6.33.0.tar.xz",
-    "hash": "sha256-9//fIznMK9VH7ftlybmpoaSgaHCyelwiYKZ5AhhegaI="
+    "hash": "sha256-9//fIznMK9VH7ftlybmpoaSgaHCyelwiYKZ5AhhegaI=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kcodecs": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kcodecs-6.33.0.tar.xz",
-    "hash": "sha256-czO8aS6POkkr2v0DZIFULnRwMJKOSNtKT4YJ7wSrgw0="
+    "hash": "sha256-czO8aS6POkkr2v0DZIFULnRwMJKOSNtKT4YJ7wSrgw0=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kcolorpicker": {
     "version": "0.3.1",
@@ -132,112 +153,134 @@
   "kcolorscheme": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kcolorscheme-6.33.0.tar.xz",
-    "hash": "sha256-LFNb9CSykAhNLsWm3iaueR30P9W/VcH/P0RRTY6KtJ4="
+    "hash": "sha256-LFNb9CSykAhNLsWm3iaueR30P9W/VcH/P0RRTY6KtJ4=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kcompletion": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kcompletion-6.33.0.tar.xz",
-    "hash": "sha256-kof6nBNTf38nXeriM1bkdZDw/tl98aVP71izfs+E0/8="
+    "hash": "sha256-kof6nBNTf38nXeriM1bkdZDw/tl98aVP71izfs+E0/8=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kconfig": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kconfig-6.33.0.tar.xz",
-    "hash": "sha256-myFrh8UdYnXL2h4DaYTmZjGMarAwEVg/ruYgPkOswNc="
+    "hash": "sha256-myFrh8UdYnXL2h4DaYTmZjGMarAwEVg/ruYgPkOswNc=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kconfigwidgets": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kconfigwidgets-6.33.0.tar.xz",
-    "hash": "sha256-ptyeV5KKVVBwnZAV1ZZrV3Nol4L31/QVPqIQoblXR/M="
+    "hash": "sha256-ptyeV5KKVVBwnZAV1ZZrV3Nol4L31/QVPqIQoblXR/M=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kcoreaddons": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kcoreaddons-6.33.0.tar.xz",
-    "hash": "sha256-F7IEhFwq9a2dT/88q9uiEDkzRQCd7StbROSZ032j+MQ="
+    "hash": "sha256-F7IEhFwq9a2dT/88q9uiEDkzRQCd7StbROSZ032j+MQ=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kcrash": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kcrash-6.33.0.tar.xz",
-    "hash": "sha256-rmTAr4lTAfjIaLQ9w3xH/Jizy8vGiJ/Sqsl6iBrjd/o="
+    "hash": "sha256-rmTAr4lTAfjIaLQ9w3xH/Jizy8vGiJ/Sqsl6iBrjd/o=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kdbusaddons": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kdbusaddons-6.33.0.tar.xz",
-    "hash": "sha256-LgRRXw+Vansf/T7JXvbM+SBaTKP/TAIG29XY76t/H/k="
+    "hash": "sha256-LgRRXw+Vansf/T7JXvbM+SBaTKP/TAIG29XY76t/H/k=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kde-cli-tools": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kde-cli-tools-6.8.4.tar.xz",
-    "hash": "sha256-0hdof3EUR4iQA6HONnoyHfw4ejE6FePXG1AuC5ZEuk0="
+    "hash": "sha256-0hdof3EUR4iQA6HONnoyHfw4ejE6FePXG1AuC5ZEuk0=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kde-gtk-config": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kde-gtk-config-6.8.4.tar.xz",
-    "hash": "sha256-mbrI284sy1WQkLJZP9gaqSkfaXGcJWAhzl1l9MkAvx0="
+    "hash": "sha256-mbrI284sy1WQkLJZP9gaqSkfaXGcJWAhzl1l9MkAvx0=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kdeclarative": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kdeclarative-6.33.0.tar.xz",
-    "hash": "sha256-Mvt1KL8SPA8x8Nqt4n2xdKqQtxePP6BInCHIZ3BVl3g="
+    "hash": "sha256-Mvt1KL8SPA8x8Nqt4n2xdKqQtxePP6BInCHIZ3BVl3g=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kdecoration": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kdecoration-6.8.4.tar.xz",
-    "hash": "sha256-7RECz0fIk4qsebdU5CYGfsQTBLeJZC6PpzH3rynKbz4="
+    "hash": "sha256-7RECz0fIk4qsebdU5CYGfsQTBLeJZC6PpzH3rynKbz4=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kded": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kded-6.33.0.tar.xz",
-    "hash": "sha256-bjimKumfyMPhwpJ0LlPmaEgX0uNPnL11fxNG8NFGhUs="
+    "hash": "sha256-bjimKumfyMPhwpJ0LlPmaEgX0uNPnL11fxNG8NFGhUs=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kdegraphics-thumbnailers": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/kdegraphics-thumbnailers-26.12.0.tar.xz",
-    "hash": "sha256-BqJv/QD/aX3pvoS5z7eIphJq0vwEFuCthDir1pdECzU="
+    "hash": "sha256-BqJv/QD/aX3pvoS5z7eIphJq0vwEFuCthDir1pdECzU=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "kdeplasma-addons": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kdeplasma-addons-6.8.4.tar.xz",
-    "hash": "sha256-j0a/PEYpQj09146DoI0R1oKK7prhjQl7pso03Au6Zf4="
+    "hash": "sha256-j0a/PEYpQj09146DoI0R1oKK7prhjQl7pso03Au6Zf4=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kfilemetadata": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kfilemetadata-6.33.0.tar.xz",
-    "hash": "sha256-76E+Djz1kFvP7AC6AS6DmfBqzV6Og8NrJtq/nGydcW0="
+    "hash": "sha256-76E+Djz1kFvP7AC6AS6DmfBqzV6Og8NrJtq/nGydcW0=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kglobalaccel": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kglobalaccel-6.33.0.tar.xz",
-    "hash": "sha256-fRN/Zm5fauYdKR38EIcmSkRykK0YolLGfoern9kREbE="
+    "hash": "sha256-fRN/Zm5fauYdKR38EIcmSkRykK0YolLGfoern9kREbE=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kglobalacceld": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kglobalacceld-6.8.4.tar.xz",
-    "hash": "sha256-kpWEbViYCFHTCjRJtta21Hz4SkJ8LYwNaZUuaiTFcDI="
+    "hash": "sha256-kpWEbViYCFHTCjRJtta21Hz4SkJ8LYwNaZUuaiTFcDI=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kguiaddons": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kguiaddons-6.33.0.tar.xz",
-    "hash": "sha256-KmBYdD7Jb0V0I1DOCtao1Qg1Q6zQNH5g44JcBfCsg/4="
+    "hash": "sha256-KmBYdD7Jb0V0I1DOCtao1Qg1Q6zQNH5g44JcBfCsg/4=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kholidays": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kholidays-6.33.0.tar.xz",
-    "hash": "sha256-h8GS3hzoZNLkjE2vaV5Y+KA/e+qWzi7/IPhO9CZUbpo="
+    "hash": "sha256-h8GS3hzoZNLkjE2vaV5Y+KA/e+qWzi7/IPhO9CZUbpo=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "ki18n": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/ki18n-6.33.0.tar.xz",
-    "hash": "sha256-PqQW5Q+Wy1Xak4e4HZlQ2MGkB+j/iY+CVCurJECCAaQ="
+    "hash": "sha256-PqQW5Q+Wy1Xak4e4HZlQ2MGkB+j/iY+CVCurJECCAaQ=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kiconthemes": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kiconthemes-6.33.0.tar.xz",
-    "hash": "sha256-4ZGHIxY+RgmScf1SOxKkvgL1dtpeyMgScF4lyMp/2j0="
+    "hash": "sha256-4ZGHIxY+RgmScf1SOxKkvgL1dtpeyMgScF4lyMp/2j0=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kidletime": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kidletime-6.33.0.tar.xz",
-    "hash": "sha256-TNjJz9RwBcd3EM6KqFDLiCy5iINn0M9XDnLYrVwxAL4="
+    "hash": "sha256-TNjJz9RwBcd3EM6KqFDLiCy5iINn0M9XDnLYrVwxAL4=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kimageannotator": {
     "version": "0.7.2",
@@ -247,97 +290,116 @@
   "kimageformats": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kimageformats-6.33.0.tar.xz",
-    "hash": "sha256-6oUgAdrj3yp0CltUXjcyBFED1LowSVP0MZQLfh5GG7Y="
+    "hash": "sha256-6oUgAdrj3yp0CltUXjcyBFED1LowSVP0MZQLfh5GG7Y=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kinfocenter": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kinfocenter-6.8.4.tar.xz",
-    "hash": "sha256-C1zr5lKP1DGxDXGlJqPqnWAYhAYcIDmKdgXO/Q7InWo="
+    "hash": "sha256-C1zr5lKP1DGxDXGlJqPqnWAYhAYcIDmKdgXO/Q7InWo=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kio": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kio-6.33.0.tar.xz",
-    "hash": "sha256-BzUiC/3RbFmlWT7xbAwb30YjLb9IuBEznUGs/zlJHY0="
+    "hash": "sha256-BzUiC/3RbFmlWT7xbAwb30YjLb9IuBEznUGs/zlJHY0=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kio-extras": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/kio-extras-26.12.0.tar.xz",
-    "hash": "sha256-RSnF5C7v3WaWiAPVTwIy6Z48ehghjZSfngZPwx1XrMs="
+    "hash": "sha256-RSnF5C7v3WaWiAPVTwIy6Z48ehghjZSfngZPwx1XrMs=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "kirigami": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kirigami-6.33.0.tar.xz",
-    "hash": "sha256-o+4War98nFx4iBDXIPpK6NyU9LNHDqWfsbJjY821x5Y="
+    "hash": "sha256-o+4War98nFx4iBDXIPpK6NyU9LNHDqWfsbJjY821x5Y=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kirigami-addons": {
     "version": "1.16.2",
     "url": "https://download.kde.org/stable/kirigami-addons/kirigami-addons-1.16.2.tar.xz",
-    "hash": "sha256-WrsDAp4YmymR1y4+Zc5PFd5eLgZdGqMfLG+ucqCdd+I="
+    "hash": "sha256-WrsDAp4YmymR1y4+Zc5PFd5eLgZdGqMfLG+ucqCdd+I=",
+    "signer": "39FFA93CAE9C6AFC212AD00202325448204E452A"
   },
   "kitemmodels": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kitemmodels-6.33.0.tar.xz",
-    "hash": "sha256-UJ2/9sMdhhFrXwFXyfffwaRzsPje8Vwd4jqwC8z0LBw="
+    "hash": "sha256-UJ2/9sMdhhFrXwFXyfffwaRzsPje8Vwd4jqwC8z0LBw=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kitemviews": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kitemviews-6.33.0.tar.xz",
-    "hash": "sha256-A7CpwRHOBtWkfRvH74JfFmJE5XZ9OA6nVW09R7wXFZE="
+    "hash": "sha256-A7CpwRHOBtWkfRvH74JfFmJE5XZ9OA6nVW09R7wXFZE=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kjobwidgets": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kjobwidgets-6.33.0.tar.xz",
-    "hash": "sha256-e3AcAUqNp/wk9lOdHrFmNySAgClKLo8ehYbWD/rUYPU="
+    "hash": "sha256-e3AcAUqNp/wk9lOdHrFmNySAgClKLo8ehYbWD/rUYPU=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kmenuedit": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kmenuedit-6.8.4.tar.xz",
-    "hash": "sha256-/2DRZjEc0xih17HtNyTMFfgiSWuuKjJI4VOB+s9usD0="
+    "hash": "sha256-/2DRZjEc0xih17HtNyTMFfgiSWuuKjJI4VOB+s9usD0=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "knewstuff": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/knewstuff-6.33.0.tar.xz",
-    "hash": "sha256-PJ4puktSLrRmvumCgAaKxYZUo9SLoG5dB+cwEqaPRnI="
+    "hash": "sha256-PJ4puktSLrRmvumCgAaKxYZUo9SLoG5dB+cwEqaPRnI=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "knighttime": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/knighttime-6.8.4.tar.xz",
-    "hash": "sha256-2I+pvJnrwtgxB9tfgJp0N87XWV6+hfDdt1HHWwOeGLw="
+    "hash": "sha256-2I+pvJnrwtgxB9tfgJp0N87XWV6+hfDdt1HHWwOeGLw=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "knotifications": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/knotifications-6.33.0.tar.xz",
-    "hash": "sha256-f3OnQljHpb5+4w6wtCcFVySTrMN/s56ALW8OefJ35ug="
+    "hash": "sha256-f3OnQljHpb5+4w6wtCcFVySTrMN/s56ALW8OefJ35ug=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "knotifyconfig": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/knotifyconfig-6.33.0.tar.xz",
-    "hash": "sha256-J00xWiPTlAQw4rfHLpW/DY2qBHaoeY0y9z63zZNEZF8="
+    "hash": "sha256-J00xWiPTlAQw4rfHLpW/DY2qBHaoeY0y9z63zZNEZF8=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kpackage": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kpackage-6.33.0.tar.xz",
-    "hash": "sha256-HP8qPT73q5Bj+z06BGJeux+rtmu9sZU6odstaAfAnmA="
+    "hash": "sha256-HP8qPT73q5Bj+z06BGJeux+rtmu9sZU6odstaAfAnmA=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kparts": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kparts-6.33.0.tar.xz",
-    "hash": "sha256-ghI3Z9P/2v/JxvqimvJKIQs664Mb4c7+nUzz8Y7zG+o="
+    "hash": "sha256-ghI3Z9P/2v/JxvqimvJKIQs664Mb4c7+nUzz8Y7zG+o=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kpipewire": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kpipewire-6.8.4.tar.xz",
-    "hash": "sha256-MuABEFs5t4XqXa0+bGGZtr1+7+JgKOZiFRdjqKqQ0i8="
+    "hash": "sha256-MuABEFs5t4XqXa0+bGGZtr1+7+JgKOZiFRdjqKqQ0i8=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kpty": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kpty-6.33.0.tar.xz",
-    "hash": "sha256-SydueRAzJmQI5ZoxY/s1bafY5GStAPNglxSzwdA0V2Y="
+    "hash": "sha256-SydueRAzJmQI5ZoxY/s1bafY5GStAPNglxSzwdA0V2Y=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kquickcharts": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kquickcharts-6.33.0.tar.xz",
-    "hash": "sha256-6lrr2aWEqfvFT2dX78noq9buqYwVFWMEM0esYnh2C9M="
+    "hash": "sha256-6lrr2aWEqfvFT2dX78noq9buqYwVFWMEM0esYnh2C9M=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kquickimageeditor": {
     "version": "0.7.0.1",
@@ -347,92 +409,110 @@
   "krunner": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/krunner-6.33.0.tar.xz",
-    "hash": "sha256-cLOei6EcryKG9q0ySqL6RoIS/a8ZlReYYr6Xao5pgms="
+    "hash": "sha256-cLOei6EcryKG9q0ySqL6RoIS/a8ZlReYYr6Xao5pgms=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kscreen": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kscreen-6.8.4.tar.xz",
-    "hash": "sha256-UccI8QI9N4rP5hwTXJWIV+wrvNpAcurxiRiuBuWhjmg="
+    "hash": "sha256-UccI8QI9N4rP5hwTXJWIV+wrvNpAcurxiRiuBuWhjmg=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kscreenlocker": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kscreenlocker-6.8.4.tar.xz",
-    "hash": "sha256-th8Vd3QMAzhZG7pzVVyS7+MJ3qfggjab3tPOzV7efc0="
+    "hash": "sha256-th8Vd3QMAzhZG7pzVVyS7+MJ3qfggjab3tPOzV7efc0=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kservice": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kservice-6.33.0.tar.xz",
-    "hash": "sha256-1+E6FyqLI+3Th39AUG3hZegdh6P8jycTiA+bfEMZOSU="
+    "hash": "sha256-1+E6FyqLI+3Th39AUG3hZegdh6P8jycTiA+bfEMZOSU=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kstatusnotifieritem": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kstatusnotifieritem-6.33.0.tar.xz",
-    "hash": "sha256-8ydojzVVUDJMGSRwxIzV47AHfnhBncXUcxjqI8358+0="
+    "hash": "sha256-8ydojzVVUDJMGSRwxIzV47AHfnhBncXUcxjqI8358+0=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "ksvg": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/ksvg-6.33.0.tar.xz",
-    "hash": "sha256-TbieVpfKG9oOjCSGO2HfnRwAecH6n39z2c2MwPnSz2M="
+    "hash": "sha256-TbieVpfKG9oOjCSGO2HfnRwAecH6n39z2c2MwPnSz2M=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "ksystemstats": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/ksystemstats-6.8.4.tar.xz",
-    "hash": "sha256-4okQPWCmm8kdWYeoPFY3qHGB+DIWCXiZgxygNWiS7vY="
+    "hash": "sha256-4okQPWCmm8kdWYeoPFY3qHGB+DIWCXiZgxygNWiS7vY=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "ktexteditor": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/ktexteditor-6.33.0.tar.xz",
-    "hash": "sha256-HXTxFEui2T1KZBGEaD07bXnPTmYKq3EX17NL6el23tY="
+    "hash": "sha256-HXTxFEui2T1KZBGEaD07bXnPTmYKq3EX17NL6el23tY=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "ktextwidgets": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/ktextwidgets-6.33.0.tar.xz",
-    "hash": "sha256-09qYx1r6PmUrJsAjljlJ9ezDjCsEA106/eJfBLynAFQ="
+    "hash": "sha256-09qYx1r6PmUrJsAjljlJ9ezDjCsEA106/eJfBLynAFQ=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kunitconversion": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kunitconversion-6.33.0.tar.xz",
-    "hash": "sha256-vG7ws8ZO8LKQ93RRlCKVP8ymC3Y3DtSHQRqQ/xqT5Zc="
+    "hash": "sha256-vG7ws8ZO8LKQ93RRlCKVP8ymC3Y3DtSHQRqQ/xqT5Zc=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kuserfeedback": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kuserfeedback-6.33.0.tar.xz",
-    "hash": "sha256-kBqBjy+RntXzMdpKweJTa6V+7ydzrDyYFPiwdZ2U2/A="
+    "hash": "sha256-kBqBjy+RntXzMdpKweJTa6V+7ydzrDyYFPiwdZ2U2/A=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kwallet": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kwallet-6.33.0.tar.xz",
-    "hash": "sha256-jZbQssmW1vryt6TzLLcemHX6I0tYYfUV9BEdPtn2UFc="
+    "hash": "sha256-jZbQssmW1vryt6TzLLcemHX6I0tYYfUV9BEdPtn2UFc=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kwayland": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kwayland-6.8.4.tar.xz",
-    "hash": "sha256-zL8LN6TqjWx9vCZ8ch4wCVr9soZVM0QAmVppmvdfM2E="
+    "hash": "sha256-zL8LN6TqjWx9vCZ8ch4wCVr9soZVM0QAmVppmvdfM2E=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kwidgetsaddons": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kwidgetsaddons-6.33.0.tar.xz",
-    "hash": "sha256-6szYKKLxVXL8HTLgUjLGN0M1YKuOH4sDCZxQbUFy8Xg="
+    "hash": "sha256-6szYKKLxVXL8HTLgUjLGN0M1YKuOH4sDCZxQbUFy8Xg=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kwin": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/kwin-6.8.4.tar.xz",
-    "hash": "sha256-BgZQ3P9NUkKx2rlbgWv6/M+HqHez+rJmj3ZYyi3YznQ="
+    "hash": "sha256-BgZQ3P9NUkKx2rlbgWv6/M+HqHez+rJmj3ZYyi3YznQ=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "kwindowsystem": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kwindowsystem-6.33.0.tar.xz",
-    "hash": "sha256-SgHnPJnsbvc2cNVApnw3ey7n79A8H4NpQGTlp1maCCo="
+    "hash": "sha256-SgHnPJnsbvc2cNVApnw3ey7n79A8H4NpQGTlp1maCCo=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "kxmlgui": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kxmlgui-6.33.0.tar.xz",
-    "hash": "sha256-c4qloG5Tnq7ptOOqvcCJJWpK2DlhhIYEpHHZwqmv5Rw="
+    "hash": "sha256-c4qloG5Tnq7ptOOqvcCJJWpK2DlhhIYEpHHZwqmv5Rw=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "layer-shell-qt": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/layer-shell-qt-6.8.4.tar.xz",
-    "hash": "sha256-SejZaVOHicDOsZE2xKynuQ9iQQrwibg/JfGcATUEfHY="
+    "hash": "sha256-SejZaVOHicDOsZE2xKynuQ9iQQrwibg/JfGcATUEfHY=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "leptonica": {
     "version": "1.87.0",
@@ -452,22 +532,26 @@
   "libkdcraw": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/libkdcraw-26.12.0.tar.xz",
-    "hash": "sha256-B5XjJ6KTnl/IGowmIGFk7PJ/3YzXXtJGK2TbEFO7mrs="
+    "hash": "sha256-B5XjJ6KTnl/IGowmIGFk7PJ/3YzXXtJGK2TbEFO7mrs=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "libkscreen": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/libkscreen-6.8.4.tar.xz",
-    "hash": "sha256-vKGV5N1ZJaFnueILEOCAudkVLGPgyLrELoIvyFOamew="
+    "hash": "sha256-vKGV5N1ZJaFnueILEOCAudkVLGPgyLrELoIvyFOamew=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "libksysguard": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/libksysguard-6.8.4.tar.xz",
-    "hash": "sha256-csuEpO7QPP6TUC3nRP3t4Lo2+daPQ/GmvWG8zwQCPLM="
+    "hash": "sha256-csuEpO7QPP6TUC3nRP3t4Lo2+daPQ/GmvWG8zwQCPLM=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "libplasma": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/libplasma-6.8.4.tar.xz",
-    "hash": "sha256-d6HHiWNa0kblevQAZfZ0bzU9A1qZtYkL59tcs6IXWj4="
+    "hash": "sha256-d6HHiWNa0kblevQAZfZ0bzU9A1qZtYkL59tcs6IXWj4=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "libproxy": {
     "version": "0.5.12",
@@ -492,7 +576,8 @@
   "libxft": {
     "version": "2.3.9",
     "url": "https://xorg.freedesktop.org/releases/individual/lib/libXft-2.3.9.tar.xz",
-    "hash": "sha256-vyioNaff1HR6QYIPVHObw+dLw30A1ioN02tXvGNLAhs="
+    "hash": "sha256-vyioNaff1HR6QYIPVHObw+dLw30A1ioN02tXvGNLAhs=",
+    "signer": "19882D92DDA4C400C22C0D56CC2AF4472167BE03"
   },
   "libxslt": {
     "version": "1.1.45",
@@ -512,17 +597,20 @@
   "milou": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/milou-6.8.4.tar.xz",
-    "hash": "sha256-FQkha32NdlSUOmZYYVwdfuzIP6SfNvfoEXwuo41FE18="
+    "hash": "sha256-FQkha32NdlSUOmZYYVwdfuzIP6SfNvfoEXwuo41FE18=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "ocean-sound-theme": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/ocean-sound-theme-6.8.4.tar.xz",
-    "hash": "sha256-fSOO9ovgkUEyLq30eAsJQbKK05mEVZ+3E1Qy2fejvKo="
+    "hash": "sha256-fSOO9ovgkUEyLq30eAsJQbKK05mEVZ+3E1Qy2fejvKo=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "okular": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/okular-26.12.0.tar.xz",
-    "hash": "sha256-2oW0x/cfEPFDIZmP81zHuARMUcq4R+pMZJzyhIj0PY8="
+    "hash": "sha256-2oW0x/cfEPFDIZmP81zHuARMUcq4R+pMZJzyhIj0PY8=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "opencv": {
     "version": "4.14.0",
@@ -532,72 +620,86 @@
   "plasma-activities": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/plasma-activities-6.8.4.tar.xz",
-    "hash": "sha256-yO7KFOQSloB+z8c9wSslCARx+vKCex1yD6dNJPnV8jg="
+    "hash": "sha256-yO7KFOQSloB+z8c9wSslCARx+vKCex1yD6dNJPnV8jg=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "plasma-activities-stats": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/plasma-activities-stats-6.8.4.tar.xz",
-    "hash": "sha256-kiTCSzNwEFzuCN2sLzbA0UGUFyGiXlCHp4/ZBHkBp/I="
+    "hash": "sha256-kiTCSzNwEFzuCN2sLzbA0UGUFyGiXlCHp4/ZBHkBp/I=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "plasma-desktop": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/plasma-desktop-6.8.4.tar.xz",
-    "hash": "sha256-K1BWfiHS7M2gVY/DlCb8to3Yl0yHehlr/IBMvB4bWf8="
+    "hash": "sha256-K1BWfiHS7M2gVY/DlCb8to3Yl0yHehlr/IBMvB4bWf8=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "plasma-integration": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/plasma-integration-6.8.4.tar.xz",
-    "hash": "sha256-+6sKqhwOdNpobkKdMF4KCD+SXat/2KUglSGei5qchqo="
+    "hash": "sha256-+6sKqhwOdNpobkKdMF4KCD+SXat/2KUglSGei5qchqo=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "plasma-pa": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/plasma-pa-6.8.4.tar.xz",
-    "hash": "sha256-Nno5mOAd2HGc92DApnL5bfAZVFSrH4JChgn5RNVr9nU="
+    "hash": "sha256-Nno5mOAd2HGc92DApnL5bfAZVFSrH4JChgn5RNVr9nU=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "plasma-systemmonitor": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/plasma-systemmonitor-6.8.4.tar.xz",
-    "hash": "sha256-maNlZjuN2wrb7aO4QEl0Ivs73ziCH8c0rYWxzSDsmpc="
+    "hash": "sha256-maNlZjuN2wrb7aO4QEl0Ivs73ziCH8c0rYWxzSDsmpc=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "plasma-wayland-protocols": {
     "version": "1.23.0",
     "url": "https://download.kde.org/stable/plasma-wayland-protocols/plasma-wayland-protocols-1.23.0.tar.xz",
-    "hash": "sha256-2Eqt0+24NEZSk3lEtvpkN5RGZ86EKi7/o4qovXk1hTw="
+    "hash": "sha256-2Eqt0+24NEZSk3lEtvpkN5RGZ86EKi7/o4qovXk1hTw=",
+    "signer": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
   },
   "plasma-workspace": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.xz",
-    "hash": "sha256-nbkTVlCAzCqr2121UhzlBt/LWsyiCnk1FH0uIN63lb8="
+    "hash": "sha256-nbkTVlCAzCqr2121UhzlBt/LWsyiCnk1FH0uIN63lb8=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "plasma5support": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/plasma5support-6.8.4.tar.xz",
-    "hash": "sha256-nefLktR0sNZ1ulYHAS2Vrq4EG2AqxYKml4QUp1rrlwI="
+    "hash": "sha256-nefLktR0sNZ1ulYHAS2Vrq4EG2AqxYKml4QUp1rrlwI=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "polkit-kde-agent-1": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/polkit-kde-agent-1-6.8.4.tar.xz",
-    "hash": "sha256-r9Rl2b2tbx5MUjFJRLH7dU7UhaFzarhUvyLlJZub0qw="
+    "hash": "sha256-r9Rl2b2tbx5MUjFJRLH7dU7UhaFzarhUvyLlJZub0qw=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "polkit-qt-1": {
     "version": "0.201.1",
     "url": "https://download.kde.org/stable/polkit-qt-1/polkit-qt-1-0.201.1.tar.xz",
-    "hash": "sha256-ZNSjoVOuiMBh5TJJ+vZtetlUvGFtClNqFFOIzPj3bTw="
+    "hash": "sha256-ZNSjoVOuiMBh5TJJ+vZtetlUvGFtClNqFFOIzPj3bTw=",
+    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "powerdevil": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/powerdevil-6.8.4.tar.xz",
-    "hash": "sha256-HCL4BSykcPSao58zImERH0IPC//RsCAnL3jUz/6/FYs="
+    "hash": "sha256-HCL4BSykcPSao58zImERH0IPC//RsCAnL3jUz/6/FYs=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "prison": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/prison-6.33.0.tar.xz",
-    "hash": "sha256-Cdt4f5RVq5RfeVE/r5G6ZV/GpTuDVYT5JC+mcqAO2AQ="
+    "hash": "sha256-Cdt4f5RVq5RfeVE/r5G6ZV/GpTuDVYT5JC+mcqAO2AQ=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "pulseaudio-qt": {
     "version": "1.9.0",
     "url": "https://download.kde.org/stable/pulseaudio-qt/pulseaudio-qt-1.9.0.tar.xz",
-    "hash": "sha256-llMAN/3OwOzpgpdXCFVSXzYXrXhL1sNKGRf0cnBZ25Y="
+    "hash": "sha256-llMAN/3OwOzpgpdXCFVSXzYXrXhL1sNKGRf0cnBZ25Y=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "pycairo": {
     "version": "1.29.2",
@@ -612,12 +714,14 @@
   "qqc2-breeze-style": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/qqc2-breeze-style-6.8.4.tar.xz",
-    "hash": "sha256-9olHz6kXf+X6G7xpsJsJgmflHbIkEgIVnSDh5ka1abM="
+    "hash": "sha256-9olHz6kXf+X6G7xpsJsJgmflHbIkEgIVnSDh5ka1abM=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "qqc2-desktop-style": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/qqc2-desktop-style-6.33.0.tar.xz",
-    "hash": "sha256-m0HEGOdIOnuMHuTtbqwJenYf9qv/QTDjaT61DWe0wVc="
+    "hash": "sha256-m0HEGOdIOnuMHuTtbqwJenYf9qv/QTDjaT61DWe0wVc=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "sassc": {
     "version": "3.6.2",
@@ -632,56 +736,67 @@
   "solid": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/solid-6.33.0.tar.xz",
-    "hash": "sha256-Shy65Ektjxj7gclcY38EEsmTCi6MQtTsXC54q+JMmmM="
+    "hash": "sha256-Shy65Ektjxj7gclcY38EEsmTCi6MQtTsXC54q+JMmmM=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "sonnet": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/sonnet-6.33.0.tar.xz",
-    "hash": "sha256-DrmtCA9icXo07xYAxLUd4AKbwT2UT8QINGUlmUSC7Ew="
+    "hash": "sha256-DrmtCA9icXo07xYAxLUd4AKbwT2UT8QINGUlmUSC7Ew=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "spectacle": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/spectacle-6.8.4.tar.xz",
-    "hash": "sha256-LocKCZ01oA9RADyD0aQHxXHGq8Hj9orxNkNE+rSvKHY="
+    "hash": "sha256-LocKCZ01oA9RADyD0aQHxXHGq8Hj9orxNkNE+rSvKHY=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "syndication": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/syndication-6.33.0.tar.xz",
-    "hash": "sha256-Zzsb3NV/j90bj5HvtQi4nhdtF9GWsPsrJwVbcCQNv04="
+    "hash": "sha256-Zzsb3NV/j90bj5HvtQi4nhdtF9GWsPsrJwVbcCQNv04=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "syntax-highlighting": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/syntax-highlighting-6.33.0.tar.xz",
-    "hash": "sha256-CrEmz9RwS+R8SLqmkIFgGhYJBzNAIIsRpaflTE/8MnA="
+    "hash": "sha256-CrEmz9RwS+R8SLqmkIFgGhYJBzNAIIsRpaflTE/8MnA=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "systemsettings": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/systemsettings-6.8.4.tar.xz",
-    "hash": "sha256-Z3uZVVcM9yk4IP6l3i3LL3KEBuxYUVlk+KpT/W+zqqA="
+    "hash": "sha256-Z3uZVVcM9yk4IP6l3i3LL3KEBuxYUVlk+KpT/W+zqqA=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "tessdata": {
     "version": "4.1.0",
     "url": "https://github.com/tesseract-ocr/tessdata_fast/archive/refs/tags/4.1.0.tar.gz",
-    "hash": "sha256-BAH7CDexCgZ5XFfWBmpGFSjj/nbJy4MRRb0ftC4DYdQ="
+    "hash": "sha256-BAH7CDexCgZ5XFfWBmpGFSjj/nbJy4MRRb0ftC4DYdQ=",
+    "signer": "49236FEA75C95D698EC2B78AE08C21D5677450AD"
   },
   "tesseract": {
     "version": "5.5.6",
     "url": "https://github.com/tesseract-ocr/tesseract/archive/5.5.6.tar.gz",
-    "hash": "sha256-jMbzRfkkPXosa1uw4HPhEIpJ8MG/BB/lGYtrDwwdpPs="
+    "hash": "sha256-jMbzRfkkPXosa1uw4HPhEIpJ8MG/BB/lGYtrDwwdpPs=",
+    "signer": "49236FEA75C95D698EC2B78AE08C21D5677450AD"
   },
   "threadweaver": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/threadweaver-6.33.0.tar.xz",
-    "hash": "sha256-ST7QM6XO63HGtSv2votPx8bfE4jmCCwqRKSP4JkI88Q="
+    "hash": "sha256-ST7QM6XO63HGtSv2votPx8bfE4jmCCwqRKSP4JkI88Q=",
+    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
   "union": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/union-6.8.4.tar.xz",
-    "hash": "sha256-nnmQYBZIXCRFpEr7nMwkinqz0TOQMtUtItOI+vhgw9c="
+    "hash": "sha256-nnmQYBZIXCRFpEr7nMwkinqz0TOQMtUtItOI+vhgw9c=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "xdg-desktop-portal-kde": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/xdg-desktop-portal-kde-6.8.4.tar.xz",
-    "hash": "sha256-ifZC9KCIxiG+VOqKgvlhB8Hub+74oOf73XyVjwvDM1o="
+    "hash": "sha256-ifZC9KCIxiG+VOqKgvlhB8Hub+74oOf73XyVjwvDM1o=",
+    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   }
 }

@@ -48,8 +48,26 @@ let
     );
 
   inputs =
-    builtins.mapAttrs (_: fetch) pins.sources
-    // builtins.mapAttrs (_: pin: flake (fetch pin)) pins.flakes;
+    builtins.mapAttrs (_: pin: let
+      commit = builtins.match ".*/([0-9a-f]{40})[.]tar[.]gz" pin.url;
+      rev =
+        pin.rev or (
+          if commit == null
+          then pin.hash
+          else builtins.head commit
+        );
+      tree = {
+        inherit rev;
+        shortRev = builtins.substring 0 7 rev;
+        lastModifiedDate = pin.version;
+        narHash = pin.hash;
+        outPath = import ./packages/pin.nix pin;
+      };
+    in
+      if pin.flake or false
+      then flake tree
+      else tree)
+    pins;
 
   pool =
     inputs

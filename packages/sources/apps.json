@@ -46,31 +46,36 @@
     "version": "0.6.0-1",
     "url": "https://snapshot.debian.org/archive/debian/20261225T000000Z/pool/main/liba/libayatana-appindicator/libayatana-appindicator3-1_0.6.0-1_amd64.deb",
     "hash": "sha256-EMrhGhuRUl1E0dMvQAjD2JN/9MepabrcQKTl2EOkb3w=",
-    "type": "file"
+    "type": "file",
+    "line": "0.6.0-1"
   },
   "deb-dbusmenu": {
     "version": "18.10-4b2",
     "url": "https://snapshot.debian.org/archive/debian/20261225T000000Z/pool/main/libd/libdbusmenu/libdbusmenu-glib4_18.10.20180917~bzr492%2Brepack1-4%2Bb2_amd64.deb",
     "hash": "sha256-XD03vei0RaAUM0Ze8oaHGtk9tX178BTSPSDyuRqh2p0=",
-    "type": "file"
+    "type": "file",
+    "line": "18.10-4b2"
   },
   "deb-dbusmenu-gtk": {
     "version": "18.10-4b2",
     "url": "https://snapshot.debian.org/archive/debian/20261225T000000Z/pool/main/libd/libdbusmenu/libdbusmenu-gtk3-4_18.10.20180917~bzr492%2Brepack1-4%2Bb2_amd64.deb",
     "hash": "sha256-dcrSvlYrMALerYlAHgG9OyISWMxJjLit+o9lJ+gTft0=",
-    "type": "file"
+    "type": "file",
+    "line": "18.10-4b2"
   },
   "deb-ido": {
     "version": "0.10.4-1.1",
     "url": "https://snapshot.debian.org/archive/debian/20261225T000000Z/pool/main/a/ayatana-ido/libayatana-ido3-0.4-0_0.10.4-1.1_amd64.deb",
     "hash": "sha256-8VfB9XEy0L8DMzSugI92P5d7dNHIbvEEoZ9XOJa59Hk=",
-    "type": "file"
+    "type": "file",
+    "line": "0.10.4-1.1"
   },
   "deb-indicator": {
     "version": "0.9.4-2.1",
     "url": "https://snapshot.debian.org/archive/debian/20261225T000000Z/pool/main/liba/libayatana-indicator/libayatana-indicator3-7_0.9.4-2.1_amd64.deb",
     "hash": "sha256-ozi1El8NCUCYM4iqtxhLLFWD9C/aP7hT203J1VKMaLY=",
-    "type": "file"
+    "type": "file",
+    "line": "0.9.4-2.1"
   },
   "discord-icon": {
     "version": "4990e23",
@@ -87,7 +92,8 @@
   "dxvk": {
     "version": "3.1.1",
     "url": "https://github.com/doitsujin/dxvk/releases/download/v3.1.1/dxvk-3.1.1.tar.gz",
-    "hash": "sha256-Q97aZNux35SlmcwxuN7C1ctGsp9SoZ6XNgSWH7VyROE="
+    "hash": "sha256-Q97aZNux35SlmcwxuN7C1ctGsp9SoZ6XNgSWH7VyROE=",
+    "signer": "273D040B5113B886D1A090D4C8CC613427A31C99"
   },
   "elan": {
     "version": "4.5.0",
@@ -97,7 +103,8 @@
   "firefox-nightly": {
     "version": "164.0a1",
     "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-29-22-28-36-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
-    "hash": "sha256-4OzTYZrHcAFvlDM29AV+vU/fPTytvfQVNXv42DubQ0Q="
+    "hash": "sha256-4OzTYZrHcAFvlDM29AV+vU/fPTytvfQVNXv42DubQ0Q=",
+    "signer": "14F26682D0916CDD81E37B6D61B7B526D98F0353"
   },
   "font-inter": {
     "version": "4.1",
@@ -117,7 +124,8 @@
   "font-liberation": {
     "version": "2.1.5",
     "url": "https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz",
-    "hash": "sha256-Cj59CnUd0yOfrfKKdeqklaV6hLIgRTbLOz8gad66d7E="
+    "hash": "sha256-Cj59CnUd0yOfrfKKdeqklaV6hLIgRTbLOz8gad66d7E=",
+    "line": "2.1.5"
   },
   "font-noto": {
     "version": "2026.12.01",
@@ -149,12 +157,14 @@
   "go": {
     "version": "1.27.5",
     "url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
-    "hash": "sha256-eKwQaltkaGEQHTI+oKGCxLO/t5JrcrZMOFvEBMleyg8="
+    "hash": "sha256-eKwQaltkaGEQHTI+oKGCxLO/t5JrcrZMOFvEBMleyg8=",
+    "signer": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
   },
   "himalaya": {
     "version": "2.2.1",
     "url": "https://github.com/pimalaya/himalaya/releases/download/v2.2.1/himalaya.x86_64-linux.tgz",
-    "hash": "sha256-OOoiVSIJBLgLurO684XpWNHN6jbzj8kUZwMQbmiW2mM="
+    "hash": "sha256-OOoiVSIJBLgLurO684XpWNHN6jbzj8kUZwMQbmiW2mM=",
+    "signer": "75F0AB7CFE01D077AEE6CAFD353E4A18EE0FAB72"
   },
   "hunk": {
     "version": "0.26.0",
@@ -165,13 +175,15 @@
     "version": "23.1.8",
     "url": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-23.1.8/compiler-rt/lib/builtins/atomic.c",
     "hash": "sha256-loMiPtnLzmjK2yR/LW9jqWa0EE7AGDn6/iClQQgax8Y=",
-    "type": "file"
+    "type": "file",
+    "signer": "D574BD5D1D0E98895E3BF90044F2485E45D59042"
   },
   "libatomic-assembly": {
     "version": "23.1.8",
     "url": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-23.1.8/compiler-rt/lib/builtins/assembly.h",
     "hash": "sha256-DGTFxSnk+s42BLVO+a7zeRm41zy60dY64lsQ0dMuDUQ=",
-    "type": "file"
+    "type": "file",
+    "signer": "D574BD5D1D0E98895E3BF90044F2485E45D59042"
   },
   "node": {
     "version": "26.15.1",
@@ -187,7 +199,8 @@
     "version": "1",
     "url": "https://obsidian.md/images/obsidian-logo-gradient.svg",
     "hash": "sha256-JuTP8KS+EsB73bDqhiPSurj3qjh5esIdDUZXHJXpHlI=",
-    "type": "file"
+    "type": "file",
+    "line": "1"
   },
   "phoenix-patcher": {
     "version": "3422a81",
@@ -202,7 +215,8 @@
   "python-release": {
     "version": "3.15.3",
     "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v4-unknown-linux-gnu-install_only_stripped.tar.gz",
-    "hash": "sha256-JH/V+vKVsmIgRjiZcP3V13zlH3zY0MldqI5w7FP1Krw="
+    "hash": "sha256-JH/V+vKVsmIgRjiZcP3V13zlH3zY0MldqI5w7FP1Krw=",
+    "line": "3.15"
   },
   "rex": {
     "version": "1.1.0-snapshot.3941",
@@ -250,7 +264,8 @@
     "version": "3.13.3",
     "url": "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64",
     "hash": "sha256-bHWmqhVGumjylS+iRM0hVoE3UTKGwEWa+j98z8pjDhE=",
-    "type": "file"
+    "type": "file",
+    "signer": "1CBD23A64DD703A808AF66E71E60B8598833B166"
   },
   "spotify": {
     "version": "1.2.95.453.g0eeebbed",
@@ -322,16 +337,19 @@
   "zig": {
     "version": "0.17.1",
     "url": "https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz",
-    "hash": "sha256-DooO4kc/ZlMaTEttnu57nBTj5k7Xwqy2ibWuEv/jkm8="
+    "hash": "sha256-DooO4kc/ZlMaTEttnu57nBTj5k7Xwqy2ibWuEv/jkm8=",
+    "signer": "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
   },
   "zig-nightly": {
     "version": "0.18.0-dev.2038+a539e62dd",
     "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.2038+a539e62dd.tar.xz",
-    "hash": "sha256-EP9vVYFhlJdR285xpLZ47delrs+kpHet1VxmuakdTS0="
+    "hash": "sha256-EP9vVYFhlJdR285xpLZ47delrs+kpHet1VxmuakdTS0=",
+    "signer": "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
   },
   "zls": {
     "version": "0.17.1",
     "url": "https://builds.zigtools.org/zls-x86_64-linux-0.17.1.tar.xz",
-    "hash": "sha256-RBHmiMkNu3CpK2WHCsLLr4Us4lRIn7glN3SPqeDY+rw="
+    "hash": "sha256-RBHmiMkNu3CpK2WHCsLLr4Us4lRIn7glN3SPqeDY+rw=",
+    "signer": "RWR+9B91GBZ0zOjh6Lr17+zKf5BoSuFvrx2xSeDE57uIYvnKBGmMjOex"
   }
 }

@@ -2,7 +2,8 @@
   "bc": {
     "version": "1.08.2",
     "url": "https://ftpmirror.gnu.org/gnu/bc/bc-1.08.2.tar.gz",
-    "hash": "sha256-Q0hfBKoBophJbnzmaRu535vPXSp44kEgv40D2G04hAQ="
+    "hash": "sha256-Q0hfBKoBophJbnzmaRu535vPXSp44kEgv40D2G04hAQ=",
+    "signer": "325B54E4653F935A25CF32BDA186278D426A38E9"
   },
   "bindgen": {
     "version": "0.73.2",
@@ -17,7 +18,8 @@
   "cmake": {
     "version": "4.5.2",
     "url": "https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-linux-x86_64.tar.gz",
-    "hash": "sha256-sI+Q8B0dp1HeS7ZSV8GaL0+Jw6QZ6zeeCHiZsoDLrFE="
+    "hash": "sha256-sI+Q8B0dp1HeS7ZSV8GaL0+Jw6QZ6zeeCHiZsoDLrFE=",
+    "signer": "CBA23971357C2E6590D9EFD3EC8FEF3A7BFB4EDA"
   },
   "cpio": {
     "version": "2.15",
@@ -27,12 +29,19 @@
   "elfutils": {
     "version": "0.196",
     "url": "https://sourceware.org/elfutils/ftp/0.196/elfutils-0.196.tar.bz2",
-    "hash": "sha256-iQR+tgwgUhnrYgVhUclqL5FA6MSry4JlwlAGBPKGgEI="
+    "hash": "sha256-iQR+tgwgUhnrYgVhUclqL5FA6MSry4JlwlAGBPKGgEI=",
+    "signer": "6C2B631563B8D330578D3CB474FD3FA2779E7073"
   },
   "libbpf": {
     "version": "1.8.0",
     "url": "https://github.com/libbpf/libbpf/archive/refs/tags/v1.8.0.tar.gz",
     "hash": "sha256-8zUtva+sg88CVyOp7LK3uDLZdggDZkd75LbS6x6BkV0="
+  },
+  "llvm": {
+    "version": "23.1.8",
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/LLVM-23.1.8-Linux-X64.tar.zst",
+    "hash": "sha256-0U07GkqneBPUieeeonyd2PnVYPa+QW7OMH3/r446TAs=",
+    "flat": true
   },
   "pahole": {
     "version": "1.32",
@@ -62,7 +71,8 @@
   "xz": {
     "version": "5.8.5",
     "url": "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.xz",
-    "hash": "sha256-JaPUqOMuAXFMP/LpzhY+v4CATKvLeJiALBlB2grFKH8="
+    "hash": "sha256-JaPUqOMuAXFMP/LpzhY+v4CATKvLeJiALBlB2grFKH8=",
+    "signer": "3690C240CE51B4670D30AD1C38EE757D69184620"
   },
   "zram-generator": {
     "version": "1.2.1",

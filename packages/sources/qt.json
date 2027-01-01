@@ -7,12 +7,14 @@
   "md4c": {
     "version": "0.5.3",
     "url": "https://github.com/mity/md4c/archive/refs/tags/release-0.5.3.tar.gz",
-    "hash": "sha256-rsNJlNLsmTEiAARqQ5TovNWmHNikMiRi8eEyn8o43ao="
+    "hash": "sha256-rsNJlNLsmTEiAARqQ5TovNWmHNikMiRi8eEyn8o43ao=",
+    "signer": "2FDBFA48A20CB94C3F9EBF6C3BA30C8310F7E0BD"
   },
   "mesa": {
     "version": "26.3.3",
     "url": "https://gitlab.freedesktop.org/mesa/mesa/-/archive/mesa-26.3.3/mesa.tar.gz",
-    "hash": "sha256-RM7Va2Y6+VseO6kyV25clarqGbwvU4iqVPb7TQzLHzE="
+    "hash": "sha256-RM7Va2Y6+VseO6kyV25clarqGbwvU4iqVPb7TQzLHzE=",
+    "signer": "mesa"
   },
   "qt5compat": {
     "version": "6.12.1",

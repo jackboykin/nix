@@ -17,7 +17,8 @@
   "exiv2": {
     "version": "0.28.9",
     "url": "https://github.com/exiv2/exiv2/archive/refs/tags/v0.28.9.tar.gz",
-    "hash": "sha256-ESRiiBBckGIhnhSOMmcF/m1PYi2sLGv1xxE0b22nl5M="
+    "hash": "sha256-ESRiiBBckGIhnhSOMmcF/m1PYi2sLGv1xxE0b22nl5M=",
+    "signer": "506293AC9C60CD8B050B22399DD01852EE40366E"
   },
   "fast-float": {
     "version": "9.0.2",
@@ -42,7 +43,8 @@
   "gmp": {
     "version": "6.3.0",
     "url": "https://ftpmirror.gnu.org/gnu/gmp/gmp-6.3.0.tar.bz2",
-    "hash": "sha256-nF3xoBP+lLYF8J3Ph791wff0SjhpeRSCB82qLolvg80="
+    "hash": "sha256-nF3xoBP+lLYF8J3Ph791wff0SjhpeRSCB82qLolvg80=",
+    "signer": "343C2FF0FBEE5EC2EDBEF399F3599FF828C67298"
   },
   "highway": {
     "version": "1.4.0",
@@ -57,7 +59,8 @@
   "libass": {
     "version": "0.17.5",
     "url": "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz",
-    "hash": "sha256-cmVLSKuZ6+oAuQOan+a0A6GnfU07HPDmL70GTZDHggo="
+    "hash": "sha256-cmVLSKuZ6+oAuQOan+a0A6GnfU07HPDmL70GTZDHggo=",
+    "signer": "5EE63F2A71BF132CFE3567E1DFFE615F2824C720"
   },
   "libavif": {
     "version": "1.4.2",
@@ -77,7 +80,8 @@
   "libdeflate": {
     "version": "1.27",
     "url": "https://github.com/ebiggers/libdeflate/archive/refs/tags/v1.27.tar.gz",
-    "hash": "sha256-G2sstputKD0JGskQVVzk6sOZLFS6Pqn5368T6oRomWE="
+    "hash": "sha256-G2sstputKD0JGskQVVzk6sOZLFS6Pqn5368T6oRomWE=",
+    "signer": "EB397C1FF130EC7D01ED644502C7A73D84B0447C"
   },
   "libdovi": {
     "version": "3.4.0",
@@ -102,7 +106,8 @@
   "libplacebo": {
     "version": "7.387.0",
     "url": "https://github.com/haasn/libplacebo/archive/275f7dea27924cdd34ab2e6c20e448b6bc4fab65.tar.gz",
-    "hash": "sha256-PYi21y7uAZUsbn9nqn4ZP8QB9iQ9pRvnIKdOtG0WeIw="
+    "hash": "sha256-PYi21y7uAZUsbn9nqn4ZP8QB9iQ9pRvnIKdOtG0WeIw=",
+    "signer": "F42CAB3CB6617134B1A1D9387976433E656E4C1F"
   },
   "libqalculate": {
     "version": "5.13.2",
@@ -117,7 +122,8 @@
   "libsndfile": {
     "version": "1.2.2",
     "url": "https://github.com/libsndfile/libsndfile/archive/1.2.2.tar.gz",
-    "hash": "sha256-MOOX/O0UaoeMaQPW9PvvE0izVp+6IoE5VbtTx0RvMkI="
+    "hash": "sha256-MOOX/O0UaoeMaQPW9PvvE0izVp+6IoE5VbtTx0RvMkI=",
+    "signer": "31D95CAB6D80D262244A1750A47620E801E47E95"
   },
   "libtiff": {
     "version": "4.7.2",
@@ -127,7 +133,8 @@
   "libvorbis": {
     "version": "1.3.7",
     "url": "https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.xz",
-    "hash": "sha256-xXty8sK0hmJX7jQu5+CDBslNVQ0+dZaUrbp/12xVmy0="
+    "hash": "sha256-xXty8sK0hmJX7jQu5+CDBslNVQ0+dZaUrbp/12xVmy0=",
+    "signer": "B7B00AEE1F960EEA0FED66FB9259A8F2D2D44C84"
   },
   "libwebp": {
     "version": "1.6.0",
@@ -137,12 +144,14 @@
   "lua": {
     "version": "5.4.9",
     "url": "https://www.lua.org/ftp/lua-5.4.9.tar.gz",
-    "hash": "sha256-t2xzwJrMSWAAsBjP7AUkE/H8QgMkBYXqtns59RqPoxU="
+    "hash": "sha256-t2xzwJrMSWAAsBjP7AUkE/H8QgMkBYXqtns59RqPoxU=",
+    "line": "5.4"
   },
   "mpfr": {
     "version": "4.2.2",
     "url": "https://www.mpfr.org/mpfr-4.2.2/mpfr-4.2.2.tar.xz",
-    "hash": "sha256-pN2M08L5zUTEBC6X753qGVlfBSp118jFWGbGA6mwYzA="
+    "hash": "sha256-pN2M08L5zUTEBC6X753qGVlfBSp118jFWGbGA6mwYzA=",
+    "signer": "A534BE3F83E241D918280AEB5831D11A0D4DB02A"
   },
   "mpg123": {
     "version": "1.33.7",
@@ -172,12 +181,14 @@
   "poppler": {
     "version": "26.11.0",
     "url": "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz",
-    "hash": "sha256-B+FXdHF4TG/vEmA5IIBcMsVdHGdTJUtZpp7R+LjDdHs="
+    "hash": "sha256-B+FXdHF4TG/vEmA5IIBcMsVdHGdTJUtZpp7R+LjDdHs=",
+    "signer": "CA262C6C83DE4D2FB28A332A3A6A4DB839EAA6D7"
   },
   "poppler-data": {
     "version": "0.4.12",
     "url": "https://poppler.freedesktop.org/poppler-data-0.4.12.tar.gz",
-    "hash": "sha256-UiqJVaXT2G+eta0WuFcPqDpmx5EWj6nbPbsbock36MI="
+    "hash": "sha256-UiqJVaXT2G+eta0WuFcPqDpmx5EWj6nbPbsbock36MI=",
+    "signer": "CA262C6C83DE4D2FB28A332A3A6A4DB839EAA6D7"
   },
   "pulseaudio": {
     "version": "17.0",

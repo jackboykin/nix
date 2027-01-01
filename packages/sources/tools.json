@@ -17,7 +17,8 @@
   "bind": {
     "version": "9.20.32",
     "url": "https://downloads.isc.org/isc/bind9/9.20.32/bind-9.20.32.tar.xz",
-    "hash": "sha256-DpeQ+P5OsUf50tw1MFrrdcyt38JSu8d4PQTngikn38s="
+    "hash": "sha256-DpeQ+P5OsUf50tw1MFrrdcyt38JSu8d4PQTngikn38s=",
+    "signer": "D99CCEAF879747014F038D63182E23579462EFAA"
   },
   "boehmgc": {
     "version": "8.2.12",
@@ -37,12 +38,14 @@
   "bzip2": {
     "version": "1.0.8",
     "url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
-    "hash": "sha256-Uvi4JZPPERK3gym4yoaeTEJwKXF5brBAEN7GgF+iF6g="
+    "hash": "sha256-Uvi4JZPPERK3gym4yoaeTEJwKXF5brBAEN7GgF+iF6g=",
+    "signer": "EC3CFE88F6CA0788774F5C1D1AA44BE649DE760A"
   },
   "c-ares": {
     "version": "1.34.9",
     "url": "https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz",
-    "hash": "sha256-gZdg7YgPJpR56HW9zQQCUOjkBA4P5j0ejAqRiydPLB0="
+    "hash": "sha256-gZdg7YgPJpR56HW9zQQCUOjkBA4P5j0ejAqRiydPLB0=",
+    "signer": "DA7D64E4C82C6294CB73A20E22E3D13B5411B7CA"
   },
   "cadical": {
     "version": "3.0.1",
@@ -57,12 +60,14 @@
   "ccid": {
     "version": "1.8.4",
     "url": "https://github.com/LudovicRousseau/CCID/archive/refs/tags/1.8.4.tar.gz",
-    "hash": "sha256-DzmNGIa26p0MqcTljGgHdz0+JlMvszqmviMbZPAfXbk="
+    "hash": "sha256-DzmNGIa26p0MqcTljGgHdz0+JlMvszqmviMbZPAfXbk=",
+    "signer": "F5E11B9FFE911146F41D953D78A1B4DFE8F9C57E"
   },
   "cups": {
     "version": "2.4.21",
     "url": "https://github.com/OpenPrinting/cups/releases/download/v2.4.21/cups-2.4.21-source.tar.gz",
-    "hash": "sha256-frcmKk7gsTZXMu+E850w1/Cm0vf9rhHFDuw/RP1J9ac="
+    "hash": "sha256-frcmKk7gsTZXMu+E850w1/Cm0vf9rhHFDuw/RP1J9ac=",
+    "signer": "7082A0A50A2E92640F3880E0E4522DCC9B246FF7"
   },
   "dash": {
     "version": "0.5.13.6",
@@ -102,7 +107,8 @@
   "gdbm": {
     "version": "1.26",
     "url": "https://ftpmirror.gnu.org/gnu/gdbm/gdbm-1.26.tar.gz",
-    "hash": "sha256-SSvizMXWJDz7KTXKAk68JVu8MgzZDGBWvyliC63l/WQ="
+    "hash": "sha256-SSvizMXWJDz7KTXKAk68JVu8MgzZDGBWvyliC63l/WQ=",
+    "signer": "4BE4E62655488EB92ABB468F79FFD94BFCE230B1"
   },
   "git": {
     "version": "2.56.1",
@@ -122,7 +128,8 @@
   "gnutls": {
     "version": "3.8.14",
     "url": "https://gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.14.tar.xz",
-    "hash": "sha256-Osq1QjdqTfW9A/7XMHmWYm5Wd5Pd39t02JZGjJ09IgE="
+    "hash": "sha256-Osq1QjdqTfW9A/7XMHmWYm5Wd5Pd39t02JZGjJ09IgE=",
+    "signer": "E987AB7F7E89667776D05B3BB0E9DD20B29F1432"
   },
   "go-dom": {
     "version": "0.3.1",
@@ -147,7 +154,8 @@
   "groff": {
     "version": "1.24.2",
     "url": "https://ftpmirror.gnu.org/gnu/groff/groff-1.24.2.tar.gz",
-    "hash": "sha256-9fY/UTjl87ArAO8dch/ZtGKA1bD8KnhlIHtAMMIhRFk="
+    "hash": "sha256-9fY/UTjl87ArAO8dch/ZtGKA1bD8KnhlIHtAMMIhRFk=",
+    "signer": "8773D61D68E30E072B10DC1AD19E9C7D71266DCE"
   },
   "helix": {
     "version": "25.07.1",
@@ -178,7 +186,8 @@
   "iputils": {
     "version": "20250605",
     "url": "https://github.com/iputils/iputils/archive/refs/tags/20250605.tar.gz",
-    "hash": "sha256-AJgNPIE90kALu4ihANELr9Dh28LhJ4camLksOIRV8Xo="
+    "hash": "sha256-AJgNPIE90kALu4ihANELr9Dh28LhJ4camLksOIRV8Xo=",
+    "signer": "2016FEA4858B1C36B32E833AC0DEC2EE72F33A5F"
   },
   "jq": {
     "version": "1.8.2",
@@ -198,7 +207,8 @@
   "libarchive": {
     "version": "3.8.10",
     "url": "https://github.com/libarchive/libarchive/archive/v3.8.10.tar.gz",
-    "hash": "sha256-B2leEyMwSy7YSEMKSTsgfeBbKo4kOQPU0ME0XWuZMik="
+    "hash": "sha256-B2leEyMwSy7YSEMKSTsgfeBbKo4kOQPU0ME0XWuZMik=",
+    "signer": "659C84C0E23EA1FA97E0B58CC040B508D63D2B36"
   },
   "libblake3": {
     "version": "1.8.8",
@@ -213,12 +223,14 @@
   "libfido2": {
     "version": "1.17.0",
     "url": "https://developers.yubico.com/libfido2/Releases/libfido2-1.17.0.tar.gz",
-    "hash": "sha256-IvsCMx6twaK3b/xmBt/Uf69u5+CfJzQGYGjULZszHrw="
+    "hash": "sha256-IvsCMx6twaK3b/xmBt/Uf69u5+CfJzQGYGjULZszHrw=",
+    "signer": "78D997D53E9C0A2A205392ED14A19784723C9988"
   },
   "libgcrypt": {
     "version": "1.12.5",
     "url": "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2",
-    "hash": "sha256-6DJkTvbrxyHrBXeWx6TIZjxGCsm3OdpshuOD6YwtAVE="
+    "hash": "sha256-6DJkTvbrxyHrBXeWx6TIZjxGCsm3OdpshuOD6YwtAVE=",
+    "signer": "6DAA6E64A76D2840571B4902528897B826403ADA"
   },
   "libgit2": {
     "version": "1.9.7",
@@ -228,42 +240,50 @@
   "libgpg-error": {
     "version": "1.61",
     "url": "https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.61.tar.bz2",
-    "hash": "sha256-yWsEvia0AJx2gEoJJ3kI6W2rQHex1XvytgfAkRP0Yh0="
+    "hash": "sha256-yWsEvia0AJx2gEoJJ3kI6W2rQHex1XvytgfAkRP0Yh0=",
+    "signer": "6DAA6E64A76D2840571B4902528897B826403ADA"
   },
   "libidn2": {
     "version": "2.3.8",
     "url": "https://ftpmirror.gnu.org/libidn/libidn2-2.3.8.tar.gz",
-    "hash": "sha256-UHd2NZlTiK8hb7q5szPD14VEvtzUSts4Vt5VAJjoDLU="
+    "hash": "sha256-UHd2NZlTiK8hb7q5szPD14VEvtzUSts4Vt5VAJjoDLU=",
+    "signer": "B1D2BD1375BECB784CF4F8C4D73CF638C53C06BE"
   },
   "libmnl": {
     "version": "1.0.5",
     "url": "https://netfilter.org/projects/libmnl/files/libmnl-1.0.5.tar.bz2",
-    "hash": "sha256-40HYwDADxBjWFE7MC5rmqQ66TKT9U6x2gdY8HUzf5Nc="
+    "hash": "sha256-40HYwDADxBjWFE7MC5rmqQ66TKT9U6x2gdY8HUzf5Nc=",
+    "signer": "37D964ACC04981C75500FB9BD55D978A8A1420E4"
   },
   "libnftnl": {
     "version": "1.3.2",
     "url": "https://netfilter.org/projects/libnftnl/files/libnftnl-1.3.2.tar.xz",
-    "hash": "sha256-nT+UOifywm9nC82b/TxndtKe2gSzaovZmywwjVNX2oo="
+    "hash": "sha256-nT+UOifywm9nC82b/TxndtKe2gSzaovZmywwjVNX2oo=",
+    "signer": "8C5F7146A1757A65E2422A94D70D1A666ACF2B21"
   },
   "libnl": {
     "version": "3.12.0",
     "url": "https://github.com/thom311/libnl/archive/refs/tags/libnl3_12_0.tar.gz",
-    "hash": "sha256-K77WamOf+/3PNXe/hI+OYg0EBgBqvDfNDamXYXcK7P8="
+    "hash": "sha256-K77WamOf+/3PNXe/hI+OYg0EBgBqvDfNDamXYXcK7P8=",
+    "signer": "67DA3FAEBAE276BA58FC6CE314F18A98993AECD5"
   },
   "libpcap": {
     "version": "1.10.7",
     "url": "https://www.tcpdump.org/release/libpcap-1.10.7.tar.gz",
-    "hash": "sha256-I0EwGe+ah0JHevmHnMSXSiEJEEVyFcu8jFTV43vT+GY="
+    "hash": "sha256-I0EwGe+ah0JHevmHnMSXSiEJEEVyFcu8jFTV43vT+GY=",
+    "signer": "1F166A5742ABB9E0249A8D30E089DEF1D9C15D0D"
   },
   "libpipeline": {
     "version": "1.5.8",
     "url": "https://download.savannah.gnu.org/releases/libpipeline/libpipeline-1.5.8.tar.gz",
-    "hash": "sha256-M+SuCnTUqYdCq6nuqZiajj4ql6IT8GPjiPludaecDNk="
+    "hash": "sha256-M+SuCnTUqYdCq6nuqZiajj4ql6IT8GPjiPludaecDNk=",
+    "signer": "AC0A4FF12611B6FCCF01C111393587D97D86500B"
   },
   "libpsl-release": {
     "version": "0.23.3",
     "url": "https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz",
-    "hash": "sha256-AY1kLTss292reut7r+7cGwJ2zFia9RFzH5sGXpEAokA="
+    "hash": "sha256-AY1kLTss292reut7r+7cGwJ2zFia9RFzH5sGXpEAokA=",
+    "signer": "1CB27DBC98614B2D5841646D08302DB6A2670428"
   },
   "libressl": {
     "version": "4.4.1",
@@ -278,22 +298,26 @@
   "libssh2": {
     "version": "1.11.1",
     "url": "https://www.libssh2.org/download/libssh2-1.11.1.tar.gz",
-    "hash": "sha256-EZ4pbvGLjoYoO0ChKmM+dIcfWhJh48542frYTP+uZb4="
+    "hash": "sha256-EZ4pbvGLjoYoO0ChKmM+dIcfWhJh48542frYTP+uZb4=",
+    "signer": "27EDEAF22F3ABCEB50DB9A125CC908FDB71E12C2"
   },
   "libtasn1": {
     "version": "4.21.0",
     "url": "https://ftpmirror.gnu.org/gnu/libtasn1/libtasn1-4.21.0.tar.gz",
-    "hash": "sha256-Kw2U1YxfJf8LPXQUduvaDDDYygk/wNsJZ3qvKawsnt0="
+    "hash": "sha256-Kw2U1YxfJf8LPXQUduvaDDDYygk/wNsJZ3qvKawsnt0=",
+    "signer": "B1D2BD1375BECB784CF4F8C4D73CF638C53C06BE"
   },
   "libtraceevent": {
     "version": "1.9.1",
     "url": "https://snapshot.debian.org/archive/debian/20261225T000000Z/pool/main/libt/libtraceevent/libtraceevent_1.9.1.orig.tar.xz",
-    "hash": "sha256-ZsY9ahMjqFUXTP+Vy2iyjEOsX/keA5F8OEylarOqE0M="
+    "hash": "sha256-ZsY9ahMjqFUXTP+Vy2iyjEOsX/keA5F8OEylarOqE0M=",
+    "line": "1.9.1"
   },
   "libunistring": {
     "version": "1.4.2",
     "url": "https://ftpmirror.gnu.org/libunistring/libunistring-1.4.2.tar.gz",
-    "hash": "sha256-0gzUgNNr002RbUGZW5b+XLlnMydmi4bMKvEjfdeVjCw="
+    "hash": "sha256-0gzUgNNr002RbUGZW5b+XLlnMydmi4bMKvEjfdeVjCw=",
+    "signer": "E0FFBD975397F77A32AB76ECB6301D9E1BBEAC08"
   },
   "libusb": {
     "version": "1.0.30",
@@ -303,7 +327,8 @@
   "libuv": {
     "version": "1.53.0",
     "url": "https://github.com/libuv/libuv/archive/refs/tags/v1.53.0.tar.gz",
-    "hash": "sha256-AC1LS6PfieP8IjGhoIwm0WcLNIsUgULyP7V4HuvSqbg="
+    "hash": "sha256-AC1LS6PfieP8IjGhoIwm0WcLNIsUgULyP7V4HuvSqbg=",
+    "signer": "612F0EAD9401622379DF4402F28C3C8DA33C03BE"
   },
   "lowdown": {
     "version": "3.0.1",
@@ -313,7 +338,8 @@
   "man-db": {
     "version": "2.13.3",
     "url": "https://download.savannah.nongnu.org/releases/man-db/man-db-2.13.3.tar.xz",
-    "hash": "sha256-3MW9QMpj8tLFx8U3j7/YxSvnajuz4nVuYwwTRNJq8fA="
+    "hash": "sha256-3MW9QMpj8tLFx8U3j7/YxSvnajuz4nVuYwwTRNJq8fA=",
+    "signer": "AC0A4FF12611B6FCCF01C111393587D97D86500B"
   },
   "memo": {
     "version": "dc71d17",
@@ -323,7 +349,8 @@
   "msmtp": {
     "version": "1.8.32",
     "url": "https://marlam.de/msmtp/releases/msmtp-1.8.32.tar.xz",
-    "hash": "sha256-0bU5zNMuQBAhErgIZjOMIDu7gfLS9lJgK7u9oN/XjKY="
+    "hash": "sha256-0bU5zNMuQBAhErgIZjOMIDu7gfLS9lJgK7u9oN/XjKY=",
+    "signer": "2F61B4828BBA779AECB3F32703A2A4AB1E32FD34"
   },
   "mtr": {
     "version": "0.97",
@@ -333,12 +360,14 @@
   "nettle": {
     "version": "4.0",
     "url": "https://ftpmirror.gnu.org/gnu/nettle/nettle-4.0.tar.gz",
-    "hash": "sha256-j4L8uVtM410x+E3QHnWrtSKK9fGlcXJyAit7i2fmfoM="
+    "hash": "sha256-j4L8uVtM410x+E3QHnWrtSKK9fGlcXJyAit7i2fmfoM=",
+    "signer": "343C2FF0FBEE5EC2EDBEF399F3599FF828C67298"
   },
   "nftables": {
     "version": "1.1.7",
     "url": "https://netfilter.org/projects/nftables/files/nftables-1.1.7.tar.xz",
-    "hash": "sha256-uL77Wnv2ETdv5wIXGokZ5OAjPgCEdEb1S8cTwfUSSyU="
+    "hash": "sha256-uL77Wnv2ETdv5wIXGokZ5OAjPgCEdEb1S8cTwfUSSyU=",
+    "signer": "8C5F7146A1757A65E2422A94D70D1A666ACF2B21"
   },
   "nh": {
     "version": "4.5.2",
@@ -348,7 +377,8 @@
   "nix": {
     "version": "2.35.6",
     "url": "https://github.com/NixOS/nix/archive/refs/tags/2.35.6.tar.gz",
-    "hash": "sha256-9Rv764+TAhZ0mNbjkReNOBHraHHNuMgqILvPi4HHS2c="
+    "hash": "sha256-9Rv764+TAhZ0mNbjkReNOBHraHHNuMgqILvPi4HHS2c=",
+    "signer": "158A6F530EA202E5F651611314FAEA63448E1DF9"
   },
   "nix-curl-pause": {
     "version": "2.35.6",
@@ -394,7 +424,8 @@
   "openssh": {
     "version": "10.6p2",
     "url": "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz",
-    "hash": "sha256-JEx0s7CqQCdcJZ2jx+utnso0LOSow/c70yOuql7iYlo="
+    "hash": "sha256-JEx0s7CqQCdcJZ2jx+utnso0LOSow/c70yOuql7iYlo=",
+    "signer": "7168B983815A5EEF59A4ADFD2A3F414E736060BA"
   },
   "passt": {
     "version": "2026_07_16.090d739",
@@ -409,12 +440,14 @@
   "pciutils": {
     "version": "3.15.0",
     "url": "https://github.com/pciutils/pciutils/archive/refs/tags/v3.15.0.tar.gz",
-    "hash": "sha256-fPtOhUz8Hlo0ajCZbNOwT4fiuL8HlFQ7NGk+nQpmKZM="
+    "hash": "sha256-fPtOhUz8Hlo0ajCZbNOwT4fiuL8HlFQ7NGk+nQpmKZM=",
+    "signer": "C466A56CADA981F4297D20C31F3D0761D9B65F0B"
   },
   "pcsclite": {
     "version": "2.5.4",
     "url": "https://salsa.debian.org/rousseau/PCSC/-/archive/2.5.4/pcsclite.tar.gz",
-    "hash": "sha256-nplGXpm8VFcoY58Ciqd1QFiM0R1JKp4dW/7QbZYBcVY="
+    "hash": "sha256-nplGXpm8VFcoY58Ciqd1QFiM0R1JKp4dW/7QbZYBcVY=",
+    "signer": "F5E11B9FFE911146F41D953D78A1B4DFE8F9C57E"
   },
   "physlock": {
     "version": "13",
@@ -424,7 +457,8 @@
   "psmisc": {
     "version": "23.7",
     "url": "https://downloads.sourceforge.net/project/psmisc/psmisc/psmisc-23.7.tar.xz",
-    "hash": "sha256-CqLQs3ziluF5GshFDDpaEfYa+nxoHUVvlrcURkb2i3o="
+    "hash": "sha256-CqLQs3ziluF5GshFDDpaEfYa+nxoHUVvlrcURkb2i3o=",
+    "signer": "5D2FB320B825D93904D205193938F96BDF50FEA5"
   },
   "quarry": {
     "version": "6b348c4",
@@ -434,22 +468,26 @@
   "ripgrep": {
     "version": "16.0.0",
     "url": "https://github.com/BurntSushi/ripgrep/archive/refs/tags/16.0.0.tar.gz",
-    "hash": "sha256-EW+k5vMcWYUdaTKpcyZcXj9DgIfsiesuJPrOD+5O/O8="
+    "hash": "sha256-EW+k5vMcWYUdaTKpcyZcXj9DgIfsiesuJPrOD+5O/O8=",
+    "signer": "2D8111E141151C072EE9AB9DB2E3A4923F8B0D44"
   },
   "sequoia-sop": {
     "version": "0.38.0",
     "url": "https://gitlab.com/sequoia-pgp/sequoia-sop/-/archive/v0.38.0/sequoia-sop.tar.gz",
-    "hash": "sha256-3PxUXMLRBqw9GO0+wRiwI7P6/RH9vuAkSN4OnSxV0SQ="
+    "hash": "sha256-3PxUXMLRBqw9GO0+wRiwI7P6/RH9vuAkSN4OnSxV0SQ=",
+    "signer": "8F17777118A33DDA9BA48E62AACB3243630052D9"
   },
   "sequoia-sq": {
     "version": "1.5.1",
     "url": "https://gitlab.com/sequoia-pgp/sequoia-sq/-/archive/sequoia-sq/v1.5.1/sequoia-sq.tar.gz",
-    "hash": "sha256-HZQ3/VOuDqwknlyV/hLuQOnEdUtGgx5EnpSxl8UczzE="
+    "hash": "sha256-HZQ3/VOuDqwknlyV/hLuQOnEdUtGgx5EnpSxl8UczzE=",
+    "signer": "8F17777118A33DDA9BA48E62AACB3243630052D9"
   },
   "slang": {
     "version": "2.3.3",
     "url": "https://www.jedsoft.org/releases/slang/slang-2.3.3.tar.bz2",
-    "hash": "sha256-C6S83tF2730VewcfUcMejR+zn0FtjrSPWkCNkm3TTGs="
+    "hash": "sha256-C6S83tF2730VewcfUcMejR+zn0FtjrSPWkCNkm3TTGs=",
+    "signer": "64083373E9E1DE997EBBE7784B82D0B82930237D"
   },
   "socat": {
     "version": "1.8.1.3",
@@ -459,7 +497,8 @@
   "speexdsp": {
     "version": "1.2.1",
     "url": "https://downloads.xiph.org/releases/speex/speexdsp-1.2.1.tar.gz",
-    "hash": "sha256-oKUpbmM5/XfdfisgDcQsJr+KceWwlUUVFKp53DC7HwQ="
+    "hash": "sha256-oKUpbmM5/XfdfisgDcQsJr+KceWwlUUVFKp53DC7HwQ=",
+    "signer": "D89B52F4A6B505890349ED5E127B10EED8765B47"
   },
   "squashfs-tools": {
     "version": "4.7.5",
@@ -469,7 +508,8 @@
   "strace": {
     "version": "7.3",
     "url": "https://strace.io/files/7.3/strace-7.3.tar.xz",
-    "hash": "sha256-Hbj6u5OaJL6BDGg29x/3YXF5avEJaJZr1JTuniZE8EI="
+    "hash": "sha256-Hbj6u5OaJL6BDGg29x/3YXF5avEJaJZr1JTuniZE8EI=",
+    "signer": "7BECFE3AF7B280BB52FF77F104BA4521C996DDE1"
   },
   "swig": {
     "version": "4.5.1",
@@ -479,12 +519,14 @@
   "tcpdump": {
     "version": "4.99.7",
     "url": "https://www.tcpdump.org/release/tcpdump-4.99.7.tar.gz",
-    "hash": "sha256-A4ttsiRJ80aaC9HdH6m00ijmO9mZlTT1GA8uaCSviC4="
+    "hash": "sha256-A4ttsiRJ80aaC9HdH6m00ijmO9mZlTT1GA8uaCSviC4=",
+    "signer": "1F166A5742ABB9E0249A8D30E089DEF1D9C15D0D"
   },
   "time": {
     "version": "1.10",
     "url": "https://ftpmirror.gnu.org/gnu/time/time-1.10.tar.xz",
-    "hash": "sha256-DY/G4+xus4/Lx9i+IvtYZqXrFA00OLp0dsmZqfU6cog="
+    "hash": "sha256-DY/G4+xus4/Lx9i+IvtYZqXrFA00OLp0dsmZqfU6cog=",
+    "signer": "2371185508D1317BD578E5CC8CE6491AE30D7D75"
   },
   "toml11": {
     "version": "4.4.0",
@@ -494,12 +536,14 @@
   "unzip": {
     "version": "6.0",
     "url": "https://downloads.sourceforge.net/infozip/unzip60.tar.gz",
-    "hash": "sha256-qLgZcx1BdkPe8Y/hb6nqaVSvtt3KWbxkTNKVHyQAPGw="
+    "hash": "sha256-qLgZcx1BdkPe8Y/hb6nqaVSvtt3KWbxkTNKVHyQAPGw=",
+    "line": "6.0"
   },
   "valgrind": {
     "version": "3.28.0",
     "url": "https://sourceware.org/pub/valgrind/valgrind-3.28.0.tar.bz2",
-    "hash": "sha256-hgdd03tGXSD/nNma8Cx8aZNj31e9hWz8VFBk1Ovs420="
+    "hash": "sha256-hgdd03tGXSD/nNma8Cx8aZNj31e9hWz8VFBk1Ovs420=",
+    "signer": "28FF4B30A88D5523A7E2CBA20376A15C6FFC11CD"
   },
   "vim": {
     "version": "9.2",
@@ -509,7 +553,8 @@
   "whois": {
     "version": "5.6.6",
     "url": "https://github.com/rfc1036/whois/archive/v5.6.6.tar.gz",
-    "hash": "sha256-RKiXQJoyy3wd/KXphhgjikdmIHl8nmjEzibjk5FKpBQ="
+    "hash": "sha256-RKiXQJoyy3wd/KXphhgjikdmIHl8nmjEzibjk5FKpBQ=",
+    "signer": "6791403B68AE2690517C42EAE6FFF1E38DC968B0"
   },
   "wireshark": {
     "version": "4.6.10",

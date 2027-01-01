@@ -3,7 +3,7 @@
   package,
   packages,
   libclang,
-  linux,
+  pin,
 }: let
   tools = with packages; [make bash coreutils perl python flex bison bc cpio tar xz zstd kmod openssl elfutils pahole rust bindgen];
   told = {
@@ -40,8 +40,8 @@ in
   }: let
     kernel = package {
       name = "linux";
-      version = "7.4";
-      source = linux;
+      inherit (pin) version;
+      source = import ./pin.nix pin;
       inherit tools;
       before = builtins.concatStringsSep "\n" (map (p: "patch -p1 <${p}") patches);
       # `build` is what modules are built against. Nobody needs that to run

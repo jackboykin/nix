@@ -2,7 +2,8 @@
   "bcachefs": {
     "version": "1.40.2",
     "url": "https://github.com/koverstreet/bcachefs-tools/archive/66f0d4964a367d006e91e6a592eef4785eec3de5.tar.gz",
-    "hash": "sha256-z1mmmYbUSUMzrXvc2OHP9fBs8xZgz1aRg3dx3So7oMo="
+    "hash": "sha256-z1mmmYbUSUMzrXvc2OHP9fBs8xZgz1aRg3dx3So7oMo=",
+    "signer": "2A70052E44BC4216BE8EF42B13AB336D8DCA6E76"
   },
   "crate-bitvec": {
     "version": "2.0.0-rc1",
@@ -42,7 +43,8 @@
   "cryptsetup": {
     "version": "2.8.9",
     "url": "https://cdn.kernel.org/pub/linux/utils/cryptsetup/v2.8/cryptsetup-2.8.9.tar.xz",
-    "hash": "sha256-8jnyv83kb1Vn2jFmhaDQDZnDVLETmb4nrwgWkr2+8EM="
+    "hash": "sha256-8jnyv83kb1Vn2jFmhaDQDZnDVLETmb4nrwgWkr2+8EM=",
+    "signer": "2A2918243FDE46648D0686F9D9B0577BD93E98FC"
   },
   "json-c": {
     "version": "0.19",
@@ -52,12 +54,20 @@
   "liburcu": {
     "version": "0.15.7",
     "url": "https://lttng.org/files/urcu/userspace-rcu-0.15.7.tar.bz2",
-    "hash": "sha256-Kjd5FCQFI6G3Nqy3pT4IjhELFIzYuXSAof+hiz9ILvo="
+    "hash": "sha256-Kjd5FCQFI6G3Nqy3pT4IjhELFIzYuXSAof+hiz9ILvo=",
+    "signer": "2A0B4ED915F2D3FA45F5B16217280A9781186ACF"
+  },
+  "linux": {
+    "version": "7.4",
+    "url": "https://github.com/gregkh/linux/archive/refs/tags/v7.4.tar.gz",
+    "hash": "sha256-rtoKXWwzS0pGB7WWTVugHdR+Jg78olI8S15EK4oiJdA=",
+    "signer": "linux"
   },
   "linux-firmware": {
     "version": "20261224",
     "url": "https://gitlab.com/kernel-firmware/linux-firmware/-/archive/20261224/linux-firmware-20261224.tar.gz",
-    "hash": "sha256-9gM0yfAMj8i7BuGeY2GWcy0i/WOvCu6ZMxX2Od1E0v8="
+    "hash": "sha256-9gM0yfAMj8i7BuGeY2GWcy0i/WOvCu6ZMxX2Od1E0v8=",
+    "signer": "4CDE8575E547BF835FE15807A31B6BD72486CFD6"
   },
   "lvm2": {
     "version": "2.03.41",
@@ -87,6 +97,7 @@
   "tpm2-tss": {
     "version": "4.2.3",
     "url": "https://github.com/tpm2-software/tpm2-tss/releases/download/4.2.3/tpm2-tss-4.2.3.tar.gz",
-    "hash": "sha256-W6asord6OYfBThWsOWf8NCt1FtPS24F1y0DbpRiq8/U="
+    "hash": "sha256-W6asord6OYfBThWsOWf8NCt1FtPS24F1y0DbpRiq8/U=",
+    "signer": "7A8F470DA9C8B2CACED1DBAAF1B152D9441A2563"
   }
 }

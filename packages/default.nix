@@ -2,7 +2,6 @@
 halfsong: let
   inherit (halfsong) usr grownWith;
   kit = halfsong.by16;
-  linux = halfsong.linux.source;
   inherit (kit) run step;
   inherit (builtins) concatMap;
   tarball = url: sha256: fetchTarball {inherit url sha256;};
@@ -19,6 +18,9 @@ halfsong: let
       unpack = false;
       executable = false;
     };
+  # where each package comes from: every group of recipes/ has its own
+  sources = builtins.foldl' (all: f: all // builtins.fromJSON (builtins.readFile (./sources + "/${f}"))) {} (builtins.attrNames (builtins.readDir ./sources));
+  major = builtins.head (builtins.splitVersion sources.llvm.version);
   inherit (import ./cargo.nix {inherit kit file;}) crates vendored;
 
   # ---- LLVM, as its makers ship it. It comes as .zst, and this much of zstd reads that
@@ -30,13 +32,13 @@ halfsong: let
       "decompress/huf_decompress" "decompress/zstd_ddict" "decompress/zstd_decompress_block" "decompress/zstd_decompress"
     ]);
 in rec {
-  inherit kit unpack;
-  llvm-shipped = file "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/LLVM-23.1.8-Linux-X64.tar.zst" "sha256-0U07GkqneBPUieeeonyd2PnVYPa+QW7OMH3/r446TAs=";
-  libclang = run "libclang" unpack [llvm-shipped "lib/libclang.so" "lib/libclang.so.23.1" "lib/libclang.so.23.1.8"];
+  inherit kit unpack sources;
+  llvm-shipped = file sources.llvm.url sources.llvm.hash;
+  libclang = run "libclang" unpack [llvm-shipped "lib/libclang.so" "lib/libclang.so.${major}.1" "lib/libclang.so.${sources.llvm.version}"];
   # what a person wants of it, and a build does not
   llvm-tools = run "llvm-tools" unpack ([llvm-shipped] ++ map (b: "bin/${b}") ["clangd" "clang-format" "clang-tidy" "llvm-addr2line" "llvm-dwp" "llvm-profdata" "llvm-symbolizer"]);
   llvm = run "llvm" unpack ([llvm-shipped]
-    ++ map (b: "bin/${b}") ["clang" "clang++" "clang-23" "clang-cpp" "lld" "llvm-ar" "llvm-ranlib" "llvm-nm" "llvm-objcopy" "llvm-objdump" "llvm-readelf" "llvm-readobj" "llvm-size" "llvm-strings" "llvm-strip" "llvm-cxxfilt"]
+    ++ map (b: "bin/${b}") ["clang" "clang++" "clang-${major}" "clang-cpp" "lld" "llvm-ar" "llvm-ranlib" "llvm-nm" "llvm-objcopy" "llvm-objdump" "llvm-readelf" "llvm-readobj" "llvm-size" "llvm-strings" "llvm-strip" "llvm-cxxfilt"]
     ++ ["lib/clang"]);
 
   # runs a command where /usr is only what is said
@@ -86,11 +88,11 @@ in rec {
       operator = p: map (u: {key = u.drvPath; package = u;}) (p.package.uses or []);
     });
   package = import ./package.nix {inherit kit base whole vendored;};
-  packages = import ./recipes.nix {inherit file crates vendored libclang linux llvm-tools compilers package shipped;};
+  packages = import ./recipes.nix {inherit file crates vendored sources libclang llvm-tools compilers package shipped;};
   initrd = import ./initrd.nix {inherit kit package packages whole roomWith base ground;};
   boot = import ./boot.nix {inherit package packages;};
   kernel = import ./kernel.nix {
     inherit package packages libclang;
-    inherit linux;
+    pin = sources.linux;
   };
 }

@@ -10,7 +10,7 @@ def pass [lint: record, dir: path, check: bool] {
   }
 
   mkdir ($dir | path join rules) ($dir | path join tests)
-  let nixpkgs = "fetchTree (builtins.fromJSON (builtins.readFile ./pins.json)).flakes.nixpkgs"
+  let nixpkgs = "import ./packages/pin.nix (builtins.fromJSON (builtins.readFile ./pins.json)).nixpkgs"
   let grammars = $"with \(import \(($nixpkgs)) {}).tree-sitter-grammars; [tree-sitter-nu tree-sitter-toml]"
   let languages = nix build --impure --no-link --print-out-paths --expr $grammars
   | lines
@@ -38,7 +38,6 @@ def pass [lint: record, dir: path, check: bool] {
 
 def main [tree: path = $repo, --check] {
   cd $tree
-  nu up.nu check
   let lint = nix eval --json --file ($here | path join rules.nix) | from json
   let dir = mktemp -d -t ast-grep.XXXXXX
   try { pass $lint $dir $check } catch {|e|

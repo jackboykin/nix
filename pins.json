@@ -1,271 +1,174 @@
 {
-  "flakes": {
-    "memo": {
-      "lastModified": 1798529605,
-      "owner": "jackboykin",
-      "repo": "memo",
-      "rev": "dc71d17c05ae46e2df8dcee1339ec2f8f6cdfb6f",
-      "type": "github",
-      "narHash": "sha256-HpASNCxWlddOCBlfnzbqsm48I+UFkEOBba+WNW/03eM="
-    },
-    "nix-darwin": {
-      "lastModified": 1798434492,
-      "owner": "nix-darwin",
-      "repo": "nix-darwin",
-      "rev": "2f904fcb274fc2a2e3b297779c995e099ec3375e",
-      "type": "github",
-      "narHash": "sha256-A9vMSKKByiVxMSOTF5G2j41/QRfhVa3Vaa6WtvkOmMc="
-    },
-    "nix-homebrew": {
-      "lastModified": 1795755327,
-      "owner": "zhaofengli",
-      "repo": "nix-homebrew",
-      "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
-      "type": "github",
-      "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA="
-    },
-    "nixpkgs": {
-      "lastModified": 1798585877,
-      "owner": "NixOS",
-      "repo": "nixpkgs",
-      "rev": "acf3676283b53f55f06441b698be32346e6bfe8c",
-      "type": "github",
-      "narHash": "sha256-BYu8RkY4Y2VHTNChgMsNYgmCdGK+0fwoUjAEggstdAA="
-    },
-    "quarry": {
-      "lastModified": 1797101206,
-      "owner": "jackboykin",
-      "repo": "quarry",
-      "rev": "6b348c4d9ba3dc77d9247d7b9314dcc849cc2c6b",
-      "type": "github",
-      "narHash": "sha256-CmQ+PyemDJdiwY/HCCFmibqTwkNap4y+ODU5DIOTWP0="
-    },
-    "rust-overlay": {
-      "lastModified": 1798535976,
-      "owner": "oxalica",
-      "repo": "rust-overlay",
-      "rev": "1f26bb4b0f4cecf7c26719a27b80a581808b037b",
-      "type": "github",
-      "narHash": "sha256-s2Rb9doqtgLWQ9nxrZ62fyJp6yvMp1mOjMp8+hIFBgU="
-    },
-    "sops-nix": {
-      "lastModified": 1796704025,
-      "owner": "Mic92",
-      "repo": "sops-nix",
-      "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
-      "type": "github",
-      "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw="
-    },
-    "writ": {
-      "lastModified": 1797261839,
-      "owner": "jackboykin",
-      "repo": "writ",
-      "rev": "7c8f24d7693345e4808edd07d5058fd6f66600d3",
-      "type": "github",
-      "narHash": "sha256-63KMLUqYAhV1KnA7fwfj10JCSU8BPS/I+soNboiu/Q8="
-    }
+  "agy": {
+    "version": "1.6.6",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.6-5246849309868032/darwin-arm/cli_mac_arm64.tar.gz",
+    "hash": "sha512-ZkFxo5SXTK0/4GjMe7OziFr+Lk+vO7ZfHzwpa50tdkqYTXY8XXkgrRB+vTCkn5/lh2EiK40NW8nDgxXy62mvTA==",
+    "flat": true
   },
-  "sources": {
-    "ffmpeg": {
-      "lastModified": 1798602925,
-      "ref": "refs/heads/master",
-      "rev": "8249ce40aa4a43c993ae5176b6b5acf0e17387c1",
-      "shallow": true,
-      "type": "git",
-      "url": "https://git.ffmpeg.org/ffmpeg.git",
-      "narHash": "sha256-SydWgly3oXbMh8YDJlJ+3WO0pNu7GvG0p9t4J3l3Q48="
-    },
-    "homebrew-cask": {
-      "lastModified": 1798602741,
-      "owner": "homebrew",
-      "repo": "homebrew-cask",
-      "rev": "28e8aaebf1246926ba91301b1c78efa849cb98a4",
-      "type": "github",
-      "narHash": "sha256-H/zIMYWa0hcXcOEolaE5v3NOWlB+KjUh0dEoC6IgaKk="
-    },
-    "homebrew-core": {
-      "lastModified": 1798606721,
-      "owner": "homebrew",
-      "repo": "homebrew-core",
-      "rev": "1d53471d9bdf353830d18849997f8d8490e1e7c1",
-      "type": "github",
-      "narHash": "sha256-gbn7E/C76PEdE1zrAcBJ0yvm0jiWtUHalisTNTCRa9s="
-    },
-    "lib": {
-      "lastModified": 1798343037,
-      "owner": "nix-community",
-      "repo": "nixpkgs.lib",
-      "rev": "0653d73de16326e148736b2305f00a3a2608bc30",
-      "type": "github",
-      "narHash": "sha256-yml5DJHSunhlJ4S3e7/liUZ1Zjj8PFlSLnaqtFojxWg="
-    },
-    "nib": {
-      "lastModified": 1798752157,
-      "owner": "manic-systems",
-      "repo": "nib",
-      "rev": "ff9ea4b36355346de9dcb79230b1b3e6d4da8e7f",
-      "type": "github",
-      "narHash": "sha256-sGDnkh/JjAXDIOkSdQntqQguYUyWejXZvtviqskubug="
-    },
-    "pi": {
-      "lastModified": 1798223198,
-      "owner": "earendil-works",
-      "repo": "pi",
-      "rev": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
-      "type": "github",
-      "narHash": "sha256-ivbJVyL22LtbPofPM7DuOa0G54Vq6iHL6gAtwnRBVfk="
-    },
-    "rex": {
-      "lastModified": 1798599763,
-      "narHash": "sha256-0EdvJAtsOJLRe4q8dv0FyDi6bSBDFIIuVRXektCGoBM=",
-      "type": "tarball",
-      "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3941.tar.gz"
-    },
-    "stel": {
-      "lastModified": 1798690597,
-      "ref": "master",
-      "rev": "84c194c8d802350922a1d143d33b107916cd947b",
-      "revCount": 1405,
-      "type": "git",
-      "url": "file:///home/jack/Projects/stel",
-      "narHash": "sha256-W+KCse0hVDWRRBj8qGgIdrr11Do4ifBEjeNdN4QZ5aM="
-    }
+  "bun": {
+    "version": "1.5.0-canary.20261229.1",
+    "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.5.0-canary.20261229.1.tgz",
+    "hash": "sha512-KX5vb1wqg/93wMgouNtUXoEvSjlbCqn8T1YUvQ78xwDMBWuqwRuzpNxKCjfKg/2N9h8JO8nRKV+GZssWCcHy7A==",
+    "flat": true,
+    "signer": "npm-registry"
   },
-  "packages": {
-    "agy": {
-      "x86_64-linux": {
-        "version": "1.6.6",
-        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.6-5246849309868032/linux-x64/cli_linux_x64.tar.gz",
-        "hash": "sha512-wJS8JvKOX+GAitncaDYssePTuqAt28dDHaha7naiQIh1Vss09BKBDMlThRsy5cuWZwE3ldV0sbz7tjfIn0nJag=="
-      },
-      "aarch64-darwin": {
-        "version": "1.6.6",
-        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.6-5246849309868032/darwin-arm/cli_mac_arm64.tar.gz",
-        "hash": "sha512-ZkFxo5SXTK0/4GjMe7OziFr+Lk+vO7ZfHzwpa50tdkqYTXY8XXkgrRB+vTCkn5/lh2EiK40NW8nDgxXy62mvTA=="
-      }
-    },
-    "bun": {
-      "x86_64-linux": {
-        "version": "1.5.0-canary.20261229.1",
-        "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.5.0-canary.20261229.1.tgz",
-        "hash": "sha512-YfpPAhB3Zac6xgFB+2FtJWT6UEIgMccc24JlWx7e8ydzs4ohSlMF/+o4TtaxLD7oRfcIM4oueGhM+L7YRo9DmQ=="
-      },
-      "aarch64-darwin": {
-        "version": "1.5.0-canary.20261229.1",
-        "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.5.0-canary.20261229.1.tgz",
-        "hash": "sha512-KX5vb1wqg/93wMgouNtUXoEvSjlbCqn8T1YUvQ78xwDMBWuqwRuzpNxKCjfKg/2N9h8JO8nRKV+GZssWCcHy7A=="
-      }
-    },
-    "claude-code": {
-      "x86_64-linux": {
-        "version": "2.1.358",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.358/linux-x64/claude",
-        "hash": "sha256-tIZ0Brv0BT5ifUZqRt3gi1CZYuTwzSQN7vwI7UQGF9U="
-      },
-      "aarch64-darwin": {
-        "version": "2.1.358",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.358/darwin-arm64/claude",
-        "hash": "sha256-gsCUfiWPKMyFMdbTf7Nn8G8nMcm8BjaKVAOCUMNLjYk="
-      }
-    },
-    "libplacebo": {
-      "version": "7.387.0",
-      "url": "https://github.com/haasn/libplacebo",
-      "rev": "275f7dea27924cdd34ab2e6c20e448b6bc4fab65",
-      "hash": "sha256-PYi21y7uAZUsbn9nqn4ZP8QB9iQ9pRvnIKdOtG0WeIw="
-    },
-    "mpv": {
-      "version": "0.42.0",
-      "url": "https://github.com/mpv-player/mpv",
-      "rev": "b0841e8c4d156b8403dc1876c4cbd9011eb583f3",
-      "hash": "sha256-kOVHFAuwGpV+Zz04FnzvjPq2tmEpvSDkHWUXoinEeSQ="
-    },
-    "python": {
-      "x86_64-linux": {
-        "version": "3.15.3",
-        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64_v4-unknown-linux-gnu-install_only_stripped.tar.gz",
-        "hash": "sha256-q71ybXIvfktLiliARbvlWZAk7T4KcdqyzybtxTsS8N8="
-      },
-      "aarch64-darwin": {
-        "version": "3.15.3",
-        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
-        "hash": "sha256-hLJ4+nh7wd9gypi5TnFxcKxmNxjmPgurqld30VJXhkY="
-      }
-    },
-    "splash": {
-      "version": "1.9.3",
-      "url": "https://github.com/incoai/splash/releases/download/1.9.3/splash-1.9.3-arm64-macos26.tar.gz",
-      "hash": "sha256-1q8h7bJpKQsobCcLHl+ehmVh9JxW62X34V4+1tGxl1Y="
-    },
-    "uv": {
-      "x86_64-linux": {
-        "version": "0.14.0",
-        "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-musl.tar.gz",
-        "hash": "sha256-+upvekS+IIsQigNWqInK0CSR5ViSAnbIYiz4ydLKygg="
-      },
-      "aarch64-darwin": {
-        "version": "0.14.0",
-        "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz",
-        "hash": "sha256-nymj8ir/dxy1aV614/d+NZF35tCeoCeLCqOSjsa2P7E="
-      }
-    },
-    "zig": {
-      "x86_64-linux": {
-        "version": "0.17.1",
-        "url": "https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz",
-        "mirrors": [
-          "https://zig.vortan.dev/zig/zig-x86_64-linux-0.17.1.tar.xz",
-          "https://zig.linus.dev/zig/zig-x86_64-linux-0.17.1.tar.xz",
-          "https://zig.chainsafe.dev/zig-x86_64-linux-0.17.1.tar.xz"
-        ],
-        "hash": "sha256-NYGGPjy8/Q/ODvxoLOfp6T2pZmipd3kdNWom0qfpsXo="
-      },
-      "aarch64-darwin": {
-        "version": "0.17.1",
-        "url": "https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz",
-        "mirrors": [
-          "https://zig.vortan.dev/zig/zig-aarch64-macos-0.17.1.tar.xz",
-          "https://fs.liujiacai.net/zigbuilds/zig-aarch64-macos-0.17.1.tar.xz",
-          "https://zig.bcr.ist/zig-aarch64-macos-0.17.1.tar.xz"
-        ],
-        "hash": "sha256-dfG8eh6YUvF+yaDBiV92fE7FbUa8ioNJIO7OHQNZ3Y0="
-      }
-    },
-    "zig-nightly": {
-      "x86_64-linux": {
-        "version": "0.18.0-dev.2038+a539e62dd",
-        "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.2038+a539e62dd.tar.xz",
-        "mirrors": [
-          "https://zig.vortan.dev/zig/zig-x86_64-linux-0.18.0-dev.2038+a539e62dd.tar.xz",
-          "https://ziglang.freetls.fastly.net/zig-x86_64-linux-0.18.0-dev.2038+a539e62dd.tar.xz",
-          "https://pkg.earth/zig/zig-x86_64-linux-0.18.0-dev.2038+a539e62dd.tar.xz"
-        ],
-        "hash": "sha256-ni+hPQauGz2LlrvTX9tWubysVU07DfqoLFMF7eLgnk4="
-      },
-      "aarch64-darwin": {
-        "version": "0.18.0-dev.2038+a539e62dd",
-        "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2038+a539e62dd.tar.xz",
-        "mirrors": [
-          "https://zig.vortan.dev/zig/zig-aarch64-macos-0.18.0-dev.2038+a539e62dd.tar.xz",
-          "https://zig-mirror.tsimnet.eu/zig/zig-aarch64-macos-0.18.0-dev.2038+a539e62dd.tar.xz",
-          "https://zig.linus.dev/zig/zig-aarch64-macos-0.18.0-dev.2038+a539e62dd.tar.xz"
-        ],
-        "hash": "sha256-nmZwoXwkySCXmgJpkgUKdgCot77uPpmIVs91CLVAicg="
-      }
-    },
-    "zls": {
-      "x86_64-linux": {
-        "version": "0.17.1",
-        "url": "https://builds.zigtools.org/zls-x86_64-linux-0.17.1.tar.xz",
-        "mirrors": [],
-        "hash": "sha256-6jP2DPHcAb/9jDiU677xl5JotOM3eFH6G+tTZtNpwYM="
-      },
-      "aarch64-darwin": {
-        "version": "0.17.1",
-        "url": "https://builds.zigtools.org/zls-aarch64-macos-0.17.1.tar.xz",
-        "mirrors": [],
-        "hash": "sha256-D/wXu2GS9RD0TQs6lCKSj844Rc+RYPmkAwvx3cyPtFk="
-      }
-    }
+  "claude-code": {
+    "version": "2.1.358",
+    "url": "https://downloads.claude.ai/claude-code-releases/2.1.358/darwin-arm64/claude",
+    "hash": "sha256-gsCUfiWPKMyFMdbTf7Nn8G8nMcm8BjaKVAOCUMNLjYk=",
+    "flat": true,
+    "signer": "anthropic"
+  },
+  "ffmpeg": {
+    "version": "20261230035525",
+    "url": "https://github.com/FFmpeg/FFmpeg/archive/8249ce40aa4a43c993ae5176b6b5acf0e17387c1.tar.gz",
+    "hash": "sha256-SydWgly3oXbMh8YDJlJ+3WO0pNu7GvG0p9t4J3l3Q48=",
+    "held": true
+  },
+  "homebrew-cask": {
+    "version": "20261230035221",
+    "url": "https://github.com/homebrew/homebrew-cask/archive/28e8aaebf1246926ba91301b1c78efa849cb98a4.tar.gz",
+    "hash": "sha256-H/zIMYWa0hcXcOEolaE5v3NOWlB+KjUh0dEoC6IgaKk="
+  },
+  "homebrew-core": {
+    "version": "20261230045841",
+    "url": "https://github.com/homebrew/homebrew-core/archive/1d53471d9bdf353830d18849997f8d8490e1e7c1.tar.gz",
+    "hash": "sha256-gbn7E/C76PEdE1zrAcBJ0yvm0jiWtUHalisTNTCRa9s="
+  },
+  "lib": {
+    "version": "20261227034357",
+    "url": "https://github.com/nix-community/nixpkgs.lib/archive/0653d73de16326e148736b2305f00a3a2608bc30.tar.gz",
+    "hash": "sha256-yml5DJHSunhlJ4S3e7/liUZ1Zjj8PFlSLnaqtFojxWg="
+  },
+  "libplacebo": {
+    "version": "7.387.0",
+    "url": "https://github.com/haasn/libplacebo",
+    "rev": "275f7dea27924cdd34ab2e6c20e448b6bc4fab65",
+    "hash": "sha256-PYi21y7uAZUsbn9nqn4ZP8QB9iQ9pRvnIKdOtG0WeIw=",
+    "signer": "F42CAB3CB6617134B1A1D9387976433E656E4C1F",
+    "held": true
+  },
+  "memo": {
+    "version": "20261229073325",
+    "url": "https://github.com/jackboykin/memo/archive/dc71d17c05ae46e2df8dcee1339ec2f8f6cdfb6f.tar.gz",
+    "hash": "sha256-HpASNCxWlddOCBlfnzbqsm48I+UFkEOBba+WNW/03eM=",
+    "flake": true
+  },
+  "mpv": {
+    "version": "0.42.0",
+    "url": "https://github.com/mpv-player/mpv",
+    "rev": "b0841e8c4d156b8403dc1876c4cbd9011eb583f3",
+    "hash": "sha256-kOVHFAuwGpV+Zz04FnzvjPq2tmEpvSDkHWUXoinEeSQ=",
+    "signer": "DE537FA4CD83E657227D6461D6CA75F6505F42A5",
+    "held": true
+  },
+  "nib": {
+    "version": "20261231212237",
+    "url": "https://github.com/manic-systems/nib/archive/ff9ea4b36355346de9dcb79230b1b3e6d4da8e7f.tar.gz",
+    "hash": "sha256-sGDnkh/JjAXDIOkSdQntqQguYUyWejXZvtviqskubug="
+  },
+  "nix-darwin": {
+    "version": "20261228050812",
+    "url": "https://github.com/nix-darwin/nix-darwin/archive/2f904fcb274fc2a2e3b297779c995e099ec3375e.tar.gz",
+    "hash": "sha256-A9vMSKKByiVxMSOTF5G2j41/QRfhVa3Vaa6WtvkOmMc=",
+    "flake": true,
+    "held": true
+  },
+  "nix-homebrew": {
+    "version": "20261127045527",
+    "url": "https://github.com/zhaofengli/nix-homebrew/archive/b279e781fbfede43b2b20e7278cf3c5312ca3301.tar.gz",
+    "hash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
+    "flake": true
+  },
+  "nixpkgs": {
+    "version": "20261229231117",
+    "url": "https://github.com/NixOS/nixpkgs/archive/acf3676283b53f55f06441b698be32346e6bfe8c.tar.gz",
+    "hash": "sha256-BYu8RkY4Y2VHTNChgMsNYgmCdGK+0fwoUjAEggstdAA=",
+    "branch": "nixos-unstable-small",
+    "flake": true,
+    "held": true
+  },
+  "pi": {
+    "version": "1.12.0",
+    "url": "https://github.com/earendil-works/pi/archive/145f6b3a1f9239e82e587ad60a17290227ae1b55.tar.gz",
+    "hash": "sha256-ivbJVyL22LtbPofPM7DuOa0G54Vq6iHL6gAtwnRBVfk="
+  },
+  "python": {
+    "version": "3.15.3",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "hash": "sha256-hLJ4+nh7wd9gypi5TnFxcKxmNxjmPgurqld30VJXhkY=",
+    "flat": true,
+    "line": "3.15",
+    "signer": "github:astral-sh/python-build-standalone/.github/workflows/release.yml@refs/heads/main"
+  },
+  "quarry": {
+    "version": "20261212184646",
+    "url": "https://github.com/jackboykin/quarry/archive/6b348c4d9ba3dc77d9247d7b9314dcc849cc2c6b.tar.gz",
+    "hash": "sha256-CmQ+PyemDJdiwY/HCCFmibqTwkNap4y+ODU5DIOTWP0=",
+    "flake": true
+  },
+  "rex": {
+    "version": "1.1.0-snapshot.3941",
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3941.tar.gz",
+    "hash": "sha256-0EdvJAtsOJLRe4q8dv0FyDi6bSBDFIIuVRXektCGoBM="
+  },
+  "rust-overlay": {
+    "version": "20261229091936",
+    "url": "https://github.com/oxalica/rust-overlay/archive/1f26bb4b0f4cecf7c26719a27b80a581808b037b.tar.gz",
+    "hash": "sha256-s2Rb9doqtgLWQ9nxrZ62fyJp6yvMp1mOjMp8+hIFBgU=",
+    "flake": true
+  },
+  "sops-nix": {
+    "version": "20261208042705",
+    "url": "https://github.com/Mic92/sops-nix/archive/031cadb3ecf121a36c6808fd920bc7475e4215e7.tar.gz",
+    "hash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
+    "flake": true
+  },
+  "splash": {
+    "version": "1.9.3",
+    "url": "https://github.com/incoai/splash/releases/download/1.9.3/splash-1.9.3-arm64-macos26.tar.gz",
+    "hash": "sha256-1q8h7bJpKQsobCcLHl+ehmVh9JxW62X34V4+1tGxl1Y=",
+    "flat": true
+  },
+  "stel": {
+    "version": "20261231041637",
+    "url": "file:///home/jack/Projects/stel",
+    "rev": "84c194c8d802350922a1d143d33b107916cd947b",
+    "branch": "master",
+    "hash": "sha256-W+KCse0hVDWRRBj8qGgIdrr11Do4ifBEjeNdN4QZ5aM="
+  },
+  "uv": {
+    "version": "0.14.0",
+    "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-nymj8ir/dxy1aV614/d+NZF35tCeoCeLCqOSjsa2P7E=",
+    "flat": true,
+    "signer": "github:astral-sh/uv/.github/workflows/release.yml@refs/heads/main"
+  },
+  "writ": {
+    "version": "20261214152359",
+    "url": "https://github.com/jackboykin/writ/archive/7c8f24d7693345e4808edd07d5058fd6f66600d3.tar.gz",
+    "hash": "sha256-63KMLUqYAhV1KnA7fwfj10JCSU8BPS/I+soNboiu/Q8=",
+    "flake": true
+  },
+  "zig": {
+    "version": "0.17.1",
+    "url": "https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz",
+    "hash": "sha256-dfG8eh6YUvF+yaDBiV92fE7FbUa8ioNJIO7OHQNZ3Y0=",
+    "flat": true,
+    "signer": "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
+  },
+  "zig-nightly": {
+    "version": "0.18.0-dev.2038+a539e62dd",
+    "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2038+a539e62dd.tar.xz",
+    "hash": "sha256-nmZwoXwkySCXmgJpkgUKdgCot77uPpmIVs91CLVAicg=",
+    "flat": true,
+    "signer": "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
+  },
+  "zls": {
+    "version": "0.17.1",
+    "url": "https://builds.zigtools.org/zls-aarch64-macos-0.17.1.tar.xz",
+    "hash": "sha256-D/wXu2GS9RD0TQs6lCKSj844Rc+RYPmkAwvx3cyPtFk=",
+    "flat": true,
+    "signer": "RWR+9B91GBZ0zOjh6Lr17+zKf5BoSuFvrx2xSeDE57uIYvnKBGmMjOex"
   }
 }

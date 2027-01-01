@@ -8,7 +8,6 @@
   source,
   sources,
   libclang,
-  linux, # its source
   ...
 }: self:
 with self; let
@@ -296,8 +295,8 @@ in {
   libtraceevent = lean "libtraceevent" {before = "sed -i \"/^if get_option('doc')/,/^endif/d\" meson.build";};
   perf = p "slang" {
     name = "perf";
-    version = "7.4";
-    source = linux;
+    inherit (sources.linux) version;
+    source = source "linux";
     uses = [elfutils libcap libtraceevent openssl slang xz zstd];
     tools = [bash bison flex perl pkgconf python coreutils findutils];
     build = ''

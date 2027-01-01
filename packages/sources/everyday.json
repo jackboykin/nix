@@ -2,17 +2,20 @@
   "autoconf": {
     "version": "2.73",
     "url": "https://ftpmirror.gnu.org/gnu/autoconf/autoconf-2.73.tar.xz",
-    "hash": "sha256-DgunLhP8sHUPe+v6s1X7OYc29hgVrZ1dWBF8mmYKKzU="
+    "hash": "sha256-DgunLhP8sHUPe+v6s1X7OYc29hgVrZ1dWBF8mmYKKzU=",
+    "signer": "82F854F3CE73174B8B63174091FCC32B6769AA64"
   },
   "automake": {
     "version": "1.20",
     "url": "https://ftpmirror.gnu.org/gnu/automake/automake-1.20.tar.xz",
-    "hash": "sha256-fZ9KZr+OM9guFmXoEJ+sjYOzh8DwZkZxUCueHQZtUTA="
+    "hash": "sha256-fZ9KZr+OM9guFmXoEJ+sjYOzh8DwZkZxUCueHQZtUTA=",
+    "signer": "6C222EA6B2BD216AA406516AC868F0B6DE38409D"
   },
   "diffutils": {
     "version": "3.12",
     "url": "https://ftpmirror.gnu.org/gnu/diffutils/diffutils-3.12.tar.xz",
-    "hash": "sha256-loVV9JE2m1jzVNVgfK/8TgGJz1CR9i+8r25Dxp/hZjk="
+    "hash": "sha256-loVV9JE2m1jzVNVgfK/8TgGJz1CR9i+8r25Dxp/hZjk=",
+    "signer": "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
   },
   "findutils": {
     "version": "4.11.0",
@@ -27,12 +30,14 @@
   "grep": {
     "version": "3.12",
     "url": "https://ftpmirror.gnu.org/gnu/grep/grep-3.12.tar.xz",
-    "hash": "sha256-9CQnJn6JSDzD1GR+4FLyTGfmejOh+QEKNsBN1Etypqk="
+    "hash": "sha256-9CQnJn6JSDzD1GR+4FLyTGfmejOh+QEKNsBN1Etypqk=",
+    "signer": "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
   },
   "gzip": {
     "version": "1.14",
     "url": "https://ftpmirror.gnu.org/gnu/gzip/gzip-1.14.tar.xz",
-    "hash": "sha256-sgOAARZKO2fZ1+Lhp5I03keGvgUKSwdvlsBAQmflE8w="
+    "hash": "sha256-sgOAARZKO2fZ1+Lhp5I03keGvgUKSwdvlsBAQmflE8w=",
+    "signer": "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
   },
   "less": {
     "version": "692",
@@ -42,7 +47,8 @@
   "libtool": {
     "version": "2.6.2",
     "url": "https://ftpmirror.gnu.org/gnu/libtool/libtool-2.6.2.tar.gz",
-    "hash": "sha256-GJwrVcTxinFaKh+wnM5ojp3/LKDBTpWnJ3FZQArF4Ic="
+    "hash": "sha256-GJwrVcTxinFaKh+wnM5ojp3/LKDBTpWnJ3FZQArF4Ic=",
+    "signer": "FA26CA784BE188927F22B99F6570EA01146F7354"
   },
   "pamtester": {
     "version": "0.1.2",
@@ -52,16 +58,19 @@
   "patch": {
     "version": "2.8",
     "url": "https://ftpmirror.gnu.org/gnu/patch/patch-2.8.tar.xz",
-    "hash": "sha256-YfY8pjZJnu1PyHPeeo4SOC4b9A62W2SavOJgQbCuiGI="
+    "hash": "sha256-YfY8pjZJnu1PyHPeeo4SOC4b9A62W2SavOJgQbCuiGI=",
+    "signer": "259B3792B3D6D319212CC4DCD5BF9FEB0313653A"
   },
   "sed": {
     "version": "4.10",
     "url": "https://ftpmirror.gnu.org/gnu/sed/sed-4.10.tar.xz",
-    "hash": "sha256-BABNGaRCbWWTOvAAUkX0mvNWE5/JO0LRghULCwjI3gM="
+    "hash": "sha256-BABNGaRCbWWTOvAAUkX0mvNWE5/JO0LRghULCwjI3gM=",
+    "signer": "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
   },
   "which": {
     "version": "2.23",
     "url": "https://ftpmirror.gnu.org/gnu/which/which-2.23.tar.gz",
-    "hash": "sha256-LSqI80iQo2amBMb3szUCBzdnp4xyUP4euP9uvUrCa74="
+    "hash": "sha256-LSqI80iQo2amBMb3szUCBzdnp4xyUP4euP9uvUrCa74=",
+    "signer": "8020B2666305EE2FD53E6827C155A4EEE4E527A2"
   }
 }
