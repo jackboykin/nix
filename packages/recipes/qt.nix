@@ -44,7 +44,7 @@ in {
     tools = [python perl vulkan-headers xorgproto];
     flags = [
       "-DINSTALL_ARCHDATADIR=lib/qt6" "-DINSTALL_DATADIR=share/qt6" "-DINSTALL_INCLUDEDIR=include/qt6" "-DINSTALL_MKSPECSDIR=lib/qt6/mkspecs" "-DINSTALL_LIBEXECDIR=lib/qt6/libexec" "-DINSTALL_SYSCONFDIR=/etc/xdg"
-      "-DQT_BUILD_EXAMPLES=OFF" "-DQT_BUILD_TESTS=OFF" "-DQT_GENERATE_SBOM=OFF" "-DBUILD_WITH_PCH=OFF" "-DQT_FEATURE_journald=ON" "-DQT_FEATURE_openssl_linked=ON" "-DQT_FEATURE_vulkan=ON" "-DQT_FEATURE_egl=ON" "-DQT_FEATURE_glib=ON"
+      "-DQT_BUILD_EXAMPLES=OFF" "-DQT_BUILD_TESTS=OFF" "-DQT_GENERATE_SBOM=OFF" "-DQT_FEATURE_journald=ON" "-DQT_FEATURE_openssl_linked=ON" "-DQT_FEATURE_vulkan=ON" "-DQT_FEATURE_egl=ON" "-DQT_FEATURE_glib=ON"
       "-DQT_FEATURE_system_harfbuzz=ON" "-DQT_FEATURE_system_freetype=ON" "-DQT_FEATURE_system_png=ON" "-DQT_FEATURE_system_jpeg=ON" "-DQT_FEATURE_system_pcre2=ON" "-DQT_FEATURE_system_doubleconversion=ON" "-DQT_FEATURE_system_sqlite=ON" "-DQT_FEATURE_system_xcb_xinput=OFF"
       "-DQT_FEATURE_cups=OFF" "-DQT_FEATURE_gtk3=OFF" "-DQT_FEATURE_sql_mysql=OFF" "-DQT_FEATURE_sql_psql=OFF" "-DQT_FEATURE_sql_odbc=OFF" "-DQT_FEATURE_no_direct_extern_access=OFF"
     ];

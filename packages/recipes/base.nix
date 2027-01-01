@@ -33,8 +33,10 @@ with self; {
     flags = ["--with-system-expat" "--without-ensurepip" "--disable-test-modules" ];
     after = "ln -s python3 /build/out/usr/bin/python";
   };
+  # less than all of the machine is as much as there is room for, as with make -l
   ninja = p "ninja" {
     tools = [python];
+    before = "patch -p1 <${../patches/ninja-machine.patch}";
     build = ''
       python3 configure.py --bootstrap
       install -D ninja /build/out/usr/bin/ninja

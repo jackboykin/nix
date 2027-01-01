@@ -10,7 +10,7 @@
   applets = words ''
     ash sh [ [[ test awk basename bunzip2 bzip2 cat chmod chown chgrp cksum clear cmp comm cp cut date dd diff dirname dos2unix du echo ed egrep env
     expand expr false fgrep find fold fsync getopt grep groups gunzip gzip head hexdump hostname id install kill less ln logname ls md5sum mkdir
-    mkfifo mknod mktemp more mv nice nl nohup nproc od paste patch pgrep pkill printenv printf ps pwd readlink realpath rev rm rmdir sed seq setsid
+    mkfifo mknod mktemp more mv nice nl nohup nproc od paste patch pgrep pkill printenv printf ps pwd readlink realpath renice rev rm rmdir sed seq setsid
     sha1sum sha256sum sha512sum shuf sleep sort split stat strings stty sum sync tac tail tar tee time timeout touch tr true truncate tsort tty uname
     unexpand uniq unix2dos unlink unlzma unxz unzip usleep uudecode uuencode vi wc wget which whoami xargs xxd xzcat yes zcat'';
   choices = {

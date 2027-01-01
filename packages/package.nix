@@ -63,6 +63,9 @@
             "/usr/bin/sh"
             "-euc"
             ''
+              # a build that may not use the whole machine is in no hurry: others go first, and it starts a file only while
+              # there is room. make asks the kernel how many run, and so does our ninja
+              [ $NIX_BUILD_CORES -ge $(nproc) ] || { renice -n 19 $$; export MAKEFLAGS=-l$(nproc); }
               mkdir -p out/usr
               cp -rp ${read} work
               chmod -R u+w work
