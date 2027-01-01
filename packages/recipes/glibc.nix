@@ -13,6 +13,7 @@ with self; {
       cd made
       export libc_cv_slibdir=/usr/lib libc_cv_rtlddir=/usr/lib libc_cv_complocaledir=/usr/lib/locale
       ../configure --prefix=/usr --libdir=/usr/lib --bindir=/usr/bin --sbindir=/usr/bin --sysconfdir=/etc --localstatedir=/var --disable-werror --disable-nscd --enable-kernel=7.0
+      make -j$NIX_BUILD_CORES setjmp/subdir_lib # debug reads a header this makes, and does not say so
       make -j$NIX_BUILD_CORES
       make install DESTDIR=/build/all
       cd /build/all/usr
