@@ -5,8 +5,8 @@
 
 int main(int, char **argv, char **env) {
   running_as = "into";
-  Text path = started_by(env), name = last(path);
-  const char *image = realpath(join(path.upto(path.size - name.size), "../view").at, make<char>(4096));
+  Text path = started_by(env), name = path.last();
+  const char *image = realpath(join(path.above(), "/../view").at, make<char>(4096));
   if (!image) fail("%s: has no view beside it", path.at);
   alone();
   lay_out(image, "/nix/store", "/usr");

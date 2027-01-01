@@ -162,8 +162,7 @@ void read_library(const char *name, const u8 *b) {
   if (!dyn || !sym) fail("%s: a library without names", name);
   const char *names = (const char *)b + h[sym->link].at;
   Library *l = make<Library>();
-  const char *slash = strrchr(name, '/');
-  l->name = slash ? slash + 1 : name;
+  l->name = Text(name).last();
   for (u64 *d = (u64 *)(b + dyn->at); *d; d += 2) if (*d == 14) l->name = names + d[1];
   libraries.add(l);
   Text called[512] = {};

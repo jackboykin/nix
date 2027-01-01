@@ -11,8 +11,7 @@ int main(int argc, char **argv) {
   Bytes long_names;
   u32 names_size = 0;
   for (int i = 2; i < argc; i++) {
-    const char *slash = strrchr(argv[i], '/');
-    Text name = slash ? slash + 1 : argv[i];
+    Text name = Text(argv[i]).last();
     if (name.size > 33 && name[32] == '-') name = name.from(33);        // what the store put before it
     Text data = read_file(argv[i]);
     const u8 *b = (const u8 *)data.at;

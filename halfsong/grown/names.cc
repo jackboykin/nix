@@ -17,7 +17,7 @@ static void entries(Node &n, bool numbers) {    // in blocks, each with its own 
   static List<Entry> all;
   all.count = 0;
   all.add({".", &n}); all.add({"..", n.up});
-  for (Node *i : n.in) all.add({i->last(), i});
+  for (Node *i : n.in) all.add({i->name.last(), i});
   qsort(all.at, all.count, sizeof(Entry), by_name);
   n.data.count = 0;
   for (u32 i = 0; i < all.count;) {
@@ -53,10 +53,7 @@ static Bytes attributes(const Node &n) {
 int main(int argc, char **argv) {
   running_as = "names";
   if (argc < 3) fail("names OUT PACKAGE...");
-  Text first = argv[2];
-  u32 slash = first.size;
-  while (slash && first.at[slash - 1] != '/') slash--;
-  store = join(first.upto(slash ? slash - 1 : 0), "");
+  store = join(Text(argv[2]).above(), "");
   for (int i = 2; i < argc; i++) {
     if (Text(argv[i]) == "-under") { under = true; continue; }
     if (!Text(argv[i]).starts(store)) fail("%s: not in %s", argv[i], store.at);
@@ -66,7 +63,7 @@ int main(int argc, char **argv) {
   if (disagree) fail("%u names have two meanings", disagree);
   if (Node *bin = nodes.find("bin")) {
     add("door", S_IFDIR | 0555, 0, {}, {});
-    for (Node *p : bin->in) add(join("door/", p->last()), S_IFLNK | 0777, 0, "/views/enter", {});
+    for (Node *p : bin->in) add(join("door/", p->name.last()), S_IFLNK | 0777, 0, "/views/enter", {});
   }
 
   // the root comes first, as its number has 16 bits. What is left over of a directory's

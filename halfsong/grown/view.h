@@ -3,7 +3,6 @@
 #pragma once
 #include "mount.h"
 
-inline void sure(long r, const char *what) { if (r < 0) fail("%s: error %ld", what, -r); }
 inline void bind(const char *from, const char *to) {
   sure(call(MOUNT, (long)from, (long)to, 0, BIND, 0), to);
   sure(call(MOUNT, 0, (long)to, 0, REMOUNT | BIND | READ_ONLY | NO_SETUID | NO_DEVICES, 0), to);
@@ -26,7 +25,6 @@ inline void lay_out(const char *image, const char *store, const char *at) {
   sure(n, image);
   sure(put_at(n, at), at);
 }
-inline Text last(Text path) { for (u32 n; (n = path.find('/')) < path.size;) path = path.from(n + 1); return path; }
 // the path this program was started by, which the kernel leaves behind its environment
 inline Text started_by(char **env) {
   while (*env) env++;

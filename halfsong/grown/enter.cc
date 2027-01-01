@@ -74,7 +74,7 @@ static void be_oneself(char **env) {
 
 int main(int argc, char **argv, char **env) {
   running_as = "enter";
-  Text path = started_by(env), program = last(path);
+  Text path = started_by(env), program = path.last();
   Text door = path.upto(path.size - program.size - 1);
   bool power = call(GETEUID) == 0;
 

@@ -18,7 +18,6 @@ struct Node {
   Bytes data;                   // what a directory or a link has in it
   bool chosen = false;          // for an initrd
   bool under = false;           // gives way to what was there before
-  Text last() const { u32 i = name.size; while (i && name.at[i - 1] != '/') i--; return name.from(i); }
   bool is(u32 kind) const { return (mode & S_IFMT) == kind; }
 };
 
@@ -45,9 +44,7 @@ static Node *add(Text path, u32 mode, u64 size, Text link, Text from) {
   Node &n = nodes[path];
   n.mode = mode; n.size = size; n.link = link; n.from = from; n.under = under;
   if (path.size) {
-    u32 i = path.size;
-    while (i && path.at[i - 1] != '/') i--;
-    n.up = nodes.find(path.upto(i ? i - 1 : 0));
+    n.up = nodes.find(path.above());
     n.up->in.add(&n);
     if (n.is(S_IFDIR)) n.up->dirs++;
   } else n.up = &n;

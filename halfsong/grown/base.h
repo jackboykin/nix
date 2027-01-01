@@ -20,6 +20,8 @@ inline const char *running_as = "?";
   exit(1);
 }
 
+inline void sure(long r, const char *what) { if (r < 0) fail("%s: error %ld", what, -r); }      // what the kernel said
+
 inline char *pool, *pool_end;
 inline void *take(u64 size) {
   size = (size + 15) & -16ul;
@@ -52,6 +54,9 @@ struct Text {
     while (i < size && at[i] != c) i++;
     return i;
   }
+  // of a path: the last name in it, and the directory that has it
+  Text last() const { u32 i = size; while (i && at[i - 1] != '/') i--; return from(i); }
+  Text above() const { u32 n = last().size; return upto(size > n ? size - n - 1 : 0); }
   u32 hash() const {
     u32 h = 5381;               // as DT_GNU_HASH has it
     for (u32 i = 0; i < size; i++) h = h * 33 + u8(at[i]);

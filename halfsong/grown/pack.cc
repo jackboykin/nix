@@ -7,8 +7,6 @@
 // is wanted by another, and how a program has two names
 #include "tree.h"
 
-static Text directory(Text path) { u32 i = path.size; while (i && path.at[i - 1] != '/') i--; return path.upto(i ? i - 1 : 0); }
-
 // what a path leads to, and through which links
 static Node *reach(Text path, List<Node *> *through = nullptr, int links = 0) {
   Node *n = nodes.find("");
@@ -76,7 +74,7 @@ static void program(Text file, Node &by) {
       for (const u8 *d = in; d < end; d += 16) if (get(d, 8) == 1) {
         Text name = names + get(d + 8, 8);
         // a library of a program's own is next to those that ask for it
-        if (!(own.size && want(join(own, "/", name))) && !want(join("usr/lib/", name))) need(join(directory(by.name), "/", name), by);
+        if (!(own.size && want(join(own, "/", name))) && !want(join("usr/lib/", name))) need(join(by.name.above(), "/", name), by);
       }
       break;
     }
@@ -119,7 +117,7 @@ static void choose(Node *n) {
   if (n->is(S_IFLNK)) {         // to a directory, it is only another way to there
     Node *to = reach(n->name);
     if (to && to->is(S_IFDIR)) for (; !to->chosen; to = to->up) to->chosen = true;
-    else if (to) want(n->link[0] == '/' ? n->link : join(directory(n->name), "/", n->link));
+    else if (to) want(n->link[0] == '/' ? n->link : join(n->name.above(), "/", n->link));
     return;
   }
   if (n->is(S_IFDIR)) { for (Node *i : n->in) choose(i); return; }
@@ -149,8 +147,7 @@ static void write_down(Bytes &b, Node &n) {
 int main(int argc, char **argv) {
   running_as = "pack";
   if (argc < 4) fail("pack OUT [-root DIR]... PACKAGE... -want NAME...");
-  store = directory(argv[1]);
-  store = join(store, "");
+  store = join(Text(argv[1]).above(), "");
   add("", S_IFDIR | 0555, 0, {}, {});
   add("usr", S_IFDIR | 0555, 0, {}, {});
   List<Text> roots;

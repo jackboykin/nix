@@ -3,8 +3,7 @@
 // DIR that has a name gives it. Anyone may: it is for building, inside Nix's sandbox
 #include "mount.h"
 
-static void must(long r, const char *what) { if (r < 0) fail("%s: error %ld", what, -r); }
-static void mount(const char *from, const char *to, const char *type, long flags, const char *data = "") { must(call(MOUNT, (long)from, (long)to, (long)type, flags, (long)data), to); }
+static void mount(const char *from, const char *to, const char *type, long flags, const char *data = "") { sure(call(MOUNT, (long)from, (long)to, (long)type, flags, (long)data), to); }
 static void say(const char *name, Text what) {
   int f = open(name, O_WRONLY | O_CREAT, 0644);
   if (f < 0 || write(f, what.at, what.size) != what.size) fail("%s: cannot be written", name);
@@ -18,7 +17,7 @@ int main(int argc, char **argv) {
   for (; i + 1 < argc && Text(argv[i]) == "-usr"; i += 2) dirs.add(argv[i + 1]);
   if (i >= argc || !dirs.count) fail("room [-usr DIR]... CMD ARGS...");
   long user = call(GETUID), group = call(GETGID);
-  must(call(UNSHARE, NEW_USER | NEW_MOUNTS), "a namespace");
+  sure(call(UNSHARE, NEW_USER | NEW_MOUNTS), "a namespace");
   char map[64];
   say("/proc/self/setgroups", "deny");
   say("/proc/self/uid_map", {map, u64(snprintf(map, sizeof map, "%ld %ld 1", user, user))});
@@ -26,26 +25,26 @@ int main(int argc, char **argv) {
   mount("none", "/", nullptr, RECURSIVE | PRIVATE);
   mkdir("/build/.room", 0755);
   mount("room", "/build/.room", "tmpfs", 0, "mode=755");
-  must(chdir("/build/.room"), "the room");
+  sure(chdir("/build/.room"), "the room");
   for (const char *d : (const char *[]){"usr", "nix", "nix/store", "proc", "dev", "tmp", "etc", "build", "old"}) mkdir(d, 0755);
   if (dirs.count == 1) mount(dirs[0], "usr", nullptr, BIND | RECURSIVE);
   else {
     Mounting all("overlay");
     for (const char *d : dirs) all.set("lowerdir+", d);
     long m = all.made(0);
-    must(m, "all of /usr");
-    must(put_at(m, "usr"), "/usr");
+    sure(m, "all of /usr");
+    sure(put_at(m, "usr"), "/usr");
   }
   for (const char *d : (const char *[]){"nix/store", "proc", "dev"}) mount(join("/", d).at, d, nullptr, BIND | RECURSIVE);
   mkdir("/build/work", 0755);
   mount("/build/work", "build", nullptr, BIND);
-  for (const char *l : (const char *[]){"lib64", "lib", "bin", "sbin"}) must(symlink(Text(l) == "bin" || Text(l) == "sbin" ? "usr/bin" : "usr/lib", l), l);
+  for (const char *l : (const char *[]){"lib64", "lib", "bin", "sbin"}) sure(symlink(Text(l) == "bin" || Text(l) == "sbin" ? "usr/bin" : "usr/lib", l), l);
   say("etc/passwd", {map, u64(snprintf(map, sizeof map, "builder:x:%ld:%ld::/build:/bin/sh\n", user, group))});
   say("etc/group", {map, u64(snprintf(map, sizeof map, "builder:x:%ld:\n", group))});
-  must(call(PIVOT_ROOT, (long)".", (long)"old"), "the new root");
-  must(call(UMOUNT, (long)"/old", 2), "the old root");
+  sure(call(PIVOT_ROOT, (long)".", (long)"old"), "the new root");
+  sure(call(UMOUNT, (long)"/old", 2), "the old root");
   rmdir("/old");
-  must(chdir("/build"), "/build");
+  sure(chdir("/build"), "/build");
   execv(argv[i], argv + i);
   fail("%s: cannot be run", argv[i]);
 }

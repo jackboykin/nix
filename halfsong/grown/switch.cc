@@ -18,7 +18,7 @@ template <class... Words> static void run(long user, Words... words) {
 int main(int argc, char **argv) {
   running_as = "switch";
   if (argc != 2) fail("switch IMAGE");
-  Text name = last(argv[1]);
+  Text name = Text(argv[1]).last();
   int all = open("/proc/1/ns/mnt", O_RDONLY);   // where all can see it, not just we
   sure(all, "/proc/1/ns/mnt");
   sure(call(SETNS, all, NEW_MOUNTS), "where the first program is");
