@@ -51,8 +51,8 @@ with self; {
 
   # ---- the boot loader, and what puts a kernel, its initrd and its command line into one file
 
-  pyelftools = pure "pyelftools" "elftools" [];
-  pefile = pure "pefile" "pefile.py ordlookup" [];
+  pyelftools = pure "pyelftools" "elftools" {};
+  pefile = pure "pefile" "pefile.py ordlookup" {};
 
   # ---- bcachefs
 

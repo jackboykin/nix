@@ -3,6 +3,7 @@
 {
   p, # NAME, and what is special about it: a package
   source,
+  pure,
   sources,
   vendored,
   ...
@@ -100,12 +101,12 @@ in
 
     # ---- what they need that nobody else does
 
-    cython = p "cython" {uses = [python]; build = "to=/build/out/usr/lib/python3.14/site-packages; mkdir -p $to; cp -r Cython pyximport cython.py $to";};
-    setuptools = p "setuptools" {uses = [python]; build = "to=/build/out/usr/lib/python3.14/site-packages; mkdir -p $to; cp -r setuptools _distutils_hack $to; echo 'import _distutils_hack; _distutils_hack.do_override()' >$to/distutils-precedence.pth";};
-    lxml = p "lxml" {
-      uses = [python libxml2 libxslt];
+    cython = pure "cython" "Cython pyximport cython.py" {};
+    setuptools = pure "setuptools" "setuptools _distutils_hack" {after = "echo 'import _distutils_hack; _distutils_hack.do_override()' >$site/distutils-precedence.pth";};
+    lxml = pure "lxml" "src/lxml" {
+      uses = [libxml2 libxslt];
       tools = [cython setuptools pkgconf];
-      build = "python3 setup.py build_ext --inplace --with-cython -j$NIX_BUILD_CORES; to=/build/out/usr/lib/python3.14/site-packages; mkdir -p $to; cp -r src/lxml $to; find $to -name '*.c' -delete";
+      before = "python3 setup.py build_ext --inplace --with-cython -j$NIX_BUILD_CORES; find src/lxml -name '*.c' -delete";
     };
     pycairo = p "pycairo" {how = "meson"; uses = [python cairo]; flags = ["-Dtests=false" "-Dpython.install_env=system"];};
     libxslt = p "libxslt" {uses = [libxml2]; tools = [pkgconf]; flags = ["--without-python" "--without-crypto"];};

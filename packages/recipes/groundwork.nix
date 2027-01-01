@@ -29,9 +29,9 @@ in {
   double-conversion = p "double-conversion" {how = "cmake"; flags = ["-DBUILD_SHARED_LIBS=ON" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"];};
   sqlite = p "sqlite" {uses = [readline]; flags = ["--soname=legacy" "--all"]; c = "-DSQLITE_ENABLE_COLUMN_METADATA";};
   gettext = p "gettext" {uses = [glibc-extra]; flags = ["-C" "--disable-java" "--disable-csharp" "--disable-nls" "--without-emacs" "--with-included-gettext" "--with-included-libxml"]; c = "-std=gnu17";};
-  packaging = pure "packaging" "src/packaging" [];
-  mako = pure "mako" "mako" [markupsafe];
-  pyyaml = pure "pyyaml" "lib/yaml" [];
+  packaging = pure "packaging" "src/packaging" {};
+  mako = pure "mako" "mako" {uses = [markupsafe];};
+  pyyaml = pure "pyyaml" "lib/yaml" {};
   acl = p "acl" {uses = [attr]; flags = ["--disable-nls"]; after = "rm -rf /build/out/etc";};
   attr = p "attr" {flags = ["--disable-nls"]; after = "rm -rf /build/out/etc";};
   tzdata = p "tzdata" {build = "make install DESTDIR=/build/out CC=clang TOPDIR=/usr USRDIR= ZFLAGS='-b fat' REDO=posix_only; rm -rf /build/out/etc /build/out/usr/lib /build/out/usr/bin /build/out/usr/share/man; true";};

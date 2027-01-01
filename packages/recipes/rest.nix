@@ -2,6 +2,7 @@
 {
   p, # NAME, and what is special about it: a package
   lean,
+  pure,
   cargo,
   source,
   sources,
@@ -28,11 +29,8 @@ in {
   uchardet = p "uchardet" {how = "cmake"; flags = ["-DBUILD_STATIC=OFF" "-DBUILD_BINARY=OFF" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"];};
   # without the menus that are written in Java
   libbluray = lean "libbluray" {uses = [fontconfig freetype libxml2]; flags = ["-Denable_tools=false" "-Dfontconfig=enabled" "-Dfreetype=enabled" "-Dlibxml2=enabled"];};
-  docutils = p "docutils" {
-    uses = [python];
-    build = ''
-      mkdir -p /build/out/usr/lib/python3.14/site-packages /build/out/usr/bin
-      cp -r docutils /build/out/usr/lib/python3.14/site-packages/
+  docutils = pure "docutils" "docutils" {
+    after = ''
       printf '%s\n' '#!/usr/bin/python3' 'from docutils.core import rst2man' 'rst2man()' >/build/out/usr/bin/rst2man
       chmod 755 /build/out/usr/bin/rst2man
     '';

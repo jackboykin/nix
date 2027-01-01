@@ -43,16 +43,11 @@ with self; {
       install -D ninja /build/out/usr/bin/ninja
     '';
   };
-  markupsafe = pure "markupsafe" "src/markupsafe" [];
-  jinja2 = pure "jinja2" "src/jinja2" [markupsafe];
-  meson = p "meson" {
-    uses = [python ninja];
-    build = ''
-      mkdir -p /build/out/usr/lib/python3.14/site-packages /build/out/usr/bin
-      cp -r mesonbuild /build/out/usr/lib/python3.14/site-packages/
-      sed 1s,.*,#!/usr/bin/python3, meson.py >/build/out/usr/bin/meson
-      chmod +x /build/out/usr/bin/meson
-    '';
+  markupsafe = pure "markupsafe" "src/markupsafe" {};
+  jinja2 = pure "jinja2" "src/jinja2" {uses = [markupsafe];};
+  meson = pure "meson" "mesonbuild" {
+    uses = [ninja];
+    after = "sed 1s,.*,#!/usr/bin/python3, meson.py >/build/out/usr/bin/meson; chmod 755 /build/out/usr/bin/meson";
   };
 
   libcap = p "libcap" {
