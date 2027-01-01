@@ -42,7 +42,7 @@ in {
         Type = "notify";
         Environment = ["RUST_LOG=info"];
         RuntimeDirectory = "ntpd-rs";
-        Restart = "on-failure";
+        Restart = "always";
         RestartSec = "10s";
         AmbientCapabilities = ["CAP_SYS_TIME" "CAP_NET_BIND_SERVICE"];
         CapabilityBoundingSet = ["CAP_SYS_TIME" "CAP_NET_BIND_SERVICE"];

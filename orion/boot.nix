@@ -52,7 +52,10 @@ in {
       scx = {
         description = "Scheduler";
         wantedBy = ["multi-user.target"];
-        serviceConfig.ExecStart = "${cosmos}/bin/scx_cosmos";
+        serviceConfig = {
+          ExecStart = "${cosmos}/bin/scx_cosmos";
+          Restart = "always";
+        };
       };
     };
   };

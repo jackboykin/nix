@@ -9,6 +9,7 @@
     description = "Lock the consoles when the one in front sits idle";
     wantedBy = ["multi-user.target"];
     path = [pkgs.physlock];
+    serviceConfig.Restart = "always";
     script = ''
       while sleep 15; do
         s=$(loginctl show-seat seat0 -p ActiveSession --value)

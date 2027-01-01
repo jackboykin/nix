@@ -56,6 +56,7 @@ in {
       FLAGS = "--tun tailscale0";
     };
     serviceConfig = {
+      Restart = "always";
       CapabilityBoundingSet = ["CAP_NET_ADMIN" "CAP_NET_RAW"];
       NoNewPrivileges = true;
       LockPersonality = true;
