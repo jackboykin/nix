@@ -54,7 +54,7 @@ in {
   };
   libarchive = p "libarchive" {how = "cmake"; uses = [acl attr bzip2 xz zstd openssl libxml2]; flags = ["-DENABLE_TEST=OFF" "-DENABLE_WERROR=OFF"];};
   libnl = p "libnl" {tools = [flex bison pkgconf autoconf automake libtool perl]; before = "[ -e configure ] || autoreconf -fi"; flags = ["--disable-cli"]; after = "rm -rf /build/out/etc";};
-  libpcap = p "libpcap" {uses = [libnl]; tools = [flex bison pkgconf autoconf]; before = "[ -e configure ] || autoreconf -fi"; flags = ["--with-libnl" "--disable-dbus" "--disable-rdma"]; after = "rm -f /build/out/usr/lib/*.a";};
+  libpcap = p "libpcap" {uses = [libnl]; tools = [flex bison pkgconf autoconf]; before = "[ -e configure ] || autoreconf -fi"; flags = ["--with-libnl" "--disable-dbus" "--disable-rdma"];};
   libsodium = p "libsodium" {};
   libblake3 = shared "libblake3" {before = "cd c";};
   nlohmann_json = p "nlohmann_json" {how = "cmake"; flags = ["-DJSON_BuildTests=OFF"];};
@@ -69,7 +69,6 @@ in {
       ./configure PREFIX=/usr MANDIR=/usr/share/man SBINDIR=/usr/bin
       make -j$NIX_BUILD_CORES
       make install install_shared DESTDIR=/build/out
-      rm -f /build/out/usr/lib/*.a
     '';
   };
   boost = p "boost" {
@@ -91,7 +90,7 @@ in {
   libfido2 = p "libfido2" {how = "cmake"; before = "sed -i 's/ -D_FORTIFY_SOURCE=2//' CMakeLists.txt"; uses = [libcbor openssl systemd]; flags = ["-DBUILD_EXAMPLES=OFF" "-DBUILD_STATIC_LIBS=OFF" "-DBUILD_MANPAGES=OFF" "-DUSE_PCSC=OFF" "-DUDEV_RULES_DIR=/usr/lib/udev/rules.d"];};
   libmnl = p "libmnl" {};
   libnftnl = p "libnftnl" {uses = [libmnl]; tools = [pkgconf];};
-  libuv = shared "libuv" {flags = ["-DLIBUV_BUILD_TESTS=OFF"];};
+  libuv = shared "libuv" {flags = ["-DLIBUV_BUILD_TESTS=OFF"]; after = "rm -r /build/out/usr/lib/cmake /build/out/usr/lib/pkgconfig/libuv-static.pc";}; # they insist on the static one
   libgpg-error = p "libgpg-error" {flags = ["--disable-nls" "--disable-doc" "--disable-tests" "--enable-install-gpg-error-config"];};
   libgcrypt = p "libgcrypt" {uses = [libgpg-error]; flags = ["--disable-doc"];};
   c-ares = p "c-ares" {how = "cmake"; flags = ["-DCARES_BUILD_TOOLS=OFF" "-DCARES_BUILD_TESTS=OFF"];};
@@ -105,7 +104,7 @@ in {
       ./configure --prefix=/usr --enable-64bit --enable-optimize --disable-debug
       make -j$NIX_BUILD_CORES
       make install DESTDIR=/build/out
-      rm -rf /build/out/usr/lib/*.a /build/out/usr/bin /build/out/usr/share
+      rm -rf /build/out/usr/bin /build/out/usr/share
     '';
   };
 

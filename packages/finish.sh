@@ -5,6 +5,7 @@ cd usr
 for d in lib64 sbin; do if [ -d $d ] && [ ! -L $d ]; then t=lib; [ $d = sbin ] && t=bin; mkdir -p $t; mv $d/* $t/; rmdir $d; fi; done
 rm -rf share/info share/doc share/gtk-doc share/locale
 find . -name '*.la' -exec rm {} +
+for a in lib/*.a; do [ ! -e "${a%.a}.so" ] || rm "$a"; done
 find bin lib libexec -type f 2>/dev/null | while read -r f; do
   if [ "$(head -c 4 "$f" | od -An -tx1 | tr -d ' ')" = 7f454c46 ]; then case $f in *.o | *.ko) ;; *) llvm-strip --strip-unneeded "$f" ;; esac; fi
 done

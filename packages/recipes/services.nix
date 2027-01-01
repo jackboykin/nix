@@ -86,7 +86,6 @@ with self; {
     before = "cd libraries/liblmdb";
     how = "make";
     flags = ["prefix=/usr" "CC=clang" "AR=llvm-ar" "LDFLAGS=-Wl,-soname,liblmdb.so"];
-    after = "rm /build/out/usr/lib/*.a";
   };
 
   # ---- windows of X11

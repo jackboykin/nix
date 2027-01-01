@@ -18,13 +18,13 @@ in {
     tools = [zig];
     build = ''
       DESTDIR=/build/out ZIG_GLOBAL_CACHE_DIR=/build/zig zig build -j$NIX_BUILD_CORES --prefix /usr --system ${source "libghostty-vt-deps"} -Dtarget=x86_64-linux-gnu -Dcpu=baseline -Doptimize=ReleaseFast -Dstrip=true
-      rm /build/out/usr/lib/libghostty-vt.a /build/out/usr/lib/pkgconfig/libghostty-vt-static.pc
+      rm /build/out/usr/lib/pkgconfig/libghostty-vt-static.pc
     '';
   };
 
   # ---- films
 
-  luajit = p "luajit" {how = "make"; flags = ["PREFIX=/usr" "DEFAULT_CC=clang"]; after = "rm /build/out/usr/lib/*.a";};
+  luajit = p "luajit" {how = "make"; flags = ["PREFIX=/usr" "DEFAULT_CC=clang"];};
   uchardet = p "uchardet" {how = "cmake"; flags = ["-DBUILD_STATIC=OFF" "-DBUILD_BINARY=OFF" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"];};
   # without the menus that are written in Java
   libbluray = lean "libbluray" {uses = [fontconfig freetype libxml2]; flags = ["-Denable_tools=false" "-Dfontconfig=enabled" "-Dfreetype=enabled" "-Dlibxml2=enabled"];};

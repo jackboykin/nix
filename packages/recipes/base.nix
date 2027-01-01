@@ -59,7 +59,6 @@ with self; {
     tools = [bash];
     how = "make";
     flags = ["prefix=/usr" "lib=lib" "GOLANG=no" "PAM_CAP=no" "BUILD_CC=clang" "CC=clang" "RAISE_SETFCAP=no"];
-    after = "rm -f /build/out/usr/lib/*.a";
   };
   libxcrypt = p "libxcrypt" {
     tools = [perl pkgconf];
@@ -68,13 +67,11 @@ with self; {
   zstd = p "zstd" {
     how = "make";
     flags = ["PREFIX=/usr" "LIBDIR=/usr/lib"];
-    after = "rm -f /build/out/usr/lib/*.a";
   };
   ncurses = p "ncurses" {
     flags = ["--with-shared" "--without-debug" "--without-ada" "--without-tests" "--enable-widec" "--enable-pc-files" "--with-pkg-config-libdir=/usr/lib/pkgconfig" "--with-termlib" "--with-cxx-shared" "--mandir=/usr/share/man"];
     after = ''
       for l in ncurses tinfo panel menu form; do ln -sf lib''${l}w.so /build/out/usr/lib/lib$l.so; done
-      rm -f /build/out/usr/lib/*.a
     '';
   };
   readline = p "readline" {uses = [ncurses]; flags = ["--with-shared-termcap-library" "--with-curses"];};
@@ -113,7 +110,6 @@ with self; {
       perl ./Configure linux-x86_64 --prefix=/usr --openssldir=/etc/ssl --libdir=lib shared no-tests no-docs
       make -j$NIX_BUILD_CORES
       make install_sw DESTDIR=/build/out
-      rm -f /build/out/usr/lib/*.a
     '';
   };
   systemd = p "systemd" {

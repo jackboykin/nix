@@ -124,13 +124,12 @@ in {
       of 12 $deep -DMAIN12=ON
       of 8 -DENABLE_SHARED=ON -DLINKED_10BIT=ON -DLINKED_12BIT=ON "-DEXTRA_LIB=/build/10/libx265.a;/build/12/libx265.a"
       DESTDIR=/build/out ninja -C /build/8 install
-      rm -f /build/out/usr/lib/*.a
     '';
   };
   svt-av1 = c "svt-av1-hdr" {tools = [nasm]; flags = off ["BUILD_APPS"];};
   zimg = p "zimg" {tools = auto; before = "autoreconf -fi";};
   libass = p "libass" {uses = [freetype fribidi harfbuzz fontconfig]; tools = [nasm pkgconf]; flags = ["--disable-libunibreak"];};
-  xxhash = p "xxhash" {how = "make"; flags = ["PREFIX=/usr" "LIBDIR=/usr/lib"]; after = "rm /build/out/usr/lib/*.a";};
+  xxhash = p "xxhash" {how = "make"; flags = ["PREFIX=/usr" "LIBDIR=/usr/lib"];};
   fast-float = c "fast-float" {};
   shaderc = c "shaderc" {
     uses = [glslang];

@@ -62,7 +62,7 @@ in {
   libgudev = lean "libgudev" {before = "sed -i \"s/-export-dynamic/-Wl,--export-dynamic/\" gudev/meson.build"; uses = [glib systemd]; tools = [packaging]; flags = ["-Dtests=disabled" "-Dintrospection=disabled" "-Dvapi=disabled"];};
   libdisplay-info = lean "libdisplay-info" {tools = [hwdata python];};
   libei = lean "libei" {uses = [libxkbcommon systemd]; tools = [python jinja2]; flags = ["-Dtests=disabled" "-Dliboeffis=enabled"];};
-  lm_sensors = p "lm_sensors" {how = "make"; tools = [bison flex perl]; flags = ["PREFIX=/usr" "ETCDIR=/etc" "CC=clang" "LIBDIR=/usr/lib" "SBINDIR=/usr/bin" "PROG_EXTRA="]; after = "rm -rf /build/out/etc /build/out/usr/lib/*.a";};
+  lm_sensors = p "lm_sensors" {how = "make"; tools = [bison flex perl]; flags = ["PREFIX=/usr" "ETCDIR=/etc" "CC=clang" "LIBDIR=/usr/lib" "SBINDIR=/usr/bin" "PROG_EXTRA="]; after = "rm -rf /build/out/etc";};
   alsa-lib = p "alsa-lib" {};
   procps = p "procps" {uses = [ncurses systemd]; tools = [pkgconf autoconf automake libtool gettext m4 perl]; before = "echo ${"4"} >/dev/null; [ -e configure ] || ./autogen.sh"; flags = ["--disable-nls" "--with-systemd" "--disable-kill"];};
   kbd = p "kbd" {uses = [pam]; tools = [coreutils pkgconf flex bison]; flags = ["--disable-nls" "--disable-tests"]; after = "rm -rf /build/out/etc";};

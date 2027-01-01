@@ -28,7 +28,7 @@ with self; {
   libbpf = p "libbpf" {
     uses = [elfutils];
     tools = [pkgconf];
-    build = "make -C src -j$NIX_BUILD_CORES install PREFIX=/usr LIBDIR=/usr/lib DESTDIR=/build/out; rm /build/out/usr/lib/*.a";
+    build = "make -C src -j$NIX_BUILD_CORES install PREFIX=/usr LIBDIR=/usr/lib DESTDIR=/build/out";
   };
   pahole = p "pahole" {
     how = "cmake";
