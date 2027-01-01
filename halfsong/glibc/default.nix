@@ -9,10 +9,9 @@
   inherit (kit) generated named printed run text tree;
   inherit (builtins) attrNames attrValues concatLists concatMap concatStringsSep elem filter head isString listToAttrs mapAttrs match pathExists readDir readFile replaceStrings split stringLength substring toFile;
 
-  source = fetchTree {
-    type = "tarball";
+  source = fetchTarball {
     url = "https://ftpmirror.gnu.org/glibc/glibc-2.44.tar.xz";
-    narHash = "sha256-LwgJyaPJ5D5taNAom+cjrdqgBSS3xzkh/sMfGivWjmo=";
+    sha256 = "sha256-LwgJyaPJ5D5taNAom+cjrdqgBSS3xzkh/sMfGivWjmo=";
   };
   files = import ./files.nix;
   words = s: filter (w: isString w && w != "") (split "[ \n]+" s);
@@ -213,8 +212,8 @@
     ++ map (part: generated "plural-${part}.h" (awk ./plural.awk ["-v" "want=${part}"] ++ ["${source}/intl/plural.y"])) ["1" "2" "3"]
     ++ constant "tcb-offsets sem_t-align locale-defines jmp_buf-ssp ucontext_i cpu-features-offsets features-offsets tlsdesc libio-macros descr-const sigaltstack-offsets rtld-sizes link-defines rtld-offsets");
   written = {
-    plural = "${./.}/plural.c";
-    stub-syscalls = "${./.}/stub-syscalls.c";
+    plural = ./plural.c;
+    stub-syscalls = ./stub-syscalls.c;
   };
 
   # ---- what programs read

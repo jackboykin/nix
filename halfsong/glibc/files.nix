@@ -429,7 +429,7 @@
     posix = "fork";
     stdlib = "strfmon strfmon_l strfromd strfromf strfromf128 strfroml";
   };
-  # those that clean up when a thread is cancelled in them, or an error is thrown through them
+  # those that clean up when a thread is canceled in them, or an error is thrown through them
   throws = {
     csu = "unwind-resume";
     signal = "sigpause sigsuspend sigtimedwait sigwait sigwaitinfo";

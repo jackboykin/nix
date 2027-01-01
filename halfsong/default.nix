@@ -108,9 +108,7 @@ in rec {
     inherit (gcc16) source;
   };
   linux = import ./linux {kit = by16;};
-  # two of its objects are compiled from a copy of the whole directory, so to change a word in there is to build
-  # everything again. That it asks the store first is said here instead, until then
-  glibc = scopedImport {fetchTree = t: fetchTarball {inherit (t) url; sha256 = t.narHash;};} ./glibc {
+  glibc = import ./glibc {
     kit = by16;
     inherit include;
     kernel = linux.headers;
