@@ -3,9 +3,7 @@
     lib.filter (lib.hasSuffix ".nix") (lib.attrNames (builtins.readDir ./parts))
   );
   system = lib.evalModules {
-    specialArgs =
-      args.specialArgs
-      // {opt = type: default: lib.mkOption {inherit type default;};};
+    inherit (args) specialArgs;
     modules = args.modules ++ parts;
   };
   failed = lib.filter (check: !check.assertion) system.config.assertions;

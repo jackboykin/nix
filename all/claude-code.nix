@@ -2,6 +2,7 @@
   config,
   inputs,
   lib,
+  opt,
   pkgs,
   ...
 }: let
@@ -22,12 +23,7 @@
     ${lib.concatLines (lib.mapAttrsToList (name: src: "cp -r ${src} $out/${name}") config.claude.plugins)}
   '';
 in {
-  options.claude = {
-    plugins = lib.mkOption {
-      type = lib.types.attrsOf lib.types.path;
-      default = {};
-    };
-  };
+  options.claude.plugins = opt (lib.types.attrsOf lib.types.path) {};
 
   config = {
     users.users.jack.packages = [pkgs.claude-code];

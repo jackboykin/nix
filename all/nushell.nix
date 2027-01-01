@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  opt,
   pkgs,
   ...
 }: let
@@ -75,20 +76,9 @@
     else "nh os";
 in {
   options.nushell = {
-    path = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [];
-    };
-
-    env = lib.mkOption {
-      type = lib.types.attrsOf lib.types.str;
-      default = {};
-    };
-
-    autoload = lib.mkOption {
-      type = lib.types.attrsOf lib.types.path;
-      default = {};
-    };
+    path = opt (lib.types.listOf lib.types.str) [];
+    env = opt (lib.types.attrsOf lib.types.str) {};
+    autoload = opt (lib.types.attrsOf lib.types.path) {};
   };
 
   config = {

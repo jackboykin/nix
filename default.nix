@@ -61,6 +61,7 @@ let
     };
 
   inherit (inputs.nixpkgs) lib;
+  opt = type: default: lib.mkOption {inherit type default;};
 
   build = {
     nixos = import ./hull {inherit lib;};
@@ -74,7 +75,7 @@ let
   hosts = lib.filterAttrs (_: host: host ? class) (import ./hosts.nix);
   system = extra: name: host:
     build.${host.class} {
-      specialArgs = {inherit inputs;};
+      specialArgs = {inherit inputs opt;};
       modules =
         modules ./all
         ++ modules ./${name}

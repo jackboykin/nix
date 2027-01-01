@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  opt,
   pkgs,
   ...
 }: let
@@ -42,15 +43,8 @@ in {
       readOnly = true;
     };
 
-    links = lib.mkOption {
-      type = lib.types.attrsOf lib.types.path;
-      default = {};
-    };
-
-    dirs = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [];
-    };
+    links = opt (lib.types.attrsOf lib.types.path) {};
+    dirs = opt (lib.types.listOf lib.types.str) [];
   };
 
   config.castle.apply = apply;
