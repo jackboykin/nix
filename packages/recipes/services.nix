@@ -135,6 +135,7 @@ with self; {
       meson setup /build/made --prefix=/usr --libdir=lib --buildtype=release -Dauto_features=disabled -Dtriplet=x86_64-unknown-linux-gnu -Dpixbuf=enabled -Dpixbuf-loader=enabled -Drsvg-convert=disabled -Dtests=false
       ninja -C /build/made -j$NIX_BUILD_CORES
       DESTDIR=/build/out meson install -C /build/made --no-rebuild
+      sed -i '/^Libs.private/d' /build/out/usr/lib/pkgconfig/librsvg-2.0.pc # for static linking, and in another order each time
     '';
   };
 }

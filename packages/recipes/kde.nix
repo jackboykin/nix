@@ -86,7 +86,8 @@ with self; let
       // {
         how = "cmake";
         uses = [qtbase qtdeclarative qtsvg] ++ map (n: self.${n}) needs.${name} ++ (more.uses or []);
-        tools = [extra-cmake-modules qttools vulkan-headers gettext python perl] ++ (more.tools or []);
+        tools = [extra-cmake-modules qttools vulkan-headers gettext python perl tar] ++ # its templates are packed in order only by GNU's tar
+          (more.tools or []);
         flags = ["-DCMAKE_PROJECT_INCLUDE=${../headers}/once.cmake" "-DBUILD_TESTING=OFF" "-DBUILD_QCH=OFF" "-DBUILD_DOC=OFF" "-DBUILD_PYTHON_BINDINGS=OFF" "-DQT_MAJOR_VERSION=6" "-DKDE_INSTALL_USE_QT_SYS_PATHS=ON" "-DKDE_INSTALL_SYSCONFDIR=/usr/share/kde-etc"] ++ (more.flags or []);
       });
 in

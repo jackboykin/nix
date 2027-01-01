@@ -121,7 +121,7 @@ in {
       put kernel.org/pub/linux/libs/security/libcap/psx ${source "libcap"}/psx
       put github.com/foxboron/sbctl .
       cd /build/go/src/github.com/foxboron/sbctl
-      go build -trimpath -ldflags '-s -w -X github.com/foxboron/sbctl.Version=${sources.sbctl.version}' -o /build/out/usr/bin/sbctl ./cmd/sbctl
+      go build -trimpath -ldflags '-s -w -buildid= -X github.com/foxboron/sbctl.Version=${sources.sbctl.version}' -o /build/out/usr/bin/sbctl ./cmd/sbctl
     '';
   };
 }

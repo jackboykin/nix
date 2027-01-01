@@ -76,7 +76,9 @@ in rec {
   # what its makers ship is only put in place: TO=FROM, a directory each
   shipped = name: parts: roomWith [busybox usr] name (["/usr/bin/sh" "-euc" "export PATH=/usr/bin; for p in \"$@\"; do mkdir -p $0/\${p%%=*}; cp -r \${p#*=}/. $0/\${p%%=*}; chmod -R u+w $0; done" kit.out] ++ parts);
   ground = solid "ground" usr;
-  base = [ground] ++ compilers ++ [busybox];
+  # build scripts like to write down when they ran. Here that is always the same day, the one compilers are told
+  date = roomWith [busybox usr] "date" ["/usr/bin/sh" "-euc" "export PATH=/usr/bin; mkdir -p $0/bin; printf '#!/usr/bin/sh\nexec /usr/bin/busybox date -d @$SOURCE_DATE_EPOCH \"$@\"\n' >$0/bin/date; chmod +x $0/bin/date" kit.out];
+  base = [ground date] ++ compilers ++ [busybox];
   # packages, and all that they use
   whole = list:
     map (p: p.package) (builtins.genericClosure {
