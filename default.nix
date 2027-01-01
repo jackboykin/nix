@@ -1,6 +1,19 @@
 let
   pins = builtins.fromJSON (builtins.readFile ./pins.json);
 
+  fetch = pin:
+    if pin.type == "git"
+    then fetchTree pin
+    else
+      pin
+      // {
+        inherit (fetchTree pin) lastModifiedDate shortRev;
+        outPath = fetchTarball {
+          url = pin.url or "https://github.com/${pin.owner}/${pin.repo}/archive/${pin.rev}.tar.gz";
+          sha256 = pin.narHash;
+        };
+      };
+
   call = tree: inputs: let
     self =
       (import "${tree}/flake.nix").outputs (inputs // {inherit self;})
@@ -21,7 +34,7 @@ let
       else spec;
     load = at: let
       node = lock.nodes.${at};
-      tree = fetchTree node.locked;
+      tree = fetch node.locked;
     in
       if node.flake or true
       then call tree (resolve node)
@@ -35,8 +48,8 @@ let
     );
 
   inputs =
-    builtins.mapAttrs (_: fetchTree) pins.sources
-    // builtins.mapAttrs (_: pin: flake (fetchTree pin)) pins.flakes;
+    builtins.mapAttrs (_: fetch) pins.sources
+    // builtins.mapAttrs (_: pin: flake (fetch pin)) pins.flakes;
 
   pool =
     inputs
