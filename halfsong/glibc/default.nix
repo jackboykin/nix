@@ -6,7 +6,7 @@
   kernel, # its headers
   builtins', # what GCC calls for when the machine cannot do something in one go
 }: let
-  inherit (kit) generated left named printed run step text tree;
+  inherit (kit) generated named printed run text tree;
   inherit (builtins) attrNames attrValues concatLists concatMap concatStringsSep elem filter head isString listToAttrs mapAttrs match pathExists readDir readFile replaceStrings split stringLength substring toFile;
 
   source = fetchTree {

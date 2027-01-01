@@ -34,6 +34,7 @@ def pass [lint: record, dir: path, check: bool] {
     alejandra --quiet ...$exclude .
   }
   ast-grep scan --custom-languages allow --config ($dir | path join sgconfig.yml) ...$globs .
+  nib check --ignore shadowed-binding ...(if $check { [] } else { [--fix] }) .
 }
 
 def main [tree: path = $repo, --check] {
