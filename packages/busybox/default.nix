@@ -52,7 +52,7 @@
   ];
   tables = room "busybox-tables" [kit.runner "-in" out (room "applet_tables" ["/usr/bin/clang" "-w" "-o" out "${configured}/applets/applet_tables.c"]) "applet_tables.h" "NUM_APPLETS.h"];
   busybox = room "busybox" (["/usr/bin/clang" "-O2" "-w" "-std=gnu99" "-funsigned-char" "-fno-strict-aliasing" "-o" out "-I${tables}" "-I${configured}/include" "-I${source}/libbb"]
-    ++ ["-include" "${configured}/include/autoconf.h" "-D_GNU_SOURCE" "-D_FILE_OFFSET_BITS=64" "-DBB_VER=\"1.37.0\"" "-DAUTOCONF_TIMESTAMP=\"chain\"" "-DKBUILD_BASENAME=\"busybox\""]
+    ++ ["-include" "${configured}/include/autoconf.h" "-D_GNU_SOURCE" "-D_FILE_OFFSET_BITS=64" "-DBB_VER=\"1.37.0\"" "-DAUTOCONF_TIMESTAMP=\"scri\"" "-DKBUILD_BASENAME=\"busybox\""]
     ++ ["${configured}/applets/applets.c" "@${printed "busybox-files" (told "files")}" "-lm"]);
 in
   chosen: tree "busybox-1.37.0" ([(named "bin/busybox" busybox)] ++ map (a: named "bin/${a}" busybox) (if chosen == null then applets else chosen))

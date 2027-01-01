@@ -306,7 +306,7 @@ in {
     how = "cmake";
     uses = [c-ares glib libgcrypt libpcap libxml2 nghttp2 pcre2 speexdsp zstd brotli];
     tools = [python flex perl];
-    flags = ["-DBUILD_wireshark=OFF" "-DBUILD_stratoshark=OFF" "-DENABLE_LUA=OFF" "-DENABLE_GNUTLS=OFF" "-DENABLE_NETLINK=OFF" "-DENABLE_KERBEROS=OFF" "-DENABLE_WERROR=OFF" "-DVCSVERSION_OVERRIDE=chain"];
+    flags = ["-DBUILD_wireshark=OFF" "-DBUILD_stratoshark=OFF" "-DENABLE_LUA=OFF" "-DENABLE_GNUTLS=OFF" "-DENABLE_NETLINK=OFF" "-DENABLE_KERBEROS=OFF" "-DENABLE_WERROR=OFF" "-DVCSVERSION_OVERRIDE=scri"];
   };
   time = p "time" {c = "-std=gnu17";};
   bind = p "bind" {

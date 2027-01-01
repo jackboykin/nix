@@ -20,7 +20,7 @@ with self; {
 
   perl = p "perl" {
     build = ''
-      ./Configure -des -Dprefix=/usr -Dvendorprefix=/usr -Dcc=clang -Dld=clang -Dusethreads -Duseshrplib -Dman1dir=/usr/share/man/man1 -Dman3dir=/usr/share/man/man3 -Dcf_by=chain -Dmyhostname=chain -Dperladmin=chain
+      ./Configure -des -Dprefix=/usr -Dvendorprefix=/usr -Dcc=clang -Dld=clang -Dusethreads -Duseshrplib -Dman1dir=/usr/share/man/man1 -Dman3dir=/usr/share/man/man3 -Dcf_by=scri -Dmyhostname=scri -Dperladmin=scri
       make -j$NIX_BUILD_CORES
       make install DESTDIR=/build/out
     '';
@@ -119,7 +119,7 @@ with self; {
       "-Dsysupdate=disabled" "-Dimportd=disabled" "-Dremote=disabled" "-Dhomed=disabled" "-Dportabled=false" "-Dvmspawn=disabled" "-Dukify=enabled" "-Dkernel-install=false" "-Dldconfig=false" "-Dgshadow=false" "-Dcompat-sysv-interfaces=false"
       # an encrypted root, and what starts from the firmware
       "-Dlibcryptsetup=enabled" "-Dlibcryptsetup-plugins=enabled" "-Dtpm2=enabled"
-      "-Dsbat-distro=chain" "-Dsbat-distro-summary=chain" "-Dsbat-distro-generation=1" "-Dsbat-distro-pkgname=systemd" "-Dsbat-distro-version=${sources.systemd.version}" "-Dsbat-distro-url=https://systemd.io"
+      "-Dsbat-distro=scri" "-Dsbat-distro-summary=scri" "-Dsbat-distro-generation=1" "-Dsbat-distro-pkgname=systemd" "-Dsbat-distro-version=${sources.systemd.version}" "-Dsbat-distro-url=https://systemd.io"
       # what comes to life by itself, and nobody here asks for
       "-Dmachined=false" "-Dnsresourced=false" "-Dmountfsd=false" "-Dsysext=false" "-Drepart=disabled" "-Dfirstboot=false" "-Dstoragetm=false" "-Dquotacheck=false" "-Dbinfmt=false" "-Dsysinstall=false"
     ];
