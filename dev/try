@@ -1,50 +1,76 @@
 #!/usr/bin/env python3
 """try PKG...: builds them, and says of each that failed how it ended. N: how many lines.
 =EXPR is what is no package: Nix, where c is all there is here. Of those it says where they are.
-One at a time for all checkouts, with three jobs of eight: a file of Qt or KDE can take 1 GB, and when memory
-runs out it is the apps of who sits here that get killed, not the build"""
-import fcntl,os,re,subprocess,sys,threading,time
+One at a time for all checkouts. Nix would take what can be built by name; here what the longest chain waits for comes
+first, and gets the whole machine (--cores). The rest get a quarter and step back: see package.nix.
+A file of Qt or KDE can take 1 GB, a program in Rust 5, and when memory runs out it is the apps of who sits here that
+get killed, not the build. So nothing new begins while little is left"""
+import fcntl,functools,json,os,queue,re,subprocess,sys,threading,time
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
 if subprocess.run(["dev/pins"]).returncode: sys.exit(1)
 turn=open("/tmp/chain-build.lock","w"); fcntl.flock(turn,fcntl.LOCK_EX)
 free=lambda: int(re.search(r"MemAvailable:\s+(\d+)",open("/proc/meminfo").read())[1])>>20
 while free()<14: time.sleep(5)
-names=sys.argv[1:]
-what=["-f",".",*[f"workshop.packages.{n}" for n in names]] if not any(n[0]=="=" for n in names) else \
-    ["--impure","--print-out-paths","--expr","let c = import ./.; in [ "+" ".join(f"({n[1:]})" if n[0]=="=" else f"c.workshop.packages.{n}" for n in names)+" ]"]
+say=lambda *a,**k: subprocess.run(a,capture_output=True,text=True,**k)
+names=sys.argv[1:]; expr="let c = import ./.; in [ "+" ".join(f"({n[1:]})" if n[0]=="=" else f"c.workshop.packages.{n}" for n in names)+" ]"
 # Nix's nightly cleanup keeps what a recipe that is held on to has built, so hold on to them, all at once
 hold=os.path.expanduser(f"~/Projects/chain-src/{os.path.basename(os.getcwd())}"); os.makedirs(hold,exist_ok=True)
-all_="let c = import ./.; in [ "+" ".join(f"({n[1:]})" if n[0]=="=" else f"c.workshop.packages.{n}" for n in names)+" ]"
-h=subprocess.run(["nix-instantiate","-E",all_,"--indirect","--add-root",f"{hold}/{int(time.time())}"],stdin=subprocess.DEVNULL,capture_output=True,text=True)
+# an evaluation can build too, so it is watched as well
+many=lambda: int(open("/sys/fs/cgroup/nix.slice/nix-daemon.slice/pids.current").read())
+class h: p=subprocess.Popen(["nix-instantiate","-E",expr,"--indirect","--add-root",f"{hold}/{int(time.time())}","-j","1","--cores",str(os.cpu_count()//2)],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+threading.Thread(target=lambda: setattr(h,"said",h.p.communicate()),daemon=True).start()
+while not hasattr(h,"said"):
+    time.sleep(.1)
+    if free()<4 or many()>2500: h.p.terminate()
+h.returncode,(h.stdout,h.stderr)=h.p.returncode,h.said
 if h.returncode: print("cannot be evaluated:\n"+"\n".join(l for l in h.stderr.split("\n") if "unpacking" not in l)[-1500:]); sys.exit(1)
-log=open(f"/tmp/chain-build.{os.getpid()}","w+",errors="replace")
-b=subprocess.Popen(["nix","build",*what,"--keep-going","-j","3","--cores","8","--no-link","-L"],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=log,text=True)
-threading.Thread(target=lambda: setattr(b,"out",b.stdout.read()),daemon=True).start()
-# one program that runs away takes 30 GB in 40 seconds, and then the apps of who sits here are killed. So watch
-def many(): return int(subprocess.run(["systemctl","show","nix-daemon.slice","-p","TasksCurrent","--value"],capture_output=True,text=True).stdout.strip() or 0)
-while b.poll() is None:
-    time.sleep(1)
-    if free()<5 or (n:=many())>2500:
-        b.kill(); who=subprocess.run("ps -eo user,args | grep -v '^jack\\|^root' | awk '{print $2,$3,$4,$NF}' | sort | uniq -c | sort -rn | head -6",shell=True,capture_output=True,text=True).stdout
-        print("STOPPED: memory ran out, or there were too many programs. Most of them:\n"+who); break
-log.seek(0)
-class r: returncode=b.wait(); stdout=getattr(b,"out",""); stderr=log.read()
-os.unlink(log.name)
-t=re.sub(r"\x1b\[[0-9;]*m","",r.stderr); print("rc",r.returncode,*r.stdout.split())
-if r.returncode:
-    failed=re.findall(r"Cannot build '/nix/store/[a-z0-9]{32}-([^']*)\.drv'\.\n\s+Reason: builder failed",t)
-    waiting=len(set(re.findall(r"Cannot build '/nix/store/[a-z0-9]{32}-([^']*)\.drv'\.\n\s+Reason: \d+ depend",t)))
-    print(len(set(failed)),"failed,",waiting,"wait for them")
-    if not failed: print("\n".join(l[:300] for l in t.split("\n") if re.match(r"\s*error|.*undefined variable|.*at /home",l))[:2500])
-    logs={}
-    for l in t.split("\n"):
-        m=re.match(r"([A-Za-z0-9_.+-]+)> (.*)",l)
-        if m: logs.setdefault(m[1],[]).append(m[2])
+wanted=[os.path.realpath(l) for l in h.stdout.split()]
+
+# ---- what is to be built, what each waits for, and how long the chain is that waits for it
+todo=re.findall(r"^  (/nix/store/\S+\.drv)$",say("nix-store","-r","--dry-run",*wanted).stderr.split("will be fetched")[0],re.M)
+shown=json.loads(say("nix","derivation","show","--stdin",input="\n".join(todo)).stdout or "{}") if todo else {}
+path=lambda p: "/nix/store/"+p.split("/")[-1]
+needs={path(d):{path(i) for i in s["inputs"]["drvs"]} for d,s in shown.get("derivations",shown).items()}
+needs={d:{i for i in n if i in needs} for d,n in needs.items()}; users={d:[] for d in needs}
+for d,n in needs.items():
+    for i in n: users[i].append(d)
+# how long each took at best, whichever version
+book=os.path.expanduser("~/.cache/chain-times.json"); times=json.load(open(book)) if os.path.exists(book) else {}
+name=lambda d: re.sub(r"(-\d.*)?\.drv$","",d[44:])
+sys.setrecursionlimit(99999)
+chain=functools.cache(lambda d: times.get(name(d),5)+max(map(chain,users[d]),default=0))
+
+# ---- one program that runs away takes 30 GB in 40 seconds, so stop then
+now,began,logs,failed,done,ended={},{},{},[],set(),queue.Queue()
+def start(d):
+    hurry=chain(d)>.85*max([chain(d),*map(chain,left[:1]),*(chain(n)-time.time()+began[n] for n in now)]); began[d]=time.time()
+    now[d]=p=subprocess.Popen(["nix-store","-r",d,"-j","1","--cores",str(os.cpu_count()//(1 if hurry else 4))],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors="replace")
+    threading.Thread(target=lambda: ended.put((d,p.communicate()[0],p.returncode,time.time()-began[d])),daemon=True).start()
+left=sorted(needs,key=chain,reverse=True); stopped=False
+while (left or now) and not stopped:
+    ready=next((d for d in left if needs[d]<=done),None)
+    if ready and (not now or free()>=9 and len(now)<16): left.remove(ready); start(ready); continue
+    if not now: break  # the rest waits for what failed
+    try: d,said,code,took=ended.get(timeout=1)
+    except queue.Empty: pass
+    else:
+        del now[d]; logs[d]=said.split("\n"); failed.append(d) if code else done.add(d)
+        if not code: times[name(d)]=round(min(took,times.get(name(d),took)),1)
+    if free()<4 or many()>2500:
+        for p in list(now.values()): p.terminate()
+        stopped=True; print("STOPPED: memory ran out, or there were too many programs. Most of them:\n"+say("sh","-c","ps -eo user,args | grep -v '^jack\\|^root' | awk '{print $2,$3,$4,$NF}' | sort | uniq -c | sort -rn | head -6").stdout)
+json.dump(times,open(book,"w"))
+out=say("nix-store","-r",*wanted) if not (failed or stopped) else None
+code=out.returncode if out else 1
+print("rc",code,*(out.stdout.split() if out and any(n[0]=="=" for n in names) else []))
+if out and code: print(out.stderr[-2500:])
+if failed:
+    print(len(failed),"failed,",len(left),"wait for them")
     bad=re.compile(r"rror:|ERROR|\berror\b|not found|No such|undefined (symbol|ref)|outside of|cannot|requires|Unknown option|fatal|Could NOT")
-    skip=re.compile(r"warning|checking|^-- |note:|setlocale|preserve owner|Werror|libtool|strerror|make\[\d\]|: (yes|no|YES|NO)$",re.I)
-    for f in sorted(set(failed)):
-        n=next((k for k in sorted(logs,key=len,reverse=True) if f.startswith(k)),None); L=logs.get(n,[])
+    skip=re.compile(r"warning|checking|^-- |note:|setlocale|preserve owner|Werror|libtool|strerror|make\[\d\]|: (yes|no|YES|NO)$|^error: (Cannot build|build of)",re.I)
+    for d in sorted(failed,key=lambda d: d[44:]):
+        L=[re.sub(r"\x1b\[[0-9;]*m","",l) for l in logs[d]]
         E0=[i for i,l in enumerate(L) if re.search(r'^FAILED|Traceback',l)]
         E=[l for l in L if bad.search(l) and not skip.search(l)]
-        k=int(os.environ.get("N","3")); print(f"\n{f}:"); print("\n".join("   "+l[:230] for l in (L[E0[0]:E0[0]+k+3] if E0 else E[:k] if E else L[-k-2:])))
-sys.exit(r.returncode)
+        k=int(os.environ.get("N","3")); print(f"\n{d[44:-4]}:"); print("\n".join("   "+l[:230] for l in (L[E0[0]:E0[0]+k+3] if E0 else E[:k] if E else L[-k-2:])))
+sys.exit(code)
