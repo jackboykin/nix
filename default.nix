@@ -88,4 +88,5 @@ in
   lib.mapAttrs (system []) hosts
   // {
     inherit halfsong workshop;
+    tested = more: system ([./test/system.nix] ++ more) "orion" hosts.orion;
   }

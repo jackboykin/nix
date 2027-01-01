@@ -95,6 +95,9 @@ WITHIN = archive({
     "etc/systemd/system/factory.service": "[Unit]\nDefaultDependencies=no\nAfter=view.service\nBefore=initrd-fs.target\nConditionPathExists=!/sysroot/usr/etc\n"
         "[Service]\nType=oneshot\nRootDirectory=/sysroot\nExecStart=/usr/bin/cp -r /usr/share/factory/etc/. /etc\n",
 })
+# orion, in Nix, with more modules: for one of two that differ, and for one without its desktop
+def orion(*modules): return f'(c.tested [ {" ".join(modules)} ]).config.system.build.toplevel'
+def light(which): return orion("{ disabledModules = [./orion/plasma.nix ./orion/kwi.nix]; }", f'(import ./test/which.nix "{which}")')
 KERNEL = "c.orion.config.system.build.kernel"
 
 class Booted(Machine):
