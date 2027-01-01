@@ -102,7 +102,7 @@ in {
     build = ''
       cd nspr 2>/dev/null || true
       ./configure --prefix=/usr --enable-64bit --enable-optimize --disable-debug
-      make -j$NIX_BUILD_CORES
+      make -j$NIX_BUILD_CORES SH_NOW=''${SOURCE_DATE_EPOCH}000000 # it asks the clock, and writes that down
       make install DESTDIR=/build/out
       rm -rf /build/out/usr/bin /build/out/usr/share
     '';
