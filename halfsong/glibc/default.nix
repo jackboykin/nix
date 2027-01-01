@@ -107,8 +107,8 @@
     ++ (if ending "-avx" name then ["-mavx"] else [])
     ++ (if ending "-sse4_1" name then ["-msse4.1"] else [])
     ++ (if ending "-sse4" name then ["-msse4"] else [])
-    ++ (if match "[ms]_modf(|f|l|f128)" name != null then ["-fsignaling-nans"] else [])
-    ++ (if match "s_u?fromfpx?(|f|l|f128)" name != null then ["-fno-fp-int-builtin-inexact"] else []);
+    ++ (if match "[ms]_modf(f|l|f128)?" name != null then ["-fsignaling-nans"] else [])
+    ++ (if match "s_u?fromfpx?(f|l|f128)?" name != null then ["-fno-fp-int-builtin-inexact"] else []);
 
   # the same for each kind of number, by a template
   kinds = [["f128" "float128"] ["f" "float"] ["l" "ldouble"] ["" "double"]];
