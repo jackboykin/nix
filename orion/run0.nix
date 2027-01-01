@@ -11,10 +11,7 @@
     });
   '';
 
-  environment = {
-    sessionVariables.SYSTEMD_TINT_BACKGROUND = "0";
-    usr."bin/pkttyagent" = "${pkgs.writ.package}/bin/pkttyagent";
-  };
+  environment.sessionVariables.SYSTEMD_TINT_BACKGROUND = "0";
   systemd.tmpfiles.settings."/run/grant".d = {
     mode = "0755";
     user = "jack";

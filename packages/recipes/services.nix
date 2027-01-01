@@ -17,7 +17,7 @@ with self; {
     flags = ["-Dintrospection=false" "-Dpam_prefix=/usr/lib/pam.d"];
     # the helper comes through its socket, so nothing here is setuid
     after = ''
-      rm /build/out/usr/bin/pkexec
+      rm /build/out/usr/bin/pkexec /build/out/usr/bin/pkttyagent # writ has the one that asks
       printf '%s\n' 'auth required pam_unix.so' 'account required pam_unix.so' 'password required pam_deny.so' 'session required pam_unix.so' >/build/out/usr/lib/pam.d/polkit-1
     '';
   };

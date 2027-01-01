@@ -76,7 +76,7 @@ in {
   dbus = lean "dbus" {uses = [expat systemd]; flags = ["-Dmessage_bus=false" "-Dtools=true" "-Dsystemd=enabled" "-Dmodular_tests=disabled" "-Dxml_docs=disabled" "-Ddoxygen_docs=disabled" "-Dqt_help=disabled"]; after = "rm -rf /build/out/etc /build/out/var";};
 
   util-macros = p "util-macros" {tools = auto; before = "autoreconf -fi";};
-  xorgproto = lean "xorgproto" {flags = ["-Dlegacy=true"];};
+  xorgproto = lean "xorgproto" {flags = ["-Dlegacy=true"]; after = "rm /build/out/usr/include/X11/extensions/XKBgeom.h";}; # libx11 has that
   xcb-proto = p "xcb-proto" {tools = [python];};
   xtrans = p "xtrans" {tools = [pkgconf util-macros];};
   libxau = x "libxau" [];

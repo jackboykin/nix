@@ -70,8 +70,7 @@ in {
   networking.hostName = "orion";
 
   environment.usr =
-    {"include/X11/extensions/XKBgeom.h" = "${pkgs.libx11.package}/include/X11/extensions/XKBgeom.h";}
-    // lib.genAttrs ["bin/python" "bin/python3" "bin/python3-config" "bin/pydoc3"] (
+    lib.genAttrs ["bin/python" "bin/python3" "bin/python3-config" "bin/pydoc3"] (
       name: "../lib/python-release/${name}"
     );
 }
