@@ -1,29 +1,5 @@
 {
   "flakes": {
-    "bcachefs": {
-      "lastModified": 1797373814,
-      "owner": "koverstreet",
-      "repo": "bcachefs-tools",
-      "rev": "66f0d4964a367d006e91e6a592eef4785eec3de5",
-      "type": "github",
-      "narHash": "sha256-z1mmmYbUSUMzrXvc2OHP9fBs8xZgz1aRg3dx3So7oMo="
-    },
-    "laminix": {
-      "lastModified": 1796331463,
-      "owner": "jackboykin",
-      "repo": "laminix",
-      "rev": "3f670013bb2c112691a3d4ad920071c41527eff2",
-      "type": "github",
-      "narHash": "sha256-98/bW15sZWR7oF4swHdjezSVoaH6MRMfv0iLYDdEtCg="
-    },
-    "lanzaboote": {
-      "lastModified": 1798508766,
-      "owner": "nix-community",
-      "repo": "lanzaboote",
-      "rev": "14defa82f3cef53e8e19ea8cc2e029844e8776ba",
-      "type": "github",
-      "narHash": "sha256-+9H+MUvQ5wxvEfkRNBexHj8uH4nTLkWWup/Il8PjzzA="
-    },
     "memo": {
       "lastModified": 1798529605,
       "owner": "jackboykin",
@@ -115,13 +91,13 @@
       "type": "github",
       "narHash": "sha256-gbn7E/C76PEdE1zrAcBJ0yvm0jiWtUHalisTNTCRa9s="
     },
-    "kwi": {
-      "lastModified": 1797973352,
-      "owner": "KDE",
-      "repo": "kwi",
-      "rev": "c3c8ac77ab4821799c71fc216012099ff0c8cfe1",
+    "lib": {
+      "lastModified": 1798343037,
+      "owner": "nix-community",
+      "repo": "nixpkgs.lib",
+      "rev": "0653d73de16326e148736b2305f00a3a2608bc30",
       "type": "github",
-      "narHash": "sha256-mgZLAF+HVz9s/7ICJsH1PHwKE8nMMGnidLoXn8qiUi0="
+      "narHash": "sha256-yml5DJHSunhlJ4S3e7/liUZ1Zjj8PFlSLnaqtFojxWg="
     },
     "nib": {
       "lastModified": 1798752157,
@@ -130,14 +106,6 @@
       "rev": "ff9ea4b36355346de9dcb79230b1b3e6d4da8e7f",
       "type": "github",
       "narHash": "sha256-sGDnkh/JjAXDIOkSdQntqQguYUyWejXZvtviqskubug="
-    },
-    "phoenix-patcher": {
-      "lastModified": 1798250254,
-      "owner": "Vendicated",
-      "repo": "DiscordPhoenixPatcher",
-      "rev": "3422a81ddeac63ddc6bef7f18d963556732fdd9e",
-      "type": "github",
-      "narHash": "sha256-Nqv2WrIR9jcQlllRlSkriD5BC88u1P8bAq5aAn8RRBI="
     },
     "pi": {
       "lastModified": 1798223198,
@@ -200,50 +168,11 @@
         "hash": "sha256-gsCUfiWPKMyFMdbTf7Nn8G8nMcm8BjaKVAOCUMNLjYk="
       }
     },
-    "discord-phoenix": {
-      "version": "2.0.102280",
-      "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102280/full.distro",
-      "hash": "sha256-Ae7c7QEffIU4T8tvdzClDUCnjnI5VGM/N9yLEC293HA="
-    },
-    "firefox": {
-      "version": "164.0a1",
-      "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-29-22-28-36-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
-      "hash": "sha512-xjfqy62Drn4SNryUw7s86w2ii+gjQ3pghD0DNXPEaFFMKrGPbA17dkIywf0DObMRTI8zWd07Bu8KtpLEnBIiNg=="
-    },
-    "libghostty-vt": {
-      "version": "1.1.0",
-      "url": "https://release.files.ghostty.org/libghostty-vt/1.1.0/libghostty-vt-1.1.0.tar.gz",
-      "hash": "sha256-5rx/Epm1fHTGH7+NigXMECl00KhIcx2uVou3o2Lu5XA=",
-      "deps": {
-        "url": "https://release.files.ghostty.org/libghostty-vt/1.1.0/libghostty-vt-1.1.0-deps.tar.gz",
-        "hash": "sha256-pBZaOtFhk6B0Drd9GxN51Dz9kPQtQqib90ziF5TrWsg="
-      }
-    },
     "libplacebo": {
       "version": "7.387.0",
       "url": "https://github.com/haasn/libplacebo",
       "rev": "275f7dea27924cdd34ab2e6c20e448b6bc4fab65",
       "hash": "sha256-PYi21y7uAZUsbn9nqn4ZP8QB9iQ9pRvnIKdOtG0WeIw="
-    },
-    "linux": {
-      "version": "7.4",
-      "url": "https://github.com/gregkh/linux/archive/refs/tags/v7.4.tar.gz",
-      "hash": "sha1-mdNVpiicKtiUqTpgMhUaZzZ2k7A="
-    },
-    "linux-firmware": {
-      "version": "20261224",
-      "url": "https://gitlab.com/kernel-firmware/linux-firmware/-/archive/20261224/linux-firmware-20261224.tar.gz",
-      "hash": "sha1-XTsvfT/aiN8hXIu9v77Oe+3t6pU="
-    },
-    "llvm": {
-      "version": "23.1.8",
-      "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/LLVM-23.1.8-Linux-X64.tar.zst",
-      "hash": "sha256-0U07GkqneBPUieeeonyd2PnVYPa+QW7OMH3/r446TAs="
-    },
-    "mesa": {
-      "version": "26.3.3",
-      "url": "https://archive.mesa3d.org/mesa-26.3.3.tar.xz",
-      "hash": "sha256-NtXdb5YkTOs6sn6TzSDaY8jFeAAVHQMpVdTXrcgd8CU="
     },
     "mpv": {
       "version": "0.42.0",
@@ -263,11 +192,6 @@
         "hash": "sha256-hLJ4+nh7wd9gypi5TnFxcKxmNxjmPgurqld30VJXhkY="
       }
     },
-    "rex-wine": {
-      "version": "0.1.1-1009",
-      "url": "https://dl.superlogical.com/public/rex-win32/preview/Rex-0.1.1-1009-x64.exe",
-      "hash": "sha256-Ke1LDTE6vjeED9rTjVb5XgVu60uzLd23+aNEaQpheDk="
-    },
     "splash": {
       "version": "1.9.3",
       "url": "https://github.com/incoai/splash/releases/download/1.9.3/splash-1.9.3-arm64-macos26.tar.gz",
@@ -284,11 +208,6 @@
         "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz",
         "hash": "sha256-nymj8ir/dxy1aV614/d+NZF35tCeoCeLCqOSjsa2P7E="
       }
-    },
-    "zed": {
-      "version": "1.34.0-pre",
-      "url": "https://github.com/zed-industries/zed/releases/download/v1.34.0-pre/zed-linux-x86_64.tar.gz",
-      "hash": "sha256-BkcbNumfNeS9jYT3OwWwjx7KoLKlpJsV3URW0PdcjOw="
     },
     "zig": {
       "x86_64-linux": {

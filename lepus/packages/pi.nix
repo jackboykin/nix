@@ -9,7 +9,6 @@ src: final: _: let
   };
   inherit (final.stdenv.hostPlatform.node) arch platform;
   native = "native/${platform}/prebuilds/${platform}-${arch}";
-  linux = lib.optionals (platform == "linux");
 in {
   pi = final.stdenv.mkDerivation {
     pname = "pi";
@@ -18,17 +17,11 @@ in {
     npmDeps = final.importNpmLock {npmRoot = src;};
     npmRebuildFlags = ["--ignore-scripts"];
 
-    nativeBuildInputs =
-      linux [final.autoPatchelfHook]
-      ++ [
-        final.bun
-        final.importNpmLock.npmConfigHook
-        final.makeWrapper
-        final.nodejs
-      ];
-    buildInputs = linux [
-      final.libxcb
-      final.stdenv.cc.cc.lib
+    nativeBuildInputs = [
+      final.bun
+      final.importNpmLock.npmConfigHook
+      final.makeWrapper
+      final.nodejs
     ];
 
     buildPhase = ''
@@ -54,7 +47,7 @@ in {
       mkdir -p $out/lib/pi/${dirOf native}
       cp -R ../../tui/${native} $out/lib/pi/${native}
       makeWrapper $out/lib/pi/pi $out/bin/pi \
-        --prefix PATH : ${lib.makeBinPath ([final.fd final.ripgrep] ++ linux [final.wl-clipboard])}
+        --prefix PATH : ${lib.makeBinPath [final.fd final.ripgrep]}
       runHook postInstall
     '';
 

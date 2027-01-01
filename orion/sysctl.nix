@@ -1,5 +1,10 @@
-_: {
-  boot.kernel.sysctl = {
+{
+  config,
+  lib,
+  ...
+}: let
+  file = "sysctl.d/60-orion.conf";
+  settings = {
     "vm.swappiness" = 100;
     "vm.watermark_boost_factor" = 0;
     "vm.watermark_scale_factor" = 125;
@@ -12,8 +17,6 @@ _: {
     "vm.mmap_rnd_bits" = 32;
 
     "kernel.kptr_restrict" = 1;
-    "kernel.pid_max" = 4194304;
-    "kernel.printk" = 4;
     "kernel.sysrq" = 496;
 
     "fs.inotify.max_user_instances" = 524288;
@@ -28,4 +31,9 @@ _: {
     "net.ipv4.conf.default.accept_redirects" = 0;
     "net.ipv6.conf.default.accept_redirects" = 0;
   };
+in {
+  environment.etc.${file}.text = lib.concatLines (
+    lib.mapAttrsToList (key: value: "${key}=${toString value}") settings
+  );
+  systemd.services.systemd-sysctl.restartTriggers = [config.environment.etc.${file}.source];
 }

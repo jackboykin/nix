@@ -1,14 +1,19 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
 }: {
   imports = [
+    inputs.sops-nix.darwinModules.sops
     (lib.mkAliasOptionModule ["environment" "sessionVariables"] ["environment" "variables"])
   ];
 
-  nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs = {
+    hostPlatform = "aarch64-darwin";
+    overlays = import ./packages inputs;
+  };
 
   networking = {
     hostName = "lepus";

@@ -23,7 +23,6 @@
     wantedBy = ["default.target"];
     wants = ["rex.service"];
     after = ["rex.service"];
-    path = [pkgs.rex];
     unitConfig.ConditionUser = "jack";
     serviceConfig = {
       ExecStart = "${lib.getExe pkgs.nushell} ${./rex-resume.nu}";

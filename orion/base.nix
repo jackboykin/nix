@@ -4,16 +4,14 @@
   pkgs,
   ...
 }: let
-  certificates = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+  certificates = "${pkgs.ca-certificates}/share/ca-certificates/ca-certificates.crt";
 in {
   environment = {
     systemPackages = [pkgs.sbctl];
     etc = {
-      localtime.source = "/etc/zoneinfo/America/Chicago";
+      localtime.source = "/usr/share/zoneinfo/America/Chicago";
       "ssl/cert.pem".source = certificates;
-      "ssl/certs/ca-bundle.crt".source = certificates;
       "ssl/certs/ca-certificates.crt".source = certificates;
-      "ssl/trust-source".source = "${pkgs.cacert.p11kit}/etc/ssl/trust-source";
       "nix/registry.json".text = builtins.toJSON {
         version = 2;
         flakes = [
@@ -31,8 +29,14 @@ in {
         ];
       };
     };
-    variables.NIX_PATH = "nixpkgs=flake:nixpkgs";
+    sessionVariables.NIX_PATH = "nixpkgs=flake:nixpkgs";
   };
+
+  services.udev.extraRules = ''
+    SUBSYSTEM=="sound|video4linux|media", OWNER="jack"
+    TAG=="security-device|uaccess", OWNER="jack"
+    ENV{ID_INPUT_JOYSTICK}=="1", OWNER="jack"
+  '';
 
   users.users = {
     systemd-coredump = {};
@@ -40,10 +44,7 @@ in {
   };
 
   systemd = {
-    conf.journald.Journal = {
-      Audit = "keep";
-      SystemMaxUse = "256M";
-    };
+    conf.journald.Journal.SystemMaxUse = "256M";
     slices = {
       system.sliceConfig = {
         ManagedOOMMemoryPressure = "kill";

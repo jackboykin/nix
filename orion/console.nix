@@ -1,5 +1,6 @@
 {pkgs, ...}: {
-  boot.kernelParams = ["consoleblank=600"];
+  boot.line = ["consoleblank=600"];
+  security.wrappers.physlock.source = "${pkgs.physlock.package}/bin/physlock";
   systemd.conf.logind.Login = {
     IdleActionSec = "10min";
     KillUserProcesses = false;
@@ -8,7 +9,6 @@
   systemd.services.console-lock = {
     description = "Lock the consoles when the one in front sits idle";
     wantedBy = ["multi-user.target"];
-    path = [pkgs.physlock];
     serviceConfig.Restart = "always";
     script = ''
       while sleep 15; do

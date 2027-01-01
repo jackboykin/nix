@@ -26,34 +26,39 @@
       description = opt types.str "";
       unitConfig = settings;
       aliases = strings;
-      requiredBy = strings;
       wantedBy = strings;
-      reloadTriggers = opt (types.listOf types.raw) [];
       restartTriggers = opt (types.listOf types.raw) [];
     };
 
   service = {config, ...}: {
     options = {
       environment = opt (types.attrsOf types.str) {};
-      path = opt (types.listOf (types.either types.package types.str)) [];
       script = opt types.lines "";
       startAt = opt types.str "";
-      notSocketActivated = flag false;
       reloadIfChanged = flag false;
       restartIfChanged = flag true;
-      stopIfChanged = flag true;
+      forEveryone = flag false;
+      early = flag false;
     };
-    config.serviceConfig = lib.mkMerge [
+    config = lib.mkMerge [
       (lib.mkIf (config.script != "") {
-        ExecStart = lib.getExe (pkgs.writeShellScriptBin "start" "set -e\n${config.script}");
-      })
-      (lib.mkIf (config.path != [] || config.script != "") {
-        Environment = let
-          path = config.path ++ [pkgs.coreutils pkgs.findutils pkgs.gnugrep pkgs.gnused pkgs.systemd];
-        in ["PATH=${lib.makeBinPath path}:${lib.makeSearchPath "sbin" path}"];
+        serviceConfig.ExecStart = lib.getExe (
+          pkgs.writeShellScriptBin "start" "set -e\n${config.script}"
+        );
       })
       (lib.mkIf (config.environment != {}) {
-        Environment = lib.mapAttrsToList (name: value: builtins.toJSON "${name}=${value}") config.environment;
+        serviceConfig.Environment = lib.mapAttrsToList (name: value: builtins.toJSON "${name}=${value}") config.environment;
+      })
+      (lib.mkIf (config.startAt != "") {serviceConfig.Type = "oneshot";})
+      (lib.mkIf config.early {
+        wantedBy = ["sysinit.target"];
+        before = lib.mkAfter ["sysinit.target" "shutdown.target"];
+        conflicts = ["shutdown.target"];
+        unitConfig.DefaultDependencies = false;
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+        };
       })
     ];
   };
@@ -79,28 +84,26 @@
       )
       ++ [""]
     ));
-  digest = triggers: builtins.hashString "sha256" (builtins.unsafeDiscardStringContext (toString triggers));
+  digest = triggers: let
+    text = builtins.toJSON triggers;
+    spoken = toString (lib.attrNames (builtins.getContext text));
+  in
+    builtins.hashString "sha256" (builtins.unsafeDiscardStringContext "${text} ${spoken}");
 
   text = kind: unit: let
     heading = lib.toSentenceCase kind;
-    marks = lib.filterAttrs (_: on: on) {
-      X-NotSocketActivated = unit.notSocketActivated or false;
-      X-ReloadIfChanged = unit.reloadIfChanged or false;
-    };
-    unmarks = lib.filterAttrs (_: on: !on) {
-      X-RestartIfChanged = unit.restartIfChanged or true;
-      X-StopIfChanged = unit.stopIfChanged or true;
-    };
+    marks =
+      lib.optionalAttrs (unit.reloadIfChanged or false) {X-ReloadIfChanged = true;}
+      // lib.optionalAttrs (!(unit.restartIfChanged or true)) {X-RestartIfChanged = false;};
   in
     section "Unit" (
       lib.optionalAttrs (unit.description != "") {Description = unit.description;}
       // lib.mapAttrs' (name: key: lib.nameValuePair key (toString unit.${name}))
       (lib.filterAttrs (name: _: unit.${name} != []) dependencies)
-      // lib.optionalAttrs (unit.reloadTriggers != []) {X-Reload-Triggers = digest unit.reloadTriggers;}
       // lib.optionalAttrs (unit.restartTriggers != []) {X-Restart-Triggers = digest unit.restartTriggers;}
       // unit.unitConfig
     )
-    + lib.optionalString (kind != "target") (section heading (marks // unmarks // unit."${kind}Config"));
+    + lib.optionalString (kind != "target") (section heading (marks // unit."${kind}Config"));
 in rec {
   inherit section;
 
@@ -124,67 +127,51 @@ in rec {
         cfg.${plural})
       kinds);
 
-  build = {
-    name,
+  settle = {
     scope,
-    upstream,
     packages,
     units,
-    links ? {},
   }: let
     on = lib.filterAttrs (_: unit: unit.enable) units;
     each = attr: to: lib.concatLists (lib.mapAttrsToList (name: unit: map (to name) unit.${attr}) on);
+    linked =
+      each "aliases" (name: alias: {
+        inherit name;
+        at = alias;
+        to = name;
+      })
+      ++ each "wantedBy" (name: by: {
+        inherit name;
+        at = "${by}.wants/${name}";
+        to = "../${name}";
+      });
   in
-    pkgs.runCommand name {
-      __structuredAttrs = true;
-      preferLocalBuild = true;
-      allowSubstitutes = false;
-      inherit packages upstream;
-      from = "${pkgs.systemd}/example/systemd/${scope}";
-      texts = lib.mapAttrs (_: unit: unit.text) on;
-      dropins = lib.attrNames (lib.filterAttrs (_: unit: unit.dropin) on);
-      masked = lib.attrNames (lib.filterAttrs (_: unit: !unit.enable) units);
-      links =
-        lib.listToAttrs (
-          each "aliases" (name: alias: lib.nameValuePair alias name)
-          ++ each "wantedBy" (name: by: lib.nameValuePair "${by}.wants/${name}" "../${name}")
-          ++ each "requiredBy" (name: by: lib.nameValuePair "${by}.requires/${name}" "../${name}")
-        )
-        // links;
-    } ''
+    pkgs.runCommand "${scope}-units" {nativeBuildInputs = packages;} ''
       mkdir $out
-      for unit in "''${upstream[@]}"; do
-        [ -e "$from/$unit" ] || { echo "systemd no longer ships $unit" >&2; exit 1; }
-        if [ -L "$from/$unit" ]; then cp -d "$from/$unit" $out; else ln -s "$from/$unit" $out; fi
-      done
-      for link in "$from"/*.wants/*; do
-        wants=$(basename "''${link%/*}")
-        if [ -e "$out/''${link##*/}" ] && [ -e "$out/''${wants%.wants}" ]; then
-          mkdir -p "$out/$wants"
-          cp -d "$link" "$out/$wants"
-        fi
-      done
-      for package in "''${packages[@]}"; do
-        for unit in "$package"/{etc,lib}/systemd/${scope}/*; do
-          case $unit in *.wants | *'*') ;; *) cp -rsn "$unit" $out ;; esac
-        done
-      done
-      for unit in "''${!texts[@]}"; do
-        if [ -e "$out/$unit" ] || [[ " ''${dropins[*]} " == *" $unit "* ]]; then
-          mkdir -p "$out/$unit.d"
-          printf %s "''${texts[$unit]}" > "$out/$unit.d/hull.conf"
-        else
-          printf %s "''${texts[$unit]}" > "$out/$unit"
-        fi
-      done
-      for unit in "''${masked[@]}"; do ln -sf /dev/null "$out/$unit"; done
-      for link in "''${!links[@]}"; do
-        mkdir -p "$(dirname "$out/$link")"
-        ln -sfn "''${links[$link]}" "$out/$link"
-      done
-      if dangling=$(find $out -xtype l ! -lname /dev/null | grep .); then
-        echo "units point nowhere: $dangling" >&2
-        exit 1
-      fi
+      cd $out
+      there() { [ -e "/usr/lib/systemd/${scope}/$1" ]; }
+      unit() {
+        to=$1
+        if there "$1" || [ "$2" ]; then mkdir -p "$1.d"; to=$1.d/hull.conf; fi
+        cat >"$to"
+      }
+      ${lib.concatLines (lib.mapAttrsToList (name: unit: ''
+          unit '${name}' '${lib.optionalString unit.dropin "part"}' <<'END-OF-UNIT'
+          ${unit.text}
+          END-OF-UNIT'')
+        on)}
+      link() {
+        there "$1" || [ -e "$1" ] || [[ $1 == *@*.* ]] || { echo "$2 points to $1, and nobody has that" >&2; exit 1; }
+        [ ! -L "/usr/lib/systemd/${scope}/$2" ] || return 0
+        mkdir -p "$(dirname "$2")"
+        ln -sfn "$3" "$2"
+      }
+      ${lib.concatMapStringsSep "\n" (name: "mkdir -p '${name}.d'; echo '[Service]' >'${name}.d/view.conf'") (
+        lib.attrNames (lib.filterAttrs (_: unit: unit.forEveryone or false) on)
+      )}
+      ${lib.concatMapStringsSep "\n" (name: "ln -s /dev/null '${name}'") (
+        lib.attrNames (lib.filterAttrs (_: unit: !unit.enable) units)
+      )}
+      ${lib.concatMapStringsSep "\n" (l: "link '${l.name}' '${l.at}' '${l.to}'") linked}
     '';
 }

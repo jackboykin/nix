@@ -60,14 +60,14 @@ let
       pre-commit = null;
     };
 
-  inherit (inputs.nixpkgs) lib;
+  lib = import "${inputs.lib}/lib";
   opt = type: default: lib.mkOption {inherit type default;};
 
   halfsong = import ./halfsong;
   workshop = import ./packages halfsong;
 
   build = {
-    nixos = import ./hull {inherit lib;};
+    nixos = import ./hull {inherit lib workshop;};
     darwin = inputs.nix-darwin.lib.darwinSystem;
   };
 
@@ -82,17 +82,10 @@ let
       modules =
         modules ./all
         ++ modules ./${name}
-        ++ [
-          inputs.sops-nix."${host.class}Modules".sops
-          {nixpkgs.overlays = import ./overlays inputs;}
-        ]
         ++ extra;
     };
-
-  next = system [./vm {environment.etc.switched.text = "yes";}] "orion" hosts.orion;
 in
   lib.mapAttrs (system []) hosts
   // {
     inherit halfsong workshop;
-    vm = system [./vm {vm.next = next.config.system.build.toplevel;}] "orion" hosts.orion;
   }

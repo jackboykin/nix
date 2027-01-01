@@ -1,26 +1,24 @@
 {
-  config,
-  lib,
+  workshop,
   pkgs,
   ...
 }: let
-  os = config.environment.etc.os-release.source;
-  file = target: source: {
-    inherit source target;
-    dlopen = {
-      usePriority = "recommended";
-      features = [];
-    };
-  };
-  contents = pkgs.writeText "shutdown-ramfs.json" (builtins.toJSON {
-    contents = [
-      (file "/shutdown" "${pkgs.systemd}/lib/systemd/systemd-shutdown")
-      (file "/etc/initrd-release" "${os}")
-      (file "/etc/os-release" "${os}")
-      (file null "${pkgs.coreutils}/bin")
-      (file null pkgs.runtimeShell)
-    ];
-  });
+  inherit (workshop) kit;
+  program = "usr/lib/systemd/systemd-shutdown";
+  root = pkgs.runCommand "shutdown-root" {} ''
+    mkdir -p $out/etc
+    touch $out/etc/initrd-release
+    ln -s usr/lib $out/lib
+    ln -s usr/lib $out/lib64
+    ln -s ${program} $out/shutdown
+  '';
+  archive = kit.run "shutdown.cpio" kit.pack (
+    ["-root" "${root}"]
+    ++ map (package: "${package}") (
+      workshop.whole (with workshop.packages; [systemd util-linux]) ++ [workshop.ground]
+    )
+    ++ ["-want" program]
+  );
 in {
   systemd = {
     mounts.run-initramfs.mountConfig = {
@@ -36,16 +34,13 @@ in {
       unitConfig = {
         DefaultDependencies = false;
         RequiresMountsFor = "/run/initramfs";
-        ConditionFileIsExecutable = "!/run/initramfs/shutdown";
+        ConditionPathExists = "!/run/initramfs/shutdown";
       };
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${lib.getExe' pkgs.makeInitrdNGTool "make-initrd-ng"} ${contents} /run/initramfs";
-        ProtectSystem = "strict";
-        ReadWritePaths = "/run/initramfs";
-        ProtectHome = true;
-        PrivateNetwork = true;
-      };
+      serviceConfig.Type = "oneshot";
+      script = ''
+        cd /run/initramfs
+        cpio -id --quiet <${archive}
+      '';
     };
   };
 }

@@ -2,109 +2,59 @@
   lib,
   pkgs,
   ...
-}: let
-  session = [
-    "kactivitymanagerd"
-    "kde-cli-tools"
-    "kded"
-    "kdeplasma-addons"
-    "kglobalacceld"
-    "knighttime"
-    "kscreen"
-    "kscreenlocker"
-    "kwin"
-    "libkscreen"
-    "milou"
-    "plasma-desktop"
-    "plasma-pa"
-    "plasma-workspace"
-    "polkit-kde-agent-1"
-    "powerdevil"
-    "xdg-desktop-portal-kde"
-  ];
-
-  frameworks = [
-    "frameworkintegration"
-    "kauth"
-    "kcmutils"
-    "kconfig"
-    "kcoreaddons"
-    "kguiaddons"
-    "kiconthemes"
-    "kimageformats"
-    "kio"
-    "kio-extras"
-    "kpackage"
-    "kservice"
-    "plasma-activities"
-    "solid"
-  ];
-
-  look = [
-    "breeze"
-    "breeze-gtk"
-    "breeze-icons"
-    "kde-gtk-config"
-    "libplasma"
-    "ocean-sound-theme"
-    "plasma-integration"
-    "qqc2-breeze-style"
-    "qqc2-desktop-style"
-  ];
-
-  apps = [
-    "ark"
-    "dolphin"
-    "ffmpegthumbs"
-    "gwenview"
-    "kate"
-    "kdegraphics-thumbnailers"
-    "kinfocenter"
-    "kmenuedit"
-    "ksystemstats"
-    "ktexteditor"
-    "libksysguard"
-    "okular"
-    "plasma-systemmonitor"
-    "spectacle"
-    "systemsettings"
-  ];
-
-  plasma = session ++ frameworks ++ look ++ apps;
-
-  portals = with pkgs; [xdg-desktop-portal xdg-desktop-portal-gtk];
-
-  # invent.kde.org/plasma/kwin/-/merge_requests/10659; drop once kwin is 6.8.5
-  kwin = pkgs.kdePackages.kwin.overrideAttrs (old: {
-    patches = (old.patches or []) ++ [../patches/kwin-full-primary-modeset.patch];
-  });
-in {
+}: {
   environment = {
-    systemPackages =
-      map (name: pkgs.kdePackages.${name}) plasma
-      ++ (with pkgs.kdePackages; [
-        qtbase
-        qtimageformats
-        qtsvg
-        qtwayland
-      ])
-      ++ portals
-      ++ [
-        pkgs.xdg-utils
-        (pkgs.writeTextDir "share/icons/default/index.theme" "[Icon Theme]\nInherits=breeze_cursors\n")
-      ];
-    sessionVariables.XDG_CONFIG_DIRS = ["$HOME/.config/kdedefaults"];
-    laminix.packages = map (name: "kdePackages.${name}") plasma;
+    etc."xdg/baloofilerc".text = ''
+      [Basic Settings]
+      Indexing-Enabled=false
+    '';
+    systemPackages = with pkgs; [
+      kde-cli-tools
+      kdeplasma-addons
+      kscreen
+      plasma-desktop
+      polkit-kde-agent-1
+
+      breeze-gtk
+      kde-gtk-config
+      ocean-sound-theme
+      qqc2-breeze-style
+
+      ark
+      dolphin
+      ffmpegthumbs
+      gwenview
+      kate
+      kdegraphics-thumbnailers
+      kinfocenter
+      kmenuedit
+      ksystemstats
+      okular
+      spectacle
+
+      qtimageformats
+      qtwayland
+      xdg-desktop-portal-gtk
+      xdg-utils
+      (writeShellScriptBin "plasma" ''
+        case "''${1:-}" in
+          start | stop) exec systemctl "$1" plasma ;;
+          *) echo "usage: plasma start|stop" >&2 && exit 2 ;;
+        esac
+      '')
+      (writeTextDir "share/icons/default/index.theme" "[Icon Theme]\nInherits=breeze_cursors\n")
+    ];
   };
 
   security.wrappers.kwin_wayland = {
     capabilities = "cap_sys_nice+ep";
-    source = "${lib.getBin kwin}/bin/kwin_wayland";
+    source = "${pkgs.kwin.package}/bin/kwin_wayland";
   };
 
   systemd = {
     services.plasma = {
       description = "Plasma on tty7, in a session of its own";
+      restartIfChanged = false;
       after = ["systemd-user-sessions.service" "getty@tty7.service"];
       conflicts = ["getty@tty7.service"];
       environment.XDG_SESSION_TYPE = "wayland";
@@ -119,15 +69,14 @@ in {
         StandardOutput = "journal";
         ExecStartPre = "+${lib.getExe' pkgs.kbd "chvt"} 7";
         ExecStopPost = "+${lib.getExe' pkgs.kbd "chvt"} 1";
-        ExecStart = "${lib.getExe pkgs.bash} --login -c 'exec startplasma-wayland'";
+        ExecStart = "${pkgs.plasma-workspace}/bin/startplasma-wayland";
         ExecStop = "+${lib.getExe' pkgs.systemd "systemctl"} --user -M jack@ stop graphical-session.target";
       };
     };
-    user.packages = portals ++ [pkgs.kdePackages.xdg-desktop-portal-kde];
     user.services = {
       plasma-kwin_wayland = {
         dropin = true;
-        serviceConfig.ExecStart = ["" (lib.getExe' pkgs.kdePackages.kwin "kwin_wayland_wrapper")];
+        serviceConfig.ExecStart = ["" "${pkgs.kwin}/bin/kwin_wayland_wrapper"];
       };
       plasma-plasmashell = {
         dropin = true;
@@ -138,6 +87,14 @@ in {
       plasma-xembedsniproxy.enable = false;
     };
   };
+
+  security.polkit = ''
+    polkit.addRule(function(action, subject) {
+      if (subject.user == "jack" &&
+          action.id == "org.freedesktop.systemd1.manage-units" &&
+          action.lookup("unit") == "plasma.service") return polkit.Result.YES;
+    });
+  '';
 
   castle.links = {
     ".config/ksmserverrc" = pkgs.writeText "ksmserverrc" ''
@@ -151,5 +108,5 @@ in {
     '';
   };
 
-  system.userActivationScripts.ksycoca = ''rm -f "''${XDG_CACHE_HOME:-$HOME/.cache}"/ksycoca*'';
+  systemd.user.services.activation.script = ''rm -f "''${XDG_CACHE_HOME:-$HOME/.cache}"/ksycoca*'';
 }

@@ -40,14 +40,13 @@ in {
         unzip
         wl-clipboard
 
-        clang-release
+        clang
         gdb
         patchelf
         valgrind
 
         tcpdump
-        whois
-        wireshark-cli
+        wireshark
       ];
     };
   };
@@ -66,11 +65,13 @@ in {
         userDirs));
   };
 
-  system.userActivationScripts.castle = ''
-    if [ "$HOME" = ${home} ]; then
-      ${config.castle.apply}
-    fi
-  '';
+  systemd.user.services.activation.script = "${config.castle.apply}";
 
   networking.hostName = "orion";
+
+  environment.usr =
+    {"include/X11/extensions/XKBgeom.h" = "${pkgs.libx11.package}/include/X11/extensions/XKBgeom.h";}
+    // lib.genAttrs ["bin/python" "bin/python3" "bin/python3-config" "bin/pydoc3"] (
+      name: "../lib/python-release/${name}"
+    );
 }

@@ -1,5 +1,5 @@
 inputs: let
-  pins = (builtins.fromJSON (builtins.readFile ../pins.json)).packages;
+  pins = (builtins.fromJSON (builtins.readFile ../../pins.json)).packages;
   at = final: pin: pin.${final.stdenv.hostPlatform.system} or pin;
   use = file: pin: final: import file (at final pin) final;
 in [
@@ -11,27 +11,14 @@ in [
   (use ./agy.nix pins.agy)
   (use ./bun.nix pins.bun)
   (use ./claude-code.nix pins.claude-code)
-  (import ./discord-phoenix.nix {
-    inherit (inputs) phoenix-patcher;
-    pin = pins.discord-phoenix;
-  })
   (import ./ffmpeg.nix inputs.ffmpeg)
-  (use ./firefox-nightly.nix pins.firefox)
-  (import ./kwi.nix inputs.kwi)
-  (use ./libghostty-vt.nix pins.libghostty-vt)
   (use ./libplacebo.nix pins.libplacebo)
-  (use ../orion/kernel pins.linux)
-  (use ./linux-firmware.nix pins.linux-firmware)
-  (use ./llvm.nix pins.llvm)
-  (use ./mesa.nix pins.mesa)
   (use ./mpv.nix pins.mpv)
   (import ./nib.nix inputs.nib)
   (import ./pi.nix inputs.pi)
   (use ./python.nix pins.python)
   (import ./rex.nix inputs.rex)
-  (use ./rex-wine.nix pins.rex-wine)
   (use ./splash.nix pins.splash)
   (use ./uv.nix pins.uv)
-  (use ./zed.nix pins.zed)
   (final: import ./zig.nix (builtins.mapAttrs (_: at final) {inherit (pins) zig zig-nightly zls;}) final)
 ]

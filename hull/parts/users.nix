@@ -2,11 +2,11 @@
   config,
   lib,
   opt,
-  pkgs,
   ...
 }: let
   inherit (lib) types;
   cfg = config.users;
+  bash = "/usr/bin/bash";
   ids = lib.importJSON ./ids.json;
 
   str = opt types.str;
@@ -32,12 +32,10 @@
         then "/home/${name}"
         else "/var/empty"
       );
-      homeMode = str "700";
-      createHome = yes config.isNormalUser;
       shell = opt (types.either types.shellPackage types.path) (
         if config.isNormalUser
-        then cfg.defaultUserShell
-        else "/run/current-system/sw/bin/nologin"
+        then bash
+        else "/usr/bin/nologin"
       );
       packages = opt (types.listOf types.package) [];
       isNormalUser = yes false;
@@ -58,7 +56,7 @@
   lingering = lib.filter (user: user.linger) users;
   shell = user:
     if types.shellPackage.check user.shell
-    then "/run/current-system/sw${user.shell.shellPath}"
+    then "/usr${user.shell.shellPath}"
     else user.shell;
   within = group: user: lib.elem group.name user.extraGroups;
   members = group:
@@ -73,16 +71,12 @@
     (shell user)
   ];
   row = lib.concatMapStringsSep ":" toString;
-  file = rows: {
-    mode = "0444";
-    text = lib.concatLines (map row rows);
-  };
+  file = rows: {text = lib.concatLines (map row rows);};
   twice = of: list: lib.length list != lib.length (lib.unique (map of list));
 in {
   options.users = {
     users = opt (types.attrsOf (types.submodule user)) {};
     groups = opt (types.attrsOf (types.submodule group)) {};
-    defaultUserShell = opt (types.either types.shellPackage types.path) pkgs.bashInteractive;
   };
 
   config = {
@@ -90,45 +84,25 @@ in {
       users = {
         root = {
           home = "/root";
-          shell = cfg.defaultUserShell;
+          shell = bash;
         };
         nobody.group = "nogroup";
       };
       groups = lib.genAttrs (lib.attrNames ids.groups) (_: {});
     };
 
-    environment = {
-      etc =
-        {
-          passwd = file (map account users);
-          group = file (map (group: [group.name "x" group.gid (members group)]) groups);
-          shadow.source = "/var/lib/shadow/shadow";
-        }
-        // lib.mapAttrs' (name: user:
-          lib.nameValuePair "profiles/per-user/${name}" {
-            source = pkgs.buildEnv {
-              name = "user-environment";
-              paths = user.packages;
-              inherit (config.environment) pathsToLink;
-              ignoreCollisions = true;
-              postBuild = "find $out/bin -maxdepth 1 -name '.*-wrapped*' -type l -delete";
-            };
-          }) (lib.filterAttrs (_: user: user.packages != []) cfg.users);
+    environment.etc = {
+      passwd = file (map account users);
+      group = file (map (group: [group.name "x" group.gid (members group)]) groups);
+      shadow.source = "/var/lib/shadow/shadow";
     };
 
     systemd.services.shadow = {
       description = "Keep the last password file sops could write";
-      wantedBy = ["sysinit.target"];
-      after = ["sops-install-secrets.service"];
-      before = ["sysinit.target" "shutdown.target"];
-      conflicts = ["shutdown.target"];
+      early = true;
+      after = ["secrets.service"];
       restartTriggers = [config.sops.templates.shadow.content];
-      unitConfig.DefaultDependencies = false;
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-        StateDirectory = "shadow";
-      };
+      serviceConfig.StateDirectory = "shadow";
       script = ''
         new=${config.sops.templates.shadow.path}
         if [ -s "$new" ]; then
@@ -136,12 +110,6 @@ in {
           mv /var/lib/shadow/new /var/lib/shadow/shadow
         fi
       '';
-    };
-
-    sops = {
-      useSystemdActivation = true;
-      age.sshKeyPaths = [];
-      gnupg.sshKeyPaths = [];
     };
 
     sops.templates.shadow = {
@@ -158,9 +126,9 @@ in {
           d = {
             user = user.name;
             inherit (user) group;
-            mode = user.homeMode;
+            mode = "700";
           };
-        }) (lib.filter (user: user.createHome) users))
+        }) (lib.filter (user: user.isNormalUser) users))
       // {
         "/var/lib/systemd/linger".d.mode = "0755";
       }

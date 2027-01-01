@@ -1,14 +1,15 @@
 {
   config,
   lib,
+  opt,
   pkgs,
   ...
 }: let
-  strings = lib.mkOption {
-    type = lib.types.listOf lib.types.str;
-    default = [];
-  };
+  inherit (lib) types;
   nets = ["none" "own" "host"];
+
+  command = box: builtins.unsafeDiscardStringContext (baseNameOf (lib.getExe box.package));
+  boxed = lib.filterAttrs (_: box: box.package != null) config.box;
 
   closure = name: [config.box.${name}] ++ lib.concatMap closure config.box.${name}.use;
 
@@ -17,7 +18,6 @@
     all = attr: lib.unique (lib.concatMap (part: part.${attr}) parts);
     net = lib.last (lib.filter (net: lib.any (part: part.net == net) parts) nets);
     bus = all "bus";
-    fhs = lib.any (part: part.fhs) parts;
     pasta = "pasta --config-net --quiet --no-map-gw -t none -u none -U none -T";
     wrap = {
       none = "";
@@ -42,7 +42,7 @@
     );
   in
     pkgs.writeShellApplication {
-      name = baseNameOf (lib.getExe box.package);
+      name = command box;
       runtimeInputs = with pkgs; [
         bubblewrap
         iproute2
@@ -70,14 +70,11 @@
           done
         }
 
-        for name in LANG LOCALE_ARCHIVE TERM TERMINFO_DIRS TZDIR XDG_CONFIG_DIRS XDG_DATA_DIRS ${toString (all "env")}; do
+        for name in LANG TERM XDG_CONFIG_DIRS ${toString (all "env")}; do
           if [ -n "''${!name-}" ]; then
             args+=(--setenv "$name" "''${!name}")
           fi
         done
-        ${lib.optionalString fhs ''
-          args+=(--symlink ${pkgs.stdenv.cc.bintools.dynamicLinker} /lib64/ld-linux-x86-64.so.2 --setenv LD_LIBRARY_PATH ${lib.makeLibraryPath [pkgs.stdenv.cc.cc.lib pkgs.zlib]})
-        ''}
         ${lib.concatMapStrings (path: ''
           mkdir -p ${quote (host path)}
         '') (lib.filter (path: host path != path) (all "rw"))}
@@ -101,66 +98,51 @@
           --uid "$(id -u)" --gid "$(id -g)" --hostname "$HOSTNAME" \
           --clearenv \
           --setenv HOME "$HOME" --setenv USER "$USER" --setenv LOGNAME "$USER" \
-          --setenv PATH "/etc/profiles/per-user/$USER/bin:/run/current-system/sw/bin" \
+          --setenv PATH "/usr/bin" \
           --setenv XDG_RUNTIME_DIR "$XDG_RUNTIME_DIR" \
           --ro-bind /nix/store /nix/store \
           --ro-bind /etc /etc \
+          --ro-bind /var/lib/machine-id /var/lib/machine-id \
           --ro-bind /usr /usr \
-          --ro-bind /bin /bin \
+          --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib /lib64 \
           --tmpfs /run \
-          --ro-bind /run/current-system /run/current-system \
           --perms 0700 --dir "$XDG_RUNTIME_DIR" \
           --dev /dev \
           --proc /proc \
           --tmpfs /tmp \
           --tmpfs "$HOME" \
           "''${args[@]}" \
-          -- ${lib.getExe box.package} "$@"
+          -- ${
+          if box.program == null
+          then lib.getExe box.package
+          else box.program
+        } "$@"
       '';
     };
 in {
-  options.box = lib.mkOption {
-    type = lib.types.attrsOf (lib.types.submodule {
-      options =
-        lib.genAttrs ["use" "ro" "rw" "env" "bus"] (_: strings)
-        // {
-          package = lib.mkOption {
-            type = lib.types.nullOr lib.types.package;
-            default = null;
-          };
-
-          net = lib.mkOption {
-            type = lib.types.enum nets;
-            default = "none";
-          };
-
-          userns = lib.mkOption {
-            type = lib.types.bool;
-            default = false;
-          };
-
-          fhs = lib.mkOption {
-            type = lib.types.bool;
-            default = false;
-          };
-        };
-    });
-    default = {};
-  };
+  options.box = opt (types.attrsOf (types.submodule {
+    options =
+      lib.genAttrs ["use" "ro" "rw" "env" "bus"] (_: opt (types.listOf types.str) [])
+      // {
+        package = opt (types.nullOr types.package) null;
+        program = opt (types.nullOr types.str) null;
+        net = opt (types.enum nets) "none";
+        userns = opt types.bool false;
+      };
+  })) {};
 
   config = {
     box = {
       wayland = {
         ro = ["$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"];
-        env = ["WAYLAND_DISPLAY" "XCURSOR_PATH" "XDG_ACTIVATION_TOKEN" "XDG_SESSION_TYPE"];
+        env = ["WAYLAND_DISPLAY" "XDG_ACTIVATION_TOKEN" "XDG_SESSION_TYPE"];
       };
 
       gtk = {
         ro = [".config/dconf" ".config/gtk-3.0" ".config/gtk-4.0"];
-        env = ["GDK_PIXBUF_MODULE_FILE" "GIO_EXTRA_MODULES" "GTK_PATH"];
       };
 
-      gpu.ro = ["/dev/dri" "/run/opengl-driver" "/sys/dev/char" "/sys/devices"];
+      gpu.ro = ["/dev/dri" "/sys/dev/char" "/sys/devices"];
       audio.ro = ["$XDG_RUNTIME_DIR/pipewire-0" "$XDG_RUNTIME_DIR/pulse"];
       fido.ro = ["/dev/hidraw*" "/sys/class/hidraw" "/sys/devices"];
       castle.ro = lib.attrNames config.castle.links;
@@ -175,15 +157,19 @@ in {
       };
 
       uv = {
-        package = pkgs.uv-release;
+        package = pkgs.uv;
+        program = "/usr/lib/box/uv";
         use = ["jail"];
         rw = [".cache/uv"];
-        fhs = true;
       };
     };
 
-    users.users.jack.packages =
-      lib.concatLists (lib.mapAttrsToList (name: box: [(lib.hiPrio (launcher name box)) box.package])
-        (lib.filterAttrs (_: box: box.package != null) config.box));
+    users.users.jack.packages = lib.mapAttrsToList (_: box: box.package) boxed;
+    environment.usr =
+      {"lib/box/uv" = "${pkgs.uv.package}/bin/uv";}
+      // lib.mapAttrs' (
+        name: box: lib.nameValuePair "bin/${command box}" "${launcher name box}/bin/${command box}"
+      )
+      boxed;
   };
 }

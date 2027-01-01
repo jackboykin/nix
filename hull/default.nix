@@ -1,9 +1,12 @@
-{lib}: args: let
+{
+  lib,
+  workshop,
+}: args: let
   parts = map (name: ./parts + "/${name}") (
     lib.filter (lib.hasSuffix ".nix") (lib.attrNames (builtins.readDir ./parts))
   );
   system = lib.evalModules {
-    inherit (args) specialArgs;
+    specialArgs = args.specialArgs // {inherit workshop;};
     modules = args.modules ++ parts;
   };
   failed = lib.filter (check: !check.assertion) system.config.assertions;

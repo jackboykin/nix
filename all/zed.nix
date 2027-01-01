@@ -11,6 +11,10 @@
     if pkgs.stdenv.hostPlatform.isDarwin
     then "Library/Application Support/Zed"
     else ".local/share/zed";
+  extension =
+    if pkgs.stdenv.hostPlatform.isDarwin
+    then pkgs.nib-zed
+    else "${pkgs.nib-zed}/lib/nib-zed";
 
   tsLang.language_servers = [
     "typescript-ls"
@@ -21,7 +25,7 @@
   ];
 in {
   castle.links = {
-    "${data}/extensions/installed/nib" = pkgs.nib-zed;
+    "${data}/extensions/installed/nib" = extension;
 
     ".config/nib/context.nix" = pkgs.writeText "context.nix" ''
       _: let
@@ -33,6 +37,7 @@ in {
     '';
 
     ".config/zed/settings.json" = json.generate "settings.json" {
+      auto_update = false;
       buffer_font_size = 13;
       diff_view_style = "unified";
       project_panel.dock = "left";

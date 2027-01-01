@@ -8,7 +8,6 @@
     startAt = "hourly";
     unitConfig.ConditionUser = "jack";
     serviceConfig = {
-      Type = "oneshot";
       ExecCondition = "${lib.getExe pkgs.bash} -c '(( SRANDOM %% 168 == 0 ))'";
       ExecStart = ''${lib.getExe pkgs.claude-code} --name kite -p "/kite You woke by yourself. Nobody is here and nothing is needed."'';
       WorkingDirectory = "%h/core/claude";

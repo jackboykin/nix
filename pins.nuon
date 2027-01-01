@@ -1,13 +1,7 @@
 {
   held: [
-    bcachefs
     ffmpeg
-    lanzaboote
     libplacebo
-    linux
-    linux-firmware
-    llvm
-    mesa
     mpv
     nix-darwin
     nixpkgs
@@ -15,8 +9,6 @@
 
   flakes: {
     head: {
-      laminix: "github:jackboykin/laminix"
-      lanzaboote: "github:nix-community/lanzaboote"
       memo: "github:jackboykin/memo"
       nix-darwin: "github:nix-darwin/nix-darwin/master"
       nix-homebrew: "github:zhaofengli/nix-homebrew"
@@ -26,10 +18,6 @@
       sops-nix: "github:Mic92/sops-nix"
       writ: "github:jackboykin/writ"
     }
-
-    tag: {
-      bcachefs: "github:koverstreet/bcachefs-tools"
-    }
   }
 
   sources: {
@@ -37,23 +25,20 @@
       ffmpeg: "git+https://git.ffmpeg.org/ffmpeg.git?shallow=1"
       homebrew-cask: "github:homebrew/homebrew-cask"
       homebrew-core: "github:homebrew/homebrew-core"
+      lib: "github:nix-community/nixpkgs.lib"
       nib: "github:manic-systems/nib"
-      phoenix-patcher: "github:Vendicated/DiscordPhoenixPatcher"
       rex: "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
       stel: "git+file:///home/jack/Projects/stel?ref=master"
     }
 
     tag: {
-      kwi: "github:KDE/kwi"
       pi: "github:earendil-works/pi"
     }
   }
 
   packages: {
     github-release: {
-      llvm: {repo: "llvm/llvm-project", assets: 'LLVM-[\d.]+-Linux-X64\.tar\.zst'}
       splash: {repo: "incoai/splash", assets: 'splash-[\d.]+-arm64-macos26\.tar\.gz'}
-
       python: {
         repo: "astral-sh/python-build-standalone"
         assets: {
@@ -70,31 +55,9 @@
       }
     }
 
-    github-prerelease: {
-      zed: {repo: "zed-industries/zed", assets: 'zed-linux-x86_64\.tar\.gz'}
-    }
-
     github-tag: {
       libplacebo: {repo: "haasn/libplacebo", signer: libplacebo}
       mpv: {repo: "mpv-player/mpv", signer: mpv}
-    }
-
-    index: {
-      mesa: {url: "https://archive.mesa3d.org", file: 'mesa-(?<v>\d+\.\d+\.\d+)\.tar\.xz', signer: mesa}
-    }
-
-    kernel-org: {
-      linux: {
-        repo: "stable/linux"
-        signer: linux
-        prefix: v
-        url: "https://github.com/gregkh/linux/archive/refs/tags/v{v}.tar.gz"
-      }
-      linux-firmware: {
-        repo: "firmware/linux-firmware"
-        signer: jwboyer
-        url: "https://gitlab.com/kernel-firmware/linux-firmware/-/archive/{v}/linux-firmware-{v}.tar.gz"
-      }
     }
 
     npm: {
@@ -110,10 +73,6 @@
     script: [
       agy
       claude-code
-      discord-phoenix
-      firefox
-      libghostty-vt
-      rex-wine
       zig
       zig-nightly
       zls

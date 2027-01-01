@@ -1,0 +1,128 @@
+# switch-to-configuration boot | switch | test, in the view that is meant: `into` has seen to that.
+# boot: the machine starts with it from now on. test: what starts from now on is in it, until the
+# machine starts again, and what runs is as after a start in it: what is new or has changed starts
+# now, what nobody wants any more ends. switch: both
+set -euo pipefail
+export SYSTEMD_IGNORE_CHROOT=1
+name=${VIEW##*/} held=/nix/var/nix/gcroots/views
+
+link() { # NAME TO
+  ln -sfn "$2" "/views/.$1"
+  mv -T "/views/.$1" "/views/$1"
+}
+
+# the units of the system, or of the user with the id $1, and how to ask who starts them
+declare -a of
+of() {
+  if [ "$1" = system ]; then of=(systemctl) units=lib/systemd/system; else of=(systemctl --user -M "$1@") units=lib/systemd/user; fi
+}
+
+# what a unit says, in the view $1
+unit() {
+  local file=$2 at=$1/$units
+  [[ $file != *@*.* ]] || file=${file%%@*}@.${file##*.}
+  cat "$at/$file" "$at/$file.d"/* 2>/dev/null || true
+}
+
+# who wants whom, in the view $1
+wants() {
+  (cd "$1/$units" && shopt -s nullglob && for one in *.wants/* *.requires/*; do echo "${one%.*/*} ${one#*/}"; done)
+}
+
+declare -A known
+changed() { # a file of /usr or /etc means another than before
+  local in=${1#/usr}
+  [ -n "${known[$1]:-}" ] || if cmp -s "$old$in" "$new$in"; then known[$1]=no; else known[$1]=yes; fi
+  [ ${known[$1]} = yes ]
+}
+uses_changed() { # a service whose programs run
+  local group file
+  group=$(systemctl show -P ControlGroup "$1")
+  [ -n "$group" ] && [ -e "/sys/fs/cgroup$group" ] || return 1
+  while read -r file; do
+    if changed "$file"; then return 0; fi
+  done < <(find "/sys/fs/cgroup$group" -name cgroup.procs -exec cat {} + | sed 's|.*|/proc/&/maps|' | xargs -r cat 2>/dev/null | grep -oE '/(usr|etc)/.*' | sort -u)
+  return 1
+}
+
+case ${1:-} in boot | switch | test) ;; *)
+  echo "usage: switch-to-configuration boot | switch | test" >&2
+  exit 2
+  ;;
+esac
+mkdir -p "$held"
+ln -sfn "$VIEW" "$held/$name"
+
+if [ "$1" != boot ]; then
+  before=$(readlink /views/current)
+  after=$(readlink /views/next || echo "$before")
+  old=/views/$before new=/views/$name
+  all=(system)
+  for user in /run/user/*; do [[ ! ${user##*/} =~ ^[1-9][0-9]*$ ]] || all+=("${user##*/}"); done
+  declare -A ran
+  for who in "${all[@]}"; do
+    of "$who"
+    ran[$who]=$("${of[@]}" list-units --plain --no-legend --state=active --type=service,socket,timer,path,mount,target | cut -d' ' -f1)
+  done
+  /usr/lib/view/wrappers
+  switch "$VIEW"
+  link next "$after"
+  ln -sfn "$VIEW" /run/current-system
+  systemd-tmpfiles --create --remove --exclude-prefix=/dev || true
+
+  # leaves what runs as a start in this view would: what is new starts, what nobody wants any more ends. What was
+  # stopped by hand, and is the same as before, stays so. A user's own services run on as they are, like a session
+  status=0
+  settle() {
+    local one by was is restart=() reload=() gone=() stays=() fresh=()
+    local -A runs=() wanted=() wanting=()
+    while read -r by one; do wanted[$one]+=" $by "; done < <(wants "$old")
+    while read -r by one; do wanting[$one]+=" $by "; done < <(wants "$new")
+    for one in ${ran[$1]}; do runs[$one]=1; done
+    for one in "${!runs[@]}"; do
+      was=$(unit "$old" "$one") is=$(unit "$new" "$one")
+      [ -n "$was" ] && [[ $was != *graphical-session* ]] || continue
+      if [ -z "$is" ] || { [ -n "${wanted[$one]:-}" ] && [ -z "${wanting[$one]:-}" ]; }; then gone+=("$one"); continue; fi
+      [ "$was" != "$is" ] || { [ "$1" = system ] && [[ $one == *.service ]] && uses_changed "$one"; } || continue
+      case $one:$is in
+        *.target:*) fresh+=("$one") ;;
+        *X-RestartIfChanged=false*) stays+=("$one") ;;
+        *.service:*X-ReloadIfChanged=true*) reload+=("$one") ;;
+        *.service:*) if [ "$1" = system ]; then restart+=("$one"); else stays+=("$one"); fi ;;
+        *) restart+=("$one") ;;
+      esac
+    done
+    for one in "${!wanting[@]}"; do
+      [ -z "${runs[$one]:-}" ] || continue
+      is=$(unit "$new" "$one")
+      [ -n "$is" ] && [[ $is != *X-RestartIfChanged=false* ]] || continue
+      for by in ${wanting[$one]}; do
+        [ -n "${runs[$by]:-}" ] && [[ $by != *graphical-session* ]] || continue
+        [[ ${wanted[$one]:-} == *" $by "* ]] && [ "$(unit "$old" "$one")" = "$is" ] || { fresh+=("$one"); break; }
+      done
+    done
+    say() { [ $# = 2 ] || echo "$([ "$1" = system ] || id -nu "$1"): $2 ${*:3}" | sed 's/^: //'; }
+    say "$1" "stops:" "${gone[@]}"
+    say "$1" "starts again:" "${restart[@]}"
+    say "$1" "reads its settings again:" "${reload[@]}"
+    say "$1" "starts:" "${fresh[@]}"
+    say "$1" "stays as it is until it ends:" "${stays[@]}"
+    [ ${#gone[@]} = 0 ] || { "${of[@]}" stop "${gone[@]}"; "${of[@]}" reset-failed "${gone[@]}"; } 2>/dev/null || true
+    [ ${#reload[@]} = 0 ] || "${of[@]}" reload "${reload[@]}" || status=1
+    [ ${#restart[@]} = 0 ] || "${of[@]}" restart "${restart[@]}" || status=1
+    [ ${#fresh[@]} = 0 ] || "${of[@]}" start "${fresh[@]}" || status=1
+  }
+  for who in "${all[@]}"; do
+    of "$who"
+    [ "$who" = system ] || "${of[@]}" restart activation.service || status=1
+    settle "$who"
+  done
+  failed=$(systemctl list-units --failed --plain --no-legend | cut -d' ' -f1)
+  [ -z "$failed" ] || { echo "failed:" $failed >&2; status=1; }
+fi
+
+if [ "$1" != test ]; then
+  VIEW=/usr boot-next
+  link next "$name"
+fi
+exit "${status:-0}"

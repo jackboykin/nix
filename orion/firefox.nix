@@ -15,6 +15,7 @@
 in {
   box.firefox-nightly = {
     package = pkgs.firefox-nightly;
+    program = "/usr/lib/firefox/firefox";
     use = ["wayland" "gtk" "gpu" "audio" "fido"];
     rw = [".cache/mozilla" ".config/mozilla" "Downloads"];
     env = ["MOZ_ALLOW_DOWNGRADE" "MOZ_LEGACY_PROFILES"];

@@ -7,7 +7,7 @@
   builder = src: "${pkgs.replaceVars src {inherit (builtins) storeDir;}}";
   swap = builtins.replaceStrings [(builder source)] [
     (builder (
-      pkgs.runCommand "builder.pl" {} "patch -o $out ${source} ${../patches/buildenv.patch}"
+      pkgs.runCommand "builder.pl" {} "patch -o $out ${source} ${./buildenv.patch}"
     ))
   ];
 in {

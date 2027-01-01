@@ -6,21 +6,18 @@
   inherit (import ../theme.nix) fonts;
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
-  mpris = pkgs.mpvScripts.mpris.override {
-    mpv-unwrapped = pkgs.mpv-release;
-    ffmpeg = pkgs.ffmpeg-release;
-  };
-
-  uosc = pkgs.mpvScripts.uosc.overrideAttrs (o: {
-    postInstall = ''
-      mkdir $out/share/mpv/scripts/uosc/bin
-      ln -s ${o.tools}/bin/ziggy $out/share/mpv/scripts/uosc/bin/ziggy-${
-        if isDarwin
-        then "darwin"
-        else "linux"
-      }
-    '';
-  });
+  uosc =
+    if isDarwin
+    then
+      pkgs.mpvScripts.uosc.overrideAttrs (o: {
+        postInstall = ''
+          mkdir $out/share/mpv/scripts/uosc/bin
+          ln -s ${o.tools}/bin/ziggy $out/share/mpv/scripts/uosc/bin/ziggy-darwin
+          mkdir $out/share/fonts/uosc
+          ln -s $out/share/fonts/*type/uosc_* $out/share/fonts/uosc/
+        '';
+      })
+    else pkgs.uosc;
 
   toConf = settings:
     lib.concatStringsSep "\n" (lib.mapAttrsToList
@@ -84,8 +81,8 @@ in {
       "input.conf" = ./mpv-input.conf;
 
       "scripts/uosc" = "${uosc}/share/mpv/scripts/uosc";
-      "fonts/uosc_icons.otf" = "${uosc}/share/fonts/opentype/uosc_icons.otf";
-      "fonts/uosc_textures.ttf" = "${uosc}/share/fonts/truetype/uosc_textures.ttf";
+      "fonts/uosc_icons.otf" = "${uosc}/share/fonts/uosc/uosc_icons.otf";
+      "fonts/uosc_textures.ttf" = "${uosc}/share/fonts/uosc/uosc_textures.ttf";
 
       "script-opts/uosc.conf" = pkgs.writeText "uosc.conf" (toConf {
         progress = "never";
@@ -93,6 +90,6 @@ in {
       });
     }
     // lib.optionalAttrs (!isDarwin) {
-      "scripts/mpris.so" = "${mpris}/share/mpv/scripts/mpris.so";
+      "scripts/mpris.so" = "${pkgs.mpv-mpris}/lib/mpv-mpris/mpris.so";
     });
 }

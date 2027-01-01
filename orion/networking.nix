@@ -1,6 +1,5 @@
 {pkgs, ...}: let
   inherit (pkgs) tailscale;
-  port = 41641;
 in {
   networking.networks."10-wired" = ''
     [Match]
@@ -20,11 +19,7 @@ in {
     UseDNS=false
   '';
 
-  environment.systemPackages = [pkgs.mtr];
-  security.wrappers.mtr-packet = {
-    source = "${pkgs.mtr}/bin/mtr-packet";
-    capabilities = "cap_net_raw+p";
-  };
+  environment.systemPackages = [pkgs.mtr tailscale];
 
   environment.etc."resolv.conf".text = ''
     nameserver fd2c:523a:fee1::1
@@ -32,9 +27,7 @@ in {
     options edns0 trust-ad
   '';
 
-  boot.kernelModules = ["tun"];
-  system.daemons = [tailscale];
-  networking.firewall.allowedUDPPorts = [port];
+  networking.firewall.allowedUDPPorts = [41641];
   systemd.services.tailscaled-set = {
     description = "Settings tailscale keeps to itself";
     after = ["tailscaled.service"];
@@ -49,12 +42,6 @@ in {
     wantedBy = ["multi-user.target"];
     after = ["network-online.target"];
     wants = ["network-online.target"];
-    path = with pkgs; [getent iproute2 kmod procps];
-    stopIfChanged = false;
-    environment = {
-      PORT = toString port;
-      FLAGS = "--tun tailscale0";
-    };
     serviceConfig = {
       Restart = "always";
       CapabilityBoundingSet = ["CAP_NET_ADMIN" "CAP_NET_RAW"];
