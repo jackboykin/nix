@@ -22,7 +22,7 @@ try:
         ask("qmp_capabilities")
         root = m.shell()
         check("started well", root("systemctl is-system-running --wait; systemctl --user -M jack@ is-system-running --wait"), "running\nrunning")
-        root("until pgrep -x plasmashell; do sleep 0.5; done; sleep 15; for i in $(seq 30); do pgrep ksplash || break; sleep 1; done")
+        root("until pgrep -x plasmashell; do sleep 0.5; done; sleep 15; for i in $(seq 70); do pgrep ksplash || systemctl --user -M jack@ list-units --state=running --plain --no-legend | grep KSplash || break; sleep 1; done")
         for who, manager, asked in [("jack's", "--user -M jack@", JACK), ("root's", "", ROOT)]:
             runs = root(f"systemctl {manager} list-units --type=service --state=running --plain --no-legend | cut -d' ' -f1").split()
             check(f"{who} that nobody asked for", sorted({re.sub(r"^dbus-:[\d.]+-(.*)@\d+$", r"\1", n.removesuffix(".service")) for n in runs} - {*asked.split()}), [])
