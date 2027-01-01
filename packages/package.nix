@@ -41,6 +41,8 @@
     '';
     cmake = ''
       cmake -G Ninja -S . -B /build/made -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_LIBEXECDIR=lib -DCMAKE_INSTALL_SYSCONFDIR=/etc -DCMAKE_BUILD_TYPE=Release ${given}
+      # a file of QML is compiled by what others say their types are, as far as they have said it by then: so all of them first
+      ninja -C /build/made -t targets all | sed -n 's/^\(all_qmltyperegistrations\|[^/]*_copy_\(qml\|res\)\): .*/\1/p' | xargs -r ninja -C /build/made -j$NIX_BUILD_CORES
       ninja -C /build/made -j$NIX_BUILD_CORES
       DESTDIR=/build/out ninja -C /build/made install
     '';
