@@ -45,6 +45,8 @@ with Booted(parts, f"{parts['a']}/view", *sound(heard.name)) as m:
         check(f"from {name}", root(f"echo $(for port in 7296 9999; do {ask} timeout 2 socat -u OPEN:/dev/null TCP:10.{net}.0.1:$port 2>/dev/null && echo open || echo blocked; done; {ask} ping -c1 -W2 10.{net}.0.1 >/dev/null && echo pong)"), want)
     root("ip link del tailscale0; ip link del wan0; systemctl start tailscaled")
 
+    check("one prompt, whatever the network did", root("grep -ao 'login:' /dev/vcs1 | wc -l"), "1")
+
     print("   an update, while it runs")
     which = "cat /usr/share/which"
     def typed(want): nu.say(f'print $"=({which} | str trim)("=")"', "\r"); return nu.until(f"={want}=")

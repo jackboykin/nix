@@ -107,6 +107,10 @@ in {
         "getty@" = {
           aliases = ["autovt@.service"];
           restartIfChanged = false;
+          serviceConfig.ExecStart = [
+            ""
+            "-/usr/bin/agetty --noissue --noreset --noclear - \${TERM}"
+          ];
         };
         "serial-getty@".restartIfChanged = false;
         wrappers = {
