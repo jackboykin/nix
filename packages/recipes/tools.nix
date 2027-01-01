@@ -270,8 +270,7 @@ in {
   socat = p "socat" {uses = [openssl readline]; c = "-Wno-error";};
   strace = p "strace" {flags = ["--enable-mpers=no" "--enable-bundled=yes" "--without-libdw" "--without-libunwind"];};
   gdb = p "gdb" {
-    # clang hands Ada to gcc, which is clang here, and so on until there is no memory left
-    environment = {acx_cv_cc_gcc_supports_ada = "no"; LDFLAGS = "-Wl,--as-needed -latomic";};
+    environment.LDFLAGS = "-Wl,--as-needed -latomic";
     uses = [expat gmp libatomic mpfr ncurses python-release readline xz zstd];
     tools = [bash bison file flex pkgconf];
     # it asks Python where Python is, and this one only knows where it was made

@@ -73,7 +73,8 @@ in rec {
       strip = "llvm-strip";
       "c++filt" = "llvm-cxxfilt";
     }))
-    ++ map (n: kit.text "bin/${n}.cfg" (builtins.concatStringsSep "\n" (always ++ [""]))) ["clang" "clang++"]
+    # clang hands what it does not know, Ada and Fortran, to gcc. That is clang here, and so on without end: so it is told of none
+    ++ map (n: kit.text "bin/${n}.cfg" (builtins.concatStringsSep "\n" (always ++ ["-ccc-gcc-name none" ""]))) ["clang" "clang++"]
   );
   compilers = [llvm names];
   # views merge directories, and a link to one is not one: a package is made of files
