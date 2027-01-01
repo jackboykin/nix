@@ -9,6 +9,7 @@
   told = {
     KBUILD_BUILD_USER = "chain";
     KBUILD_BUILD_HOST = "chain";
+    CLANG_NO_DEFAULT_CONFIG = "1"; # it knows by itself what each of its parts can bear
     KBUILD_BUILD_VERSION = "1";
     KBUILD_BUILD_TIMESTAMP = "Tue Jan  1 00:00:00 UTC 1980";
   };

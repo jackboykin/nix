@@ -27,8 +27,8 @@ in {
     flags = ["--disable-samples" "--disable-tests" "--disable-static"];
   };
   double-conversion = p "double-conversion" {how = "cmake"; flags = ["-DBUILD_SHARED_LIBS=ON" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"];};
-  sqlite = p "sqlite" {uses = [readline]; flags = ["--soname=legacy" "--all"]; environment.CFLAGS = "-O2 -DSQLITE_ENABLE_COLUMN_METADATA";};
-  gettext = p "gettext" {uses = [glibc-extra]; flags = ["-C" "--disable-java" "--disable-csharp" "--disable-nls" "--without-emacs" "--with-included-gettext" "--with-included-libxml"]; environment.CFLAGS = "-O2 -std=gnu17";};
+  sqlite = p "sqlite" {uses = [readline]; flags = ["--soname=legacy" "--all"]; c = "-DSQLITE_ENABLE_COLUMN_METADATA";};
+  gettext = p "gettext" {uses = [glibc-extra]; flags = ["-C" "--disable-java" "--disable-csharp" "--disable-nls" "--without-emacs" "--with-included-gettext" "--with-included-libxml"]; c = "-std=gnu17";};
   packaging = pure "packaging" "src/packaging" [];
   mako = pure "mako" "mako" [markupsafe];
   pyyaml = pure "pyyaml" "lib/yaml" [];

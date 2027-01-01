@@ -49,9 +49,12 @@ in rec {
     room = roomWith ([usr] ++ compilers);
     source = tarball "https://busybox.net/downloads/busybox-1.37.0.tar.bz2" "sha256-tDFhcU0GUX3/ct2Hw+Ad8iNyMl0GWovhQynLgooh+qU=";
   };
-  # the names that build scripts ask for
+  # What holds for all that is compiled, also by who takes no CFLAGS: a write past the end of something, or past the stack,
+  # ends the program; what it calls is found before it starts, and read-only from then on. Many list more names than they have
+  always = ["-fuse-ld=lld" "-fstack-protector-strong" "-fstack-clash-protection" "$-Wl,-z,now" "$-Wl,--undefined-version"];
+  # the names that build scripts ask for. They lead to what is beside them, for clang reads its .cfg where it is itself
   names = kit.tree "compiler-names" (
-    map (n: kit.named "bin/${n.name}" "${llvm}/bin/${n.value}") (builtins.attrValues (builtins.mapAttrs (name: value: {inherit name value;}) {
+    map (n: kit.named "bin/${n.name}" n.value) (builtins.attrValues (builtins.mapAttrs (name: value: {inherit name value;}) {
       "ld.lld" = "lld";
       ld = "lld";
       cc = "clang";
@@ -70,7 +73,7 @@ in rec {
       strip = "llvm-strip";
       "c++filt" = "llvm-cxxfilt";
     }))
-    ++ map (n: kit.text "bin/${n}.cfg" "-fuse-ld=lld\n") ["clang" "clang++"]
+    ++ map (n: kit.text "bin/${n}.cfg" (builtins.concatStringsSep "\n" (always ++ [""]))) ["clang" "clang++"]
   );
   compilers = [llvm names];
   # views merge directories, and a link to one is not one: a package is made of files

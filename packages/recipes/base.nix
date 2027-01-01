@@ -14,7 +14,7 @@ with self; {
   flex = p "flex" {
     uses = [m4];
     # it was released before compilers minded
-    environment.CFLAGS = "-O2 -Wno-implicit-function-declaration -D_GNU_SOURCE";
+    c = "-Wno-implicit-function-declaration -D_GNU_SOURCE";
   };
   gperf = p "gperf" {};
 
@@ -81,7 +81,7 @@ with self; {
   bash = p "bash" {
     uses = [ncurses readline];
     flags = ["--with-installed-readline" "--without-bash-malloc" "--disable-nls" "--with-curses"];
-    environment.CFLAGS = "-O2 -std=gnu17";
+    c = "-std=gnu17";
     before = "patch -p1 <${../patches/bash.patch}"; # a line typed is a request
   };
   libseccomp = p "libseccomp" {tools = [gperf];};

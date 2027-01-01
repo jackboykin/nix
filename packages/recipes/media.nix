@@ -105,7 +105,7 @@ in {
 
   # ---- numbers
 
-  gmp = p "gmp" {tools = [m4]; flags = ["--enable-cxx" "--enable-fat"]; environment.CFLAGS = "-O2 -std=gnu17";};
+  gmp = p "gmp" {tools = [m4]; flags = ["--enable-cxx" "--enable-fat"]; c = "-std=gnu17";};
   mpfr = p "mpfr" {uses = [gmp];};
   libqalculate = p "libqalculate" {uses = [mpfr libxml2 icu]; tools = auto; before = "autoreconf -fi"; flags = ["--without-libcurl" "--without-gnuplot-call" "--disable-textport" "--disable-nls"];};
 

@@ -17,6 +17,7 @@
   before ? "",
   after ? "",
   environment ? {},
+  c ? "", # what else its C is compiled with
   crate ? ".", # which of a Rust project
   lock ? "${source}/Cargo.lock", # if it has none
   git ? {}, # of its crates
@@ -28,6 +29,8 @@
     else source;
   quoted = map (f: "'${builtins.replaceStrings ["'"] ["'\\''"] (toString f)}'") flags;
   given = concatStringsSep " " quoted;
+  # and the C library looks where it can whether what is written fits
+  compiled = "-O2 -D_FORTIFY_SOURCE=3";
   ways = {
     configure = ''
       ./configure --prefix=/usr --libdir=/usr/lib --bindir=/usr/bin --sbindir=/usr/bin --libexecdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static ${given}
@@ -101,9 +104,8 @@
         RANLIB = "llvm-ranlib";
         STRIP = "llvm-strip";
         OBJCOPY = "llvm-objcopy";
-        CFLAGS = "-O2";
-        CXXFLAGS = "-O2";
-        LDFLAGS = "-Wl,--undefined-version"; # many list more names than they have
+        CFLAGS = "${compiled} ${c}";
+        CXXFLAGS = compiled;
       }
       // environment)
     // {inherit uses version;};

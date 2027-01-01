@@ -8,6 +8,7 @@ with self; {
   glibc-extra = p "glibc-extra" {
     uses = [bash]; # for ldd. localedef wants a gzip as well: any will do
     tools = [bison gawk python sed coreutils grep];
+    environment.CFLAGS = "-O2"; # it knows by itself which of its files can be checked
     build = ''
       mkdir made /build/all
       cd made

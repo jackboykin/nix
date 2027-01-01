@@ -15,7 +15,7 @@ with self; {
   which = p "which" {};
   pamtester = p "pamtester" {
     uses = [pam];
-    environment.CFLAGS = "-O2 -std=gnu17 -Wno-error -Wno-implicit-function-declaration -Wno-incompatible-pointer-types";
+    c = "-std=gnu17 -Wno-error -Wno-implicit-function-declaration -Wno-incompatible-pointer-types";
   };
 
   # for those who ship no configure

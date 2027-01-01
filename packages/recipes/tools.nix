@@ -88,7 +88,7 @@ in {
   libidn2 = p "libidn2" {uses = [libunistring]; flags = ["--disable-nls" "--disable-doc"];};
   libpsl = lean "libpsl" {source = source "libpsl-release"; uses = [libidn2 libunistring]; tools = [python]; flags = ["-Druntime=libidn2" "-Dbuiltin=true" "-Dtests=false" "-Ddocs=false"];};
   libcbor = shared "libcbor" {};
-  libfido2 = p "libfido2" {how = "cmake"; uses = [libcbor openssl systemd]; flags = ["-DBUILD_EXAMPLES=OFF" "-DBUILD_STATIC_LIBS=OFF" "-DBUILD_MANPAGES=OFF" "-DUSE_PCSC=OFF" "-DUDEV_RULES_DIR=/usr/lib/udev/rules.d"];};
+  libfido2 = p "libfido2" {how = "cmake"; before = "sed -i 's/ -D_FORTIFY_SOURCE=2//' CMakeLists.txt"; uses = [libcbor openssl systemd]; flags = ["-DBUILD_EXAMPLES=OFF" "-DBUILD_STATIC_LIBS=OFF" "-DBUILD_MANPAGES=OFF" "-DUSE_PCSC=OFF" "-DUDEV_RULES_DIR=/usr/lib/udev/rules.d"];};
   libmnl = p "libmnl" {};
   libnftnl = p "libnftnl" {uses = [libmnl]; tools = [pkgconf];};
   libuv = shared "libuv" {flags = ["-DLIBUV_BUILD_TESTS=OFF"];};
@@ -125,7 +125,7 @@ in {
   libtasn1 = p "libtasn1" {flags = ["--disable-doc"];};
   gnutls = p "gnutls" {uses = [gmp libidn2 libtasn1 libunistring nettle zstd]; tools = [pkgconf]; flags = ["--without-p11-kit" "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt" "--disable-doc" "--disable-tests" "--disable-tools" "--disable-nls" "--disable-cxx" "--without-tpm" "--without-tpm2"];};
   cups = p "cups" {uses = [openssl]; tools = [pkgconf]; flags = ["--with-components=libcups" "--with-tls=openssl" "--disable-dbus" "--disable-gssapi" "--with-dnssd=no"]; after = "rm -rf /build/out/etc /build/out/var /build/out/run /build/out/usr/share";};
-  icoutils = p "icoutils" {uses = [libpng]; tools = [perl]; flags = ["--disable-nls"]; environment.CFLAGS = "-O2 -std=gnu17";};
+  icoutils = p "icoutils" {uses = [libpng]; tools = [perl]; flags = ["--disable-nls"]; c = "-std=gnu17";};
 
   # ---- what a login needs
 
@@ -152,7 +152,7 @@ in {
   git = p "git" {
     uses = [curl expat openssl pcre2 perl];
     how = "make";
-    flags = ["prefix=/usr" "gitexecdir=/usr/lib/git-core" "sysconfdir=/etc" "CC=clang" "PERL_PATH=/usr/bin/perl" "SHELL_PATH=/usr/bin/sh" "USE_LIBPCRE2=1" "NO_GETTEXT=1" "NO_TCLTK=1" "NO_PYTHON=1" "INSTALL_SYMLINKS=1" "NO_RUST=1"];
+    flags = ["prefix=/usr" "gitexecdir=/usr/lib/git-core" "sysconfdir=/etc" "CC=clang" "PERL_PATH=/usr/bin/perl" "SHELL_PATH=/usr/bin/sh" "USE_LIBPCRE2=1" "NO_GETTEXT=1" "NO_TCLTK=1" "NO_PYTHON=1" "INSTALL_SYMLINKS=1" "NO_RUST=1" "CFLAGS=-O2 -D_FORTIFY_SOURCE=3"];
     after = ''
       cd /build/out/usr; mkdir -p share/man
       cp /build/work/contrib/git-jump/git-jump /build/work/contrib/credential/netrc/git-credential-netrc bin/ 2>/dev/null || cp /build/work/contrib/git-jump/git-jump bin/
@@ -183,7 +183,7 @@ in {
   sandbox-shell = p "dash" {
     tools = [zig];
     build = ''
-      export CC='zig cc -target x86_64-linux-musl' CC_FOR_BUILD=clang LDFLAGS=
+      export CC='zig cc -target x86_64-linux-musl' CC_FOR_BUILD=clang
       ./configure --host=x86_64-linux-musl --enable-static
       make -j$NIX_BUILD_CORES
       install -D src/dash /build/out/usr/lib/nix/sh
@@ -268,11 +268,11 @@ in {
 
   jq = p "jq" {uses = [oniguruma]; flags = ["--with-oniguruma=/usr" "--disable-docs"];};
   file = p "file" {uses = [bzip2 xz zstd]; flags = ["--disable-libseccomp"];};
-  socat = p "socat" {uses = [openssl readline]; environment.CFLAGS = "-O2 -Wno-error";};
+  socat = p "socat" {uses = [openssl readline]; c = "-Wno-error";};
   strace = p "strace" {flags = ["--enable-mpers=no" "--enable-bundled=yes" "--without-libdw" "--without-libunwind"];};
   gdb = p "gdb" {
     # clang hands Ada to gcc, which is clang here, and so on until there is no memory left
-    environment = {acx_cv_cc_gcc_supports_ada = "no"; LDFLAGS = "-Wl,--undefined-version -Wl,--as-needed -latomic";};
+    environment = {acx_cv_cc_gcc_supports_ada = "no"; LDFLAGS = "-Wl,--as-needed -latomic";};
     uses = [expat gmp libatomic mpfr ncurses python-release readline xz zstd];
     tools = [bash bison file flex pkgconf];
     # it asks Python where Python is, and this one only knows where it was made
@@ -302,7 +302,7 @@ in {
       rm -rf /build/out/etc /build/out/usr/etc /build/out/usr/lib/examples /build/out/usr/lib/perf/examples /build/out/usr/share/bash-completion
     '';
   };
-  valgrind = p "valgrind" {tools = [perl]; flags = ["--enable-only64bit"];};
+  valgrind = p "valgrind" {c = "-fno-stack-protector -U_FORTIFY_SOURCE"; tools = [perl]; flags = ["--enable-only64bit"];};
   tcpdump = p "tcpdump" {uses = [libpcap openssl];};
   wireshark = p "wireshark" {
     how = "cmake";
@@ -310,7 +310,7 @@ in {
     tools = [python flex perl];
     flags = ["-DBUILD_wireshark=OFF" "-DBUILD_stratoshark=OFF" "-DENABLE_LUA=OFF" "-DENABLE_GNUTLS=OFF" "-DENABLE_NETLINK=OFF" "-DENABLE_KERBEROS=OFF" "-DENABLE_WERROR=OFF" "-DVCSVERSION_OVERRIDE=chain"];
   };
-  time = p "time" {environment.CFLAGS = "-O2 -std=gnu17";};
+  time = p "time" {c = "-std=gnu17";};
   bind = p "bind" {
     uses = [libcap libidn2 liburcu libuv nghttp2 openssl];
     tools = [pkgconf perl];
@@ -359,7 +359,7 @@ in {
   aspell-en = p "aspell-en" {uses = [aspell]; tools = [which]; build = "./configure; make -j$NIX_BUILD_CORES; make install DESTDIR=/build/out";};
   squashfs-tools = p "squashfs-tools" {build = "make -C squashfs-tools -j$NIX_BUILD_CORES CC=clang XZ_SUPPORT=1 ZSTD_SUPPORT=1 LZO_SUPPORT=0 LZ4_SUPPORT=0; mkdir -p /build/out/usr/bin; cp squashfs-tools/mksquashfs squashfs-tools/unsquashfs /build/out/usr/bin/"; uses = [xz zstd];};
   msmtp = p "msmtp" {uses = [libidn2 openssl]; tools = [pkgconf]; flags = ["--with-tls=openssl" "--disable-nls" "--without-libsecret" "--without-libgsasl"]; after = "cp scripts/msmtpq/msmtpq scripts/msmtpq/msmtp-queue /build/out/usr/bin/";};
-  groff = p "groff" {tools = [perl bison]; flags = ["--without-x" "--with-doc=no"]; environment.CFLAGS = "-O2 -std=gnu17";};
+  groff = p "groff" {tools = [perl bison]; flags = ["--without-x" "--with-doc=no"]; c = "-std=gnu17";};
   man-db = p "man-db" {uses = [gdbm groff less libpipeline]; tools = [flex pkgconf]; flags = ["--disable-nls" "--disable-setuid" "--disable-cache-owner" "--with-config-file=/usr/lib/man_db.conf" "--with-systemdtmpfilesdir=/usr/lib/tmpfiles.d" "--with-systemdsystemunitdir=/usr/lib/systemd/system" "--with-pager=less"];};
   # the nc that OpenBSD has; LibreSSL itself stays inside of it
   netcat = p "libressl" {how = "cmake"; flags = ["-DLIBRESSL_APPS=ON" "-DENABLE_NC=ON" "-DLIBRESSL_TESTS=OFF" "-DBUILD_SHARED_LIBS=OFF"]; after = "cd /build/out/usr; mv bin/nc /build/nc; rm -rf /build/out/etc bin lib include share; mkdir bin; mv /build/nc bin/";};
