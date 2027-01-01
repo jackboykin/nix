@@ -8,7 +8,7 @@ inline long call(long n, long a = 0, long b = 0, long c = 0, long d = 0, long e 
   asm volatile("syscall" : "=a"(r) : "a"(n), "D"(a), "S"(b), "d"(c), "r"(r10), "r"(r8) : "rcx", "r11", "memory");
   return r;
 }
-enum { GETUID = 102, GETGID = 104, GETEUID = 107, GETPPID = 110, SETRESUID = 117, SETRESGID = 119, PIVOT_ROOT = 155, CHROOT = 161, MOUNT = 165, UMOUNT, UNSHARE = 272, SETNS = 308,
+enum { GETUID = 102, GETGID = 104, GETEUID = 107, GETPPID = 110, SETRESUID = 117, SETRESGID = 119, PIVOT_ROOT = 155, SETRLIMIT = 160, CHROOT, MOUNT = 165, UMOUNT, UNSHARE = 272, SETNS = 308,
   FINIT_MODULE = 313, MOVE_MOUNT = 429, FSOPEN, FSCONFIG, FSMOUNT };
 enum { READ_ONLY = 1, NO_SETUID = 2, NO_DEVICES = 4, REMOUNT = 32, BIND = 4096, MOVE = 8192, RECURSIVE = 16384, PRIVATE = 1 << 18, SLAVE = 1 << 19 };
 enum { NEW_MOUNTS = 0x20000, NEW_USER = 0x10000000, HERE = -100 };

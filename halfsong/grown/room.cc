@@ -1,6 +1,7 @@
 // room [-usr DIR]... CMD ARGS...: runs CMD in a root of its own, where /usr is all those DIRs
 // at once and nothing else is, but the store, /build and what the kernel gives. The first
-// DIR that has a name gives it. Anyone may: it is for building, inside Nix's sandbox
+// DIR that has a name gives it. Anyone may: it is for building, inside Nix's sandbox. A program
+// that starts itself without end takes a room's share of processes, and not the machine
 #include "mount.h"
 
 static void mount(const char *from, const char *to, const char *type, long flags, const char *data = "") { sure(call(MOUNT, (long)from, (long)to, (long)type, flags, (long)data), to); }
@@ -45,6 +46,8 @@ int main(int argc, char **argv) {
   sure(call(UMOUNT, (long)"/old", 2), "the old root");
   rmdir("/old");
   sure(chdir("/build"), "/build");
+  u64 most[] = {1500, 1500};            // the kernel counts them for each namespace of users
+  sure(call(SETRLIMIT, 6, (long)most), "the limit on processes");
   execv(argv[i], argv + i);
   fail("%s: cannot be run", argv[i]);
 }
