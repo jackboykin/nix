@@ -51,6 +51,8 @@ in {
           restartTriggers = [config.environment.usr."lib/udev/rules.d/99-local.rules"];
         };
 
+        "systemd-pcrlogin@".enable = false;
+        systemd-pcrproduct.enable = false;
         systemd-sysusers.enable = false;
         systemd-coredumpd.wantedBy = ["sysinit.target"];
         systemd-oomd.wantedBy = ["multi-user.target"];

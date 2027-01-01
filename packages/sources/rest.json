@@ -1,8 +1,8 @@
 {
   "docutils": {
-    "version": "0.23.1",
-    "url": "https://pypi.io/packages/source/d/docutils/docutils-0.23.1.tar.gz",
-    "hash": "sha256-tD87BkVm6d1DGZbpPvbGTKhWI2dMFmlqwQbw2zcBvfQ="
+    "version": "0.23.2",
+    "url": "https://pypi.io/packages/source/d/docutils/docutils-0.23.2.tar.gz",
+    "hash": "sha256-rZ/LLW6+UoeKUdo6tnuNXOYmqOpJ7PGXXeLgKEX+Rs0="
   },
   "dosfstools": {
     "version": "4.2",
@@ -153,14 +153,14 @@
     "hash": "sha256-SrkScrSfJJXpM8KVCSTqJYwcCtyvZ8yft2N7aTmWROI="
   },
   "kwi": {
-    "version": "c3c8ac7",
-    "url": "https://github.com/KDE/kwi/archive/c3c8ac77ab4821799c71fc216012099ff0c8cfe1.tar.gz",
-    "hash": "sha256-mgZLAF+HVz9s/7ICJsH1PHwKE8nMMGnidLoXn8qiUi0="
+    "version": "ec67d69",
+    "url": "https://github.com/KDE/kwi/archive/ec67d6966c71d157df144c0bf048302e8a35c7ae.tar.gz",
+    "hash": "sha256-I0GL7mzWAB7GWiDWVZTU+8Nf5+5JC7RubV2IphczBSw="
   },
   "libbluray": {
-    "version": "1.4.1",
-    "url": "https://get.videolan.org/libbluray/1.4.1/libbluray-1.4.1.tar.xz",
-    "hash": "sha256-Jx6F94Jd8g/J8IeAtdTls+F+I754gcbvKVmfCXNBC/M="
+    "version": "1.5.0",
+    "url": "https://get.videolan.org/libbluray/1.5.0/libbluray-1.5.0.tar.xz",
+    "hash": "sha256-QpuSTdb19ioSlBZ/OaNQCttCWlE9KLRvftn5bVB3ydU="
   },
   "libghostty-vt": {
     "version": "1.1.0",
@@ -176,8 +176,8 @@
   },
   "luajit": {
     "version": "2.1.1791890110",
-    "url": "https://github.com/LuaJIT/LuaJIT/archive/634daf2453559fd5e0ec282f3b7aedaa09e9f344.tar.gz",
-    "hash": "sha256-vIT7ShP1cxxhZr9/vXcNsc0nhYzjncpzLFYXDG2Ff6I="
+    "url": "https://github.com/LuaJIT/LuaJIT/archive/b82d612fe6d4d9901e63cb9fb9d7ddd201b03180.tar.gz",
+    "hash": "sha256-FQy+bpYnrb78VdJZNV0KBbgpouAz86xrXnkjmLWU5BE="
   },
   "mpv": {
     "version": "0.42.0",

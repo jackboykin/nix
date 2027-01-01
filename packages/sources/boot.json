@@ -77,14 +77,14 @@
     "signer": "4CDE8575E547BF835FE15807A31B6BD72486CFD6"
   },
   "lvm2": {
-    "version": "2.03.41",
-    "url": "https://mirrors.kernel.org/sourceware/lvm2/LVM2.2.03.41.tgz",
-    "hash": "sha256-aPw+zGuGnYoqqSS35UDT1SHz0wUc9WVQu/9jpGbSbjI="
+    "version": "2.03.44",
+    "url": "https://mirrors.kernel.org/sourceware/lvm2/LVM2.2.03.44.tgz",
+    "hash": "sha256-EfIdnW1IwDC9WvOdmPc7w6t4Z9rPZUaxOw6LgSaXE7Q="
   },
   "lz4": {
-    "version": "1.11.1",
-    "url": "https://github.com/lz4/lz4/archive/refs/tags/v1.11.1.tar.gz",
-    "hash": "sha256-ZuizCK3zcF4BEn5g9s0XhHOUvzgEFA4h66BM+bfUDSA="
+    "version": "1.12.0",
+    "url": "https://github.com/lz4/lz4/archive/refs/tags/v1.12.0.tar.gz",
+    "hash": "sha256-Nv4lFnooLvpzUHgBQyIIqxRAcQMHzlVoOtjGDn+fP7Q="
   },
   "pefile": {
     "version": "2024.8.26",
@@ -97,9 +97,9 @@
     "hash": "sha256-Xni0/E6W/wyBDMiSKIbhLaI4ng7BFPxWTSmWn1nSNzo="
   },
   "pyelftools": {
-    "version": "0.32",
-    "url": "https://github.com/eliben/pyelftools/archive/refs/tags/v0.32.tar.gz",
-    "hash": "sha256-58Twjf7ECOPynQ5KPCTDQWdD3nb7ADJZISozWGRGoXM="
+    "version": "0.33",
+    "url": "https://github.com/eliben/pyelftools/archive/refs/tags/v0.33.tar.gz",
+    "hash": "sha256-NqF5A6PRl4uncwNS9j44fIV7ovlljiucvV2Msv0LK/w="
   },
   "tpm2-tss": {
     "version": "4.2.3",

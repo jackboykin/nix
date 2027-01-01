@@ -10,9 +10,9 @@
     "hash": "sha256-qdirDBXUSQaXx0yN71wdM1mdBepiSSoKa20GdpLbKHA="
   },
   "coreutils": {
-    "version": "9.12",
-    "url": "https://ftpmirror.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz",
-    "hash": "sha256-Me7KhfG1FwcGTEXzLj/STDtkOyCIxdRFoD8WEZt8Oh4="
+    "version": "9.13",
+    "url": "https://ftpmirror.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz",
+    "hash": "sha256-fZBUdNpl6bz7pwd2eeEtqUuEoWjYyYsh15pAD6ZQjS4="
   },
   "dbus-broker": {
     "version": "37",
@@ -39,9 +39,9 @@
     "signer": "E0FFBD975397F77A32AB76ECB6301D9E1BBEAC08"
   },
   "iproute2": {
-    "version": "7.3.0",
-    "url": "https://cdn.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.3.0.tar.xz",
-    "hash": "sha256-pegEbBHj5umup7MsBikkMvbTiSz3hVmNJ4On4brHWUM=",
+    "version": "7.4.0",
+    "url": "https://cdn.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.4.0.tar.xz",
+    "hash": "sha256-yZGq/6HJsQ4ZtlqunYS+qSA5gBPVnDcmFQsoqKdxdCY=",
     "signer": "9F6FC345B05BE7E766B83C8F80A77F6095CDE47E"
   },
   "jinja2": {
@@ -50,9 +50,9 @@
     "hash": "sha256-NzHWoHRHwm6kSUUOVnMBWvPEXZhAszTiJjp19h77laM="
   },
   "kmod": {
-    "version": "34.2",
-    "url": "https://cdn.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.2.tar.xz",
-    "hash": "sha256-JRqTN7voHDHqt/Zw1Rct6H1kW0NOe7h0WcODWDA2DdU="
+    "version": "34.4",
+    "url": "https://cdn.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.4.tar.xz",
+    "hash": "sha256-6IW+u4JqpGpz754jYmRMD+BadqsC10CDEZwwUzG5D9k="
   },
   "libcap": {
     "version": "2.78",
@@ -94,9 +94,9 @@
     "hash": "sha256-RDjYVW0YlYVlha5cBcB7zjNN3zO3xS92DUhYJsNusfk="
   },
   "meson": {
-    "version": "1.12.1",
-    "url": "https://github.com/mesonbuild/meson/archive/refs/tags/1.12.1.tar.gz",
-    "hash": "sha256-cQphgkEWNpjjs7DuV5+6KGDhsmQ4x09cH+FU0lfoB0Y=",
+    "version": "1.13.1",
+    "url": "https://github.com/mesonbuild/meson/archive/refs/tags/1.13.1.tar.gz",
+    "hash": "sha256-uB6uq60wu5wmpmK11GLTgl95kHJRvHmJ0bqXKy/MqKI=",
     "signer": "19E2D6D9B46D8DAA6288F877C24E631BABB1FE70 BD27B07A5EF45C2ADAF70E0484818A6819AF4A9B"
   },
   "ncurses": {
@@ -124,14 +124,14 @@
     "signer": "7BECFE3AF7B280BB52FF77F104BA4521C996DDE1"
   },
   "perl": {
-    "version": "5.42.3",
-    "url": "https://www.cpan.org/src/5.0/perl-5.42.3.tar.gz",
-    "hash": "sha256-1RGeK5yiVEPw2U8h+UoWDqlMVo2aDs64xa+mPOwRKlY="
+    "version": "5.44.0",
+    "url": "https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz",
+    "hash": "sha256-CSyDPdU3nH92LjJ6gLl0lkw/E/Pv1tS2KjLffuyXkSI="
   },
   "pkgconf": {
-    "version": "3.0.11",
-    "url": "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz",
-    "hash": "sha256-00BQ64y76calRPesn+w7y1TNUhaYPdmpuFP001bCDK4="
+    "version": "3.0.12",
+    "url": "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.12.tar.xz",
+    "hash": "sha256-WKVKnWjgWjPKviW7tKkDEG0pV5Nc5g+g6i4+ecvuzks="
   },
   "python": {
     "version": "3.14.11",
@@ -145,9 +145,9 @@
     "hash": "sha256-PhQxBHY8g6OaC7w2vHyGYVJVy7BtF6RjvH1EAF/Hza0="
   },
   "systemd": {
-    "version": "262.2",
-    "url": "https://github.com/systemd/systemd/archive/refs/tags/v262.2.tar.gz",
-    "hash": "sha256-BNL7ah1mtw4G94Sbuj9RL7/XDliI3lZFi0XBeQcMtqg=",
+    "version": "263",
+    "url": "https://github.com/systemd/systemd/archive/refs/tags/v263.tar.gz",
+    "hash": "sha256-qBJdW4UvAXhQA2oVX7/aNmh80pNTE2a465nwoxpHjps=",
     "signer": "A9EA9081724FFAE0484C35A1A81CEA22BC8C7E2E"
   },
   "util-linux": {

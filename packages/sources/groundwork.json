@@ -45,9 +45,9 @@
     "hash": "sha256-8WcAOpdKiTaz9hRVr/zPDzQzV26CAz8vWCBWvooM5b4="
   },
   "fontconfig": {
-    "version": "2.18.4",
-    "url": "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz",
-    "hash": "sha256-ukRPU+WHLt5dBGMQuH0YkQFDgUeKPUBFogF472p3MfQ="
+    "version": "2.19.0",
+    "url": "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.19.0/fontconfig-2.19.0.tar.xz",
+    "hash": "sha256-d5MUOS2FFTQbSOFoIx3cRhjRpV/tz6ZH4l5iN2oIeg4="
   },
   "freetype": {
     "version": "2.15.0",
@@ -67,19 +67,19 @@
     "signer": "E0FFBD975397F77A32AB76ECB6301D9E1BBEAC08"
   },
   "glib": {
-    "version": "2.90.1",
-    "url": "https://download.gnome.org/sources/glib/2.90/glib-2.90.1.tar.xz",
-    "hash": "sha256-SkZGn9lne+gAQE2kroYrwXKGyUffw5T+Rya1KEMYuqI="
+    "version": "2.90.3",
+    "url": "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz",
+    "hash": "sha256-PtD+NKpeIG17zFOfOIwiyVKLao0IHBta7nS1n7FFglA="
   },
   "glslang": {
-    "version": "16.6.0",
-    "url": "https://github.com/KhronosGroup/glslang/archive/refs/tags/16.6.0.tar.gz",
-    "hash": "sha256-Dg51nelPWj19Ug1Eo2NFerDoSxEB0mo8VWsRWkNgcn8="
+    "version": "16.7.0",
+    "url": "https://github.com/KhronosGroup/glslang/archive/refs/tags/16.7.0.tar.gz",
+    "hash": "sha256-GT5ZT2KynPbJq+GWaPyD1bcpZuKhyVDd/JpDYNYOyls="
   },
   "harfbuzz": {
-    "version": "14.5.1",
-    "url": "https://github.com/harfbuzz/harfbuzz/releases/download/14.5.1/harfbuzz-14.5.1.tar.xz",
-    "hash": "sha256-kq59FmmnIoKT+hMx4UOpI+GBeHW0X/NAjtdK05IO5KM="
+    "version": "15.2.0",
+    "url": "https://github.com/harfbuzz/harfbuzz/releases/download/15.2.0/harfbuzz-15.2.0.tar.xz",
+    "hash": "sha256-8RuQW0tdklI++gdsCp4HHiZcBQ6fIAukHiti5udjdZc="
   },
   "hwdata": {
     "version": "0.414",
@@ -88,26 +88,26 @@
     "signer": "3C40194FB79138CE0F78FD4919C2F062574F5403"
   },
   "iana-etc": {
-    "version": "20251215",
-    "url": "https://github.com/Mic92/iana-etc/releases/download/20251215/iana-etc-20251215.tar.gz",
-    "hash": "sha256-BUGhVHvWSdFJdqaoPasLt87lTUFVF2B7X7sfigwrJss="
+    "version": "20261224",
+    "url": "https://github.com/Mic92/iana-etc/releases/download/20261224/iana-etc-20261224.tar.gz",
+    "hash": "sha256-gYyb/unXSmKkE2IEmtHKjrsc2VWZoWDOOWWUewQn3x8="
   },
   "icu": {
-    "version": "78.3",
-    "url": "https://github.com/unicode-org/icu/releases/download/release-78.3/icu4c-78.3-sources.tgz",
-    "hash": "sha256-CjbI8c8Pve+icym3bZ3MB5CNlFq9dCeDcavrKhelb9o=",
+    "version": "79.1",
+    "url": "https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz",
+    "hash": "sha256-gyDio8RP8Kn0oUMZqCH83CYAUwdH39rQq1/cyU870HM=",
     "signer": "E52F07877A5805F9AF4AB0ACD46C5610D06E7001"
   },
   "kbd": {
-    "version": "2.9.0",
-    "url": "https://cdn.kernel.org/pub/linux/utils/kbd/kbd-2.9.0.tar.xz",
-    "hash": "sha256-Z9yO8FFB9kEkdK22U9IQwk7jq/12PUy/UUrXkZAg96E=",
+    "version": "2.10.0",
+    "url": "https://cdn.kernel.org/pub/linux/utils/kbd/kbd-2.10.0.tar.xz",
+    "hash": "sha256-VWluMtDtN4n5tj93rtSPOnharOyA1RiiiKKvTMMznDk=",
     "signer": "7F2A3D07298149A0793C9A4EA45ABA544CFFD434"
   },
   "lcms2": {
-    "version": "2.19.1",
-    "url": "https://github.com/mm2/Little-CMS/releases/download/lcms2.19.1/lcms2-2.19.1.tar.gz",
-    "hash": "sha256-corFfhHaJrhLo6H82NjRUdorbWgdUASj5P31iDVCDTI="
+    "version": "2.20",
+    "url": "https://github.com/mm2/Little-CMS/releases/download/lcms2.20/lcms2-2.20.tar.gz",
+    "hash": "sha256-0M/tk7MMP6KzGqi3c5jIFTQldqN5n6P06d505DOUDv8="
   },
   "libdisplay-info": {
     "version": "0.4.0",
@@ -137,9 +137,9 @@
     "hash": "sha256-lHrG5/OTtQFNfAGkp5Nvs98VIXH0If/ZzuWm1NJF4Ks="
   },
   "libglvnd": {
-    "version": "1.7.0",
-    "url": "https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v1.7.0/libglvnd.tar.gz",
-    "hash": "sha256-2U9JtpGyP4lbxtVJeP5GUgh5XthloPvFIw28+nldYx8="
+    "version": "1.7.1",
+    "url": "https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v1.7.1/libglvnd.tar.gz",
+    "hash": "sha256-/YSW9dZ5aYqHxY/F6WH/srIj1Basd9XFbq05A7+QpS0="
   },
   "libgudev": {
     "version": "238",
@@ -152,9 +152,9 @@
     "hash": "sha256-LwAxnx+/nnWavsEXnmYxHkxHukm/wvupmS5enK2ShaA="
   },
   "libjpeg-turbo": {
-    "version": "3.2.1",
-    "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/archive/refs/tags/3.2.1.tar.gz",
-    "hash": "sha256-CJFKco3RfZK9QS4Ft16TsFmAxte0j53RgmkWprwIdRE="
+    "version": "3.2.2",
+    "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/archive/refs/tags/3.2.2.tar.gz",
+    "hash": "sha256-/SNCLFh9YsEfT5cVEIMbk2M8quj2AtWT3xDDtYfKi+c="
   },
   "libpng": {
     "version": "1.6.59",
@@ -232,9 +232,9 @@
     "signer": "3AB285232C46AE43D8E192F4DAB0F78EA6E7E2D2"
   },
   "libxkbcommon": {
-    "version": "1.13.2",
-    "url": "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.2.tar.gz",
-    "hash": "sha256-JdS4+HPHDUUOUq5TUX2F5DicHif8wD3cPvMocWhD4S4="
+    "version": "1.13.3",
+    "url": "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.3.tar.gz",
+    "hash": "sha256-AI40f229vNt8emvnH1wAe6OotRmc8CS1NFoqVT18l2E="
   },
   "libxkbfile": {
     "version": "1.2.0",
@@ -293,24 +293,24 @@
     "hash": "sha256-N9T/7rqksf21CPVBkGwAL5Nn/iloQeH2D2ZiPnO9BJk="
   },
   "nghttp2": {
-    "version": "1.71.0",
-    "url": "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.bz2",
-    "hash": "sha256-IdtJx4KeGtZJQElOA44tONMZbpmEruYR9cPmS07ZQVk="
+    "version": "1.72.0",
+    "url": "https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.bz2",
+    "hash": "sha256-1e+hnriDuxXuhKvju5T3L0CrJroi+PMAPmCgVNe4SBs="
   },
   "packaging": {
-    "version": "26.3",
-    "url": "https://pypi.io/packages/source/p/packaging/packaging-26.3.tar.gz",
-    "hash": "sha256-fsi79ICnqDdsE9ElZ+mm9nmnfjfBZqsS1e3bXKcM3bo="
+    "version": "26.4",
+    "url": "https://pypi.io/packages/source/p/packaging/packaging-26.4.tar.gz",
+    "hash": "sha256-dpxCN+zUz+ipuZ+iBeSM/E3a/Fj2ugk01C68E06SZpc="
   },
   "pango": {
-    "version": "1.58.2",
-    "url": "https://download.gnome.org/sources/pango/1.58/pango-1.58.2.tar.xz",
-    "hash": "sha256-2ErC1kwXUOTeyhZq12uDVQ9vwtl7++auOxzHBWqQQTQ="
+    "version": "1.58.3",
+    "url": "https://download.gnome.org/sources/pango/1.58/pango-1.58.3.tar.xz",
+    "hash": "sha256-MIeGxjF8I3BS7XlAqHoUK/6udibhrokf03vn152g3yA="
   },
   "pcre2": {
-    "version": "10.49",
-    "url": "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2",
-    "hash": "sha256-2J6PVXYdrSkyxgFCcu4pe/qcwwt49N+9doKY0b3Bwuw=",
+    "version": "10.50",
+    "url": "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2",
+    "hash": "sha256-MWeDJJtGeHXLZvp6nJtEJ4NUMZlvttUSCXmfNvKeZ8o=",
     "signer": "A95536204A3BB489715231282A98E77EB6F24CA8"
   },
   "pixman": {
@@ -319,30 +319,30 @@
     "hash": "sha256-SiXzRtCuAkbg4LBFc3USTRwj9qsAtLyfzaDMed8h7Cc="
   },
   "procps": {
-    "version": "4.0.7",
-    "url": "https://gitlab.com/procps-ng/procps/-/archive/v4.0.7/procps.tar.gz",
-    "hash": "sha256-QKBt4QZc7IJDlUFV+CZh77Uv3I71S82njQ9t2pu/ong=",
+    "version": "4.0.8",
+    "url": "https://gitlab.com/procps-ng/procps/-/archive/v4.0.8/procps.tar.gz",
+    "hash": "sha256-C0asUKhSn7YusunjAI04ez3NAM9yjt9lJefdMP1NM40=",
     "signer": "5D2FB320B825D93904D205193938F96BDF50FEA5"
   },
   "pyyaml": {
-    "version": "6.0.4",
-    "url": "https://github.com/yaml/pyyaml/archive/refs/tags/6.0.4.tar.gz",
-    "hash": "sha256-7EKChsoRuDFyTlemqBNorX6IgoY4wD5n/4QzEMatL1o="
+    "version": "6.0.5",
+    "url": "https://github.com/yaml/pyyaml/archive/refs/tags/6.0.5.tar.gz",
+    "hash": "sha256-HOc6K4EXLW+v8pStka4y8s5XcLX1YdzRzgYbfg4Z92M="
   },
   "spirv-headers": {
-    "version": "1.4.363.0",
-    "url": "https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz",
-    "hash": "sha256-PTD3GxQnENDngl6bf9YCmCVmvRgdBZczBosFCOCYEXU="
+    "version": "1.4.370.0",
+    "url": "https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz",
+    "hash": "sha256-AH5QBePLpAaGarK1U8asI/MNkiNeNeJLb+0SEQVGvmE="
   },
   "spirv-tools": {
-    "version": "1.4.363.0",
-    "url": "https://github.com/KhronosGroup/SPIRV-Tools/archive/vulkan-sdk-1.4.363.0.tar.gz",
-    "hash": "sha256-EYMtZe3gcskWKgJ1VTS89poc/RyuzmcnJiOys5qfrwU="
+    "version": "1.4.370.0",
+    "url": "https://github.com/KhronosGroup/SPIRV-Tools/archive/vulkan-sdk-1.4.370.0.tar.gz",
+    "hash": "sha256-1sJgW3fNrmXk64nsWwnVbkICUiRppoNNu08mJd7fyY0="
   },
   "sqlite": {
-    "version": "3.54.1",
-    "url": "https://sqlite.org/2026/sqlite-src-3540100.zip",
-    "hash": "sha256-3mEow/+XiGaQeZkU2pXrBhLEUhJip8o1Q/ezDugtVTA="
+    "version": "3.55.0",
+    "url": "https://sqlite.org/2026/sqlite-src-3550000.zip",
+    "hash": "sha256-j+qSBiO+RpUTOucOI5patkPzHNaI3YO1++Q5glrA2O0="
   },
   "tzdata": {
     "version": "2026f",
@@ -356,14 +356,14 @@
     "hash": "sha256-COIWe7GMfbk76/QUIRsN5yvjd6MEarI0j0M+Xa0WoKQ="
   },
   "vulkan-headers": {
-    "version": "1.4.363.0",
-    "url": "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz",
-    "hash": "sha256-E/SBlMW1oUeUT0MtWzQp0k+OSZLc9ho7g+1oTd7z7+Y="
+    "version": "1.4.370.0",
+    "url": "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz",
+    "hash": "sha256-TSuaPO0mOFKH3CsXvLXvQLEL9bK8yF5yy3RRyqdnS6E="
   },
   "vulkan-loader": {
-    "version": "1.4.363.0",
-    "url": "https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz",
-    "hash": "sha256-hm+e1rynOMa9uBGSzmxaYgzR32ZhWV9VC2q961UoCKo="
+    "version": "1.4.370.0",
+    "url": "https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz",
+    "hash": "sha256-vfaJ3dZDLlga3t332cl3K9HK69S9JrnX4CyBQrVqxAg="
   },
   "wayland": {
     "version": "1.26.0",
@@ -419,9 +419,9 @@
     "hash": "sha256-55CigEgcPNc3YQlwFVKv+fV5W9JYwnsi9ZPgs13Z14w="
   },
   "xorgproto": {
-    "version": "2025.1",
-    "url": "https://xorg.freedesktop.org/releases/individual/proto/xorgproto-2025.1.tar.xz",
-    "hash": "sha256-F7jM9iHq+RGLL6Nn6jRYDZzBuF2jc3YroCQ67SrGML4="
+    "version": "2026.2",
+    "url": "https://xorg.freedesktop.org/releases/individual/proto/xorgproto-2026.2.tar.xz",
+    "hash": "sha256-hvWYXh5yEe+/WYaapIk2zJEcqMyI8E9Q+/hkmx12tEw="
   },
   "xtrans": {
     "version": "1.6.0",

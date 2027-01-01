@@ -1,8 +1,8 @@
 {
   "py-b4": {
-    "version": "0.15.2",
-    "url": "https://files.pythonhosted.org/packages/3b/5a/69da729bbdd57c507f2ff9a6ac8d466f2cf67ea9d37c0e64e2ce6fc1bb0a/b4-0.15.2-py3-none-any.whl",
-    "hash": "sha256-0BCxvbKF1H3ZKL+hIHVNR0GTmndWnXvS5P+lfiEOSkE="
+    "version": "0.16.0",
+    "url": "https://files.pythonhosted.org/packages/23/ff/86a9d1c24aefcc0fb9cde57e49afcb68f93be8b4427fdb1f1a24f8dd4524/b4-0.16.0-py3-none-any.whl",
+    "hash": "sha256-Cj8z72Ly1S20rEtOILwfvhkQFdz2n49GgPS2ktdzFUQ="
   },
   "py-certifi": {
     "version": "2026.11.20",
@@ -90,9 +90,9 @@
     "hash": "sha256-hAqp1zM38V3YWc+pfVLM8Z1LZeTpJwKIISdaVFPAkEQ="
   },
   "py-pycparser": {
-    "version": "3.12",
-    "url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
-    "hash": "sha256-5VJzUvWvRUFUOnhj9v7U5f9zM57zTtGThbMIfFSW2Rs="
+    "version": "3.13",
+    "url": "https://files.pythonhosted.org/packages/cc/88/e9432f1d81b57f103f0e83fe3885d095a3aea1ca4fc361f2411bbf0e3b58/pycparser-3.13-py3-none-any.whl",
+    "hash": "sha256-8PAprv/OvymTBWoDkGqigQ4XmahVgmoyly87QOJW4+8="
   },
   "py-pynacl": {
     "version": "1.6.2",

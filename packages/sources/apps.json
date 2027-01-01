@@ -5,9 +5,9 @@
     "hash": "sha256-cysSuMAIQw6ykh2gtNfy79vBExgxOjCgx/qAAfPOtPQ="
   },
   "agy": {
-    "version": "1.6.6",
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.6-5246849309868032/linux-x64/cli_linux_x64.tar.gz",
-    "hash": "sha256-TKyEd5jlMqE0cbDur5ooUzQZOianJ8ubPNJcaQGRwv0="
+    "version": "1.6.8",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.8-6591656015822848/linux-x64/cli_linux_x64.tar.gz",
+    "hash": "sha256-Izd4+XL5ZAhYirySQsQ23c2e6W3U16kOINWMOje3mHw="
   },
   "alejandra": {
     "version": "6.1.0",
@@ -16,9 +16,9 @@
     "type": "file"
   },
   "bun": {
-    "version": "1.5.0-canary.20261229.1",
-    "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.5.0-canary.20261229.1.tgz",
-    "hash": "sha256-b9aYqtbs2yMWAGf3wXWpJmEAHPcil8oxphEln5nbomc="
+    "version": "1.5.0-canary.20270101.1",
+    "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.5.0-canary.20270101.1.tgz",
+    "hash": "sha256-Ix/rIvdOO5u+IfiUk0pO4QzysJNRAuMgKqV7wx2WdF0="
   },
   "ca-certificates": {
     "version": "2026-12-03",
@@ -78,21 +78,21 @@
     "line": "0.9.4-2.1"
   },
   "discord-icon": {
-    "version": "4990e23",
-    "url": "https://raw.githubusercontent.com/flathub/com.discordapp.Discord/4990e23f9a204d75e1f587e6dfd48bc658de4a99/com.discordapp.Discord.svg",
+    "version": "287f45f",
+    "url": "https://raw.githubusercontent.com/flathub/com.discordapp.Discord/287f45fc496ac3a5df84f336abdfa19d66311d2f/com.discordapp.Discord.svg",
     "hash": "sha256-9mM76vPM7DcYguu/R2SCEDC1JyAJmvNGaUZx0MyFvpQ=",
     "type": "file"
   },
   "discord-phoenix": {
-    "version": "2.0.102280",
-    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102280/full.distro",
-    "hash": "sha256-MKhzGf8E0zITepHYdMSbBSu0ZfAbh0zoaog+CXHBRkQ=",
+    "version": "2.0.102349",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102349/full.distro",
+    "hash": "sha256-JLmWb20qspT0iet6Nq4R+pQ50qrPVzFqBZ9yAFdsBaw=",
     "type": "file"
   },
   "dxvk": {
-    "version": "3.1.1",
-    "url": "https://github.com/doitsujin/dxvk/releases/download/v3.1.1/dxvk-3.1.1.tar.gz",
-    "hash": "sha256-Q97aZNux35SlmcwxuN7C1ctGsp9SoZ6XNgSWH7VyROE=",
+    "version": "3.2.1",
+    "url": "https://github.com/doitsujin/dxvk/releases/download/v3.2.1/dxvk-3.2.1.tar.gz",
+    "hash": "sha256-/agfhavHJX+8jd/zF5VR4YHLpandG6hc9+N4UbUx2Vw=",
     "signer": "273D040B5113B886D1A090D4C8CC613427A31C99"
   },
   "elan": {
@@ -102,8 +102,8 @@
   },
   "firefox-nightly": {
     "version": "164.0a1",
-    "url": "https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-29-22-28-36-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
-    "hash": "sha256-4OzTYZrHcAFvlDM29AV+vU/fPTytvfQVNXv42DubQ0Q=",
+    "url": "https://archive.mozilla.org/pub/firefox/nightly/2027/01/2027-01-01-09-50-48-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
+    "hash": "sha256-nYbte7rR+RszzfmSyHQVOvkZh8Zc4S70OtSizHGj1bw=",
     "signer": "14F26682D0916CDD81E37B6D61B7B526D98F0353"
   },
   "font-inter": {
@@ -128,9 +128,9 @@
     "line": "2.1.5"
   },
   "font-noto": {
-    "version": "2026.12.01",
-    "url": "https://github.com/notofonts/notofonts.github.io/archive/refs/tags/noto-monthly-release-2026.12.01.tar.gz",
-    "hash": "sha256-0bS6kF41V8Tm/E8DykcQdFX3lGTsB1d1KbfYkD7vRCs="
+    "version": "2027.01.01",
+    "url": "https://github.com/notofonts/notofonts.github.io/archive/refs/tags/noto-monthly-release-2027.01.01.tar.gz",
+    "hash": "sha256-qykuG4wwbMekrOL08nG7JWZ02+EGQ25VF84kJd7cRpA="
   },
   "font-noto-cjk": {
     "version": "2.004",
@@ -161,15 +161,15 @@
     "signer": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
   },
   "himalaya": {
-    "version": "2.2.1",
-    "url": "https://github.com/pimalaya/himalaya/releases/download/v2.2.1/himalaya.x86_64-linux.tgz",
-    "hash": "sha256-OOoiVSIJBLgLurO684XpWNHN6jbzj8kUZwMQbmiW2mM=",
+    "version": "3.0.0",
+    "url": "https://github.com/pimalaya/himalaya/releases/download/v3.0.0/himalaya.x86_64-linux.tgz",
+    "hash": "sha256-TTYO1JFPSCpfNvZbuB9SdX0rwIgQuSuqZ9BrXCeKcCs=",
     "signer": "75F0AB7CFE01D077AEE6CAFD353E4A18EE0FAB72"
   },
   "hunk": {
-    "version": "0.26.0",
-    "url": "https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz",
-    "hash": "sha256-cpsBSEpIeSA3eXQLG7K8Zw8IJse4fy4ADwGeiUc3b/w="
+    "version": "0.27.0",
+    "url": "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-linux-x64.tar.gz",
+    "hash": "sha256-4/e3JTy8FEf4yfFLE3Ek5K/1bE0+/UPlmmThdDxHnIg="
   },
   "libatomic": {
     "version": "23.1.8",
@@ -219,14 +219,14 @@
     "line": "3.15"
   },
   "rex": {
-    "version": "1.1.0-snapshot.3941",
-    "url": "https://blob.superlogical.com/download/rex/snapshot/9e78e7337d6410c9f061b3ec3775faaef59bafb9/rex-linux-amd64.tar.gz",
-    "hash": "sha256-1HKHlEzHr+hwtJYpE/CZrk1LbpmjeD03eksMRpSR7qo="
+    "version": "1.1.0-snapshot.3975",
+    "url": "https://blob.superlogical.com/download/rex/snapshot/57b6a25b178bfb877fae03e422e91c425b0b10ff/rex-linux-amd64.tar.gz",
+    "hash": "sha256-R3q2KoPMfTwieY7RWXyZ338UNQZcZ1TNpcCGiMiJPXk="
   },
   "rex-nix": {
-    "version": "1.1.0-snapshot.3941",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3941.tar.gz",
-    "hash": "sha256-0EdvJAtsOJLRe4q8dv0FyDi6bSBDFIIuVRXektCGoBM="
+    "version": "1.1.0-snapshot.3975",
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3975.tar.gz",
+    "hash": "sha256-4HJJlVoDgrYNrY6wD9euNZor7v4YHLctnx74qOkZgXk="
   },
   "rex-wine": {
     "version": "0.1.1-1009",
@@ -235,9 +235,9 @@
     "type": "file"
   },
   "ruff": {
-    "version": "0.17.6",
-    "url": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-unknown-linux-musl.tar.gz",
-    "hash": "sha256-5W3MPzmtat+IKnYpojCUOE3B//GHLry3VTzfaRiRkoo="
+    "version": "0.17.8",
+    "url": "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-unknown-linux-musl.tar.gz",
+    "hash": "sha256-9DjpxicCNrMSXqfwmgnSOxaazvNgqUdfzKYYFPE1JHA="
   },
   "rust-analyzer": {
     "version": "1.101.0",
@@ -250,9 +250,9 @@
     "hash": "sha256-kzYEV0+fSv9BeiuhjAh1cbEu7oLgCxiDYyA6t8wefN8="
   },
   "shellcheck": {
-    "version": "0.11.0",
-    "url": "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz",
-    "hash": "sha256-bbxKHTNIGsGYmCwcQN+WBIYc5W+7cJp6oS/BH3Em5/Y="
+    "version": "0.12.0",
+    "url": "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz",
+    "hash": "sha256-vOInKST1fEVPxZ3xr5F3pJ5WrdxIidmCiAnsYrDyx6A="
   },
   "shfmt": {
     "version": "3.15.0",
@@ -294,9 +294,9 @@
     "hash": "sha256-9UbNz3QpkSqkMt2cG/6Qs9j28f9x1WtWA2c9vuP/DfI="
   },
   "typescript": {
-    "version": "7.0.2",
-    "url": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.0.2.tgz",
-    "hash": "sha256-aWyrDWiTZOCzXEuBylPgz0kAHX04oELeCwSACDwHZUY="
+    "version": "7.1.2",
+    "url": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.1.2.tgz",
+    "hash": "sha256-SqcBmoLe+mUETwPnuevJcirMERCVwoFfFpvLwQcdbLU="
   },
   "uv": {
     "version": "0.14.0",
@@ -341,9 +341,9 @@
     "signer": "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
   },
   "zig-nightly": {
-    "version": "0.18.0-dev.2038+a539e62dd",
-    "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.2038+a539e62dd.tar.xz",
-    "hash": "sha256-EP9vVYFhlJdR285xpLZ47delrs+kpHet1VxmuakdTS0=",
+    "version": "0.18.0-dev.2087+e861c5192",
+    "url": "https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.2087+e861c5192.tar.xz",
+    "hash": "sha256-6VqKg5mDdlc2WLJkaVAeE87I4grv4fcFRdODKuVL0JE=",
     "signer": "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
   },
   "zls": {

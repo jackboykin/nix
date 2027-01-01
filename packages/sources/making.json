@@ -27,9 +27,9 @@
     "hash": "sha256-LrpvY4nLeiKUWjzgQI7oBWVCpDUFFrRR4sCh+FEFJZE="
   },
   "elfutils": {
-    "version": "0.196",
-    "url": "https://sourceware.org/elfutils/ftp/0.196/elfutils-0.196.tar.bz2",
-    "hash": "sha256-iQR+tgwgUhnrYgVhUclqL5FA6MSry4JlwlAGBPKGgEI=",
+    "version": "0.197",
+    "url": "https://sourceware.org/elfutils/ftp/0.197/elfutils-0.197.tar.bz2",
+    "hash": "sha256-5eA5l5X5DwXV7AnN5vtE+39GOe6WTbqeaql7xYulS5Y=",
     "signer": "6C2B631563B8D330578D3CB474FD3FA2779E7073"
   },
   "libbpf": {

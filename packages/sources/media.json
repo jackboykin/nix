@@ -5,9 +5,9 @@
     "hash": "sha256-llY72cYffDv0ugsH0p89xIPEbElV4L8u7U/Fe8hT3gI="
   },
   "dav1d": {
-    "version": "1.5.3",
-    "url": "https://github.com/videolan/dav1d/archive/refs/tags/1.5.3.tar.gz",
-    "hash": "sha256-E3da/LJ8HNy1osExmupovqnL8JHgVNzPUCG5F8TJKXQ="
+    "version": "1.6.0",
+    "url": "https://github.com/videolan/dav1d/archive/refs/tags/1.6.0.tar.gz",
+    "hash": "sha256-1mMzgzSpx3U5POskhZSEJTUSkQROqLB0SLW0Zwkxt2Q="
   },
   "djvulibre": {
     "version": "3.5.30",
@@ -26,9 +26,9 @@
     "hash": "sha256-s4ReDfHGEoxGAR+le3apeWB+hXPWlUODeNM4XhHrVX0="
   },
   "ffmpeg": {
-    "version": "20261229",
-    "url": "https://github.com/FFmpeg/FFmpeg/archive/8249ce40aa4a43c993ae5176b6b5acf0e17387c1.tar.gz",
-    "hash": "sha256-SydWgly3oXbMh8YDJlJ+3WO0pNu7GvG0p9t4J3l3Q48="
+    "version": "20270101",
+    "url": "https://github.com/FFmpeg/FFmpeg/archive/ab38b595415463d812f1db885cbd5b1e1c4a7ff6.tar.gz",
+    "hash": "sha256-kgrickhAnj1/NA14krrqxyDgtsna7v87+E2nCYiwYNc="
   },
   "flac": {
     "version": "1.5.0",
@@ -52,9 +52,9 @@
     "hash": "sha256-YUYZO9KLffczjwIz3mBBceD6oM1giLCFLDHgDCevdRA="
   },
   "lame": {
-    "version": "4.0",
-    "url": "https://downloads.sourceforge.net/lame/lame-4.0.tar.gz",
-    "hash": "sha256-LCayHal/azvISifTaud7/LykbY0r+DIn0xnSRfxe0d0="
+    "version": "4.1",
+    "url": "https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz",
+    "hash": "sha256-2Rnjm/WrjKN/Flic9rwEY13N2Ez2+jHU79083WmbVl0="
   },
   "libass": {
     "version": "0.17.5",
@@ -84,9 +84,9 @@
     "signer": "EB397C1FF130EC7D01ED644502C7A73D84B0447C"
   },
   "libdovi": {
-    "version": "3.4.0",
-    "url": "https://static.crates.io/crates/dolby_vision/dolby_vision-3.4.0.crate",
-    "hash": "sha256-zYCBT10l4f4TCXzDbg8Uawx06/SylNxc89Yea2WmZuE="
+    "version": "3.5.0",
+    "url": "https://static.crates.io/crates/dolby_vision/dolby_vision-3.5.0.crate",
+    "hash": "sha256-CiJ7y3E9K3G7ihTZEXqI/eZK2r+/chH5FNsP+lgzDEg="
   },
   "libheif": {
     "version": "1.23.7",
@@ -154,9 +154,9 @@
     "signer": "A534BE3F83E241D918280AEB5831D11A0D4DB02A"
   },
   "mpg123": {
-    "version": "1.33.7",
-    "url": "https://mpg123.org/download/mpg123-1.33.7.tar.bz2",
-    "hash": "sha256-Ry0HhwaIHhb3or1e3JfnbQ8ObXq/YLzkQjFVA2AINuA="
+    "version": "1.34.1",
+    "url": "https://mpg123.org/download/mpg123-1.34.1.tar.bz2",
+    "hash": "sha256-JvKlEZTScFWc7WEtBPtu9F+7vDdgtgLN1n8dQ5EB2ls="
   },
   "nasm": {
     "version": "3.02",
@@ -169,9 +169,9 @@
     "hash": "sha256-HSXGdpHUbwlYy5a+zKpcLo2d+b507Qf5nsaMghVBlZ8="
   },
   "opus": {
-    "version": "1.5.2",
-    "url": "https://downloads.xiph.org/releases/opus/opus-1.5.2.tar.gz",
-    "hash": "sha256-S7RhVT+YnTMwIbf9dVzk3VOvgfOqdIrdmqOSmwcfQ9s="
+    "version": "1.6.1",
+    "url": "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz",
+    "hash": "sha256-Sm4ACB+CJhebsUJry/SiTxuBN6vdSmegFl0YHb2khN8="
   },
   "pipewire": {
     "version": "1.6.12",
@@ -179,9 +179,9 @@
     "hash": "sha256-Gi0YsGnvyI0RFDDdDZ06An8os9a8uOQ4BWsqCQCfQGw="
   },
   "poppler": {
-    "version": "26.11.0",
-    "url": "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz",
-    "hash": "sha256-B+FXdHF4TG/vEmA5IIBcMsVdHGdTJUtZpp7R+LjDdHs=",
+    "version": "26.12.0",
+    "url": "https://poppler.freedesktop.org/poppler-26.12.0.tar.xz",
+    "hash": "sha256-0xDBpZDYfpTRA8J56R70YdUM5XElrHQXK56kyPgteGo=",
     "signer": "CA262C6C83DE4D2FB28A332A3A6A4DB839EAA6D7"
   },
   "poppler-data": {
@@ -201,9 +201,9 @@
     "hash": "sha256-nbrmg9SqCqMrLE7WCfNEzMV/eS9UVCKCrjBrGMzAsLk="
   },
   "shaderc": {
-    "version": "2026.1",
-    "url": "https://github.com/google/shaderc/archive/v2026.1.tar.gz",
-    "hash": "sha256-OiBv18zxeE/gqY4zOMXTsCdkAEWo9BIehdu/adw0+cE="
+    "version": "2026.5",
+    "url": "https://github.com/google/shaderc/archive/v2026.5.tar.gz",
+    "hash": "sha256-GlBJxI6fRTlxG8AlE86XfFQw7eQf4wtMdv4vpxZxMNA="
   },
   "soxr": {
     "version": "0.1.3",
@@ -211,9 +211,9 @@
     "hash": "sha256-zUQGb2MiinppUQUBTgCv//WyBxyCN4V4uB1GTuCT0pw="
   },
   "svt-av1-hdr": {
-    "version": "4.3.1",
-    "url": "https://github.com/juliobbv-p/svt-av1-hdr/archive/refs/tags/v4.3.1.tar.gz",
-    "hash": "sha256-GmTXVO6otyhUtpvlwwWn4eWWwcvS7ba86vn+AN0qovk="
+    "version": "4.3.2",
+    "url": "https://github.com/juliobbv-p/svt-av1-hdr/archive/refs/tags/v4.3.2.tar.gz",
+    "hash": "sha256-0lGlUFHb8k1KAr8V9jIipn6m63o5x5DSoa2CmCTfEYo="
   },
   "taglib": {
     "version": "2.3.2",
@@ -221,9 +221,9 @@
     "hash": "sha256-8q7goHzzAfiqjy+l1gtSVhiLIuwzbcKa3qywtnj1f9s="
   },
   "utfcpp": {
-    "version": "5.0.1",
-    "url": "https://github.com/nemtrif/utfcpp/archive/refs/tags/v5.0.1.tar.gz",
-    "hash": "sha256-Ot19wW+8B3G5+2BmG3T6ET7uaCkV5+FFwatPt5gUXkE="
+    "version": "5.0.2",
+    "url": "https://github.com/nemtrif/utfcpp/archive/refs/tags/v5.0.2.tar.gz",
+    "hash": "sha256-uQwdrOzQTORycxOwussT7kyPHaFW+ddpJ0p8k9dTjqI="
   },
   "wireplumber": {
     "version": "0.5.21",
@@ -236,9 +236,9 @@
     "hash": "sha256-yV/uN0Bgx+GbwGBnr/P0w9bnu9UXaa3YRPa7TICq24w="
   },
   "x265": {
-    "version": "4.3",
-    "url": "https://github.com/Multicorewareinc/x265/archive/refs/tags/4.3.tar.gz",
-    "hash": "sha256-3bBggPwHwMNx3Dkfq6QcgITrYir5+rKiKduXoZUVi18="
+    "version": "4.4",
+    "url": "https://github.com/Multicorewareinc/x265/archive/refs/tags/4.4.tar.gz",
+    "hash": "sha256-UkmBCAD3pixSTPEqqAEAZJxqzhps8ymwsL40OyI93+A="
   },
   "xxhash": {
     "version": "0.8.4",
@@ -251,8 +251,8 @@
     "hash": "sha256-T+/wuTxPK+PLofqJm3dujGqGGXhpdGQLjAttTQPsgOI="
   },
   "zxing-cpp": {
-    "version": "3.1.1",
-    "url": "https://github.com/zxing-cpp/zxing-cpp/archive/refs/tags/v3.1.1.tar.gz",
-    "hash": "sha256-dCqn2qYQGHY/nmwwkgd4uGoKp0YeQxWiHpS0Hhsm+UE="
+    "version": "3.2.3",
+    "url": "https://github.com/zxing-cpp/zxing-cpp/archive/refs/tags/v3.2.3.tar.gz",
+    "hash": "sha256-7R1cvdmG9E+oiJfLFMNgz1rfP2mynXKLl+Np87gpxJo="
   }
 }

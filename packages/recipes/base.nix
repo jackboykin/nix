@@ -3,6 +3,7 @@
   p, # NAME, and what is special about it: a package
   plain,
   pure,
+  sources,
   ...
 }: self:
 with self; {
@@ -122,11 +123,11 @@ with self; {
     flags = [
       "-Dmode=release" "-Dtests=false" "-Dman=disabled" "-Dhtml=disabled" "-Dtranslations=false" "-Dinstall-sysconfdir=false" "-Dcreate-log-dirs=false" "-Dbashcompletiondir=no" "-Dzshcompletiondir=no"
       "-Drpmmacrosdir=no" "-Dxinitrcdir=no" "-Dsshconfdir=no" "-Dsshdconfdir=no" "-Dshellprofiledir=no" "-Ddefault-user-shell=/usr/bin/bash" "-Ddefault-dnssec=no" "-Dsplit-bin=false" "-Dpamconfdir=/usr/lib/pam.d"
-      "-Dbootloader=enabled" "-Dbpf-framework=disabled" "-Defi=true" "-Dlibc=glibc" "-Dversion-tag=262.2" "-Dtime-epoch=1798000000" "-Dopenssl=enabled" "-Dpam=enabled" "-Dlibcrypt=enabled" "-Dseccomp=enabled" "-Dkmod=enabled" "-Dblkid=enabled" "-Dzstd=enabled"
+      "-Dbootloader=enabled" "-Dbpf-framework=disabled" "-Defi=true" "-Dlibc=glibc" "-Dversion-tag=${sources.systemd.version}" "-Dtime-epoch=1798000000" "-Dopenssl=enabled" "-Dpam=enabled" "-Dlibcrypt=enabled" "-Dseccomp=enabled" "-Dkmod=enabled" "-Dblkid=enabled" "-Dzstd=enabled"
       "-Dsysupdate=disabled" "-Dimportd=disabled" "-Dremote=disabled" "-Dhomed=disabled" "-Dportabled=false" "-Dvmspawn=disabled" "-Dukify=enabled" "-Dkernel-install=false" "-Dldconfig=false" "-Dgshadow=false" "-Dcompat-sysv-interfaces=false"
       # an encrypted root, and what starts from the firmware
       "-Dlibcryptsetup=enabled" "-Dlibcryptsetup-plugins=enabled" "-Dtpm2=enabled"
-      "-Dsbat-distro=chain" "-Dsbat-distro-summary=chain" "-Dsbat-distro-generation=1" "-Dsbat-distro-pkgname=systemd" "-Dsbat-distro-version=262.2" "-Dsbat-distro-url=https://systemd.io"
+      "-Dsbat-distro=chain" "-Dsbat-distro-summary=chain" "-Dsbat-distro-generation=1" "-Dsbat-distro-pkgname=systemd" "-Dsbat-distro-version=${sources.systemd.version}" "-Dsbat-distro-url=https://systemd.io"
       # what comes to life by itself, and nobody here asks for
       "-Dmachined=false" "-Dnsresourced=false" "-Dmountfsd=false" "-Dsysext=false" "-Drepart=disabled" "-Dfirstboot=false" "-Dstoragetm=false" "-Dquotacheck=false" "-Dbinfmt=false" "-Dsysinstall=false"
     ];

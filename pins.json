@@ -1,14 +1,14 @@
 {
   "agy": {
-    "version": "1.6.6",
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.6-5246849309868032/darwin-arm/cli_mac_arm64.tar.gz",
-    "hash": "sha512-ZkFxo5SXTK0/4GjMe7OziFr+Lk+vO7ZfHzwpa50tdkqYTXY8XXkgrRB+vTCkn5/lh2EiK40NW8nDgxXy62mvTA==",
+    "version": "1.6.8",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.8-6591656015822848/darwin-arm/cli_mac_arm64.tar.gz",
+    "hash": "sha256-uaqBODSX7aAI//fm6ju45UByWAuBzwHjgvUaW7kT51U=",
     "flat": true
   },
   "bun": {
-    "version": "1.5.0-canary.20261229.1",
-    "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.5.0-canary.20261229.1.tgz",
-    "hash": "sha512-KX5vb1wqg/93wMgouNtUXoEvSjlbCqn8T1YUvQ78xwDMBWuqwRuzpNxKCjfKg/2N9h8JO8nRKV+GZssWCcHy7A==",
+    "version": "1.5.0-canary.20270101.1",
+    "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.5.0-canary.20270101.1.tgz",
+    "hash": "sha256-J57KUNLj8Syhpt9iSBr6l3J+5T+Iqo6MTi8Uh9qG5Jk=",
     "flat": true,
     "signer": "npm-registry"
   },
@@ -26,14 +26,14 @@
     "held": true
   },
   "homebrew-cask": {
-    "version": "20261230035221",
-    "url": "https://github.com/homebrew/homebrew-cask/archive/28e8aaebf1246926ba91301b1c78efa849cb98a4.tar.gz",
-    "hash": "sha256-H/zIMYWa0hcXcOEolaE5v3NOWlB+KjUh0dEoC6IgaKk="
+    "version": "20270101142836",
+    "url": "https://github.com/homebrew/homebrew-cask/archive/4eebadf55d89da3316b7e4aa4db168fd18c27692.tar.gz",
+    "hash": "sha256-JbCxtPrtiqV6SwbG2+WTjluoVjSxsCwTxzVDrhtpV60="
   },
   "homebrew-core": {
-    "version": "20261230045841",
-    "url": "https://github.com/homebrew/homebrew-core/archive/1d53471d9bdf353830d18849997f8d8490e1e7c1.tar.gz",
-    "hash": "sha256-gbn7E/C76PEdE1zrAcBJ0yvm0jiWtUHalisTNTCRa9s="
+    "version": "20270101190115",
+    "url": "https://github.com/homebrew/homebrew-core/archive/51bac7cf9906afb8128dc99ea6d40123a9646399.tar.gz",
+    "hash": "sha256-TN4zM56PbrRHfBf2zXNMoVhB/u9duqD2+IZcwR27h80="
   },
   "lib": {
     "version": "20261227034357",
@@ -108,14 +108,14 @@
     "flake": true
   },
   "rex": {
-    "version": "1.1.0-snapshot.3941",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3941.tar.gz",
-    "hash": "sha256-0EdvJAtsOJLRe4q8dv0FyDi6bSBDFIIuVRXektCGoBM="
+    "version": "1.1.0-snapshot.3975",
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3975.tar.gz",
+    "hash": "sha256-4HJJlVoDgrYNrY6wD9euNZor7v4YHLctnx74qOkZgXk="
   },
   "rust-overlay": {
-    "version": "20261229091936",
-    "url": "https://github.com/oxalica/rust-overlay/archive/1f26bb4b0f4cecf7c26719a27b80a581808b037b.tar.gz",
-    "hash": "sha256-s2Rb9doqtgLWQ9nxrZ62fyJp6yvMp1mOjMp8+hIFBgU=",
+    "version": "20270101093230",
+    "url": "https://github.com/oxalica/rust-overlay/archive/102d365c8b4fbe728b5d5342f0bcc4921334281e.tar.gz",
+    "hash": "sha256-OpOk2dqaEnvuQvfkliyimpQR9G92/fgjDtetSJdUW6M=",
     "flake": true
   },
   "sops-nix": {
@@ -158,9 +158,9 @@
     "signer": "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
   },
   "zig-nightly": {
-    "version": "0.18.0-dev.2038+a539e62dd",
-    "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2038+a539e62dd.tar.xz",
-    "hash": "sha256-nmZwoXwkySCXmgJpkgUKdgCot77uPpmIVs91CLVAicg=",
+    "version": "0.18.0-dev.2087+e861c5192",
+    "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2087+e861c5192.tar.xz",
+    "hash": "sha256-q78AjXzFI6SMPDyqdPt6BhDOWK7FenumpG2n2hbur7E=",
     "flat": true,
     "signer": "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
   },

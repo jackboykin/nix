@@ -5,9 +5,9 @@
     "hash": "sha256-/n0YCPZaf1SsTScidFUZcxfJkpv/+Bnb6Z7oKL+clgE="
   },
   "at-spi2-core": {
-    "version": "2.62.1",
-    "url": "https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-2.62.1.tar.xz",
-    "hash": "sha256-l6uCBgST+EvokYQrWNqOnqHA0jbVGfPxJamaNFYa9fY="
+    "version": "2.62.2",
+    "url": "https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-2.62.2.tar.xz",
+    "hash": "sha256-uz/Xs/bbSeK06FQCktPZQRvGnchF5eJ2uwfKZJrsFvs="
   },
   "bubblewrap": {
     "version": "0.13.1",
@@ -16,9 +16,9 @@
     "signer": "252C6FEA78A69D3BC0AD458A616C5BDC0C29AB04"
   },
   "cargo-c": {
-    "version": "0.10.26",
-    "url": "https://static.crates.io/crates/cargo-c/cargo-c-0.10.26%2Bcargo-0.100.0.crate",
-    "hash": "sha256-rt7LegE5DEOF/BP7OCSkl8hcziUpz7dJr7kMNDwXw1c="
+    "version": "0.10.29",
+    "url": "https://static.crates.io/crates/cargo-c/cargo-c-0.10.29%2Bcargo-0.102.0.crate",
+    "hash": "sha256-ej0q7J4nDZFQwjXhmQ0QLa/R+4RnbE+tqoLEwEMuP+4="
   },
   "dconf": {
     "version": "51.0",
@@ -26,9 +26,9 @@
     "hash": "sha256-gFw+mmTfmJ0W019nAnND8PFwJ0BvXvCiS92mr9lavh4="
   },
   "desktop-file-utils": {
-    "version": "0.28",
-    "url": "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-0.28.tar.xz",
-    "hash": "sha256-0WoDllaYpRguMeZZrBCMkSJGEtYxoemuWCc+RXvh2Gc=",
+    "version": "0.29",
+    "url": "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-0.29.tar.xz",
+    "hash": "sha256-xq+RJuAIO19M6tZH3YUyRVvCzbpcSk794htv2AnWioI=",
     "signer": "C01EDE5BB0D91E26D003662EC76BB9FEEAD12EA7"
   },
   "font-util": {
@@ -38,9 +38,9 @@
     "signer": "3AB285232C46AE43D8E192F4DAB0F78EA6E7E2D2"
   },
   "fuse3": {
-    "version": "3.18.2",
-    "url": "https://github.com/libfuse/libfuse/archive/refs/tags/fuse-3.18.2.tar.gz",
-    "hash": "sha256-QArQMSStVxwUo6CgU2JlXBdFWjzlGXfZk1AVGLGeE70=",
+    "version": "3.18.3",
+    "url": "https://github.com/libfuse/libfuse/archive/refs/tags/fuse-3.18.3.tar.gz",
+    "hash": "sha256-1LuXO7TU2MUP3OFx2khT1wQ3cNmrk87yXaE4V3F1BeA=",
     "signer": "8A18BC3D94FE0E1D26F5AFD732F369EE978D42FC"
   },
   "gdk-pixbuf": {
@@ -88,9 +88,9 @@
     "line": "0"
   },
   "librsvg": {
-    "version": "2.63.4",
-    "url": "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.4.tar.xz",
-    "hash": "sha256-JBySEGwNHwSqkgruEGn0Wv/VqpXf1awrBEUb8GVhlG8="
+    "version": "2.63.5",
+    "url": "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.5.tar.xz",
+    "hash": "sha256-mXNRseDVCuBoiosOqkSotbf7KS3ul3EjxB7aflZj5+Q="
   },
   "libxcvt": {
     "version": "0.1.3",
@@ -103,10 +103,10 @@
     "hash": "sha256-bXU3pxlWLC+6oEj1fXwF2spTDy3N6kuyy2yXz7rC5wI="
   },
   "lmdb": {
-    "version": "0.9.38",
+    "version": "1.0.4",
     "url": "https://git.openldap.org/openldap/openldap.git",
-    "rev": "ddfd2e0c384b539ca9ee6734bacc99eb3539ce5e",
-    "hash": "sha256-cLmnFy5SBJy56uGcqd8h+CnvJCe4PCWZX083dBsKGOA="
+    "rev": "a2a8fb6c51ecbabae051ed2bf0c0230cc3bf9e5a",
+    "hash": "sha256-WtqlSgtFBMwvi+JOHubd7S1Yy6/H79p3VJmTV6cn7xg="
   },
   "polkit": {
     "version": "128",
@@ -136,9 +136,9 @@
     "signer": "DA98F25C0871C49A59EAFF2C4DE8FF2A63C7CC90"
   },
   "xdg-desktop-portal": {
-    "version": "1.22.1",
-    "url": "https://github.com/flatpak/xdg-desktop-portal/archive/refs/tags/1.22.1.tar.gz",
-    "hash": "sha256-GYPc5gFw3vMiDbrw5h6xeU7wupfyWeWq/Vl+vVrX8h0="
+    "version": "1.22.2",
+    "url": "https://github.com/flatpak/xdg-desktop-portal/archive/refs/tags/1.22.2.tar.gz",
+    "hash": "sha256-F8hBQMn9p9qUhlL77tjmkTjx7zGUE5Oc3M1PIFnb1x8="
   },
   "xdg-desktop-portal-gtk": {
     "version": "1.15.3",

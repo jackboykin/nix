@@ -1,6 +1,6 @@
 --- a/meson.build
 +++ b/meson.build
-@@ -307,7 +307,7 @@
+@@ -318,7 +318,7 @@ conf.set_quoted('SYSTEMD_NSRESOURCEWORK_PATH',                libexecdir / 'syst
  conf.set_quoted('SYSTEMD_VERITYSETUP_PATH',                   libexecdir / 'systemd-veritysetup')
  conf.set_quoted('SYSTEMD_CLONESETUP_PATH',                    libexecdir / 'systemd-clonesetup')
  conf.set_quoted('SYSTEM_CONFIG_UNIT_DIR',                     pkgsysconfdir / 'system')
@@ -9,7 +9,7 @@
  conf.set_quoted('SYSTEM_ENV_GENERATOR_DIR',                   systemenvgeneratordir)
  conf.set_quoted('SYSTEM_GENERATOR_DIR',                       systemgeneratordir)
  conf.set_quoted('SYSTEM_PRESET_DIR',                          systempresetdir)
-@@ -320,7 +320,7 @@
+@@ -331,7 +331,7 @@ conf.set_quoted('UDEVLIBEXECDIR',                             udevlibexecdir)
  conf.set_quoted('UDEV_HWDB_DIR',                              udevhwdbdir)
  conf.set_quoted('UDEV_RULES_DIR',                             udevrulesdir)
  conf.set_quoted('USER_CONFIG_UNIT_DIR',                       pkgsysconfdir / 'user')
@@ -20,21 +20,21 @@
  conf.set_quoted('USER_KEYRING_PATH',                          pkgsysconfdir / 'import-pubring.pgp')
 --- a/src/core/exec-invoke.c
 +++ b/src/core/exec-invoke.c
-@@ -6289,7 +6289,12 @@
+@@ -7152,7 +7152,12 @@ int exec_invoke(
  
          _cleanup_free_ char *executable = NULL;
          _cleanup_close_ int executable_fd = -EBADF;
--        r = find_executable_full(path, /* root= */ NULL, context->exec_search_path, false, &executable, &executable_fd);
+-        r = find_executable_full(path, /* root= */ NULL, context->exec_search_path, /* use_path_envvar= */ false, &executable, &executable_fd);
 +
 +        /* What a user has started is a new request, and starts in the newest view. Only the launcher
 +         * can do that for us. */
 +        bool ask = params->runtime_scope == RUNTIME_SCOPE_USER && !context->exec_search_path && access("/views/enter", X_OK) >= 0;
 +
-+        r = find_executable_full(ask ? "/views/enter" : path, /* root= */ NULL, context->exec_search_path, false, &executable, &executable_fd);
++        r = find_executable_full(ask ? "/views/enter" : path, /* root= */ NULL, context->exec_search_path, /* use_path_envvar= */ false, &executable, &executable_fd);
          if (r < 0) {
                  *exit_status = EXIT_EXEC;
                  log_struct_errno(LOG_NOTICE, r,
-@@ -6767,6 +6772,23 @@
+@@ -7726,6 +7731,23 @@ int exec_invoke(
                  final_argv = argv_via_shell;
          }
  
@@ -60,7 +60,7 @@
          /* We have finished with all our initializations. Let's now let the manager know that. From this
 --- a/src/libsystemd/sd-path/path-lookup.c
 +++ b/src/libsystemd/sd-path/path-lookup.c
-@@ -180,7 +180,6 @@
+@@ -204,7 +204,6 @@ static const char* const user_data_unit_paths[] = {
          "/usr/local/lib/systemd/user",
          "/usr/local/share/systemd/user",
          USER_DATA_UNIT_DIR,
@@ -68,7 +68,7 @@
          "/usr/share/systemd/user",
          NULL
  };
-@@ -608,7 +607,6 @@
+@@ -630,7 +629,6 @@ int lookup_paths_init(
                                         STRV_IFNOTNULL(generator),
                                         "/usr/local/lib/systemd/system",
                                         SYSTEM_DATA_UNIT_DIR,
@@ -76,7 +76,7 @@
                                         /* To be used ONLY for images which might be legacy split-usr */
                                         FLAGS_SET(flags, LOOKUP_PATHS_SPLIT_USR) ? "/lib/systemd/system" : STRV_IGNORE,
                                         STRV_IFNOTNULL(generator_late));
-@@ -633,8 +631,7 @@
+@@ -655,8 +653,7 @@ int lookup_paths_init(
                                         "/usr/local/share/systemd/user",
                                         "/usr/share/systemd/user",
                                         "/usr/local/lib/systemd/user",

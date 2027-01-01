@@ -34,15 +34,15 @@
     "signer": "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
   },
   "gzip": {
-    "version": "1.14",
-    "url": "https://ftpmirror.gnu.org/gnu/gzip/gzip-1.14.tar.xz",
-    "hash": "sha256-sgOAARZKO2fZ1+Lhp5I03keGvgUKSwdvlsBAQmflE8w=",
+    "version": "1.15",
+    "url": "https://ftpmirror.gnu.org/gnu/gzip/gzip-1.15.tar.xz",
+    "hash": "sha256-HICJUHsVDhkml2neuMQPIa/hAnT1tYjzXgVrxoFw3ds=",
     "signer": "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
   },
   "less": {
-    "version": "692",
-    "url": "https://ftpmirror.gnu.org/gnu/less/less-692.tar.gz",
-    "hash": "sha256-Imc5m0jh85vfsNhA9iqvfBb2MSQul7PYqm1Ppe75UGA="
+    "version": "710",
+    "url": "https://ftpmirror.gnu.org/gnu/less/less-710.tar.gz",
+    "hash": "sha256-0+7ED+h7nnc4sJXdOQjI2mefo9ykmnuXewCJzwkDX6s="
   },
   "libtool": {
     "version": "2.6.2",
@@ -56,9 +56,9 @@
     "hash": "sha256-pVtwi8HQP1ApkITuhPa6yonrjoJwVA8ErGlG59bIhLo="
   },
   "patch": {
-    "version": "2.8",
-    "url": "https://ftpmirror.gnu.org/gnu/patch/patch-2.8.tar.xz",
-    "hash": "sha256-YfY8pjZJnu1PyHPeeo4SOC4b9A62W2SavOJgQbCuiGI=",
+    "version": "2.8.1",
+    "url": "https://ftpmirror.gnu.org/gnu/patch/patch-2.8.1.tar.xz",
+    "hash": "sha256-XGLJy84qsQmT57OKAAPpZ8Q71i1d3c/FekfU9JMyQnI=",
     "signer": "259B3792B3D6D319212CC4DCD5BF9FEB0313653A"
   },
   "sed": {
@@ -68,9 +68,9 @@
     "signer": "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
   },
   "which": {
-    "version": "2.23",
-    "url": "https://ftpmirror.gnu.org/gnu/which/which-2.23.tar.gz",
-    "hash": "sha256-LSqI80iQo2amBMb3szUCBzdnp4xyUP4euP9uvUrCa74=",
+    "version": "2.26",
+    "url": "https://ftpmirror.gnu.org/gnu/which/which-2.26.tar.gz",
+    "hash": "sha256-7uc3Lk9wHZ5FUjZi5PLOIZULhsAuNibBpFZt/2xg0A4=",
     "signer": "8020B2666305EE2FD53E6827C155A4EEE4E527A2"
   }
 }

@@ -191,7 +191,6 @@ in {
   };
   nix = p "nix" {
     before = ''
-      patch -p1 <${source "nix-curl-pause"} # drop once it is in a release
       sed -i '/dlopen(LIBNSS_DNS_SO/,+1d' src/libstore/globals.cc # glibc has had that inside since 2.34
     '';
     how = "meson";

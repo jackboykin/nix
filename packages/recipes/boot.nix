@@ -18,9 +18,10 @@ with self; {
     tools = [gperf jinja2 bash coreutils util-linux libxcrypt libcap];
     build = ''
       meson setup /build/made --prefix=/usr --libdir=lib -Dauto_features=disabled -Dmode=release -Dtests=false -Dversion-tag=${sources.systemd.version}
-      ninja -C /build/made -j$NIX_BUILD_CORES libudev.so.1.7.15 src/libudev/libudev.pc
+      lib=$(ninja -C /build/made -t targets all | grep -o '^libudev\.so\.[0-9]*\.[0-9.]*[0-9]:' | tr -d : | head -n1)
+      ninja -C /build/made -j$NIX_BUILD_CORES $lib src/libudev/libudev.pc
       mkdir -p /build/out/usr/lib/pkgconfig
-      cp -d /build/made/libudev.so /build/made/libudev.so.1 /build/made/libudev.so.1.7.15 /build/out/usr/lib/
+      cp -d /build/made/libudev.so /build/made/libudev.so.1 /build/made/$lib /build/out/usr/lib/
       cp /build/made/src/libudev/libudev.pc /build/out/usr/lib/pkgconfig/
       install -D src/libudev/libudev.h /build/out/usr/include/libudev.h
     '';

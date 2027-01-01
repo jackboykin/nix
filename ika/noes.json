@@ -1,1 +1,5 @@
-{}
+{
+  "https://github.com/jedisct1/libsodium/archive/51d3116c905ad33b83931923cc086c25d3cdeb93.tar.gz": "does not build: libsodium-1.0.22",
+  "https://github.com/libgit2/libgit2/archive/refs/tags/v2.0.0.tar.gz": "does not build: nix-2.36.1 ",
+  "https://github.com/manic-systems/nixon/archive/5c973d00e92c84f4c53f37bf83605bb9d2740b94.tar.gz": "does not build: nib-ff9ea4b"
+}
