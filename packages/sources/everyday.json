@@ -41,7 +41,7 @@
   },
   "less": {
     "version": "692",
-    "url": "https://www.greenwoodsoftware.com/less/less-692.tar.gz",
+    "url": "https://ftpmirror.gnu.org/gnu/less/less-692.tar.gz",
     "hash": "sha256-Imc5m0jh85vfsNhA9iqvfBb2MSQul7PYqm1Ppe75UGA="
   },
   "libtool": {

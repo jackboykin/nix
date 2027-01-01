@@ -4,6 +4,7 @@
 #   rev             a commit, when it comes by git
 #   branch, line    what it stays on
 #   signer          who has to sign what comes next
+#   of              the program whose lock file decides
 #   flake, held     what default.nix calls; what ika leaves alone unless it is named
 pin: let
   path = builtins.unsafeDiscardStringContext (derivation {name = "source"; system = "builtin"; builder = "none"; outputHashMode = "recursive"; outputHash = pin.hash;}).outPath;

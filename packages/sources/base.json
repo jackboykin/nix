@@ -114,8 +114,8 @@
     "version": "3.5.10",
     "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
     "hash": "sha256-7lnB+alwP3X//pI2JOgdhjKSLKhgd5Mm7batkJGBcMY=",
-    "signer": "B146647E45A7B33947AB226B2A2C87D161692D40",
-    "line": "3.5"
+    "line": "3.5",
+    "signer": "B146647E45A7B33947AB226B2A2C87D161692D40"
   },
   "pam": {
     "version": "1.7.4",

@@ -149,7 +149,7 @@
   },
   "mpfr": {
     "version": "4.2.2",
-    "url": "https://www.mpfr.org/mpfr-4.2.2/mpfr-4.2.2.tar.xz",
+    "url": "https://ftpmirror.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.xz",
     "hash": "sha256-pN2M08L5zUTEBC6X753qGVlfBSp118jFWGbGA6mwYzA=",
     "signer": "A534BE3F83E241D918280AEB5831D11A0D4DB02A"
   },

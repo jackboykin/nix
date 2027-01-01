@@ -83,8 +83,8 @@
   "nixpkgs": {
     "version": "20261229231117",
     "url": "https://github.com/NixOS/nixpkgs/archive/acf3676283b53f55f06441b698be32346e6bfe8c.tar.gz",
-    "hash": "sha256-BYu8RkY4Y2VHTNChgMsNYgmCdGK+0fwoUjAEggstdAA=",
     "branch": "nixos-unstable-small",
+    "hash": "sha256-BYu8RkY4Y2VHTNChgMsNYgmCdGK+0fwoUjAEggstdAA=",
     "flake": true,
     "held": true
   },

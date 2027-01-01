@@ -8,37 +8,44 @@
   "crate-bitvec": {
     "version": "2.0.0-rc1",
     "url": "https://github.com/koverstreet/ferrilab/archive/dd4c18fb01446d3ade2d092008ea252448cbe91f.tar.gz",
-    "hash": "sha256-2FM3UHfgGFURKG7C7pCEDacmwVQ+XMqDmsG99ObNSeM="
+    "hash": "sha256-2FM3UHfgGFURKG7C7pCEDacmwVQ+XMqDmsG99ObNSeM=",
+    "of": "bcachefs"
   },
   "crate-funty": {
     "version": "2.0.0",
     "url": "https://github.com/koverstreet/ferrilab/archive/ded21eef82690033055be24b9b0b9e24af2e6ebe.tar.gz",
-    "hash": "sha256-Mxw4uzKQcNPJYWmMnS/I6yPT4OL0XrraUmhbnJJsqFg="
+    "hash": "sha256-Mxw4uzKQcNPJYWmMnS/I6yPT4OL0XrraUmhbnJJsqFg=",
+    "of": "bcachefs"
   },
   "crate-fuser": {
     "version": "0.17.0",
     "url": "https://github.com/koverstreet/fuser/archive/88195892644d78da0f90c84ad52fbe916cbd1886.tar.gz",
-    "hash": "sha256-ncPvPzPNBGTaZ7PDJW8+RkPKtnYuxIm/svRUE3wkunI="
+    "hash": "sha256-ncPvPzPNBGTaZ7PDJW8+RkPKtnYuxIm/svRUE3wkunI=",
+    "of": "bcachefs"
   },
   "crate-g2p": {
     "version": "1.2.2",
     "url": "https://github.com/koverstreet/g2p/archive/a0bf3f340bf3e29d0cc1203aaa8f8fb3ae691841.tar.gz",
-    "hash": "sha256-JnhkipuL3cIHdX53B9H9qBrG0DrroCpN+KCwT8lTSfw="
+    "hash": "sha256-JnhkipuL3cIHdX53B9H9qBrG0DrroCpN+KCwT8lTSfw=",
+    "of": "bcachefs"
   },
   "crate-nestify": {
     "version": "0.3.3",
     "url": "https://github.com/koverstreet/nestify/archive/49f93fbf42c10d7bffe502f0e51287a0a4e767ad.tar.gz",
-    "hash": "sha256-wsrKB0j2OqH5Vj2ywxEVRzsc6dhNLAIpsaBSkCpNW9k="
+    "hash": "sha256-wsrKB0j2OqH5Vj2ywxEVRzsc6dhNLAIpsaBSkCpNW9k=",
+    "of": "bcachefs"
   },
   "crate-pin-init": {
     "version": "0.3.0",
     "url": "https://github.com/Rust-for-Linux/pin-init/archive/1293076ad341d75a7d0a1e9551845f389cca447c.tar.gz",
-    "hash": "sha256-4eoSI02bAf9q0QZdtg2tGIbQ3wFgEmCbF5WG8O1GH4g="
+    "hash": "sha256-4eoSI02bAf9q0QZdtg2tGIbQ3wFgEmCbF5WG8O1GH4g=",
+    "of": "bcachefs"
   },
   "crate-walkdir": {
     "version": "3.1.0",
     "url": "https://github.com/koverstreet/walkdir/archive/a69461cf12b3a54cd1ffbc71a60154c4e4929e6d.tar.gz",
-    "hash": "sha256-kZ1eG4+7JlKqbKlD8ThDdQGW89EaWZhXPmgjRKJOS3s="
+    "hash": "sha256-kZ1eG4+7JlKqbKlD8ThDdQGW89EaWZhXPmgjRKJOS3s=",
+    "of": "bcachefs"
   },
   "cryptsetup": {
     "version": "2.8.9",

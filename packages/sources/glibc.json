@@ -3,7 +3,7 @@
     "version": "2.44",
     "url": "https://ftpmirror.gnu.org/glibc/glibc-2.44.tar.xz",
     "hash": "sha256-LwgJyaPJ5D5taNAom+cjrdqgBSS3xzkh/sMfGivWjmo=",
-    "signer": "35B17DF5752577CA0C541CEB94BFDF4484AD142F",
-    "line": "2.44"
+    "line": "2.44",
+    "signer": "35B17DF5752577CA0C541CEB94BFDF4484AD142F"
   }
 }
