@@ -8,7 +8,7 @@ p = built(**Booted.parts, a=light("a"), b=light("b"), line='p.writeText "line" (
 told = open(p["line"]).read() + open(p["fstab"]).read()
 LOCKED, BOOT = re.search("rd.luks.name=([^=]+)=", told)[1], re.search("by-partuuid/([^ ]+)", told)[1]
 a, b = (os.path.basename(os.path.realpath(f"{p[n]}/view")) for n in "ab")
-at = tempfile.mkdtemp(prefix="chain-boot.", dir="/var/tmp")
+at = tempfile.mkdtemp(prefix="scri-boot.", dir="/var/tmp")
 disk, given = f"{at}/disk", f"{at}/given"
 SHARED = ["-drive", f"file={disk},format=raw,if=virtio,discard=unmap", "-virtfs", f"local,path={given},security_model=none,mount_tag=given"]
 GIVEN = "mkdir -p /run/given && mount -t 9p -o trans=virtio given /run/given"

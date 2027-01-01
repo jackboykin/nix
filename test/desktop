@@ -10,7 +10,7 @@ JACK = """dbus-broker dconf memo pipewire pipewire-pulse plasma-kactivitymanager
 ROOT = """console-lock dbus-broker debug-shell getty@tty1 ntpd-rs plasma polkit rtkit-daemon scx serial-getty@ttyS0
     systemd-coredumpd systemd-journald systemd-localed systemd-logind systemd-networkd systemd-oomd systemd-timedated systemd-udevd tailscaled upower user@1000"""
 parts = built(**Booted.parts, a=orion("./test/desktop.nix"))
-at = tempfile.mkdtemp(prefix="chain-vm.")
+at = tempfile.mkdtemp(prefix="scri-vm.")
 screen = ["-vga", "none", "-device", "bochs-display,xres=1600,yres=900", "-device", "virtio-tablet-pci", "-device", "virtio-keyboard-pci", "-qmp", f"unix:{at}/qmp,server=on,wait=off"]
 try:
     with Booted(parts, f"{parts['a']}/view", *screen, memory=6) as m:

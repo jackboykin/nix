@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Everything the checks here compare with: ordinary tools in /tmp/dev, GCC's sources and
-# ordinary builds of them in ~/Projects/chain-src (3 GB, some minutes), and links to what
-# the chain built in /tmp/link. Then: export PATH=/tmp/dev/bin:$PATH
+# ordinary builds of them in ~/.cache/scri/src (3 GB, some minutes), and links to what
+# was built here in /tmp/link. Then: export PATH=/tmp/dev/bin:$PATH
 cd "$(dirname "$0")/.." || exit
-here=$PWD src=${SRC:-~/Projects/chain-src}; mkdir -p $src /tmp/link /tmp/torture
+here=$PWD src=${SRC:-~/.cache/scri/src}; mkdir -p $src /tmp/link /tmp/torture
 pkgs='let p = import <nixpkgs> {}; in p.buildEnv'
 nix build --impure -o /tmp/dev --expr "$pkgs {name = \"dev\"; paths = [p.gcc p.binutils p.gdb p.python3 p.gnumake p.flex p.bison p.gawk p.perl p.texinfo p.m4]; pathsToLink = [\"/bin\"]; ignoreCollisions = true;}" || exit
 nix build --impure -o $src/math --expr "$pkgs {name = \"math\"; paths = [p.gmp p.gmp.dev p.mpfr p.mpfr.dev p.libmpc]; ignoreCollisions = true;}" || exit

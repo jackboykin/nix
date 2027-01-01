@@ -9,7 +9,7 @@ def active(root):
     each = lambda who, manager: {who + n for n in root(f"systemctl {manager} list-units --plain --no-legend --state=active --type=service,socket,timer,path,mount,target | cut -d' ' -f1").split()}
     return {n for n in each("", "") | each("jack's ", "--user -M jack@") if not re.search(ASKED, n)}
 ASKED = r"^(jack's )?(run-|dbus-:|stopped|lasting|views-|polkit|rtkit-daemon|pipewire\.service|wireplumber)"
-heard = tempfile.NamedTemporaryFile(prefix="chain-vm.", suffix=".wav")
+heard = tempfile.NamedTemporaryFile(prefix="scri-vm.", suffix=".wav")
 sound = lambda to: ["-audiodev", f"wav,id=sound,path={to}", "-device", "intel-hda", "-device", "hda-output,audiodev=sound"]
 with Booted(was, f"{was['a']}/view", *sound(heard.name)) as m:
     nu, root = m.login(), m.shell()

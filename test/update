@@ -37,8 +37,8 @@ with Booted(parts, parts["a"]) as m:
     put("serve.sh", "me=$1; cc says.c -o s-$me -lz; ./s-$me >$me-start; while [ ! -e $me-go ]; do sleep 0.1; done; cc says.c -o s-$me -lz; ./s-$me >$me-end; sleep 1000\n")
     jack(f"{user} -p Type=exec --unit=stays sh serve.sh stays; {user} -p Type=exec --unit=again sh serve.sh again; {user} -p Type=exec --unit=bound -p NoNewPrivileges=yes sh serve.sh bound")
     jack("while [ ! -s stays-start -o ! -s again-start -o ! -s bound-start ]; do sleep 0.1; done")
-    units = lambda: jack("for s in early late; do for u in --user --system; do systemctl $u cat $s >/dev/null 2>&1 && echo $s$u; done; busctl --user list --activatable --no-legend | grep -o chain.$s; done")
-    check("services there are", units(), "early--user\nearly--system\nchain.early")
+    units = lambda: jack("for s in early late; do for u in --user --system; do systemctl $u cat $s >/dev/null 2>&1 && echo $s$u; done; busctl --user list --activatable --no-legend | grep -o scri.$s; done")
+    check("services there are", units(), "early--user\nearly--system\nscri.early")
     check("one that is there", jack("systemctl --user start early; echo $?"), "0")
 
     def views():                        # who is in which: what /usr is, by its device
@@ -89,7 +89,7 @@ with Booted(parts, parts["a"]) as m:
     check("a new one", jack(f"{user} --pipe --wait sh -c 'cc says.c -o u -lz; ./u'"), both(NEW))
     check("one that runs", jack("touch stays-go; while [ ! -s stays-end ]; do sleep 0.1; done; cat stays-start stays-end"), f"{both(OLD)}\n{both(OLD)}")
     check("one that starts again", jack("rm again-start; systemctl --user restart again; while [ ! -s again-start ]; do sleep 0.1; done; cat again-start"), both(NEW))
-    check("services there are", units(), "late--user\nlate--system\nchain.late")
+    check("services there are", units(), "late--user\nlate--system\nscri.late")
     check("one that was not there", jack("systemctl --user start late; echo $?"), "0")
     check("what it is called", jack(f"{user} --pipe --wait cat /proc/self/cmdline | tr '\\0' ' '"), "/usr/bin/cat /proc/self/cmdline")
     # it may gain no power, so it stays in the view of who started it. All of it

@@ -1,6 +1,6 @@
 #!/bin/sh
 # our as against GNU's, on what an optimizing GCC writes
-S=~/Projects/chain-src; cd "$(dirname "$0")/.." || exit
+S=~/.cache/scri/src; cd "$(dirname "$0")/.." || exit
 for o in -O1 -O2 -O3 -Os; do for f in $S/gcc-4.7.4/libiberty/{regex,cp-demangle,md5,floatformat,strtod,splay-tree,argv}.c $S/gcc-4.7.4/zlib/{inflate,deflate,trees,crc32}.c "$@"; do
 gcc -S -std=gnu89 -w -fno-asynchronous-unwind-tables -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none $o -DHAVE_STDLIB_H -DHAVE_STRING_H -DSTDC_HEADERS -DHAVE_LIMITS_H -DHAVE_SYS_TYPES_H -I$S/gcc-4.7.4/include -I$S/gcc-4.7.4/zlib -o /tmp/g.s $f 2>/dev/null || { echo "gcc skips $(basename $f)"; continue; }
 echo "$o $(basename $f): $(dev/as-check /tmp/g.s 6 2>&1 | head -7)"; done; done

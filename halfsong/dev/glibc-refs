@@ -3,7 +3,7 @@
 # glibc-tests compare with. It keeps every piece of assembly, in $G/asm, and how each was
 # made. Run dev/refs first, for the tools in /tmp/dev
 cd "$(dirname "$0")/.." || exit
-export PATH=/tmp/dev/bin:$PATH NIX_HARDENING_ENABLE= G=${G:-/tmp/gl}; src=${SRC:-~/Projects/chain-src}
+export PATH=/tmp/dev/bin:$PATH NIX_HARDENING_ENABLE= G=${G:-/tmp/gl}; src=${SRC:-~/.cache/scri/src}
 [ -d "$src/glibc-2.44" ] || curl -sfL https://ftpmirror.gnu.org/glibc/glibc-2.44.tar.xz | tar xJ -C "$src" || exit
 mkdir -p "$G"/{bin,asm,build}; as=$(command -v as); headers=$(nix build -f . linux.headers --no-link --print-out-paths) || exit
 for c in cc1 cc1plus; do ln -sfn "$(nix build -f . gcc16.$c --no-link --print-out-paths)" "$G/bin/$c"; done

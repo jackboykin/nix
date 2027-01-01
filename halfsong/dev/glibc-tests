@@ -2,7 +2,7 @@
 # glibc's own tests on our libraries, and on the ordinary ones: which of them only fail on
 # ours. BUILD is an ordinary build of glibc after make -k check run-built-tests=no, OURS a
 # directory with links to our libraries
-export BUILD=${1:?BUILD OURS} OURS=${2:?} S=${SRC:-~/Projects/chain-src}/glibc-2.44 T=/tmp/chain-tests
+export BUILD=${1:?BUILD OURS} OURS=${2:?} S=${SRC:-~/.cache/scri/src}/glibc-2.44 T=/tmp/scri-tests
 rm -rf $T; mkdir -p $T/{ours,theirs}
 export DIRS=$(dirname "$(gcc -print-file-name=libgcc_s.so.1)"):$BUILD:$BUILD/math:$BUILD/elf:$BUILD/dlfcn:$BUILD/nss:$BUILD/nis:$BUILD/rt:$BUILD/resolv:$BUILD/mathvec:$BUILD/support:$BUILD/debug:$BUILD/nptl
 one() {

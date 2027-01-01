@@ -4,6 +4,6 @@
 # One job each: a step of GCC can take 760 MB, and all of them share the machine with you
 cd "$(dirname "$0")/.." || exit
 drvs=$(for a in "$@"; do nix path-info --derivation -f . "$a"; done) || exit
-nix-store -qR $drvs | grep '\.drv$' | grep -E '\.(s|S|o)\.drv$' | shuf >/tmp/chain-steps
-for end in 's|S' o; do grep -E "\.($end)\.drv$" /tmp/chain-steps | sed 's/$/^out/' | xargs -P "${ASK:-16}" -n 60 nix build -j 1 --keep-going --no-link 2>/tmp/chain-errors.$end; done
+nix-store -qR $drvs | grep '\.drv$' | grep -E '\.(s|S|o)\.drv$' | shuf >/tmp/scri-steps
+for end in 's|S' o; do grep -E "\.($end)\.drv$" /tmp/scri-steps | sed 's/$/^out/' | xargs -P "${ASK:-16}" -n 60 nix build -j 1 --keep-going --no-link 2>/tmp/scri-errors.$end; done
 nix build -f . -j 8 --keep-going --no-link --print-out-paths "$@"

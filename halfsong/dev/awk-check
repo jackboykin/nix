@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # our awk against gawk, on the scripts of three GCCs
-A=${A:-/tmp/awk2}; S=~/Projects/chain-src; t=/tmp/awkt; mkdir -p $t
+A=${A:-/tmp/awk2}; S=~/.cache/scri/src; t=/tmp/awkt; mkdir -p $t
 both() { n=$1; shift; gawk "$@" >$t/g 2>$t/ge; a=$?; $A "$@" >$t/o 2>$t/oe; b=$?; if [ $a = $b ] && cmp -s $t/g $t/o; then echo "same $n ($(wc -l <$t/g) lines)"; else echo "DIFFERS $n $a $b $(head -c 200 $t/oe)"; diff $t/g $t/o | head -4; fi; cp $t/g $t/$n; }
 for v in 4.2.4 5.5.0 16.2.0; do g=$S/gcc-$v/gcc; [ $v = 4.2.4 ] && f="$g/c.opt" || f="$g/c-family/c.opt"
 both gather-$v -f $g/opt-gather.awk $f $g/common.opt $g/config/i386/i386.opt $g/config/linux.opt; l=$t/gather-$v

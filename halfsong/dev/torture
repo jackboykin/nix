@@ -1,7 +1,7 @@
 #!/bin/sh
 # GCC's own tests: which fail to compile (C), and which run wrong (R)
 cd "$(dirname "$0")/.." || exit
-t=~/Projects/chain-src/gcc-4.7.4/gcc/testsuite/gcc.c-torture/execute
+t=~/.cache/scri/src/gcc-4.7.4/gcc/testsuite/gcc.c-torture/execute
 export FLAGS="-D__SIZE_TYPE__=unsigned\ long -D__CHAR_BIT__=8 -D__INT_MAX__=2147483647 -D__PTRDIFF_TYPE__=long"
 dev/run dev/true.c || exit
 ls $t/*.c $t/ieee/*.c | xargs -P 16 -I{} sh -c 'f=/tmp/torture/$(basename {} .c); dev/run {} >$f 2>&1; r=$?; if [ $r = 0 ]; then echo P; elif [ $r = 1 ] && grep -qE "^/.*:[0-9]+: |undefined ref|nobody has|Error" $f; then echo "C $(basename {}) $(head -1 $f | cut -c1-160)"; else echo "R $r $(basename {}) $(head -1 $f | cut -c1-160)"; fi' >/tmp/torture.out

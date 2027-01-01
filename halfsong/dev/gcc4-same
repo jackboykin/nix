@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # does the GCC our tools built write what the reference one writes? On GCC's own source, and C++
-S=~/Projects/chain-src/gcc-4.2.4 R=~/Projects/chain-src/ref/gcc; export S R O=/tmp/link
+S=~/.cache/scri/src/gcc-4.2.4 R=~/.cache/scri/src/ref/gcc; export S R O=/tmp/link
 mkdir -p /tmp/same; rm -f /tmp/same/*
 one() { n=$(basename $2)$1; $R/cc1 -quiet -E -DHAVE_CONFIG_H -DIN_GCC -DBASEVER='"4"' -DDATESTAMP='""' -DDEVPHASE='""' -I$H4 -I$S/gcc -I$S/gcc/cp -I$S/gcc/config -I$S/include -I$S/libcpp/include -I$S/libdecnumber -I$PWD/libc/include $2 -o /tmp/same/$n.i 2>/dev/null || { echo skip; exit; }
 $R/cc1 -quiet $1 /tmp/same/$n.i -o /tmp/same/$n.r.s 2>/tmp/same/$n.r.e; a=$?; $O/cc1 -quiet $1 /tmp/same/$n.i -o /tmp/same/$n.o.s 2>/tmp/same/$n.o.e; b=$?

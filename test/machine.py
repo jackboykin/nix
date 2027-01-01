@@ -65,8 +65,8 @@ class Terminal:
 class Machine:
     """one that runs, until it is let go of. root is a shell, where the kernel's command line has systemd.debug_shell=ttyS1"""
     def __init__(m, qemu, *given, memory=4):
-        m.turn = open("/tmp/chain-vm.lock", "w"); fcntl.flock(m.turn, fcntl.LOCK_EX)    # one at a time for all checkouts
-        m.at, m.began = tempfile.mkdtemp(prefix="chain-vm."), time.time()
+        m.turn = open("/tmp/scri-vm.lock", "w"); fcntl.flock(m.turn, fcntl.LOCK_EX)    # one at a time for all checkouts
+        m.at, m.began = tempfile.mkdtemp(prefix="scri-vm."), time.time()
         line = f"{m.at}/root"
         m.vm = subprocess.Popen([f"{qemu}/bin/qemu-system-x86_64", "-enable-kvm", "-cpu", "host", "-smp", "6", "-m", f"{memory}G", "-nographic", "-no-reboot", "-nic", "user,model=virtio-net-pci",
             "-device", "virtio-rng-pci", *given, "-serial", "mon:stdio", "-serial", f"unix:{line},server=on,wait=off"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -108,7 +108,7 @@ class Booted(Machine):
     """started in a view by our kernel and initrd. parts has both, and qemu; line is what else the kernel is told"""
     parts = {"qemu": "p.qemu_kvm", "kernel": KERNEL, "image": f"{KERNEL}.kernel", "initrd": f'(c.workshop.initrd {{ kernel = {KERNEL}; modules = ["9p" "9pnet_virtio" "virtio_net" "virtio_pci" "virtio_rng"]; }})'}
     def __init__(m, parts, view, *given, line="", **more):
-        with tempfile.NamedTemporaryFile(prefix="chain-initrd.") as f:
+        with tempfile.NamedTemporaryFile(prefix="scri-initrd.") as f:
             whole = open(parts["initrd"], "rb").read(); f.write(whole + bytes(-len(whole) % 4) + WITHIN); f.flush()
             modules = f"{parts['image']}/lib/modules"
             super().__init__(parts["qemu"], *given, "-kernel", f"{modules}/{os.listdir(modules)[0]}/vmlinuz", "-initrd", f.name, "-virtfs", "local,path=/nix/store,security_model=none,mount_tag=store,readonly=on",

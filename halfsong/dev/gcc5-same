@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # our GCC 5.5 against the reference one: C on GCC 4.2.4's source, C++ on GCC 5.5's own
-S4=~/Projects/chain-src/gcc-4.2.4 R=~/Projects/chain-src/ref5/gcc S5=~/Projects/chain-src/gcc-5.5.0; export S4 S5 R; cd "$(dirname "$0")/.." || exit
+S4=~/.cache/scri/src/gcc-4.2.4 R=~/.cache/scri/src/ref5/gcc S5=~/.cache/scri/src/gcc-5.5.0; export S4 S5 R; cd "$(dirname "$0")/.." || exit
 t=/tmp/same5; mkdir -p $t; rm -f $t/*; export t
 one() { lang=$1; o=$2; f=$3; n=$(echo $f | tr / _ | sed 's/.*gcc_//')$o
 if [ $lang = c ]; then x=cc1; /tmp/link/cc1 -quiet -E -DHAVE_CONFIG_H -DIN_GCC -DBASEVER='"4"' -DDATESTAMP='""' -DDEVPHASE='""' -I$H4 -I$S4/gcc -I$S4/gcc/config -I$S4/include -I$S4/libcpp/include -I$S4/libdecnumber -Ilibc/include $f -o $t/$n.i 2>/dev/null || { echo skip; return; }

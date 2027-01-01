@@ -26,7 +26,7 @@ in rec {
   service = name: kit.tree name [
     (kit.text "lib/systemd/system/${name}.service" "[Service]\nType=oneshot\nExecStart=/usr/bin/${name}\n")
     (kit.text "lib/systemd/user/${name}.service" "[Service]\nType=oneshot\nExecStart=/usr/bin/${name}\n")
-    (kit.text "share/dbus-1/services/chain.${name}.service" "[D-BUS Service]\nName=chain.${name}\nExec=/usr/bin/${name}\n")
+    (kit.text "share/dbus-1/services/scri.${name}.service" "[D-BUS Service]\nName=scri.${name}\nExec=/usr/bin/${name}\n")
     (kit.named "bin/${name}" "${workshop.packages.coreutils}/bin/true")
   ];
   before = {more = building ++ [(service "early")];};

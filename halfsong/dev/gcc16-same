@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # our GCC 16 against the reference one: C on GCC 4.2.4's source, C++ on GCC 16's own
-S4=~/Projects/chain-src/gcc-4.2.4 S=~/Projects/chain-src/gcc-16.2.0 R=~/Projects/chain-src/ref16/gcc; export S4 S R; cd "$(dirname "$0")/.." || exit
-t=/tmp/same16; mkdir -p $t; rm -f $t/*; export t LD_LIBRARY_PATH=$HOME/Projects/chain-src/math/lib
+S4=~/.cache/scri/src/gcc-4.2.4 S=~/.cache/scri/src/gcc-16.2.0 R=~/.cache/scri/src/ref16/gcc; export S4 S R; cd "$(dirname "$0")/.." || exit
+t=/tmp/same16; mkdir -p $t; rm -f $t/*; export t LD_LIBRARY_PATH=$HOME/.cache/scri/src/math/lib
 one() { lang=$1; o=$2; f=$3; n=$(echo $f | tr / _ | sed 's/.*gcc_//')$o
 if [ $lang = c ]; then x=cc1; /tmp/link/cc1 -quiet -E -DHAVE_CONFIG_H -DIN_GCC -DBASEVER='"4"' -DDATESTAMP='""' -DDEVPHASE='""' -I$H4 -I$S4/gcc -I$S4/gcc/config -I$S4/include -I$S4/libcpp/include -I$S4/libdecnumber -Ilibc/include $f -o $t/$n.i 2>/dev/null || { echo skip; return; }
 else x=cc1plus; /tmp/link/5cc1plus -quiet -E -std=gnu++14 -fno-exceptions -fno-rtti -DIN_GCC -DHAVE_CONFIG_H -DBASEVER='"16.2.0"' -DDATESTAMP='""' -DDEVPHASE='""' -DREVISION='""' -DPKGVERSION='""' -DBUGURL='""' -DCODY_NETWORKING=0 -nostdinc -nostdinc++ -I$H16 -I$S/gcc -I$S/gcc/cp -I$S/gcc/c -I$S/gcc/c-family -I$S/include -I$S/libcpp/include -I$S/libcody -I$S/libdecnumber -I$S/libdecnumber/bid -I$S/zlib -I$S/libbacktrace -I$STD -I$MATH -Ilibc/include $f -o $t/$n.i 2>/dev/null || { echo skip; return; }; fi

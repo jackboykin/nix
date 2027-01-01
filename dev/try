@@ -7,13 +7,13 @@ A file of Qt or KDE can take 1 GB, a program in Rust 5, and when memory runs out
 get killed, not the build. So nothing new begins while little is left"""
 import fcntl,functools,json,os,queue,re,subprocess,sys,threading,time
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
-turn=open("/tmp/chain-build.lock","w"); fcntl.flock(turn,fcntl.LOCK_EX)
+turn=open("/tmp/scri-build.lock","w"); fcntl.flock(turn,fcntl.LOCK_EX)
 free=lambda: int(re.search(r"MemAvailable:\s+(\d+)",open("/proc/meminfo").read())[1])>>20
 while free()<14: time.sleep(5)
 say=lambda *a,**k: subprocess.run(a,capture_output=True,text=True,**k)
 names=sys.argv[1:]; expr="let c = import ./.; in [ "+" ".join(f"({n[1:]})" if n[0]=="=" else f"c.workshop.packages.{n}" for n in names)+" ]"
 # Nix's nightly cleanup keeps what a recipe that is held on to has built, so hold on to them, all at once
-hold=os.path.expanduser(f"~/Projects/chain-src/{os.path.basename(os.getcwd())}"); os.makedirs(hold,exist_ok=True)
+cache=os.path.expanduser("~/.cache/scri"); hold=f"{cache}/kept/{os.path.basename(os.getcwd())}"; os.makedirs(hold,exist_ok=True)
 # an evaluation can build too, so it is watched as well
 many=lambda: int(open("/sys/fs/cgroup/nix.slice/nix-daemon.slice/pids.current").read())
 class h: p=subprocess.Popen(["nix-instantiate","-E",expr,"--indirect","--add-root",f"{hold}/{int(time.time())}","-j","1","--cores",str(os.cpu_count()//2)],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
@@ -34,7 +34,7 @@ needs={d:{i for i in n if i in needs} for d,n in needs.items()}; users={d:[] for
 for d,n in needs.items():
     for i in n: users[i].append(d)
 # how long each took at best, whichever version
-book=os.path.expanduser("~/.cache/chain-times.json"); times=json.load(open(book)) if os.path.exists(book) else {}
+book=f"{cache}/times.json"; times=json.load(open(book)) if os.path.exists(book) else {}
 name=lambda d: re.sub(r"(-\d.*)?\.drv$","",d[44:])
 sys.setrecursionlimit(99999)
 chain=functools.cache(lambda d: times.get(name(d),5)+max(map(chain,users[d]),default=0))
