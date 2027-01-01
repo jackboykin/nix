@@ -21,7 +21,7 @@ halfsong: let
   # where each package comes from: every group of recipes/ has its own
   sources = builtins.foldl' (all: f: all // builtins.fromJSON (builtins.readFile (./sources + "/${f}"))) {} (builtins.attrNames (builtins.readDir ./sources));
   major = builtins.head (builtins.splitVersion sources.llvm.version);
-  inherit (import ./cargo.nix {inherit kit file;}) crates vendored;
+  vendored = import ./cargo.nix {inherit kit file;};
 
   # ---- LLVM, as its makers ship it. It comes as .zst, and this much of zstd reads that
 
@@ -91,7 +91,7 @@ in rec {
       operator = p: map (u: {key = u.drvPath; package = u;}) (p.package.uses or []);
     });
   package = import ./package.nix {inherit kit base whole vendored;};
-  packages = import ./recipes.nix {inherit file crates vendored sources libclang llvm-tools compilers package shipped;};
+  packages = import ./recipes.nix {inherit file vendored sources libclang llvm-tools compilers package shipped;};
   initrd = import ./initrd.nix {inherit kit package packages whole roomWith base ground;};
   boot = import ./boot.nix {inherit package packages;};
   kernel = import ./kernel.nix {

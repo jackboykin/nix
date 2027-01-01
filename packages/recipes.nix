@@ -7,7 +7,6 @@
   llvm-tools,
   compilers,
   file,
-  crates,
   vendored,
   ...
 }: let
@@ -43,6 +42,6 @@
     });
   # for those who ship no configure
   auto = with self; [autoconf automake libtool m4 perl pkgconf];
-  self = all ./recipes (f: import f {inherit p lean shared cargo pure auto plain shipped source sources libclang llvm-tools compilers file crates vendored;} self);
+  self = all ./recipes (f: import f {inherit p lean shared cargo pure auto plain shipped source sources libclang llvm-tools compilers file vendored;} self);
 in
   self

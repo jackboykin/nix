@@ -3,13 +3,13 @@
   p, # NAME, and what is special about it: a package
   lean,
   shared,
+  cargo,
+  auto,
   source,
-  crates,
   ...
 }: self:
 with self; let
   c = name: more: shared name (more // {flags = ["-DCMAKE_SKIP_INSTALL_RPATH=ON" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"] ++ (more.flags or []);});
-  auto = [autoconf automake libtool gettext m4 perl pkgconf];
   off = map (o: "-D${o}=OFF");
 in {
   # ---- sound
@@ -107,7 +107,7 @@ in {
 
   gmp = p "gmp" {tools = [m4]; flags = ["--enable-cxx" "--enable-fat"]; c = "-std=gnu17";};
   mpfr = p "mpfr" {uses = [gmp];};
-  libqalculate = p "libqalculate" {uses = [mpfr libxml2 icu]; tools = auto; before = "autoreconf -fi"; flags = ["--without-libcurl" "--without-gnuplot-call" "--disable-textport" "--disable-nls"];};
+  libqalculate = p "libqalculate" {uses = [mpfr libxml2 icu]; tools = auto ++ [gettext]; before = "autoreconf -fi"; flags = ["--without-libcurl" "--without-gnuplot-call" "--disable-textport" "--disable-nls"];};
 
   # ---- film
 
@@ -140,14 +140,9 @@ in {
       "-DSHADERC_SPIRV_TOOLS_DIR=${source "spirv-tools"}" "-DSHADERC_SPIRV_HEADERS_DIR=${source "spirv-headers"}" "-DSHADERC_GLSLANG_DIR=${source "glslang"}"];
   };
   # what Dolby Vision says of each picture. cargo-c is what makes a C library of a crate
-  libdovi = p "libdovi" {
-    tools = [rust cargo-c];
-    build = ''
-      vendor() { mkdir -p /build/vendor; tar xzf $3 -C /build/vendor; echo "{\"files\":{},\"package\":\"$2\"}" >/build/vendor/$1/.cargo-checksum.json; }
-      ${builtins.concatStringsSep "\n" (map (c: "vendor ${c}") (crates "${source "libdovi"}/Cargo.lock"))}
-      mkdir .cargo; printf '[source.crates-io]\nreplace-with = "here"\n[source.here]\ndirectory = "/build/vendor"\n' >.cargo/config.toml
-      cargo cinstall --release --frozen -j$NIX_BUILD_CORES --library-type cdylib --prefix /usr --libdir /usr/lib --destdir /build/out
-    '';
+  libdovi = cargo "libdovi" {
+    tools = [cargo-c];
+    build = "cargo cinstall --release --frozen -j$NIX_BUILD_CORES --library-type cdylib --prefix /usr --libdir /usr/lib --destdir /build/out";
   };
   libplacebo = lean "libplacebo" {
     uses = [lcms2 libdovi shaderc vulkan-loader];
