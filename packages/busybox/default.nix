@@ -4,8 +4,8 @@
   room, # name: command: runs it where /usr has a compiler
   source,
 }: let
-  inherit (kit) awk generated left named out printed step text tree;
-  inherit (builtins) attrNames concatLists concatMap concatStringsSep filter isString match readDir split toFile;
+  inherit (kit) awk generated named out printed text tree;
+  inherit (builtins) attrNames concatMap concatStringsSep filter isString match readDir split;
   words = s: filter (w: isString w && w != "") (split "[ \n]+" s);
   applets = words ''
     ash sh [ [[ test awk basename bunzip2 bzip2 cat chmod chown chgrp cksum clear cmp comm cp cut date dd diff dirname dos2unix du echo ed egrep env

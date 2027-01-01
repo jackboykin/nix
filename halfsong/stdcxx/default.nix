@@ -3,7 +3,7 @@
   kit,
   source,
 }: let
-  inherit (kit) generated named text tree;
+  inherit (kit) generated named tree;
   lib = "${source}/libstdc++-v3";
 in
   tree "stdcxx" (

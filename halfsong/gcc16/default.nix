@@ -5,7 +5,7 @@
   stdcxx,
   math,
 }: let
-  inherit (kit) generated include includes left named object printed text toFile tree;
+  inherit (kit) generated includes left named object printed text toFile tree;
   inherit (builtins) concatLists concatStringsSep genList;
 
   source = fetchTarball {

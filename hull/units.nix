@@ -104,7 +104,7 @@
       // unit.unitConfig
     )
     + lib.optionalString (kind != "target") (section heading (marks // unit."${kind}Config"));
-in rec {
+in {
   inherit section;
 
   options =

@@ -1,7 +1,7 @@
 # GCC 4.2.4: written in C, needs no other library, and its C++ is enough for GCC 5.5. Nix is
 # its make: every file is compiled on its own, by the programs of ../default.nix.
 kit: let
-  inherit (kit) concatStringsSep generated include includes left named object printed program text toFile tree;
+  inherit (kit) concatStringsSep generated includes left named object printed program text toFile tree;
 
   source = fetchTarball {
     url = "https://ftpmirror.gnu.org/gnu/gcc/gcc-4.2.4/gcc-4.2.4.tar.bz2";

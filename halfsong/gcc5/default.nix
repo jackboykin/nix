@@ -3,7 +3,7 @@
   kit,
   cxx, # like kit.compile, for C++
 }: let
-  inherit (kit) generated include includes left named object printed text toFile tree;
+  inherit (kit) generated includes left named object printed text toFile tree;
 
   source = fetchTarball {
     url = "https://ftpmirror.gnu.org/gnu/gcc/gcc-5.5.0/gcc-5.5.0.tar.xz";
