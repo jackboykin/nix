@@ -27,7 +27,7 @@
     };
   };
 
-  castle.links."nix/.git/hooks/pre-commit" = pkgs.writeShellScript "pre-commit" "exec nu lint/fmt.nu --check\n";
+  castle.links."nix/.git/hooks/pre-commit" = pkgs.writeShellScript "pre-commit" "exec nu dev/fmt.nu --check\n";
 
   nixpkgs.config.allowUnfree = true;
 

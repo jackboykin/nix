@@ -2,6 +2,7 @@
 
 const here = path self .
 const repo = path self ..
+const apart = [halfsong packages test dev]
 
 def pass [lint: record, dir: path, check: bool] {
   let write = {|file, docs|
@@ -9,7 +10,8 @@ def pass [lint: record, dir: path, check: bool] {
   }
 
   mkdir ($dir | path join rules) ($dir | path join tests)
-  let grammars = "with (import ./.).orion.pkgs.tree-sitter-grammars; [tree-sitter-nu tree-sitter-toml]"
+  let nixpkgs = "fetchTree (builtins.fromJSON (builtins.readFile ./pins.json)).flakes.nixpkgs"
+  let grammars = $"with \(import \(($nixpkgs)) {}).tree-sitter-grammars; [tree-sitter-nu tree-sitter-toml]"
   let languages = nix build --impure --no-link --print-out-paths --expr $grammars
   | lines
   | zip [nu toml]
@@ -22,14 +24,16 @@ def pass [lint: record, dir: path, check: bool] {
   let tests = ast-grep test --custom-languages allow --config ($dir | path join sgconfig.yml) --skip-snapshot-tests | complete
   if $tests.exit_code != 0 { error make --unspanned {msg: $tests.stdout} }
 
+  let exclude = $apart | each {|name| [--exclude $"./($name)"]} | flatten
+  let globs = $apart | each {|name| [--globs $"!($name)"]} | flatten
   if $check {
-    alejandra --quiet --check .
+    alejandra --quiet --check ...$exclude .
   } else {
-    alejandra --quiet .
-    ast-grep scan --rule ($dir | path join fixes.yml) --update-all .
-    alejandra --quiet .
+    alejandra --quiet ...$exclude .
+    ast-grep scan --rule ($dir | path join fixes.yml) --update-all ...$globs .
+    alejandra --quiet ...$exclude .
   }
-  ast-grep scan --custom-languages allow --config ($dir | path join sgconfig.yml) .
+  ast-grep scan --custom-languages allow --config ($dir | path join sgconfig.yml) ...$globs .
 }
 
 def main [tree: path = $repo, --check] {

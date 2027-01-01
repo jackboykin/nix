@@ -132,7 +132,7 @@ in {
         ${lib.concatStringsSep "\n" (
           lib.mapAttrsToList (k: v: ''alias "${k}" = ${lib.removeSuffix " " v}'') aliases
         )}
-        def nf [] { nu ($env.NH_FILE | path join lint fmt.nu) }
+        def nf [] { nu ($env.NH_FILE | path join dev fmt.nu) }
 
         alias nr = ${nh} switch
         def --wrapped nup [...args] { nu ($env.NH_FILE | path join up.nu) ...$args }
