@@ -30,9 +30,4 @@
   castle.links."scri/.git/hooks/pre-commit" = pkgs.writeShellScript "pre-commit" "exec nu dev/fmt.nu --check\n";
 
   nixpkgs.config.allowUnfree = true;
-
-  environment.sessionVariables = {
-    NH_FILE = "${config.users.users.jack.home}/scri";
-    NH_ATTRP = config.networking.hostName;
-  };
 }

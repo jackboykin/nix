@@ -98,6 +98,10 @@ WITHIN = archive({
 # orion, in Nix, with more modules: for one of two that differ, and for one without its desktop
 def orion(*modules): return f'(c.tested [ {" ".join(modules)} ]).config.system.build.toplevel'
 def light(which): return orion("{ disabledModules = [./orion/plasma.nix ./orion/kwi.nix]; }", f'(import ./test/which.nix "{which}")')
+def before(e):
+    """the same of this repository as it was, if WAS says where that is: an update goes from there to here"""
+    was = os.environ.get("WAS")
+    return f"(let c = import {was}; in {e.replace('./', was + '/')})" if was else e
 KERNEL = "c.orion.config.system.build.kernel"
 
 class Booted(Machine):

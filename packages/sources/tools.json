@@ -372,11 +372,6 @@
     "hash": "sha256-uL77Wnv2ETdv5wIXGokZ5OAjPgCEdEb1S8cTwfUSSyU=",
     "signer": "8C5F7146A1757A65E2422A94D70D1A666ACF2B21"
   },
-  "nh": {
-    "version": "4.5.2",
-    "url": "https://github.com/nix-community/nh/archive/refs/tags/v4.5.2.tar.gz",
-    "hash": "sha256-pcukQMZ+dkuwoH5hC7hcU6wPYeHFxd5tjyoZXUYR/WQ="
-  },
   "nix": {
     "version": "2.35.6",
     "url": "https://github.com/NixOS/nix/archive/refs/tags/2.35.6.tar.gz",

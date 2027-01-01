@@ -2,7 +2,7 @@
 
 const here = path self .
 const repo = path self ..
-const apart = [halfsong packages test dev]
+const apart = [halfsong packages ika test dev]
 
 def pass [lint: record, dir: path, check: bool] {
   let write = {|file, docs|

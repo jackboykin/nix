@@ -53,11 +53,8 @@ in {
   };
 
   system.build.toplevel = pkgs.runCommand "system-${hostName}" {} ''
-    mkdir -p $out/bin $out/sw
+    mkdir -p $out/bin
     ln -s ${build.view} $out/view
     cp ${workshop.kit.into} $out/bin/switch-to-configuration
-    basename ${build.view} >$out/nixos-version
-    ln -s view $out/init
-    ln -s ../bin $out/sw/bin
   '';
 }

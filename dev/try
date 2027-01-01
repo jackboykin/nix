@@ -7,7 +7,6 @@ A file of Qt or KDE can take 1 GB, a program in Rust 5, and when memory runs out
 get killed, not the build. So nothing new begins while little is left"""
 import fcntl,functools,json,os,queue,re,subprocess,sys,threading,time
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
-if subprocess.run(["dev/pins"]).returncode: sys.exit(1)
 turn=open("/tmp/chain-build.lock","w"); fcntl.flock(turn,fcntl.LOCK_EX)
 free=lambda: int(re.search(r"MemAvailable:\s+(\d+)",open("/proc/meminfo").read())[1])>>20
 while free()<14: time.sleep(5)
@@ -66,6 +65,7 @@ print("rc",code,*(out.stdout.split() if out and any(n[0]=="=" for n in names) el
 if out and code: print(out.stderr[-2500:])
 if failed:
     print(len(failed),"failed,",len(left),"wait for them")
+    for d in failed: print("failed:",d)
     bad=re.compile(r"rror:|ERROR|\berror\b|not found|No such|undefined (symbol|ref)|outside of|cannot|requires|Unknown option|fatal|Could NOT")
     skip=re.compile(r"warning|checking|^-- |note:|setlocale|preserve owner|Werror|libtool|strerror|make\[\d\]|: (yes|no|YES|NO)$|^error: (Cannot build|build of)",re.I)
     for d in sorted(failed,key=lambda d: d[44:]):

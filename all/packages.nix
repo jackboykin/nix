@@ -27,7 +27,6 @@ in {
       hyperfine
       imagemagick
       jq
-      nh
       onefetch
       openssl
       poppler-utils

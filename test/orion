@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """orion: that system without its desktop: what a start can break, and an update while it runs"""
 import os, re, struct, tempfile
-from machine import Booted, built, check, light, verdict
-parts = built(**Booted.parts, a=light("a"), b=light("b"))
+from machine import Booted, before, built, check, light, verdict
+was = built(**{n: before(e) for n, e in Booted.parts.items()}, a=before(light("a")))
+parts = built(**Booted.parts, b=light("b"))
 # all that runs, listens or waits. What is there because someone asked, and the view from before, is no part of that
 def active(root):
     each = lambda who, manager: {who + n for n in root(f"systemctl {manager} list-units --plain --no-legend --state=active --type=service,socket,timer,path,mount,target | cut -d' ' -f1").split()}
@@ -10,7 +11,7 @@ def active(root):
 ASKED = r"^(jack's )?(run-|dbus-:|stopped|lasting|views-|polkit|rtkit-daemon|pipewire\.service|wireplumber)"
 heard = tempfile.NamedTemporaryFile(prefix="chain-vm.", suffix=".wav")
 sound = lambda to: ["-audiodev", f"wav,id=sound,path={to}", "-device", "intel-hda", "-device", "hda-output,audiodev=sound"]
-with Booted(parts, f"{parts['a']}/view", *sound(heard.name)) as m:
+with Booted(was, f"{was['a']}/view", *sound(heard.name)) as m:
     nu, root = m.login(), m.shell()
     well = lambda: root("systemctl is-system-running --wait; systemctl --failed --plain --no-legend")
     user = "systemctl --user -M jack@"

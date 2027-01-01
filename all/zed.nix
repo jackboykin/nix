@@ -6,7 +6,7 @@
 }: let
   json = pkgs.formats.json {};
 
-  repo = config.environment.sessionVariables.NH_FILE;
+  repo = "${config.users.users.jack.home}/scri";
   data =
     if pkgs.stdenv.hostPlatform.isDarwin
     then "Library/Application Support/Zed"

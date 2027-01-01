@@ -70,10 +70,6 @@
     if isDarwin
     then "Library/Application Support/nushell"
     else ".config/nushell";
-  nh =
-    if isDarwin
-    then "nh darwin"
-    else "nh os";
 in {
   options.nushell = {
     path = opt (lib.types.listOf lib.types.str) [];
@@ -122,11 +118,7 @@ in {
         ${lib.concatStringsSep "\n" (
           lib.mapAttrsToList (k: v: ''alias "${k}" = ${lib.removeSuffix " " v}'') aliases
         )}
-        def nf [] { nu ($env.NH_FILE | path join dev fmt.nu) }
-
-        alias nr = ${nh} switch
-        def --wrapped nup [...args] { nu ($env.NH_FILE | path join up.nu) ...$args }
-        def --wrapped nru [...args] { nup ...$args; ${nh} switch }
+        def nf [] { nu ${home}/scri/dev/fmt.nu }
       '';
     };
   };

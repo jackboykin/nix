@@ -213,7 +213,6 @@ in {
   ast-grep = cargo "ast-grep" {crate = "crates/cli"; after = "rm -f /build/out/usr/bin/sg";};
   git-absorb = cargo "git-absorb" {tools = [cmake perl];};
   onefetch = cargo "onefetch" {uses = [zstd]; tools = [cmake];};
-  nh = cargo "nh" {uses = [sqlite]; crate = "crates/nh";};
   ntpd-rs = cargo "ntpd-rs" {crate = "ntpd";};
   memo = cargo "memo" {};
 
