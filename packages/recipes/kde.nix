@@ -13,7 +13,7 @@ with self; let
   others = {
     union = {uses = [cxx-rust-cssparser]; flags = ["-DBUILD_TOOLS=OFF"];};
     dolphin = {uses = [qtmultimedia];};
-    kdeplasma-addons = {uses = [qt5compat qtmultimedia icu systemd]; tools = [corrosion rust]; before = vendored {lock = "${source "kdeplasma-addons"}/kdeds/kameleon/qmk/kameleon-qmk-helper/Cargo.lock";};};
+    kdeplasma-addons = {uses = [qt5compat qtmultimedia icu systemd]; before = "sed -i '/^add_subdirectory(kdeds)/d; /^find_package(Corrosion/d' CMakeLists.txt";}; # no helper of root's for the lights of a keyboard
     kactivitymanagerd = {tools = [boost];};
     libplasma = {uses = [qt5compat];};
     ktexteditor = {uses = [qtspeech];};
