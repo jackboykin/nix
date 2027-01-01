@@ -59,7 +59,7 @@ with self; let
     libkdcraw = {uses = [libraw];};
     libkscreen = {uses = [wayland libxcb]; tools = [wayland-protocols plasma-wayland-protocols];};
     libksysguard = {uses = [libnl libcap libpcap lm_sensors]; };
-    okular = {uses = [poppler djvulibre libjpeg-turbo libtiff]; flags = ["-DFORCE_NOT_REQUIRED_DEPENDENCIES=KF6DocTools;KF6Purpose;QMobipocket6;CHM;LibZip;LibSpectre;KExiv2Qt6;Phonon4Qt6;Discount;EPub;Qt6TextToSpeech"];};
+    okular = {uses = [discount ebook-tools poppler djvulibre libjpeg-turbo libtiff]; flags = ["-DFORCE_NOT_REQUIRED_DEPENDENCIES=KF6DocTools;KF6Purpose;QMobipocket6;CHM;LibZip;LibSpectre;KExiv2Qt6;Phonon4Qt6;Qt6TextToSpeech"];};
     plasma-desktop = {uses = [libwacom qt5compat libinput libxkbfile libxcursor xkeyboard-config xcb-util-keysyms xcb-util-image libcanberra libevdev systemd]; tools = [wayland-protocols]; flags = ["-DBUILD_KCM_MOUSE_X11=OFF" "-DBUILD_KCM_TOUCHPAD_X11=OFF"];};
     plasma-integration = {uses = [qt5compat libxcursor wayland]; tools = [wayland-protocols]; flags = ["-DBUILD_QT5=OFF"];};
     plasma-pa = {uses = [libpulse pulseaudio-qt libcanberra];};
@@ -129,6 +129,15 @@ in
       flags = ["-DTESSDATA_PREFIX=/usr/share" "-DBUILD_SHARED_LIBS=ON" "-DBUILD_TRAINING_TOOLS=OFF" "-DBUILD_TESTS=OFF" "-DDISABLE_ARCHIVE=ON" "-DDISABLE_CURL=ON" "-DENABLE_NATIVE=OFF" "-DSW_BUILD=OFF"];
       after = "mkdir -p /build/out/usr/share/tessdata; cp ${source "tessdata"}/eng.traineddata ${source "tessdata"}/osd.traineddata /build/out/usr/share/tessdata/";
     };
+    discount = p "discount" {
+      tools = [pkgconf];
+      build = ''
+        ./configure.sh --prefix=/usr --libdir=/usr/lib --mandir=/usr/share/man --shared --pkg-config
+        make -j1
+        make install DESTDIR=/build/out
+      '';
+    };
+    ebook-tools = p "ebook-tools" {how = "cmake"; uses = [libxml2 libzip]; tools = [pkgconf]; flags = ["-DCMAKE_POLICY_VERSION_MINIMUM=3.5"];};
     libzip = p "libzip" {how = "cmake"; uses = [bzip2 xz zstd openssl]; flags = ["-DBUILD_REGRESS=OFF" "-DBUILD_EXAMPLES=OFF" "-DBUILD_DOC=OFF" "-DBUILD_OSSFUZZ=OFF" "-DENABLE_GNUTLS=OFF" "-DENABLE_MBEDTLS=OFF"];};
     libxft = p "libxft" {uses = [fontconfig freetype libxrender libx11]; tools = [pkgconf util-macros xorgproto];};
     libsass = p "libsass" {tools = [autoconf automake libtool perl]; before = "echo ${sources.libsass.version} >VERSION; autoreconf -fi";};
