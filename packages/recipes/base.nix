@@ -78,7 +78,7 @@ with self; {
   };
   readline = p "readline" {uses = [ncurses]; flags = ["--with-shared-termcap-library" "--with-curses"];};
   bash = p "bash" {
-    uses = [readline];
+    uses = [ncurses readline];
     flags = ["--with-installed-readline" "--without-bash-malloc" "--disable-nls" "--with-curses"];
     environment.CFLAGS = "-O2 -std=gnu17";
     before = "patch -p1 <${../patches/bash.patch}"; # a line typed is a request

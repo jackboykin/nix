@@ -53,7 +53,7 @@ in {
       cp -P /build/work/libbz2.so.1.0* usr/lib; ln -s libbz2.so.1.0 usr/lib/libbz2.so.1; ln -s libbz2.so.1.0 usr/lib/libbz2.so; ln -s bzip2 usr/bin/bunzip2; ln -s bzip2 usr/bin/bzcat
     '';
   };
-  libarchive = p "libarchive" {how = "cmake"; uses = [acl bzip2 xz zstd openssl libxml2]; flags = ["-DENABLE_TEST=OFF" "-DENABLE_WERROR=OFF"];};
+  libarchive = p "libarchive" {how = "cmake"; uses = [acl attr bzip2 xz zstd openssl libxml2]; flags = ["-DENABLE_TEST=OFF" "-DENABLE_WERROR=OFF"];};
   libnl = p "libnl" {tools = [flex bison pkgconf autoconf automake libtool perl]; before = "[ -e configure ] || autoreconf -fi"; flags = ["--disable-cli"]; after = "rm -rf /build/out/etc";};
   libpcap = p "libpcap" {uses = [libnl]; tools = [flex bison pkgconf autoconf]; before = "[ -e configure ] || autoreconf -fi"; flags = ["--with-libnl" "--disable-dbus" "--disable-rdma"]; after = "rm -f /build/out/usr/lib/*.a";};
   libsodium = p "libsodium" {};

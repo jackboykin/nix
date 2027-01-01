@@ -55,7 +55,7 @@ in {
   qtdeclarative = part "qtdeclarative" {uses = [qtshadertools qtsvg qtlanguageserver];};
   qtwayland = part "qtwayland" {uses = [qtdeclarative wayland libxkbcommon]; tools = [wayland-protocols];};
   qtimageformats = part "qtimageformats" {uses = [libtiff libwebp]; flags = ["-DQT_FEATURE_jasper=OFF" "-DQT_FEATURE_mng=OFF"];};
-  qttools = part "qttools" {uses = [qtdeclarative]; flags = ["-DQT_FEATURE_assistant=OFF" "-DQT_FEATURE_clang=OFF" "-DQT_FEATURE_qdoc=OFF"];};
+  qttools = part "qttools" {uses = [qtdeclarative zstd]; flags = ["-DQT_FEATURE_assistant=OFF" "-DQT_FEATURE_clang=OFF" "-DQT_FEATURE_qdoc=OFF"];};
   qt5compat = part "qt5compat" {uses = [icu qtdeclarative];};
   qtpositioning = part "qtpositioning" {uses = [qtdeclarative];};
   qtlocation = part "qtlocation" {uses = [qtpositioning];};
@@ -65,5 +65,5 @@ in {
   qtsensors = part "qtsensors" {uses = [qtdeclarative];};
   qtspeech = part "qtspeech" {uses = [qtdeclarative qtmultimedia];};
   qtwebsockets = part "qtwebsockets" {uses = [qtdeclarative];};
-  qtmultimedia = part "qtmultimedia" {uses = [qtdeclarative qtsvg libva libpulse pipewire ffmpeg]; flags = ["-DQT_FEATURE_gstreamer=OFF"];};
+  qtmultimedia = part "qtmultimedia" {uses = [qtdeclarative qtsvg libva libpulse libxext libxrandr pipewire ffmpeg]; flags = ["-DQT_FEATURE_gstreamer=OFF"];};
 }

@@ -15,7 +15,7 @@ with self; let
     dolphin = {uses = [qtmultimedia];};
     kdeplasma-addons = {uses = [qt5compat qtmultimedia icu systemd]; before = "sed -i '/^add_subdirectory(kdeds)/d; /^find_package(Corrosion/d' CMakeLists.txt";}; # no helper of root's for the lights of a keyboard
     kactivitymanagerd = {tools = [boost];};
-    libplasma = {uses = [qt5compat];};
+    libplasma = {uses = [qt5compat]; tools = [wayland-protocols];};
     ktexteditor = {uses = [qtspeech];};
     ark = {uses = [libarchive libzip]; };
     baloo = {uses = [lmdb];};
@@ -23,7 +23,7 @@ with self; let
     breeze-gtk = {tools = [sassc pycairo];};
     breeze-icons = {tools = [lxml];};
     ffmpegthumbs = {uses = [ffmpeg taglib];};
-    gwenview = {uses = [kimageannotator qtmultimedia exiv2 lcms2 libpng libtiff libjpeg-turbo];};
+    gwenview = {uses = [kcolorpicker kimageannotator qtmultimedia exiv2 lcms2 libpng libtiff libjpeg-turbo];};
     karchive = {uses = [bzip2 xz zstd openssl];};
     kauth = {uses = [polkit-qt-1];};
     kde-gtk-config = {uses = [gtk3 gsettings-desktop-schemas]; tools = [sassc];};
@@ -40,9 +40,10 @@ with self; let
     kirigami-addons = {tools = [rust];};
     knotifications = {uses = [libcanberra];};
     knighttime = {uses = [qtpositioning];};
+    knotifyconfig = {uses = [libcanberra];};
     kpipewire = {uses = [pipewire ffmpeg libva libdrm libepoxy mesa wayland];};
     kquickimageeditor = {uses = [opencv highway];};
-    kscreen = {uses = [qt5compat qtsensors libxcb libxi];};
+    kscreen = {uses = [qt5compat qtsensors libxcb libxi]; tools = [wayland-protocols];};
     kscreenlocker = {uses = [pam wayland libxcb xcb-util-keysyms libxi]; tools = [wayland-protocols];};
     ksystemstats = {before = "sed -i '/find_package(KF6NetworkManagerQt/d' CMakeLists.txt"; uses = [lm_sensors systemd libnl];};
     ktextwidgets = {flags = ["-DWITH_TEXT_TO_SPEECH=OFF"];};
@@ -64,15 +65,15 @@ with self; let
     plasma-integration = {uses = [qt5compat libxcursor wayland]; tools = [wayland-protocols]; flags = ["-DBUILD_QT5=OFF"];};
     plasma-pa = {uses = [libpulse pulseaudio-qt libcanberra];};
     plasma-workspace = {uses = [libice libsm libxtst libxi qtlocation accountsservice libxcrypt fontconfig qt5compat qtpositioning libqalculate pipewire libxcursor libxft icu systemd libcanberra xcb-util-image xcb-util]; tools = [wayland-protocols]; flags = ["-DBUILD_GEOTIMEZONED=OFF"];};
-    powerdevil = {uses = [systemd libcap libxcb];};
+    powerdevil = {uses = [qcoro systemd libcap libxcb];};
     prison = {uses = [libdmtx qrencode zxing-cpp qtmultimedia];};
     pulseaudio-qt = {uses = [libpulse];};
     solid = {uses = [systemd util-linux]; tools = [flex bison];};
     sonnet = {uses = [aspell];};
-    spectacle = {uses = [tesseract opencv zxing-cpp wayland libxcb xcb-util-image xcb-util-cursor xcb-util]; tools = [wayland-protocols];};
+    spectacle = {uses = [pipewire tesseract opencv zxing-cpp wayland libxcb xcb-util-image xcb-util-cursor xcb-util]; tools = [wayland-protocols];};
     # Qt is made without CUPS, so there is nothing to print with
     xdg-desktop-portal-kde = {
-      uses = [wayland];
+      uses = [pipewire wayland];
       tools = [wayland-protocols];
       before = ''
         sed -i '/^ *print\.\(cpp\|h\)$/d' src/CMakeLists.txt
