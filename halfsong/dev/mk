@@ -1,9 +1,9 @@
 #!/bin/sh
-# the listings, from what they were assembled from
+# the listings, from what they were assembled from. f5 is as long as it says: 245 bytes
 cd "$(dirname "$0")/.." || exit
-python3 dev/list.py dev/seed.s 0x1000 "seed OUT IN: hex digits to bytes, all else ignored, '#' starts a remark." "The program is this file run through itself." > seed.hex
+python3 dev/list.py dev/f5.s 0x1000 "f5 OUT IN: hex digits to bytes, all else ignored, '#' starts a remark." "The program is this file run through itself: 245 bytes, or F5, and that is its name." > f5.hex
 python3 dev/list.py dev/asm.s 0x40000000 "asm OUT IN: bytes with names. Reads its source twice: once for the names, once to write." > asm.hex
-./seed /tmp/s2 seed.hex && cmp seed /tmp/s2 && ./seed /tmp/asm asm.hex
+[ $(wc -c <f5) = $((0xF5)) ] && ./f5 /tmp/f5 f5.hex && cmp f5 /tmp/f5 && ./f5 /tmp/asm asm.hex
 python3 dev/defs.py mini.asm && /tmp/asm /tmp/mini mini.asm
 CC="cc/base.c cc/names.c cc/read.c cc/type.c cc/tree.c cc/write.c cc/parse.c cc/body.c"
 /tmp/mini /tmp/cc $CC

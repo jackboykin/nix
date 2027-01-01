@@ -1,5 +1,5 @@
-# seed OUT IN: hex digits to bytes, all else ignored, '#' starts a remark.
-# The program is this file run through itself.
+# f5 OUT IN: hex digits to bytes, all else ignored, '#' starts a remark.
+# The program is this file run through itself: 245 bytes, or F5, and that is its name.
 
 7F 45 4C 46                    # an ELF file
 02 01 01 00                    # 64-bit, little endian

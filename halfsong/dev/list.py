@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""x.s MEMSZ TITLE...: the hex the seed reads, each line beside the instruction it is"""
+"""x.s MEMSZ TITLE...: the hex that f5 reads, each line beside the instruction it is"""
 import re, subprocess, sys
 src, mem, title = sys.argv[1], int(sys.argv[2], 0), sys.argv[3:]
 lst = subprocess.run(["as", "-al", "--listing-lhs-width=4", "-o", "/tmp/x.o", src], capture_output=True, text=True, check=True).stdout

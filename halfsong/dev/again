@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""again ATTR: builds it from the seed in an empty store, and compares every step with the store at hand"""
+"""again ATTR: builds it from f5 in an empty store, and compares every step with the store at hand"""
 import os, shutil, sqlite3, subprocess, sys
 at = "/tmp/chain-again"
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -4,16 +4,16 @@ let
 in rec {
   inherit (ours) out run step;
 
-  # the one thing not built. It turns seed.hex into itself, or this fails
-  seed = derivation {
-    name = "seed";
+  # the one thing not built: 245 bytes, or F5, and that is its name. It turns f5.hex into itself, or this fails
+  f5 = derivation {
+    name = "f5";
     system = "x86_64-linux";
-    builder = ./seed;
-    args = [out ./seed.hex];
+    builder = ./f5;
+    args = [out ./f5.hex];
     outputHashMode = "recursive";
     outputHash = "sha256-1PX2zklxM62E88si3lGMBf1nOqzLTrUXR/xFOYMacdU=";
   };
-  asm = run "asm" seed [./asm.hex];
+  asm = run "asm" f5 [./asm.hex];
   mini = run "mini" asm [./mini.asm];
   cc = run "cc" mini (base ++ [./cc/read.c ./cc/type.c ./cc/tree.c ./cc/write.c ./cc/parse.c ./cc/body.c]);
   as = run "as" mini (base ++ [./cc/as.c]);
