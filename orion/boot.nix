@@ -45,6 +45,7 @@ in {
       RuntimeWatchdogSec = "30s";
       DefaultIOAccounting = false;
       DefaultIPAccounting = false;
+      DefaultMemoryZSwapWriteback = false;
     };
     services = {
       systemd-boot-random-seed.serviceConfig.Environment = ["SYSTEMD_ESP_PATH=/boot"];
