@@ -54,7 +54,7 @@ kit: let
     ++ ["-I${mpfrConfig}" "-I${mpfr}/src" "-I${config}"];
   mpfrConfig = tree "mpfr-config" [(named "mparam.h" "${mpfr}/src/mparam_h.in")];
 in {
-  headers = tree "maths-headers" [
+  headers = tree "math-headers" [
     (named "gmp.h" "${config}/gmp.h")
     (named "mpfr.h" "${mpfr}/src/mpfr.h")
     (named "mpc.h" "${mpc}/src/mpc.h")

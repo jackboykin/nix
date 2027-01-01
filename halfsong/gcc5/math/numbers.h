@@ -1,8 +1,8 @@
 /* What GCC 5 uses of GMP, MPFR and MPC. Whole numbers are done in full, and so is
    reading and writing real ones; asked for a sine, it answers that it is not a number,
    and GCC leaves that to the program it compiles. */
-#ifndef MATHS_H
-#define MATHS_H
+#ifndef NUMBERS_H
+#define NUMBERS_H
 #include <libc.h>
 #ifdef __cplusplus
 extern "C" {
@@ -80,12 +80,12 @@ int mpfr_snprintf(char *, size_t, const char *, ...);
 #define __GNU_MP_VERSION_PATCHLEVEL 0
 
 /* functions of one, two and three numbers, and those with a whole one among them */
-typedef int maths_1(mpfr_ptr, mpfr_srcptr, mp_rnd_t);
-typedef int maths_2(mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mp_rnd_t);
-extern maths_1 mpfr_acos, mpfr_acosh, mpfr_asin, mpfr_asinh, mpfr_atan, mpfr_atanh, mpfr_cbrt, mpfr_cos, mpfr_cosh,
+typedef int math_1(mpfr_ptr, mpfr_srcptr, mp_rnd_t);
+typedef int math_2(mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mp_rnd_t);
+extern math_1 mpfr_acos, mpfr_acosh, mpfr_asin, mpfr_asinh, mpfr_atan, mpfr_atanh, mpfr_cbrt, mpfr_cos, mpfr_cosh,
   mpfr_erf, mpfr_erfc, mpfr_exp10, mpfr_exp2, mpfr_expm1, mpfr_gamma, mpfr_j0, mpfr_j1, mpfr_log, mpfr_log10, mpfr_log1p,
   mpfr_log2, mpfr_sin, mpfr_sinh, mpfr_sqrt, mpfr_tan, mpfr_tanh, mpfr_y0, mpfr_y1, mpfr_neg, mpfr_abs;
-extern maths_2 mpfr_atan2, mpfr_dim, mpfr_hypot, mpfr_max, mpfr_min, mpfr_pow, mpfr_remainder, mpfr_add, mpfr_sub, mpfr_mul, mpfr_div;
+extern math_2 mpfr_atan2, mpfr_dim, mpfr_hypot, mpfr_max, mpfr_min, mpfr_pow, mpfr_remainder, mpfr_add, mpfr_sub, mpfr_mul, mpfr_div;
 int mpfr_fma(mpfr_ptr, mpfr_srcptr, mpfr_srcptr, mpfr_srcptr, mp_rnd_t);
 int mpfr_jn(mpfr_ptr, long, mpfr_srcptr, mp_rnd_t);
 int mpfr_yn(mpfr_ptr, long, mpfr_srcptr, mp_rnd_t);
@@ -111,11 +111,11 @@ typedef int mpc_rnd_t;
 #define mpc_imagref(c) ((c)->im)
 #define mpc_clear(c) ((void)0)
 void mpc_init2(mpc_ptr, mpfr_prec_t);
-typedef int maths_c1(mpc_ptr, mpc_srcptr, mpc_rnd_t);
-typedef int maths_c2(mpc_ptr, mpc_srcptr, mpc_srcptr, mpc_rnd_t);
-extern maths_c1 mpc_acos, mpc_acosh, mpc_asin, mpc_asinh, mpc_atan, mpc_atanh, mpc_cos, mpc_cosh, mpc_exp, mpc_log,
+typedef int math_c1(mpc_ptr, mpc_srcptr, mpc_rnd_t);
+typedef int math_c2(mpc_ptr, mpc_srcptr, mpc_srcptr, mpc_rnd_t);
+extern math_c1 mpc_acos, mpc_acosh, mpc_asin, mpc_asinh, mpc_atan, mpc_atanh, mpc_cos, mpc_cosh, mpc_exp, mpc_log,
   mpc_sin, mpc_sinh, mpc_sqrt, mpc_tan, mpc_tanh;
-extern maths_c2 mpc_div, mpc_mul, mpc_pow;
+extern math_c2 mpc_div, mpc_mul, mpc_pow;
 #ifdef __cplusplus
 }
 #endif

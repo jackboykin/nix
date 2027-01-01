@@ -19,7 +19,7 @@
   dirs = map (d: "-I${d}");
   flags = headers:
     ["-DHAVE_CONFIG_H" "-DIN_GCC" "-DBASEVER=\"5.5.0\"" "-DDATESTAMP=\"\"" "-DDEVPHASE=\"\"" "-DREVISION=\"\"" "-DPKGVERSION=\"(GNU) \"" "-DBUGURL=\"\"" "-nostdinc" "-nostdinc++"]
-    ++ dirs [headers gcc "${gcc}/c" "${gcc}/cp" "${gcc}/c-family" "${gcc}/config" "${source}/include" "${source}/libcpp/include" "${source}/libdecnumber" "${source}/libdecnumber/bid" "${source}/zlib" "${source}/libbacktrace" ./maths ./cxx];
+    ++ dirs [headers gcc "${gcc}/c" "${gcc}/cp" "${gcc}/c-family" "${gcc}/config" "${source}/include" "${source}/libcpp/include" "${source}/libdecnumber" "${source}/libdecnumber/bid" "${source}/zlib" "${source}/libbacktrace" ./math ./cxx];
   objectxx = headers: kit.objectBy cxx (["-fno-exceptions" "-fno-rtti"] ++ flags headers);
   plain = dirs ["${headers.fixed}" "${source}/libcpp" "${source}/libcpp/include" "${source}/include" "${source}/libdecnumber" "${source}/libdecnumber/bid" "${source}/libiberty"];
   c = dir: map (f: object (["-DHAVE_CONFIG_H" "-DHAVE_ALLOCA_H"] ++ plain) "${source}/${dir}/${f}.c");
@@ -180,7 +180,7 @@
     ++ c "libdecnumber" files.decimal
     ++ c "zlib" files.zlib
     ++ [
-      (object ["-I${./maths}"] ./maths/maths.c)
+      (object ["-I${./math}"] ./math/numbers.c)
       (object [] (toFile "checksum.c" "const unsigned char executable_checksum[16] = { 0 };\n"))
     ];
 in {
