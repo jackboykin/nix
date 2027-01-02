@@ -3,8 +3,8 @@
 #   type = "nixpkgs", path   what they have built, by its place in the store
 #   flat            the hash of the file itself, which is fetched when something is built from it
 #   rev             a commit, when it comes by git
-#   branch, line    what it stays on
-#   signer          who has to sign what comes next
+#   branch, line    what it stays on. For nixpkgs, which of their jobs
+#   signer          who has to sign what comes next. $version is the one that comes
 #   of              the program whose lock file decides
 #   flake, held     what default.nix calls; what ika leaves alone unless it is named
 pin: let

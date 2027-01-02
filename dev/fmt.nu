@@ -2,7 +2,7 @@
 
 const here = path self .
 const repo = path self ..
-const apart = [halfsong packages ika test dev]
+const apart = [halfsong apple packages ika test dev]
 
 def pass [lint: record, dir: path, check: bool] {
   let write = {|file, docs|
@@ -10,12 +10,10 @@ def pass [lint: record, dir: path, check: bool] {
   }
 
   mkdir ($dir | path join rules) ($dir | path join tests)
-  let nixpkgs = "import ./packages/pin.nix (builtins.fromJSON (builtins.readFile ./pins.json)).nixpkgs"
-  let grammars = $"with \(import \(($nixpkgs)) {}).tree-sitter-grammars; [tree-sitter-nu tree-sitter-toml]"
-  let languages = nix build --impure --no-link --print-out-paths --expr $grammars
-  | lines
-  | zip [nu toml]
-  | reduce --fold {} {|it, all| $all | insert $it.1 {libraryPath: $"($it.0)/parser", extensions: [$it.1]} }
+  # Helix has every grammar built
+  let grammars = which hx | get 0.path | path expand | path dirname | path join runtime/grammars
+  let languages = [nu toml]
+  | reduce --fold {} {|it, all| $all | insert $it {libraryPath: (glob $"($grammars)/($it).{so,dylib}" | first), extensions: [$it]} }
   do $write sgconfig.yml [{ruleDirs: [rules], testConfigs: [{testDir: tests}], customLanguages: $languages}]
   do $write rules/all.yml $lint.rules
   do $write tests/all.yml $lint.tests

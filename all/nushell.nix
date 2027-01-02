@@ -118,7 +118,7 @@ in {
         ${lib.concatStringsSep "\n" (
           lib.mapAttrsToList (k: v: ''alias "${k}" = ${lib.removeSuffix " " v}'') aliases
         )}
-        def nf [] { nu ${home}/scri/dev/fmt.nu }
+        def nf [] { ika fmt }
       '';
     };
   };

@@ -14,6 +14,7 @@
 in
   system
   // {
+    inherit workshop;
     inherit (system._module.args) pkgs;
     config =
       lib.throwIf (failed != []) ''

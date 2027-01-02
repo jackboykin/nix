@@ -2,39 +2,95 @@
 # another version. Most need no more than that, and the list it is in: a directory, or a repository's tags
 steps:
 with steps; let
-  # ---- those with a way of their own. What the address matches is $1, $2..., the pin is $url, $version and $line. Said is
-  # the version, and the address, if it is more than the old one with the new version in it
-  ours = {
-    "https://(pypi\\.io|files\\.pythonhosted\\.org/packages/source)/.*/([^/]+)" = ''json "https://pypi.org/pypi/''${2%%-"$version"*}/json" | jq -r .info.version'';
-    "https://files\\.pythonhosted\\.org/.*/([^/]+)" = ''json "https://pypi.org/pypi/''${1%%-"$version"*}/json" | jq -r --arg f "$1" 'def kind: [gsub("[0-9]+"; ""), ([scan("cp3[0-9]+|py3")] | first)]; .info.version, (.urls[] | select((.filename | kind) == ($f | kind)) | .url)' '';
-    "https://static\\.crates\\.io/crates/([^/]+)/.*" = ''json "https://crates.io/api/v1/crates/$1" | jq -r --arg n "$1" '.crate.max_stable_version | split("+")[0], "https://static.crates.io/crates/\($n)/\($n)-\(sub("[+]"; "%2B")).crate"' '';
-    "https://registry\\.npmjs\\.org/(.+)/-/.*" = ''case $version in *canary*) tag=canary ;; *) tag=latest ;; esac; json "https://registry.npmjs.org/$1" | jq -r --arg t "$tag" '."dist-tags"[$t]' '';
-    "https://static\\.rust-lang\\.org/.*" = ''get https://static.rust-lang.org/dist/channel-rust-stable.toml | grep -A1 '^\[pkg.rust\]' | sed -n 's/^version = "\([0-9.]*\).*/\1/p' '';
-    "(https://gitlab\\.[^/]+/api/v4/projects/[0-9]+/packages)/generic/([^/]+)/.*" = ''json "$1?package_name=$2&order_by=created_at&sort=desc&per_page=100" | jq -r '[.[].version | select(test("^[0-9.]+$"))] | max_by(split(".") | map(tonumber))' '';
-    "https://sqlite\\.org/.*" = ''get https://sqlite.org/download.html | grep -oE '[0-9]{4}/sqlite-src-[0-9]+' | sort | tail -n 1 | awk '{n = substr($0, length($0) - 6); printf "%d.%d.%d\nhttps://sqlite.org/%s.zip\n", substr(n, 1, 1), substr(n, 2, 2), substr(n, 4, 2), $0}' '';
-    ".*/python-build-standalone/.*%2B[0-9]+-(.*)" = ''at=$(json https://raw.githubusercontent.com/astral-sh/python-build-standalone/latest-release/latest-release.json | jq -r .asset_url_prefix); get "$at/SHA256SUMS" | sed -n "s|.*cpython-\($line\.[0-9]*\)+\([0-9]*-$1\)\$|\1\n$at/cpython-\1%2B\2|p" '';
-    "https://archive\\.mozilla\\.org/(pub/firefox/nightly)/.*" = ''v=$(json https://product-details.mozilla.org/1.0/firefox_versions.json | jq -r .FIREFOX_NIGHTLY); at=https://archive.mozilla.org/$1 f=firefox-$v.en-US.linux-x86_64; echo "$v"; json "$at/latest-mozilla-central/$f.json" | jq -r .buildid | sed -E "s|(....)(..)(..)(..)(..)(..)|$at/\1/\2/\1-\2-\3-\4-\5-\6-mozilla-central/$f.tar.xz|"'';
-    "https://canary\\.dl2\\.discordapp\\.net/.*" = ''json 'https://updates.discord.com/distributions/phoenix/manifests/latest?platform=linux&arch=x64&channel=canary' | jq -r '.full | (.host_version | map(tostring) | join(".")), .url' '';
-    "(.*/antigravity-cli)/[^/]+/([^/]+)/.*" = ''json "$1/$(get "$1/latest")/manifest.json" | jq -r --arg s "$2" '.version, .platforms[$s].url' '';
-    "(https://downloads\\.claude\\.ai/claude-code-releases)/.*" = ''{ json https://registry.npmjs.org/@anthropic-ai/claude-code/next | jq -r .version; get "$1/latest"; echo; } | grep . | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1'';
-    # the zig of every night, and the newest other one. zls goes by that
-    "https://ziglang\\.org/builds/.*(aarch64-macos|x86_64-linux).*" = ''json https://ziglang.org/download/index.json | jq -r --arg s "$1" '.master | .version, .[$s].tarball' '';
-    "https://ziglang\\.org/download/.*(aarch64-macos|x86_64-linux).*" = ''json https://ziglang.org/download/index.json | jq -r --arg s "$1" 'del(.master) | to_entries | max_by(.key | split(".") | map(tonumber)) | .key, .value[$s].tarball' '';
-    "https://builds\\.zigtools\\.org/.*(aarch64-macos|x86_64-linux).*" = ''zig=$(json https://ziglang.org/download/index.json | jq -r 'del(.master) | keys | max_by(split(".") | map(tonumber))'); json "https://releases.zigtools.org/v1/zls/select-version?zig_version=$zig&compatibility=full" | jq -r --arg s "$1" '.version, .[$s].tarball' '';
-    "https://release\\.files\\.ghostty\\.org/.*" = ''refs https://github.com/ghostty-org/ghostty "" | sed -n 's/.* vt-\([0-9.]*\)$/\1/p' | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1'';
-    "https://dbaeumer\\.gallery.*" = ''refs https://github.com/microsoft/vscode-eslint "" | sed -n 's|.* release/\([0-9.]*\)$|\1|p' | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1'';
-    "https://dl\\.superlogical\\.com/.*" = ''curl -sIL -o /dev/null -w '%{url_effective}\n' https://blob.superlogical.com/download/rex-win32/preview/latest.exe | sed -nE 's/.*Rex-([0-9.]+-[0-9]+)-x64\.exe$/\1/p' '';
-    "https://pkgs\\.superlogical\\.com/.*" = ''get https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz | bsdtar xOf - rex/sources.json | jq -r .version'';
-    "https://blob\\.superlogical\\.com/.*" = ''get https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz | bsdtar xOf - rex/sources.json | jq -r '.version, .systems."x86_64-linux".url' '';
-    "https://api\\.snapcraft\\.io/.*" = ''json -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify?fields=version,download' | jq -r '."channel-map"[] | select(.channel.name == "stable") | .version, .download.url' '';
-  };
-  own = pin: shell: groups:
-    ask "set -- ${join " " (map (g: q (if g == null then "" else g)) groups)}; url=${q pin.url} version=${q pin.version} line=${q (pin.line or "")}; ${shell}" (said: let
-      l = lines said;
-      version = head l;
+  # ---- those with a way of their own. What the address matches are the groups; what comes of it is the version, and where it is
+  ours = let
+    unreadable = no "its list reads differently now";
+    # at the old address, with the new version in it; or at another
+    same = pin: version: if isString version && version != "" then done (pin // {inherit version; url = replaceStrings [pin.version] [version] pin.url;}) else unreadable;
+    is = pin: version: url: if isString version && version != "" && isString url then done (pin // {inherit version url;}) else unreadable;
+    # of what comes from outside nothing has to be there
+    dig = foldl' (set: name: set.${name} or null);
+    before = pin: file: head (cut "-${pin.version}" file);
+    pypi = name: json "https://pypi.org/pypi/${name}/json";
+    zigs = json "https://ziglang.org/download/index.json";
+    zig = all: highest (["0"] ++ attrNames (removeAttrs all ["master"]));
+    tags = pattern: repo: next: ask ["refs" repo ""] (said: next (highest (filter (v: v != null) (map (part "[0-9a-f]+ ${pattern}") (lines said)))));
+    rex = next: ask ["packed" "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz" "rex/sources.json"] (said: next (fromJSON said));
+  in {
+    "https://(pypi\\.io|files\\.pythonhosted\\.org/packages/source)/.*/([^/]+)" = pin: g: pypi (before pin (elemAt g 1)) (all: same pin (dig all ["info" "version"]));
+    "https://files\\.pythonhosted\\.org/.*/([^/]+)" = pin: g: let
+      # which Python and which machine it is for
+      kind = name: [(filter isString (split "[0-9]+" name)) (head (each "(cp3[0-9]+|py3)" name ++ [null]))];
     in
-      if l == [] then no "its list reads differently now"
-      else done (pin // {inherit version; url = if length l > 1 then elemAt l 1 else replaceStrings [pin.version] [version] pin.url;}));
+      pypi (before pin (head g)) (all: let
+        version = dig all ["info" "version"];
+        file = find (f: kind f.filename == kind (head g)) (all.urls or []);
+      in
+        if file == null then same pin version else is pin version (file.url or null));
+    "https://static\\.crates\\.io/crates/([^/]+)/.*" = pin: g: json "https://crates.io/api/v1/crates/${head g}" (all: let
+      version = dig all ["crate" "max_stable_version"];
+    in
+      if version == null then unreadable
+      else is pin (head (cut "+" version)) "https://static.crates.io/crates/${head g}/${head g}-${replaceStrings ["+"] ["%2B"] version}.crate");
+    "https://registry\\.npmjs\\.org/(.+)/-/.*" = pin: g: json "https://registry.npmjs.org/${head g}" (all: same pin (dig all ["dist-tags" (if length (cut "canary" pin.version) > 1 then "canary" else "latest")]));
+    "https://static\\.rust-lang\\.org/.*" = pin: _: get "https://static.rust-lang.org/dist/channel-rust-stable.toml" (said: same pin (between "[pkg.rust]\nversion = \"" " " said));
+    "(https://gitlab\\.[^/]+/api/v4/projects/[0-9]+/packages)/generic/([^/]+)/.*" = pin: g: json "${head g}?package_name=${elemAt g 1}&order_by=created_at&sort=desc&per_page=100" (all:
+      same pin (highest (filter (v: match "[0-9.]+" v != null) (map (p: p.version or "") all))));
+    "https://sqlite\\.org/.*" = pin: _: get "https://sqlite.org/download.html" (said: let
+      file = head (sort (a: b: a > b) (map head (each "([0-9]{4}/sqlite-src-[0-9]+)" said)) ++ [null]);
+      n = i: toString (fromJSON (part "0?([0-9]+)" (substring (stringLength file - 7 + i) (if i == 0 then 1 else 2) file)));
+    in
+      if file == null then unreadable else is pin "${n 0}.${n 1}.${n 3}" "https://sqlite.org/${file}.zip");
+    ".*/python-build-standalone/.*%2B[0-9]+-(.*)" = pin: g: json "https://raw.githubusercontent.com/astral-sh/python-build-standalone/latest-release/latest-release.json" (latest: let
+      at = latest.asset_url_prefix or "";
+    in
+      get "${at}/SHA256SUMS" (said: let
+        found = find (m: m != null) (map (match ".*cpython-(${literal pin.line}[.][0-9]*)[+]([0-9]*-${literal (head g)})") (lines said));
+      in
+        if found == null then unreadable else is pin (head found) "${at}/cpython-${head found}%2B${elemAt found 1}"));
+    "https://archive\\.mozilla\\.org/(pub/firefox/nightly)/.*" = pin: g: json "https://product-details.mozilla.org/1.0/firefox_versions.json" (versions: let
+      version = versions.FIREFOX_NIGHTLY or "";
+      at = "https://archive.mozilla.org/${head g}";
+      file = "firefox-${version}.en-US.linux-x86_64";
+    in
+      json "${at}/latest-mozilla-central/${file}.json" (made: let
+        day = match "(....)(..)(..)(..)(..)(..)" (made.buildid or "");
+      in
+        if day == null then unreadable else is pin version "${at}/${head day}/${elemAt day 1}/${join "-" day}-mozilla-central/${file}.tar.xz"));
+    "https://canary\\.dl2\\.discordapp\\.net/.*" = pin: _: json "https://updates.discord.com/distributions/phoenix/manifests/latest?platform=linux&arch=x64&channel=canary" (all:
+      is pin (join "." (map toString (all.full.host_version or []))) (all.full.url or null));
+    "(.*/antigravity-cli)/[^/]+/([^/]+)/.*" = pin: g: get "${head g}/latest" (latest: json "${head g}/${head (lines latest)}/manifest.json" (all: is pin (all.version or null) (dig all ["platforms" (elemAt g 1) "url"])));
+    "(https://downloads\\.claude\\.ai/claude-code-releases)/.*" = pin: g: json "https://registry.npmjs.org/@anthropic-ai/claude-code/next" (next: get "${head g}/latest" (latest: same pin (highest ([(next.version or "0")] ++ lines latest))));
+    # the zig of every night, and the newest other one. zls goes by that
+    "https://ziglang\\.org/builds/.*(aarch64-macos|x86_64-linux).*" = pin: g: zigs (all: is pin (dig all ["master" "version"]) (dig all ["master" (head g) "tarball"]));
+    "https://ziglang\\.org/download/.*(aarch64-macos|x86_64-linux).*" = pin: g: zigs (all: is pin (zig all) (dig all [(zig all) (head g) "tarball"]));
+    "https://builds\\.zigtools\\.org/.*(aarch64-macos|x86_64-linux).*" = pin: g: zigs (all:
+      json "https://releases.zigtools.org/v1/zls/select-version?zig_version=${zig all}&compatibility=full" (zls: is pin (zls.version or null) (dig zls [(head g) "tarball"])));
+    "https://release\\.files\\.ghostty\\.org/.*" = pin: _: tags "vt-([0-9.]*)" "https://github.com/ghostty-org/ghostty" (same pin);
+    "https://dbaeumer\\.gallery.*" = pin: _: tags "release/([0-9.]*)" "https://github.com/microsoft/vscode-eslint" (same pin);
+    "https://dl\\.superlogical\\.com/.*" = pin: _: ask ["leads" "https://blob.superlogical.com/download/rex-win32/preview/latest.exe"] (said: same pin (part ".*Rex-([0-9.]+-[0-9]+)-x64[.]exe" (head (lines said ++ [""]))));
+    "https://pkgs\\.superlogical\\.com/.*" = pin: _: rex (all: same pin (all.version or null));
+    "https://blob\\.superlogical\\.com/.*(linux|darwin).*" = pin: g: rex (all: is pin (all.version or null) (dig all ["systems" {linux = "x86_64-linux"; darwin = "aarch64-darwin";}.${head g} "url"]));
+    # Apple's list of what there is for every macOS. The newest has the compiler, and says in another file what it is called
+    "https://swcdn\\.apple\\.com/.*/([^/]+)" = pin: g: get "https://swscan.apple.com/content/catalogs/others/index-27-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog" (said: let
+      parts = cut "/CLTools_Executables.pkg<" said;
+      # what stands before it is its address, and what follows its day, and the file that says more
+      made = i: {
+        at = last (cut "https://swcdn.apple.com" (elemAt parts i));
+        day = between "<date>" "</date>" (elemAt parts (i + 1));
+        more = elemAt parts (i + 1);
+      };
+      new = head (sort (a: b: a.day > b.day) (filter (m: m.day != null) (genList made (length parts - 1))) ++ [null]);
+      dist = find (f: match ".*English[.]dist" f != null) (map (f: head (cut "<" f)) (tail (cut "https://swdist.apple.com${new.at}/" new.more)));
+    in
+      if new == null || dist == null then unreadable
+      else get "https://swdist.apple.com${new.at}/${dist}" (told:
+        is pin (find (v: v != null) (map (part ".*CLTools_Executables.* version=\"([0-9]*[.][0-9]*)[.].*") (lines told))) "https://swcdn.apple.com${new.at}/${head g}"));
+    "https://api\\.snapcraft\\.io/.*" = pin: _: ask ["json" "https://api.snapcraft.io/v2/snaps/info/spotify?fields=version,download" "Snap-Device-Series: 16"] (said: let
+      stable = find (c: dig c ["channel" "name"] == "stable") ((fromJSON said).channel-map or []);
+    in
+      is pin (dig stable ["version"]) (dig stable ["download" "url"]));
+  };
 
   # ---- versions, as they are written in addresses
   number = "20[0-9][0-9]_[0-9][0-9]_[0-9][0-9]\\.[0-9a-f]{7}|[0-9]+([._-][0-9]+)*(p[0-9]+|[a-z])?";
@@ -100,7 +156,7 @@ with steps; let
     if m == null then null
     else {repo = replaceStrings [".git\n" "\n"] ["" ""] "${head m}\n"; rest = replaceStrings ["%2B"] ["+"] (elemAt m 5);};
   # the commit of its branch, and {tag = commit;}
-  refs = pin: repo: next: ask "refs ${q repo} ${q (pin.branch or "")}" (said: let all = map (cut " ") (lines said); in
+  refs = pin: repo: next: ask ["refs" repo (pin.branch or "")] (said: let all = map (cut " ") (lines said); in
     next (head (head all)) (listToAttrs (map (t: {name = elemAt t 1; value = head t;}) (tail all))));
   commits = pin: repo: commit: refs pin repo (branch: tags: let
     tag = if pin ? branch then null else find (t: tags.${t} == commit && spot t pin.version != null) (attrNames tags);
@@ -122,7 +178,7 @@ with steps; let
       if new.name == tag then pin // {inherit tag;}
       else pin // {inherit (new) version; tag = new.name; url = head (cut tag (replaceStrings ["%2B"] ["+"] pin.url)) + new.name + behind;};
     # a tag can be there before its files are, or without any
-    there = name: let it = to [name]; in if it.url == pin.url then done it else ask "age ${q it.url}" (day: if lines day == [] then no "its files are not there" else done it);
+    there = name: let it = to [name]; in if it.url == pin.url then done it else ask ["age" it.url] (day: if lines day == [] then no "its files are not there" else done it);
   in
     if tag == "" then no "its tag is not among the maker's"
     else if s == null then no "no version in the tag ${tag}"
@@ -145,14 +201,27 @@ with steps; let
   in
     if parts == [] then no "no version in the address"
     else if spot place pin.version == null then inside pin "${at}/${place}" (tail parts)
-    else ask "links ${q (from "${at}/")}" (said: first (map deeper (take 4 (could pin place (lines said)))) "not even the one we have is listed");
+    else ask ["links" (from "${at}/")] (said: first (map deeper (take 4 (could pin place (lines said)))) "not even the one we have is listed");
   # SourceForge has a list of whole addresses
-  forge = pin: project: ask "forge ${q project}" (said: let
+  forge = pin: project: get "https://sourceforge.net/projects/${project}/rss" (said: let
+    all = filter (at: at != null) (map (l: between "/files/" "/download" (head (cut "<" l))) (tail (cut "<link>" said)));
     file = baseNameOf pin.url;
-    new = newest pin file (map baseNameOf (lines said));
+    new = newest pin file (map baseNameOf all);
   in
     if new.name == file then done pin
-    else done (pin // {inherit (new) version; url = "https://downloads.sourceforge.net/project/${project}/${find (f: baseNameOf f == new.name) (lines said)}";}));
+    else done (pin // {inherit (new) version; url = "https://downloads.sourceforge.net/project/${project}/${find (f: baseNameOf f == new.name) all}";}));
+  # what nixpkgs has finished. Who builds it says what came last of a job, which is one package for one system: so nobody has to
+  # guess which of many of that name it is. The same version built anew is no news
+  finished = pin: ask ["json" "https://hydra.nixos.org/job/nixpkgs/unstable/${pin.branch}/latest" "Accept: application/json"] (said: let
+    built = fromJSON said;
+    name = after (stringLength "/nix/store/" + 33);
+    outputs = listToAttrs (map (o: {name = name o.path; value = o.path;}) (attrValues (built.buildoutputs or {})));
+    new = newest pin (name pin.path) (attrNames outputs);
+    path = outputs.${new.name} or null;
+  in
+    if path == null then no "its job builds something else now"
+    else if !(newer new.version pin.version) then done pin
+    else done (pin // {inherit (new) version; inherit path; url = "https://cache.nixos.org/${substring (stringLength "/nix/store/") 32 path}.narinfo";}));
 in {
   inherit hosted spot;
   # the pin as its makers would have it now
@@ -164,7 +233,8 @@ in {
     parts = cut "/" pin.url;
   in
     if pin.line or null == pin.version then done pin
-    else if at != null then own pin ours.${at} (match at pin.url)
+    else if pin ? path then finished pin
+    else if at != null then ours.${at} pin (match at pin.url)
     else if project != null then forge pin (elemAt project 1)
     else if commit != null then commits pin (host.repo or pin.url) commit
     else if host != null then tagged pin host

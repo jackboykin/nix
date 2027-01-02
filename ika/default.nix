@@ -1,16 +1,28 @@
 # What the makers have, what of it goes together, and what closes a hole. Everything that comes from outside is in `answers`,
 # and `wants` is what is still to be asked
-{
-  answers,
-  names ? "", # what was asked for; all, if nothing
-  set ? "", # the moves that are taken, by name
+args @ {
+  answers, # where they are
+  only ? "", # what was asked for, each on a line; all, if nothing
+  set ? "", # the moves that are taken
+  why ? "", # not
+  ... # for `add` and `back`, see there
 }: let
+  names = steps.lines only;
   steps = import ./steps.nix;
   makers = import ./makers.nix steps;
-  inherit (steps) after all any ask attrNames attrValues concatMap cut done drop elem elemAt filter find fromJSON groupBy has head isString join length lines listToAttrs match no numbers part pathExists q readFile replaceStrings sort split stringLength substring take walk;
+  inherit (steps) after all any ask between attrNames attrValues concatMap cut done drop elem elemAt filter find fromJSON groupBy has head isString join json length lines listToAttrs match no numbers part pathExists readFile replaceStrings sort split stringLength substring take walk;
   inherit (makers) hosted spot;
   words = s: filter (w: w != "") (cut " " s);
   unique = list: attrNames (listToAttrs (map (name: {inherit name; value = null;}) list));
+  # each in a file that is called what its answer will be
+  questions = list: listToAttrs (map (words: {name = steps.key words; value = join "\n" words;}) (wanted list));
+  # texts by the path of their file, as directories
+  tree = all: builtins.mapAttrs (_: group:
+    if (head group).rest == "" then (head group).text else tree (listToAttrs (map (f: {name = f.rest; value = f.text;}) group))) (groupBy (f: f.first) (map (path: {
+      first = head (cut "/" path);
+      rest = join "/" (drop 1 (cut "/" path));
+      text = all.${path};
+    }) (attrNames all)));
   wanted = filter (w: w != null);
 
   # ---- what is here
@@ -21,10 +33,10 @@
   noes = fromJSON (readFile ./noes.json); # an address, and why not
 
   # ---- holes: both lists are fetched whole, so nobody is told what is here
-  alpine = part: next: ask "json https://secdb.alpinelinux.org/edge/${part}.json" (said: next (map (p: p.pkg) (fromJSON said).packages));
-  lists = walk answers (alpine "main" (main: alpine "community" (community: ask "json https://security-tracker.debian.org/tracker/data/json" (debian: done {
+  alpine = part: next: json "https://secdb.alpinelinux.org/edge/${part}.json" (said: next (map (p: p.pkg) said.packages));
+  lists = walk answers (alpine "main" (main: alpine "community" (community: json "https://security-tracker.debian.org/tracker/data/json" (debian: done {
     alpine = listToAttrs (map (p: {inherit (p) name; value = p.secfixes;}) (main ++ community));
-    debian = fromJSON debian;
+    inherit debian;
   }))));
   # {hole = [the versions that have it closed];}, by what a package is called there
   closed = name: let
@@ -81,12 +93,13 @@
     parts = cut "/" pin.url;
     speaks = filter (i: i > 2 && spot (elemAt parts i) pin.version != null) (builtins.genList (i: i) (length parts - 1));
   in
-    if host != null || pin ? rev then {at = dirOf (host.repo or pin.url); dir = null;}
+    if pin ? path then {at = "nixpkgs/${head (cut "." pin.branch)}"; dir = null;}
+    else if host != null || pin ? rev then {at = dirOf (host.repo or pin.url); dir = null;}
     else if speaks == [] then {at = dirOf pin.url; dir = null;}
     else {at = join "/" (take (head speaks) parts); dir = join "/" (take (elemAt speaks (length speaks - 1) + 1) parts);};
   # one release is one move: the same directory, or the same version from the same owner
   together = e: let p = place e.to; in if p.dir != null then p.dir else "${p.at} ${e.to.version}${if e.to.version == e.pin.version then e.name else ""}";
-  named = e: elem e.name (words names);
+  named = e: elem e.name names;
   # what only the Mac reads can be called what one of ours is
   title = e: if e.file == "pins.json" && any (o: o.name == e.name && o.file != e.file) every then "lepus/${e.name}" else e.name;
   moves = map (es: let
@@ -102,30 +115,45 @@
     name = if length es == 1 || was.dir == null then title e else if by == "stable" then "kde" else by;
     was = e.pin.version;
     now = if e.to.version != e.pin.version then e.to.version else if commit == null then "another build" else substring 0 12 commit;
-    day = if host == null && !(e.to ? rev) then walk answers (ask "age ${q e.to.url}" done) else if e.to ? tag then walk answers (ask "age ${q (host.repo or e.to.url)} ${q e.to.tag}" done) else {};
+    day = if host == null && !(e.to ? rev) then walk answers (ask ["age" e.to.url] done) else if e.to ? tag then walk answers (ask ["age" (host.repo or e.to.url) e.to.tag] done) else {};
     signed = all (x: x.pin ? signer) es;
     held = any (x: x.pin.held or false) es && !(any named es);
     why = if any named es then null else find (w: w != null) (map (x: noes.${x.to.url} or null) es ++ [(if late == [] then null else "not there yet: ${join " " (map (x: x.name) late)}")]);
   }) (attrValues (groupBy together fresh));
-  asked = filter (m: names == "" || any named m.pins || elem m.name (words names)) moves;
+  asked = filter (m: names == [] || any named m.pins || elem m.name names) moves;
   open = filter (m: m.why == null && !m.held) asked;
 
   # ---- taking it: got once, hashed, and vouched for by who did so before
   archive = ".*/(archive|raw|snapshot|tarball)/.*"; # made by a host, so it is the tag that is signed
   vouched = pin: next: let
     host = hosted pin.url;
-    by = command: ask "${command} ${q pin.url}" (_: next);
+    sum = how: next: ask ["sum" how pin.url] (said: next (head (lines said)));
     ours = pin.rev or (part ".*([0-9a-f]{40}).*" pin.url);
-    byTag = if !(pin ? tag) then no "no longer signed" else ask "tagged ${q (host.repo or pin.url)} ${q pin.tag} ${pin.signer}" (commit:
+    byTag = if !(pin ? tag) then no "no longer signed" else ask (["tagged" (host.repo or pin.url) pin.tag] ++ words pin.signer) (commit:
       if ours == null || ours == head (lines commit) then next else no "the signed tag is for another commit");
+    # npm signs a name, a version and a hash
+    byNpm = let name = between "https://registry.npmjs.org/" "/-/" pin.url; in
+      json "https://registry.npmjs.org/${name}/${pin.version}" (told: sum "sha512" (hash: let
+        theirs = told.dist.integrity or "";
+      in
+        if builtins.convertHash {inherit hash; hashAlgo = "sha512"; toHashFormat = "sri";} != theirs then no "npm has another file there"
+        else ask (["sealed" "npm-registry" "${name}@${pin.version}:${theirs}"] ++ map (s: s.sig) (told.dist.signatures or [])) (_: next)));
+    # and Anthropic a list of hashes
+    byList = let system = dirOf pin.url; in
+      ask ["certified" "${dirOf system}/manifest.json" pin.signer] (said: sum "sha256" (hash: let all = fromJSON said; in
+        if all.version or "" == pin.version && all.platforms.${baseNameOf system}.checksum or "" == hash then next else no "Anthropic has another file there"));
+    # GitHub says which workflow of a repository made a file
+    byWorkflow = workflow: let repo = join "/" (take 2 (cut "/" workflow)); in
+      sum "sha256" (hash: json "https://api.github.com/repos/${repo}/attestations/sha256:${hash}" (told:
+        ask (["attested" pin.url repo "https://github.com/${workflow}"] ++ map (a: builtins.toJSON a.bundle) told.attestations) (_: next)));
   in
     if !(pin ? signer) then next
-    else if pin.signer == "npm-registry" then by "npm ${q pin.version}"
-    else if pin.signer == "anthropic" then by "anthropic ${q pin.version}"
-    else if has "github:" pin.signer then by "attested ${q (after 7 pin.signer)}"
+    else if pin.signer == "npm-registry" then byNpm
+    else if pin.signer == "anthropic" then byList
+    else if has "github:" pin.signer then byWorkflow (after 7 (replaceStrings ["$version"] [pin.version] pin.signer))
     else if pin ? rev || host != null && match archive pin.url != null then byTag
-    else steps.try (ask "signed ${q pin.url} ${pin.signer}" (_: next)) byTag;
-  get = pin: ask "take ${if pin ? rev then "git" else if pin ? flat then "flat" else pin.type or "tar"} ${q pin.url} ${pin.rev or ""}" (said: let
+    else steps.try (ask (["signed" pin.url] ++ words pin.signer) (_: next)) byTag;
+  get = pin: if pin ? path then ask ["take" "nixpkgs" pin.path ""] (_: done {inherit (pin) path; inherit pin;}) else ask ["take" (if pin ? rev then "git" else if pin ? flat then "flat" else pin.type or "tar") pin.url (pin.rev or "")] (said: let
     l = lines said;
     date = elemAt l 1;
     # of what has no versions but commits, it is when that was made
@@ -160,15 +188,16 @@
   in
     m // {inherit parts; wants = concatMap (e: wanted [(e.got.wants or null)]) parts; why = if bad == null then null else "${bad.name}: ${bad.got.why}";}) open;
   ready = filter (m: m.wants == [] && m.why == null) taking;
-  chosen = filter (m: elem m.name (words set)) ready;
+  chosen = filter (m: elem m.name (lines set)) ready;
 
   # ---- pins, as they are written, with these moves in them
   order = ["version" "url" "rev" "branch" "hash" "type" "flat" "path" "line" "signer" "of" "flake" "held"];
   write = file: new: let
     string = builtins.toJSON;
-    pins = have.${file} // listToAttrs (concatMap (m: map (e: {inherit (e) name; value = e.got.value.pin;}) (filter (e: e.file == file) m.parts)) ms);
+    pins = have.${file} // listToAttrs new;
     one = name: "  ${string name}: {\n${join ",\n" (map (k: "    ${string k}: ${string pins.${name}.${k}}") (filter (k: pins.${name} ? ${k}) order))}\n  }";
-  in "cat >${q file} <<'END-OF-PINS'\n{\n${join ",\n" (map one (attrNames pins))}\n}\nEND-OF-PINS\n";
+  in "{\n${join ",\n" (map one (attrNames pins))}\n}\n";
+  taken = file: concatMap (m: map (e: {inherit (e) name; value = e.got.value.pin;}) (filter (e: e.file == file) m.parts)) chosen;
 
   # ---- what one sees
   pad = n: s: s + join "" (builtins.genList (_: " ") (if stringLength s < n then n - stringLength s else 1));
@@ -176,36 +205,71 @@
   count = m: if length m.pins > 1 then " (${toString (length m.pins)})" else "";
   row = m: "  ${pad 27 (m.name + count m)}${pad 46 "${pad 19 m.was}→ ${m.now}"}${pad 10 (if m.signed then "signed" else "")}${pad 12 (head (lines (m.day.value or "") ++ [""]))}${if m.why != null then m.why else some m.closes}";
   section = name: list: line: if list == [] then "" else "${name}\n${join "\n" (map line (sort (a: b: a.name < b.name) list))}\n\n";
-in {
-  inherit found;
-  remember = builtins.toJSON looked;
-  wants = join "\n" (unique (wanted [(lists.wants or null)] ++ concatMap (e: e.wants) looked ++ concatMap (m: wanted [(m.day.wants or null)]) moves));
-  wantsToTake = join "\n" (unique (concatMap (m: m.wants) taking));
   table = section "closes holes" (filter (m: m.closes != []) open) row
     + section "new" (filter (m: m.closes == []) open) row
     + section "left out" (filter (m: m.why != null) asked) row
     + section "stays, unless it is named" (filter (m: m.held) asked) row
-    + (if names != "" then "" else
+    + (if names != [] then "" else
       section "has holes, and nothing newer that closes them" (filter (e: e.bad != [] && !(any (x: x.name == e.name) fresh)) looked) (e: "  ${pad 27 e.name}${pad 19 e.pin.version}${some e.bad}")
       + section "nobody knows" (filter (e: e.why != null) looked) (e: "  ${pad 27 e.name}${e.why}"))
     + "${toString (length looked)} looked at, ${toString (length open)} to take\n";
-  offered = join " " (map (m: m.name) moves);
-  ready = join " " (map (m: m.name) ready);
-  refused = join "" (map (m: "not now: ${m.why}\n") (filter (m: m.why != null) taking));
-  pins = join "" (map (f: write f chosen) files);
-  # by what a move is known in a derivation: its source there, or the address it is fetched from
-  marks = join "" (concatMap (m: concatMap (e: map (s: "${m.name}\t${s}\n") (filter (s: s != "") [e.got.value.path e.got.value.pin.url])) m.parts) chosen);
+
+  wants = questions ([(lists.wants or null)] ++ concatMap (e: e.wants) looked ++ map (m: m.day.wants or null) moves);
+  wantsToTake = questions (concatMap (m: m.wants) taking);
+
   # one commit for all: together is how they were built and lived with
-  commits = let
+  commit = let
     line = m: "${m.name} ${m.was} → ${m.now}";
     holes = filter (m: m.closes != []) chosen;
     title = if length chosen == 1 then "${(head chosen).name}: ${(head chosen).now}" else "ika: ${toString (length chosen)} updates";
     closes = if holes == [] then [] else ["Closes holes in ${join ", " (map (m: m.name) holes)}." ""];
-  in
-    if chosen == [] then ""
-    else join "" (map (f: write f chosen) (unique (concatMap (m: map (e: e.file) m.parts) chosen)))
-      + "git add $PINS ika/noes.json; git commit -q -F - <<'END-OF-PINS' || exit\n${join "\n" ([title ""] ++ closes ++ map line chosen)}\nEND-OF-PINS\n";
+  in "${join "\n" ([title ""] ++ closes ++ map line chosen)}\n";
+
+  # what comes new into a list, at its address: told are file, name, version, url and kind
+  added = walk answers (ask ["take" args.kind args.url ""] (said: done ({
+    inherit (args) version url;
+    hash = head (lines said);
+  } // {file = {type = "file";}; flat = {flat = true;};}.${args.kind} or {})));
+in {
+  # each of these is what is still to be asked, or else what was wanted. A name is a file, and a set a directory
+  look = if wants != {} then {inherit wants;} else {
+    inherit table;
+    offered = join "\n" (map (m: m.name) moves);
+    answers.${found} = builtins.toJSON looked;
+  };
+  take = if wantsToTake != {} then {wants = wantsToTake;} else {
+    ready = join "\n" (map (m: m.name) ready);
+    refused = join "\n" (map (m: m.why) (filter (m: m.why != null) taking));
+  };
+  add = if added ? wants then {wants = questions [added.wants];}
+    else if added ? why then {inherit (added) why;}
+    else {files = tree {${args.file} = write args.file [{inherit (args) name; inherit (added) value;}];};};
+
+  # with the chosen moves: what the files say, and by what each is known in a derivation: its source there, or the address it is
+  # fetched from
+  chosen = {
+    files = tree (listToAttrs (map (name: {inherit name; value = write name (taken name);}) (unique (concatMap (m: map (e: e.file) m.parts) chosen))));
+    marks = join "\n" (concatMap (m: map (text: "${m.name}\t${text}") (filter (s: s != "") (concatMap (e: [e.got.value.path e.got.value.pin.url]) m.parts))) chosen);
+    message = commit;
+  };
   # a no is for what is offered now. What is not any more needs none
-  no = name: why: let offered = listToAttrs (map (e: {name = e.to.url; value = null;}) fresh); in
-    builtins.toJSON (builtins.intersectAttrs offered noes // listToAttrs (map (e: {name = e.to.url; value = why;}) (find (m: m.name == name) moves).pins));
+  no = let
+    offered = listToAttrs (map (e: {name = e.to.url; value = null;}) fresh);
+    move = find (m: m.name == only) moves;
+    all = builtins.intersectAttrs offered noes // listToAttrs (map (e: {name = e.to.url; value = why;}) move.pins);
+  in
+    if move == null then {why = "nobody offers ${only}";}
+    else {files = tree {"ika/noes.json" = "{\n${join ",\n" (map (k: "  ${builtins.toJSON k}: ${builtins.toJSON all.${k}}") (attrNames all))}\n}\n";};};
+  # the pins of `only` as they were before it was taken: its own, or all that went with it from one version to the other. Told
+  # are both, was and now, and old, which has the files of then
+  back = let
+    name = replaceStrings ["lepus/"] [""] only;
+    of = file: let
+      old = fromJSON (readFile "${args.old}/${file}");
+      goes = n: old ? ${n} && (n == name || !(old ? ${name}) && old.${n}.version == args.was && have.${file}.${n}.version == args.now);
+    in
+      map (n: {name = n; value = old.${n};}) (filter goes (attrNames have.${file}));
+    # what is called the same is lepus's in pins.json
+    changed = filter (file: pathExists "${args.old}/${file}" && (file == "pins.json") == (name != only || !(any (e: e.name == name && e.file != "pins.json") every))) files;
+  in {files = tree (listToAttrs (map (name: {inherit name; value = write name (of name);}) changed));};
 }

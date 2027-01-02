@@ -1,9 +1,10 @@
 {
-  config,
   pkgs,
+  workshop,
   ...
-}: {
-  users.users.jack.packages = [
-    (pkgs.writeShellScriptBin "ika" ''exec ${config.users.users.jack.home}/scri/ika/ika "$@"'')
-  ];
+}: let
+  program = import ../ika/program.nix workshop {};
+in {
+  users.users.jack.packages = [(pkgs.linkFarm "ika" {"bin/ika" = program;})];
+  castle.links."scri/.git/hooks/pre-commit" = program;
 }

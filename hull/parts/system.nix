@@ -1,11 +1,24 @@
 {
   config,
+  lib,
   pkgs,
   workshop,
   ...
 }: let
   inherit (config.system) build;
-  inherit (config.networking) hostName;
+  inherit (config.networking) firewall hostName;
+  doors = pkgs.writeText "doors" (lib.concatLines (
+    lib.mapAttrsToList (name: one: "${name} runs ${
+      if one.capabilities == ""
+      then "as root"
+      else "with ${one.capabilities}"
+    }")
+    config.security.wrappers
+    ++ map (port: "udp ${toString port} is open") firewall.allowedUDPPorts
+    ++ lib.concatLists (
+      lib.mapAttrsToList (at: on: map (port: "tcp ${toString port} is open on ${at}") on.allowedTCPPorts) firewall.interfaces
+    )
+  ));
 in {
   environment = {
     etc.os-release.text = ''
@@ -55,6 +68,7 @@ in {
   system.build.toplevel = pkgs.runCommand "system-${hostName}" {} ''
     mkdir -p $out/bin
     ln -s ${build.view} $out/view
+    ln -s ${doors} $out/doors
     cp ${workshop.kit.into} $out/bin/switch-to-configuration
   '';
 }
