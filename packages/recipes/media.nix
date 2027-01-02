@@ -96,7 +96,6 @@ in {
     tools = [boost python];
     flags = off ["ENABLE_QT5" "ENABLE_QT6" "ENABLE_GPGME" "ENABLE_GOBJECT_INTROSPECTION" "BUILD_MANUAL_TESTS" "BUILD_CPP_TESTS"];
   };
-  djvulibre = p "djvulibre" {uses = [libjpeg-turbo]; tools = [pkgconf]; before = "cd djvulibre-*"; flags = ["--disable-desktopfiles" "--without-tiff"];};
 
   # ---- numbers
 

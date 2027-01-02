@@ -58,26 +58,11 @@
     "hash": "sha256-0GO299lTzKh6YwNytuDHu+JlBT+d9E4R1VDWrXueVlM=",
     "signer": "0AAC775BB6437A8D9AF7A3ACFE0784117FBCE11D"
   },
-  "cython": {
-    "version": "3.3.2",
-    "url": "https://github.com/cython/cython/archive/refs/tags/3.3.2-1.tar.gz",
-    "hash": "sha256-+27CYKdXCg8Jr3isyOV3AQxuiOu1L1/Su1Za5q6TcQw="
-  },
-  "discount": {
-    "version": "3.0.2.0",
-    "url": "https://github.com/Orc/discount/archive/refs/tags/v3.0.2.0.tar.gz",
-    "hash": "sha256-VApMh5Q+4ZKVIhXbXwqcm6TIP3kcZHs5vZojpSP1F+8="
-  },
   "dolphin": {
     "version": "26.12.0",
     "url": "https://download.kde.org/stable/release-service/26.12.0/src/dolphin-26.12.0.tar.xz",
     "hash": "sha256-LMQ4WWy1pZimOGPLXtyaT1KR3DDeSctrU8cU08gOXy8=",
     "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
-  },
-  "ebook-tools": {
-    "version": "0.2.2",
-    "url": "https://downloads.sourceforge.net/project/ebook-tools/ebook-tools/0.2.2/ebook-tools-0.2.2.tar.gz",
-    "hash": "sha256-R8eEyTcVwDAoxy7JFOd0u2WQu3D7SjCroDf3v03CsJ0="
   },
   "extra-cmake-modules": {
     "version": "6.33.0",
@@ -551,17 +536,6 @@
     "url": "https://download.kde.org/stable/plasma/6.8.4/ocean-sound-theme-6.8.4.tar.xz",
     "hash": "sha256-fSOO9ovgkUEyLq30eAsJQbKK05mEVZ+3E1Qy2fejvKo=",
     "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
-  },
-  "okular": {
-    "version": "26.12.0",
-    "url": "https://download.kde.org/stable/release-service/26.12.0/src/okular-26.12.0.tar.xz",
-    "hash": "sha256-2oW0x/cfEPFDIZmP81zHuARMUcq4R+pMZJzyhIj0PY8=",
-    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
-  },
-  "opencv": {
-    "version": "5.1.0",
-    "url": "https://github.com/opencv/opencv/archive/refs/tags/5.1.0.tar.gz",
-    "hash": "sha256-36KmbxhKCerIrpItFGyQL7duGKS9AQB75+cGqSI/y74="
   },
   "plasma-activities": {
     "version": "6.8.4",

@@ -9,11 +9,6 @@
     "url": "https://github.com/videolan/dav1d/archive/refs/tags/1.6.0.tar.gz",
     "hash": "sha256-1mMzgzSpx3U5POskhZSEJTUSkQROqLB0SLW0Zwkxt2Q="
   },
-  "djvulibre": {
-    "version": "3.5.30",
-    "url": "https://downloads.sourceforge.net/djvu/djvulibre-3.5.30.tar.gz",
-    "hash": "sha256-pAeC/7Z3o0/dNm6AV+jrbSnwy+cazd2hhtrUp/3ojPE="
-  },
   "exiv2": {
     "version": "0.28.9",
     "url": "https://github.com/exiv2/exiv2/archive/refs/tags/v0.28.9.tar.gz",

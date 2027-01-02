@@ -59,7 +59,7 @@ in {
       Icon = "firefox-nightly";
       StartupWMClass = "firefox-nightly";
       Categories = "Network;WebBrowser;";
-      MimeType = "application/xhtml+xml;text/html;text/xml;x-scheme-handler/http;x-scheme-handler/https;";
+      MimeType = "application/pdf;application/xhtml+xml;text/html;text/xml;x-scheme-handler/http;x-scheme-handler/https;";
       Actions = "new-window;new-private-window;";
     }}
     cat >>share/applications/firefox-nightly.desktop <<'END'

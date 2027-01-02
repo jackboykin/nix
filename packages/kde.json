@@ -619,20 +619,6 @@
   "libplasma"
  ],
  "ocean-sound-theme": [],
- "okular": [
-  "breeze-icons",
-  "karchive",
-  "kbookmarks",
-  "kcolorscheme",
-  "kcrash",
-  "ki18n",
-  "kio",
-  "kparts",
-  "ktextwidgets",
-  "kwidgetsaddons",
-  "kxmlgui",
-  "threadweaver"
- ],
  "plasma-activities": [
   "kconfig",
   "kcoreaddons",
