@@ -61,9 +61,12 @@ with self; let
     plasma-desktop = {uses = [qt5compat libxkbfile xkeyboard-config libcanberra systemd]; tools = [wayland-protocols]; flags = ["-DBUILD_KCM_TABLET=OFF"];};
     plasma-integration = {uses = [qt5compat wayland]; tools = [wayland-protocols]; flags = ["-DBUILD_QT5=OFF"];};
     plasma-pa = {uses = [libpulse pulseaudio-qt libcanberra];};
-    plasma-workspace = {uses = [libice libsm libxtst libxi qtlocation accountsservice libxcrypt fontconfig qt5compat qtpositioning libqalculate pipewire libxcursor libxft icu systemd libcanberra xcb-util-image xcb-util]; tools = [wayland-protocols]; flags = ["-DBUILD_GEOTIMEZONED=OFF"];};
-    powerdevil = {uses = [qcoro systemd libcap libxcb];};
-    prison = {uses = [libdmtx qrencode zxing-cpp qtmultimedia];};
+    plasma-workspace = {
+      after = "cd /build/out/usr; rm share/applications/kcm_users.desktop lib/qt6/plugins/plasma/kcms/systemsettings/kcm_users.so"; # who there is stands in the configuration
+      uses = [libice libsm libxtst libxi libxcursor libxft xcb-util xcb-util-cursor xcb-util-image qtlocation fontconfig qt5compat qtpositioning libqalculate pipewire icu systemd libcanberra]; tools = [wayland-protocols]; flags = ["-DWITH_X11=ON" "-DBUILD_GEOTIMEZONED=OFF"];
+    };
+    powerdevil = {uses = [qcoro systemd libcap];};
+    prison = {uses = [qrencode zxing-cpp qtmultimedia]; flags = ["-DWITH_DMTX=OFF"];};
     pulseaudio-qt = {uses = [libpulse];};
     solid = {uses = [systemd util-linux]; tools = [flex bison];};
     sonnet = {uses = [aspell];};

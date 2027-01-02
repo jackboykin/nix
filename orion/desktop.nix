@@ -1,9 +1,6 @@
 {pkgs, ...}: {
-  systemd.services.accounts-daemon.serviceConfig.ReadOnlyPaths = "";
-
   environment = {
     systemPackages = with pkgs; [
-      accountsservice
       dconf
       desktop-file-utils
       gtk3

@@ -1,9 +1,4 @@
 {
-  "accountsservice": {
-    "version": "26.27.3",
-    "url": "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/archive/26.27.3/accountsservice.tar.gz",
-    "hash": "sha256-/n0YCPZaf1SsTScidFUZcxfJkpv/+Bnb6Z7oKL+clgE="
-  },
   "at-spi2-core": {
     "version": "2.62.2",
     "url": "https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-2.62.2.tar.xz",

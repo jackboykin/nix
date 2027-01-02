@@ -4,7 +4,7 @@
   lean,
   auto,
   source,
-  sources,
+  vendored,
   ...
 }: self:
 with self; {
@@ -22,13 +22,7 @@ with self; {
     '';
   };
   # busybox's xxd ends with a comma already
-  rtkit = lean "rtkit" {before = "sed -i 's/^,0x00};/0x00};/' rtkit-daemon.c"; uses = [dbus libcap polkit systemd]; flags = ["-Dlibsystemd=enabled" "-Dinstalled_tests=false"];};
-  accountsservice = lean "accountsservice" {
-    before = "printf '#!/bin/sh\necho ${sources.accountsservice.version}\n' >generate-version.sh"; # it asks git
-    uses = [glib polkit json-c dbus libxcrypt systemd];
-    tools = [gettext];
-    flags = ["-Dintrospection=false" "-Dvapi=false" "-Dtests=false"];
-  };
+  rtkit = lean "rtkit" {uses = [dbus libcap polkit systemd]; tools = [xxd]; flags = ["-Dlibsystemd=enabled" "-Dinstalled_tests=false"];};
   upower = lean "upower" {
     uses = [glib libgudev polkit systemd];
     tools = [gettext];
@@ -112,12 +106,9 @@ with self; {
   # how GTK reads icons
   librsvg = lean "librsvg" {
     uses = [cairo pango gdk-pixbuf libxml2 harfbuzz freetype glib];
-    tools = [cargo-c meson];
-    after = ''
-      meson setup /build/made --prefix=/usr --libdir=lib --buildtype=release -Dauto_features=disabled -Dtriplet=x86_64-unknown-linux-gnu -Dpixbuf=enabled -Dpixbuf-loader=enabled -Drsvg-convert=disabled -Dtests=false
-      ninja -C /build/made -j$NIX_BUILD_CORES
-      DESTDIR=/build/out meson install -C /build/made --no-rebuild
-      sed -i '/^Libs.private/d' /build/out/usr/lib/pkgconfig/librsvg-2.0.pc # for static linking, and in another order each time
-    '';
+    tools = [rust cargo-c];
+    before = vendored {lock = "${source "librsvg"}/Cargo.lock";};
+    flags = ["-Dtriplet=x86_64-unknown-linux-gnu" "-Dpixbuf=enabled" "-Dpixbuf-loader=enabled" "-Drsvg-convert=enabled" "-Dtests=false"];
+    after = "sed -i '/^Libs.private/d' /build/out/usr/lib/pkgconfig/librsvg-2.0.pc"; # for static linking, and in another order each time
   };
 }
