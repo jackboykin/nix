@@ -19,6 +19,7 @@ movq 8(%rsp),%rax
 movq 16(%rsp),%rdi
 movq 24(%rsp),%rsi
 movq 32(%rsp),%rdx
+xorl %r10d,%r10d
 syscall
 ret
 

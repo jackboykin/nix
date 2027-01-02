@@ -16,6 +16,7 @@ movq %rdi,%rax
 movq %rsi,%rdi
 movq %rdx,%rsi
 movq %rcx,%rdx
+xorl %r10d,%r10d
 syscall
 ret
 
