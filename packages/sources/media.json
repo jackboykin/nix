@@ -101,13 +101,8 @@
   },
   "libqalculate": {
     "version": "5.13.2",
-    "url": "https://github.com/qalculate/libqalculate/archive/refs/tags/v5.13.2.tar.gz",
-    "hash": "sha256-CW5gNtOjW2rbGE8D+sT1Mgibg+/0KAlQh9Y9XsKaFes="
-  },
-  "libraw": {
-    "version": "0.22.3",
-    "url": "https://github.com/LibRaw/LibRaw/archive/refs/tags/0.22.3.tar.gz",
-    "hash": "sha256-7ETGLRYVvOAChiE4Fr3wKbfFuysg5QtgL/swf1xQbzc="
+    "url": "https://github.com/Qalculate/libqalculate/releases/download/v5.13.2/libqalculate-5.13.2.tar.gz",
+    "hash": "sha256-zpbsAwbuXOLe/0IIa7Nj8TwPBRRlt6xW+U6zxp8McH8="
   },
   "libsndfile": {
     "version": "1.2.2",

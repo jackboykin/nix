@@ -184,18 +184,6 @@
     "hash": "sha256-bjimKumfyMPhwpJ0LlPmaEgX0uNPnL11fxNG8NFGhUs=",
     "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
-  "kdegraphics-thumbnailers": {
-    "version": "26.12.0",
-    "url": "https://download.kde.org/stable/release-service/26.12.0/src/kdegraphics-thumbnailers-26.12.0.tar.xz",
-    "hash": "sha256-BqJv/QD/aX3pvoS5z7eIphJq0vwEFuCthDir1pdECzU=",
-    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
-  },
-  "kdeplasma-addons": {
-    "version": "6.8.4",
-    "url": "https://download.kde.org/stable/plasma/6.8.4/kdeplasma-addons-6.8.4.tar.xz",
-    "hash": "sha256-j0a/PEYpQj09146DoI0R1oKK7prhjQl7pso03Au6Zf4=",
-    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
-  },
   "kfilemetadata": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kfilemetadata-6.33.0.tar.xz",
@@ -456,12 +444,6 @@
     "version": "1.1.2",
     "url": "https://xorg.freedesktop.org/releases/individual/lib/libICE-1.1.2.tar.xz",
     "hash": "sha256-R+v4qxp/ak7GyoqoxP4+fdHTHKYUgCZVDd6vGb9ix94="
-  },
-  "libkdcraw": {
-    "version": "26.12.0",
-    "url": "https://download.kde.org/stable/release-service/26.12.0/src/libkdcraw-26.12.0.tar.xz",
-    "hash": "sha256-B5XjJ6KTnl/IGowmIGFk7PJ/3YzXXtJGK2TbEFO7mrs=",
-    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
   },
   "libkscreen": {
     "version": "6.8.4",

@@ -83,9 +83,8 @@ in {
     flags = off ["ENABLE_PLUGIN_LOADING" "BUILD_DOCUMENTATION"] ++ map (l: "-DWITH_${l}=ON") ["DAV1D" "LIBDE265" "OpenJPEG_DECODER" "OpenJPEG_ENCODER" "SvtEnc" "X265"];
   };
   libavif = c "libavif" {uses = [dav1d svt-av1 libwebp]; flags = ["-DAVIF_CODEC_DAV1D=SYSTEM" "-DAVIF_CODEC_SVT=SYSTEM" "-DAVIF_LIBYUV=OFF" "-DAVIF_LIBSHARPYUV=SYSTEM"];};
-  libraw = p "libraw" {uses = [lcms2 libjpeg-turbo]; tools = auto; before = "autoreconf -fi"; flags = ["--disable-examples" "--disable-openmp"];};
-  exiv2 = c "exiv2" {uses = [expat brotli]; flags = off ["EXIV2_ENABLE_INIH" "EXIV2_BUILD_EXIV2_COMMAND"];};
-  qrencode = c "qrencode" {flags = off ["WITH_TOOLS"];};
+  exiv2 = c "exiv2" {uses = [expat brotli]; flags = off ["EXIV2_ENABLE_INIH"];};
+  qrencode = c "qrencode" {uses = [libpng];};
   zxing-cpp = c "zxing-cpp" {flags = ["-DZXING_WRITERS=OLD" "-DZXING_EXAMPLES=OFF" "-DZXING_C_API=OFF"];};
 
   # ---- pages

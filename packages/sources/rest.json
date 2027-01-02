@@ -25,11 +25,6 @@
     "url": "https://github.com/KDE/kwi/archive/ec67d6966c71d157df144c0bf048302e8a35c7ae.tar.gz",
     "hash": "sha256-I0GL7mzWAB7GWiDWVZTU+8Nf5+5JC7RubV2IphczBSw="
   },
-  "libbluray": {
-    "version": "1.5.0",
-    "url": "https://get.videolan.org/libbluray/1.5.0/libbluray-1.5.0.tar.xz",
-    "hash": "sha256-QpuSTdb19ioSlBZ/OaNQCttCWlE9KLRvftn5bVB3ydU="
-  },
   "libghostty-vt": {
     "version": "1.1.0",
     "url": "https://release.files.ghostty.org/libghostty-vt/1.1.0/libghostty-vt-1.1.0.tar.gz",
