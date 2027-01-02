@@ -73,16 +73,10 @@ in {
   giflib = p "giflib" {
     build = "make shared-lib; make install-include PREFIX=/usr DESTDIR=/build/out; d=/build/out/usr/lib; mkdir -p $d; cp libgif.so $d/libgif.so.7; ln -s libgif.so.7 $d/libgif.so";
   };
-  libdeflate = c "libdeflate" {flags = off ["LIBDEFLATE_BUILD_STATIC_LIB" "LIBDEFLATE_BUILD_GZIP"];};
-  libwebp = c "libwebp" {uses = [libpng libjpeg-turbo]; flags = off (map (t: "WEBP_BUILD_${t}") ["ANIM_UTILS" "GIF2WEBP" "IMG2WEBP" "VWEBP" "WEBPINFO" "WEBPMUX" "EXTRAS"]);};
-  libtiff = c "libtiff" {uses = [libjpeg-turbo libdeflate libwebp zstd]; flags = off ["tiff-tools" "tiff-tests" "tiff-contrib" "tiff-docs" "lzma" "jbig" "lerc"];};
-  openjpeg = c "openjpeg" {flags = off ["BUILD_CODEC" "BUILD_STATIC_LIBS"];};
-  libjxl = c "libjxl" {
-    uses = [brotli highway lcms2];
-    flags =
-      off (map (t: "JPEGXL_${t}") ["ENABLE_TOOLS" "ENABLE_DOXYGEN" "ENABLE_MANPAGES" "ENABLE_BENCHMARK" "ENABLE_EXAMPLES" "ENABLE_JNI" "ENABLE_SJPEG" "ENABLE_OPENEXR" "ENABLE_SKCMS" "BUNDLE_LIBPNG"])
-      ++ map (t: "-DJPEGXL_FORCE_SYSTEM_${t}=ON") ["BROTLI" "LCMS2" "HWY"];
-  };
+  libdeflate = c "libdeflate" {flags = off ["LIBDEFLATE_BUILD_STATIC_LIB"];};
+  libwebp = c "libwebp" {uses = [libpng libjpeg-turbo giflib];};
+  libtiff = c "libtiff" {uses = [libjpeg-turbo libdeflate libwebp xz zstd]; flags = off ["tiff-tests" "tiff-docs"];};
+  openjpeg = c "openjpeg" {uses = [lcms2 libpng libtiff]; flags = off ["BUILD_STATIC_LIBS"];};
   libde265 = c "libde265" {flags = off ["ENABLE_SDL" "ENABLE_DECODER"];};
   libheif = c "libheif" {
     uses = [libde265 dav1d gdk-pixbuf libjpeg-turbo libpng libtiff libwebp openjpeg svt-av1 x265];

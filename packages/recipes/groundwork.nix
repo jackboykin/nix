@@ -8,7 +8,8 @@
   ...
 }: self:
 with self; let
-  # one of the X11 libraries: they come alike
+  # one of the X11 libraries: they come alike. Nothing runs on X11, but Firefox, all that is Chromium
+  # and Plasma are made with them
   x = name: uses: p name {uses = [xorgproto] ++ uses; tools = [pkgconf util-macros]; flags = ["--disable-specs" "--without-xmlto" "--without-fop" "--enable-malloc0returnsnull=no"];};
   xcb = name: uses: p name {uses = [libxcb] ++ uses; tools = [pkgconf m4 util-macros];};
 in {
@@ -48,7 +49,7 @@ in {
   harfbuzz = lean "harfbuzz" {uses = [freetype glib icu]; flags = ["-Dfreetype=enabled" "-Dglib=enabled" "-Dicu=enabled" "-Dtests=disabled" "-Ddocs=disabled"];};
   fribidi = lean "fribidi" {flags = ["-Ddocs=false" "-Dtests=false"];};
   pixman = lean "pixman" {flags = ["-Dtests=disabled"];};
-  cairo = lean "cairo" {uses = [pixman fontconfig glib libx11 libxext libxrender libxcb]; flags = ["-Dfontconfig=enabled" "-Dfreetype=enabled" "-Dglib=enabled" "-Dpng=enabled" "-Dxcb=enabled" "-Dxlib=enabled" "-Dtests=disabled" "-Dzlib=enabled"];};
+  cairo = lean "cairo" {uses = [pixman fontconfig glib libx11 libxext libxrender]; flags = ["-Dfontconfig=enabled" "-Dfreetype=enabled" "-Dglib=enabled" "-Dpng=enabled" "-Dxlib=enabled" "-Dtests=disabled" "-Dzlib=enabled"];};
   pango = lean "pango" {uses = [cairo harfbuzz fribidi]; flags = ["-Dbuild-testsuite=false" "-Dbuild-examples=false" "-Dintrospection=disabled" "-Dfontconfig=enabled" "-Dfreetype=enabled" "-Dcairo=enabled"];};
 
   # ---- devices
@@ -79,22 +80,18 @@ in {
   xcb-proto = p "xcb-proto" {tools = [python];};
   xtrans = p "xtrans" {tools = [pkgconf util-macros];};
   libxau = x "libxau" [];
-  libxdmcp = x "libxdmcp" [];
-  libxcb = p "libxcb" {uses = [libxau libxdmcp]; tools = [pkgconf python xcb-proto xorgproto util-macros]; flags = ["--without-doxygen"];};
+  libxcb = p "libxcb" {uses = [libxau]; tools = [pkgconf python xcb-proto xorgproto util-macros]; flags = ["--without-doxygen"];};
   libx11 = p "libx11" {uses = [libxcb xorgproto]; tools = [pkgconf xtrans util-macros]; flags = ["--disable-specs" "--without-xmlto" "--without-fop"];};
   libxext = x "libxext" [libx11];
   libxfixes = x "libxfixes" [libx11];
   libxi = x "libxi" [libxext libxfixes];
+  libxtst = x "libxtst" [libxi];
+  libxkbfile = lean "libxkbfile" {uses = [libx11];};
   libxrender = x "libxrender" [libx11];
   libxrandr = x "libxrandr" [libxext libxrender];
   libxcursor = x "libxcursor" [libxrender libxfixes];
   libxcomposite = x "libxcomposite" [libxfixes];
   libxdamage = x "libxdamage" [libxfixes];
-  libxtst = x "libxtst" [libxi];
-  libxinerama = x "libxinerama" [libxext];
-  libxshmfence = x "libxshmfence" [];
-  libxxf86vm = x "libxxf86vm" [libxext];
-  libxkbfile = lean "libxkbfile" {uses = [libx11];};
   xcb-util = xcb "xcb-util" [];
   xcb-util-image = xcb "xcb-util-image" [xcb-util];
   xcb-util-keysyms = xcb "xcb-util-keysyms" [xorgproto];
@@ -105,6 +102,6 @@ in {
   libglvnd = lean "libglvnd" {uses = [libx11 libxext]; flags = ["-Dx11=enabled" "-Dglx=enabled"];};
   libepoxy = lean "libepoxy" {uses = [libglvnd libx11]; flags = ["-Dtests=false" "-Dx11=true" "-Dglx=yes" "-Degl=yes"];};
   vulkan-headers = p "vulkan-headers" {how = "cmake"; tools = [python];};
-  vulkan-loader = p "vulkan-loader" {how = "cmake"; uses = [wayland libxcb libx11 libxrandr]; tools = [vulkan-headers python]; flags = ["-DBUILD_TESTS=OFF" "-DCMAKE_INSTALL_INCLUDEDIR=include" "-DSYSCONFDIR=/etc"];};
+  vulkan-loader = p "vulkan-loader" {how = "cmake"; uses = [wayland]; tools = [vulkan-headers python]; flags = ["-DBUILD_TESTS=OFF" "-DBUILD_WSI_XCB_SUPPORT=OFF" "-DBUILD_WSI_XLIB_SUPPORT=OFF" "-DBUILD_WSI_XLIB_XRANDR_SUPPORT=OFF" "-DCMAKE_INSTALL_INCLUDEDIR=include" "-DSYSCONFDIR=/etc"];};
   spirv-headers = p "spirv-headers" {how = "cmake"; tools = [python];};
 }

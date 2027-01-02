@@ -26,12 +26,6 @@
     "hash": "sha256-xq+RJuAIO19M6tZH3YUyRVvCzbpcSk794htv2AnWioI=",
     "signer": "C01EDE5BB0D91E26D003662EC76BB9FEEAD12EA7"
   },
-  "font-util": {
-    "version": "1.4.2",
-    "url": "https://xorg.freedesktop.org/releases/individual/font/font-util-1.4.2.tar.xz",
-    "hash": "sha256-ccihs79fwGABa8ydMjaHe9+QGpRa1XrmhF+JGu12cLs=",
-    "signer": "3AB285232C46AE43D8E192F4DAB0F78EA6E7E2D2"
-  },
   "fuse3": {
     "version": "3.18.3",
     "url": "https://github.com/libfuse/libfuse/archive/refs/tags/fuse-3.18.3.tar.gz",
@@ -70,11 +64,6 @@
     "version": "1.10.8",
     "url": "https://download.gnome.org/sources/json-glib/1.10/json-glib-1.10.8.tar.xz",
     "hash": "sha256-YJDSlsAVcbMSecR8JOWdBSanrQBfTRvMrwVyqs2UaZw="
-  },
-  "libfontenc": {
-    "version": "1.1.10",
-    "url": "https://xorg.freedesktop.org/releases/individual/lib/libfontenc-1.1.10.tar.xz",
-    "hash": "sha256-zUHqMWbU5fpeNH7nuqxfWla5SbrJ2P5mWkD0Fj6ODA4="
   },
   "libglnx": {
     "version": "0",
@@ -144,15 +133,5 @@
     "version": "1.2.1",
     "url": "https://gitlab.freedesktop.org/xdg/xdg-utils/-/archive/v1.2.1/xdg-utils.tar.gz",
     "hash": "sha256-58ElbrVlk+13DUODSEHBPcDDt9H+Kuee8Rz9CIcoy0I="
-  },
-  "xkbcomp": {
-    "version": "1.5.0",
-    "url": "https://xorg.freedesktop.org/releases/individual/app/xkbcomp-1.5.0.tar.xz",
-    "hash": "sha256-8wPj/D3xoto3zZJXEoTW/u3WSLqb78cWvtIBkacsgeE="
-  },
-  "xwayland": {
-    "version": "26.1.0",
-    "url": "https://xorg.freedesktop.org/releases/individual/xserver/xwayland-26.1.0.tar.xz",
-    "hash": "sha256-PU/NC+2dkJKkX1wXLFZrNweABW2CI57iSfaXY1ux4XQ="
   }
 }

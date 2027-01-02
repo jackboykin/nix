@@ -88,21 +88,7 @@ with self; {
     flags = ["prefix=/usr" "CC=clang" "AR=llvm-ar" "LDFLAGS=-Wl,-soname,liblmdb.so"];
   };
 
-  # ---- windows of X11
-
-  font-util = p "font-util" {tools = [pkgconf util-macros];};
-  libfontenc = p "libfontenc" {uses = [xorgproto]; tools = [pkgconf font-util util-macros];};
-  libxfont2 = p "libxfont2" {uses = [xorgproto libfontenc freetype]; tools = [pkgconf xtrans util-macros];};
-  libxcvt = lean "libxcvt" {};
-  xkbcomp = p "xkbcomp" {uses = [libx11 libxkbfile xkeyboard-config]; tools = [pkgconf util-macros bison];};
-  xwayland = lean "xwayland" {
-    uses = [wayland libxcvt pixman libxkbfile libxfont2 libxau libxdmcp libxshmfence libdrm openssl xkbcomp mesa libepoxy libglvnd];
-    tools = [xtrans xorgproto wayland-protocols font-util];
-    flags = [
-      "-Dglamor=true" "-Dglx=true" "-Ddri3=true" "-Dxvfb=false" "-Dxwayland_ei=false" "-Dlibdecor=false" "-Dsha1=libcrypto" "-Dxdmcp=false" "-Dxdm-auth-1=false"
-      "-Dsystemd_notify=false" "-Dxselinux=false" "-Ddocs=false" "-Ddevel-docs=false" "-Ddocs-pdf=false" "-Dxkb_dir=/usr/share/X11/xkb" "-Ddefault_font_path=built-ins"
-    ];
-  };
+  libxcvt = lean "libxcvt" {}; # how KWin works out the timing of a mode
 
   # ---- GTK
 
@@ -112,10 +98,10 @@ with self; {
     flags = ["-Dpng=enabled" "-Djpeg=enabled" "-Dgif=enabled" "-Dbuiltin_loaders=all" "-Dglycin=disabled" "-Dman=false" "-Dtests=false" "-Dinstalled_tests=false"];
   };
   at-spi2-core = lean "at-spi2-core" {
-    uses = [glib dbus libxml2 libx11 libxtst libxi systemd];
+    uses = [glib dbus libxml2 systemd];
     tools = [gettext];
-    flags = ["-Dx11=enabled" "-Dgtk2_atk_adaptor=false" "-Ddefault_bus=dbus-broker" "-Ddbus_broker=/usr/bin/dbus-broker-launch" "-Ddbus_daemon=/usr/bin/dbus-daemon"];
-    after = "rm -r /build/out/etc /build/out/usr/lib/python3.14"; # who needs it starts it, over D-Bus
+    flags = ["-Dx11=disabled" "-Dgtk2_atk_adaptor=false" "-Ddefault_bus=dbus-broker" "-Ddbus_broker=/usr/bin/dbus-broker-launch" "-Ddbus_daemon=/usr/bin/dbus-daemon"];
+    after = "rm -rf /build/out/etc /build/out/usr/lib/python*"; # who needs it starts it, over D-Bus
   };
   gtk3 = lean "gtk3" {
     uses = [glib pango cups gdk-pixbuf at-spi2-core libepoxy fribidi wayland libxkbcommon libxi libxrandr libxcursor libxcomposite libxdamage gsettings-desktop-schemas shared-mime-info hicolor-icon-theme];

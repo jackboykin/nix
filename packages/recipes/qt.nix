@@ -17,8 +17,8 @@ with self; let
 in {
   libva = p "libva" {
     how = "meson";
-    uses = [libdrm libx11 libxext libxfixes libxcb wayland];
-    flags = ["-Dwith_x11=yes" "-Dwith_wayland=yes" "-Dwith_glx=no" "-Dwith_win32=no" "-Ddriverdir=/usr/lib/dri"];
+    uses = [libdrm wayland];
+    flags = ["-Dwith_x11=no" "-Dwith_wayland=yes" "-Dwith_glx=no" "-Dwith_win32=no" "-Ddriverdir=/usr/lib/dri"];
     after = "rm -rf /build/out/etc";
   };
   # what orion's card takes, and softpipe for where there is none
@@ -29,9 +29,9 @@ in {
     uses = [libdrm libglvnd expat zstd elfutils wayland libdisplay-info lm_sensors vulkan-loader systemd];
     tools = [mako pyyaml packaging python bison flex shaderc libva wayland-protocols];
     flags = [
-      "-Dauto_features=disabled" "-Db_ndebug=true" "-Dplatforms=x11,wayland" "-Dgallium-drivers=radeonsi,zink,softpipe" "-Dvulkan-drivers=amd" "-Dvulkan-layers=device-select" "-Dllvm=disabled"
-      "-Damd-use-llvm=false" "-Dgallium-extra-hud=true" "-Dlmsensors=enabled" "-Dallow-kcmp=enabled" "-Ddisplay-info=enabled" "-Dopengl=true" "-Dglx=dri" "-Degl=enabled" "-Dgbm=enabled" "-Dgles1=enabled" "-Dgles2=enabled" "-Dglvnd=enabled"
-      "-Dshader-cache=enabled" "-Dxlib-lease=enabled" "-Dxmlconfig=enabled" "-Dexpat=enabled" "-Dzlib=enabled" "-Dzstd=enabled" "-Dvideo-codecs=all" "-Dgallium-va=enabled" "-Dbuild-tests=false"
+      "-Dauto_features=disabled" "-Db_ndebug=true" "-Dplatforms=wayland" "-Dgallium-drivers=radeonsi,zink,softpipe" "-Dvulkan-drivers=amd" "-Dvulkan-layers=device-select" "-Dllvm=disabled"
+      "-Damd-use-llvm=false" "-Dgallium-extra-hud=true" "-Dlmsensors=enabled" "-Dallow-kcmp=enabled" "-Ddisplay-info=enabled" "-Dopengl=true" "-Dglx=disabled" "-Degl=enabled" "-Dgbm=enabled" "-Dgles1=enabled" "-Dgles2=enabled" "-Dglvnd=enabled"
+      "-Dshader-cache=enabled" "-Dxmlconfig=enabled" "-Dexpat=enabled" "-Dzlib=enabled" "-Dzstd=enabled" "-Dvideo-codecs=all" "-Dgallium-va=enabled" "-Dbuild-tests=false"
     ];
   };
 
