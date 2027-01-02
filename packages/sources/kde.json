@@ -145,11 +145,6 @@
     "hash": "sha256-czO8aS6POkkr2v0DZIFULnRwMJKOSNtKT4YJ7wSrgw0=",
     "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
-  "kcolorpicker": {
-    "version": "0.3.1",
-    "url": "https://github.com/ksnip/kColorPicker/archive/v0.3.1.tar.gz",
-    "hash": "sha256-FG/A4pDNuhGPOeJNZlsnX3paEy4ibJVWKxn8rVUGpN8="
-  },
   "kcolorscheme": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kcolorscheme-6.33.0.tar.xz",
@@ -281,11 +276,6 @@
     "url": "https://download.kde.org/stable/frameworks/6.33/kidletime-6.33.0.tar.xz",
     "hash": "sha256-TNjJz9RwBcd3EM6KqFDLiCy5iINn0M9XDnLYrVwxAL4=",
     "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
-  },
-  "kimageannotator": {
-    "version": "0.7.2",
-    "url": "https://github.com/ksnip/kImageAnnotator/archive/v0.7.2.tar.gz",
-    "hash": "sha256-SKNNsBXmaS0ZnbMP7cKSfr+MM+ICdvYQ0k2h5s9SDcE="
   },
   "kimageformats": {
     "version": "6.33.0",
@@ -495,11 +485,6 @@
     "url": "https://github.com/DanBloomBerg/leptonica/archive/1.87.0.tar.gz",
     "hash": "sha256-d67gxWmWN3WfSPuHrjpC+emLyQswJbKV7gzm7D4bpI0="
   },
-  "libdmtx": {
-    "version": "0.7.8",
-    "url": "https://github.com/dmtx/libdmtx/archive/v0.7.8.tar.gz",
-    "hash": "sha256-/sV+t7RAr5dTwfUsGz0KEZYgm0DzQWRdiwrbbEbC1OY="
-  },
   "libice": {
     "version": "1.1.2",
     "url": "https://xorg.freedesktop.org/releases/individual/lib/libICE-1.1.2.tar.xz",
@@ -529,11 +514,6 @@
     "hash": "sha256-d6HHiWNa0kblevQAZfZ0bzU9A1qZtYkL59tcs6IXWj4=",
     "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
-  "libproxy": {
-    "version": "0.5.12",
-    "url": "https://github.com/libproxy/libproxy/archive/refs/tags/0.5.12.tar.gz",
-    "hash": "sha256-pkvmeD7O2EUDzw59/e7YcgiHDf2vvIXmd11axGSwCEs="
-  },
   "libsass": {
     "version": "3.6.6",
     "url": "https://github.com/sass/libsass/archive/refs/tags/3.6.6.tar.gz",
@@ -544,21 +524,11 @@
     "url": "https://xorg.freedesktop.org/releases/individual/lib/libSM-1.2.6.tar.xz",
     "hash": "sha256-W9N98+JvhYS9jLm4Aa5KD1nZDPRe7SIgObHE4+tz5oE="
   },
-  "libwacom": {
-    "version": "2.20.1",
-    "url": "https://github.com/linuxwacom/libwacom/archive/libwacom-2.20.1.tar.gz",
-    "hash": "sha256-EI/Sm+YQRmusjzpeN17uxQ3DUSwyDQhn4sxuPbekl18="
-  },
   "libxft": {
     "version": "2.3.9",
     "url": "https://xorg.freedesktop.org/releases/individual/lib/libXft-2.3.9.tar.xz",
     "hash": "sha256-vyioNaff1HR6QYIPVHObw+dLw30A1ioN02tXvGNLAhs=",
     "signer": "19882D92DDA4C400C22C0D56CC2AF4472167BE03"
-  },
-  "libxslt": {
-    "version": "1.1.45",
-    "url": "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz",
-    "hash": "sha256-BNI2jxZdoYMz0PrZ+kOwX9t4Pa+x1L9bJuDJ+MwZ22E="
   },
   "libzip": {
     "version": "1.12.1",
@@ -697,11 +667,6 @@
     "version": "3.6.2",
     "url": "https://github.com/sass/sassc/archive/refs/tags/3.6.2.tar.gz",
     "hash": "sha256-jcs3+orRqKt9C3c2FTdeaj4H2rBP74lW3HF8CHSm7lQ="
-  },
-  "setuptools": {
-    "version": "84.2.1",
-    "url": "https://github.com/pypa/setuptools/archive/refs/tags/v84.2.1.tar.gz",
-    "hash": "sha256-obgIUthGkB2A3DrxtiQDh2wf2BStaDtPdqOPIX52P+c="
   },
   "solid": {
     "version": "6.33.0",

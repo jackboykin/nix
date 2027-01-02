@@ -23,7 +23,7 @@ with self; let
     breeze-gtk = {tools = [sassc pycairo];};
     breeze-icons = {tools = [lxml];};
     ffmpegthumbs = {uses = [ffmpeg taglib];};
-    gwenview = {uses = [kcolorpicker kimageannotator qtmultimedia exiv2 lcms2 libpng libtiff libjpeg-turbo];};
+    gwenview = {uses = [qtmultimedia exiv2 lcms2 libpng libtiff libjpeg-turbo]; flags = ["-DWITHOUT_X11=ON" "-DGWENVIEW_IMAGEANNOTATOR=OFF"];}; # Spectacle can draw on pictures
     karchive = {uses = [bzip2 xz zstd openssl];};
     kauth = {uses = [polkit-qt-1];};
     kde-gtk-config = {uses = [gtk3 gsettings-desktop-schemas]; tools = [sassc];};
@@ -91,16 +91,11 @@ in
 
     # ---- what they need that nobody else does
 
-    cython = pure "cython" "Cython pyximport cython.py" {};
-    setuptools = pure "setuptools" "setuptools _distutils_hack" {after = "echo 'import _distutils_hack; _distutils_hack.do_override()' >$site/distutils-precedence.pth";};
-    lxml = pure "lxml" "src/lxml" {
-      uses = [libxml2 libxslt];
-      tools = [cython setuptools pkgconf];
-      before = "python3 setup.py build_ext --inplace --with-cython -j$NIX_BUILD_CORES; find src/lxml -name '*.c' -delete";
-    };
+    lxml = pure "lxml" "lxml" {};
+    libice = p "libice" {uses = [xorgproto]; tools = [pkgconf util-macros xtrans]; flags = ["--disable-docs" "--disable-specs"];};
+    libsm = p "libsm" {uses = [libice util-linux]; tools = [pkgconf util-macros xtrans]; flags = ["--disable-docs"];};
+    libxft = p "libxft" {uses = [fontconfig freetype libxrender libx11]; tools = [pkgconf util-macros xorgproto];};
     pycairo = p "pycairo" {how = "meson"; uses = [python cairo]; flags = ["-Dtests=false" "-Dpython.install_env=system"];};
-    libxslt = p "libxslt" {uses = [libxml2]; tools = [pkgconf]; flags = ["--without-python" "--without-crypto"];};
-    libdmtx = p "libdmtx" {how = "cmake"; flags = ["-DBUILD_SHARED_LIBS=ON" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"];};
     corrosion = p "corrosion" {how = "cmake"; tools = [rust]; flags = ["-DCORROSION_BUILD_TESTS=OFF"];};
     cxx-rust-cssparser = p "cxx-rust-cssparser" {
       how = "cmake";
@@ -108,12 +103,6 @@ in
       before = vendored {lock = "${source "cxx-rust-cssparser"}/rust/Cargo.lock";};
       flags = ["-DBUILD_DOCS=OFF" "-DBUILD_TESTING=OFF" "-DBUILD_EXAMPLES=OFF"];
     };
-    libice = p "libice" {uses = [xorgproto]; tools = [pkgconf util-macros xtrans]; flags = ["--disable-docs" "--disable-specs"];};
-    libsm = p "libsm" {uses = [libice util-linux]; tools = [pkgconf util-macros xtrans]; flags = ["--disable-docs"];};
-    libwacom = p "libwacom" {how = "meson"; uses = [glib libgudev libevdev]; tools = [python]; flags = ["-Dtests=disabled" "-Ddocumentation=disabled"];};
-    libproxy = p "libproxy" {how = "meson"; uses = [curl duktape glib]; tools = [gsettings-desktop-schemas]; flags = ["-Dauto_features=disabled" "-Drelease=true" "-Dtests=false" "-Ddocs=false" "-Dvapi=false" "-Dintrospection=false" "-Dconfig-gnome=false" "-Dconfig-env=true" "-Dconfig-kde=true" "-Dpacrunner-duktape=true" "-Dcurl=true"];};
-    kcolorpicker = p "kcolorpicker" {how = "cmake"; uses = [qtbase]; tools = [vulkan-headers]; flags = ["-DBUILD_WITH_QT6=ON" "-DBUILD_SHARED_LIBS=ON" "-DBUILD_EXAMPLE=OFF"];};
-    kimageannotator = p "kimageannotator" {how = "cmake"; uses = [kcolorpicker qtsvg]; tools = [qttools vulkan-headers]; flags = ["-DBUILD_WITH_QT6=ON" "-DBUILD_SHARED_LIBS=ON" "-DBUILD_EXAMPLE=OFF"];};
     # what reads the text in a screenshot, if it is English
     leptonica = p "leptonica" {how = "cmake"; uses = [giflib libjpeg-turbo libpng libtiff libwebp openjpeg]; flags = ["-DBUILD_SHARED_LIBS=ON" "-DSW_BUILD=OFF"];};
     tesseract = p "tesseract" {
@@ -132,7 +121,6 @@ in
     };
     ebook-tools = p "ebook-tools" {how = "cmake"; uses = [libxml2 libzip]; tools = [pkgconf]; flags = ["-DCMAKE_POLICY_VERSION_MINIMUM=3.5"];};
     libzip = p "libzip" {how = "cmake"; uses = [bzip2 xz zstd openssl]; flags = ["-DBUILD_REGRESS=OFF" "-DBUILD_EXAMPLES=OFF" "-DBUILD_DOC=OFF" "-DBUILD_OSSFUZZ=OFF" "-DENABLE_GNUTLS=OFF" "-DENABLE_MBEDTLS=OFF"];};
-    libxft = p "libxft" {uses = [fontconfig freetype libxrender libx11]; tools = [pkgconf util-macros xorgproto];};
     libsass = p "libsass" {tools = [autoconf automake libtool perl]; before = "echo ${sources.libsass.version} >VERSION; autoreconf -fi";};
     sassc = p "sassc" {uses = [libsass]; tools = [autoconf automake libtool perl]; before = "echo ${sources.sassc.version} >VERSION; autoreconf -fi"; flags = ["--with-libsass=/usr"];};
   }
