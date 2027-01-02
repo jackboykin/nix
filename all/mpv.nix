@@ -6,19 +6,6 @@
   inherit (import ../theme.nix) fonts;
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
-  uosc =
-    if isDarwin
-    then
-      pkgs.mpvScripts.uosc.overrideAttrs (o: {
-        postInstall = ''
-          mkdir $out/share/mpv/scripts/uosc/bin
-          ln -s ${o.tools}/bin/ziggy $out/share/mpv/scripts/uosc/bin/ziggy-darwin
-          mkdir $out/share/fonts/uosc
-          ln -s $out/share/fonts/*type/uosc_* $out/share/fonts/uosc/
-        '';
-      })
-    else pkgs.uosc;
-
   toConf = settings:
     lib.concatStringsSep "\n" (lib.mapAttrsToList
       (k: v: "${k}=${
@@ -80,9 +67,9 @@ in {
 
       "input.conf" = ./mpv-input.conf;
 
-      "scripts/uosc" = "${uosc}/share/mpv/scripts/uosc";
-      "fonts/uosc_icons.otf" = "${uosc}/share/fonts/uosc/uosc_icons.otf";
-      "fonts/uosc_textures.ttf" = "${uosc}/share/fonts/uosc/uosc_textures.ttf";
+      "scripts/uosc" = "${pkgs.uosc}/share/mpv/scripts/uosc";
+      "fonts/uosc_icons.otf" = "${pkgs.uosc}/share/fonts/uosc/uosc_icons.otf";
+      "fonts/uosc_textures.ttf" = "${pkgs.uosc}/share/fonts/uosc/uosc_textures.ttf";
 
       "script-opts/uosc.conf" = pkgs.writeText "uosc.conf" (toConf {
         progress = "never";

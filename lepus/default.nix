@@ -1,71 +1,40 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
 }: {
-  imports = [
-    inputs.sops-nix.darwinModules.sops
-    (lib.mkAliasOptionModule ["environment" "sessionVariables"] ["environment" "variables"])
-  ];
-
-  nixpkgs = {
-    hostPlatform = "aarch64-darwin";
-    overlays = import ./packages inputs;
-  };
-
-  networking = {
-    hostName = "lepus";
-    computerName = "lepus";
-  };
-
-  system = {
-    primaryUser = "jack";
-    stateVersion = 7;
-  };
-
-  security.pam.services.sudo_local = {
-    touchIdAuth = true;
-    text = lib.mkBefore "auth       sufficient     ${pkgs.writ}/lib/pam/pam_writ.so";
-  };
-
-  launchd.daemons.grant.serviceConfig = {
-    ProgramArguments = ["/usr/bin/install" "-d" "-o" "jack" "-m" "755" "/var/run/grant"];
-    RunAtLoad = true;
-  };
-
-  sops = {
-    age.sshKeyPaths = [];
-    gnupg.sshKeyPaths = [];
-  };
-
-  users.knownUsers = ["jack"];
+  networking.hostName = "lepus";
 
   users.users.jack = {
     uid = 501;
     shell = pkgs.nushell;
-    home = "/Users/jack";
-    packages = with pkgs; [
-      openssl
-      (writeShellScriptBin "tailscale" ''exec /Applications/Tailscale.app/Contents/MacOS/Tailscale "$@"'')
-      uv-release
+    packages = [
+      (pkgs.writeShellScriptBin "tailscale" ''exec /Applications/Tailscale.app/Contents/MacOS/Tailscale "$@"'')
+      pkgs.uv
     ];
   };
 
-  documentation = {
-    doc.enable = false;
-    info.enable = false;
+  environment.etc = {
+    "pam.d/sudo_local".text = ''
+      auth       sufficient     ${pkgs.writ}/lib/pam/pam_writ.so
+      auth       sufficient     pam_tid.so
+    '';
+    "sudoers.d/10-terminfo".text = "Defaults:root,%admin env_keep+=TERMINFO\n";
+    "ssl/certs/ca-certificates.crt".source = "${pkgs.ca-certificates}/share/ca-certificates/ca-certificates.crt";
   };
 
-  programs = {
-    bash.enable = false;
-    zsh.enable = false;
+  system = {
+    primaryUser = "jack";
+    start = lib.mkBefore "install -d -o jack -m 755 /var/run/grant\n";
+    activate = "as_user ${config.castle.apply}\n";
   };
 
-  system.activationScripts.postActivation.text = ''
-    /usr/bin/sudo -u ${config.system.primaryUser} -H ${config.castle.apply}
-  '';
-
-  castle.dirs = ["Developer"];
+  castle = {
+    dirs = ["Developer"];
+    links = {
+      ".local/bin/obsidian" = "/Applications/Obsidian.app/Contents/MacOS/obsidian-cli";
+      ".local/bin/zed-preview" = "/Applications/Zed Preview.app/Contents/MacOS/cli";
+    };
+  };
 }

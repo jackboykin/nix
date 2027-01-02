@@ -24,7 +24,7 @@
     (file "model.safetensors" "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1")
   ];
 
-  label = "gui/$(id -u)/org.nixos.inference";
+  label = "gui/$(id -u)/scri.inference";
 in {
   inference.context = 131072;
 
@@ -39,8 +39,8 @@ in {
     '')
   ];
 
-  launchd.user.agents.inference.serviceConfig = {
-    ProgramArguments = [
+  launchd.agents.inference = {
+    command = [
       (lib.getExe pkgs.splash)
       "serve"
       "--model=unsloth/Qwen4-35B-A3B-GGUF:${quant}"
@@ -54,6 +54,9 @@ in {
       "--idle-release=${toString inference.idle}"
       "--no-webui"
     ];
-    StandardErrorPath = "/tmp/inference.log";
+    more = {
+      RunAtLoad = false;
+      StandardErrorPath = "/tmp/inference.log";
+    };
   };
 }

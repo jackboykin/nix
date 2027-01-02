@@ -24,8 +24,6 @@
     ]
     ++ lib.imap0 (i: color: ["palette" "${toString i}=${color}"]) theme.ansi;
 in {
-  homebrew.casks = ["ghostty"];
-
   castle.links."Library/Application Support/com.mitchellh.ghostty/config.ghostty" =
     pkgs.writeText "config.ghostty"
     (lib.concatMapStrings (s: "${builtins.elemAt s 0} = ${builtins.elemAt s 1}\n") settings);

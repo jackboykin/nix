@@ -1,22 +1,16 @@
-{config, ...}: {
-  nix = {
-    channel.enable = false;
-    optimise.automatic = true;
-    settings.allowed-users = ["@admin"];
-  };
+{pkgs, ...}: {
+  nix.settings.allowed-users = ["@admin"];
 
-  system = {
-    systemBuilderCommands = "mkdir $out/fseventsd && touch $out/fseventsd/ignore";
-    activationScripts.postActivation.text = "ln -sfn ${config.system.profile}/fseventsd /nix/.fseventsd";
-  };
+  system.activate = "ln -sfn ${pkgs.writeTextDir "ignore" ""} /nix/.fseventsd\n";
 
   launchd.daemons.winnow = {
-    path = [config.nix.package];
     script = ''
+      export PATH=/run/current-system/sw/bin:$PATH
       nix-env -p /nix/var/nix/profiles/system --delete-generations +4
       nix-collect-garbage
+      nix-store --optimise
     '';
-    serviceConfig.StartCalendarInterval = [
+    more.StartCalendarInterval = [
       {
         Hour = 4;
         Minute = 0;

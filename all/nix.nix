@@ -1,6 +1,6 @@
 {
   config,
-  pkgs,
+  inputs,
   ...
 }: {
   nix = {
@@ -19,6 +19,26 @@
     extraOptions = "!include ${config.sops.templates.nix-access-tokens.path}";
   };
 
+  environment = {
+    sessionVariables.NIX_PATH = "nixpkgs=flake:nixpkgs";
+    etc."nix/registry.json".text = builtins.toJSON {
+      version = 2;
+      flakes = [
+        {
+          exact = true;
+          from = {
+            id = "nixpkgs";
+            type = "indirect";
+          };
+          to = {
+            type = "path";
+            path = "${inputs.nixpkgs}";
+          };
+        }
+      ];
+    };
+  };
+
   sops = {
     secrets.octocat = {};
     templates.nix-access-tokens = {
@@ -26,8 +46,4 @@
       content = "access-tokens = github.com=${config.sops.placeholder.octocat}\n";
     };
   };
-
-  castle.links."scri/.git/hooks/pre-commit" = pkgs.writeShellScript "pre-commit" "exec nu dev/fmt.nu --check\n";
-
-  nixpkgs.config.allowUnfree = true;
 }

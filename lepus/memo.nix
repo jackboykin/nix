@@ -1,7 +1,6 @@
 {config, ...}: {
-  launchd.user.agents.memo.serviceConfig = {
-    ProgramArguments = config.memo.serve;
-    KeepAlive = true;
-    RunAtLoad = true;
+  launchd.agents.memo = {
+    command = config.memo.serve;
+    more.KeepAlive = true;
   };
 }

@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   pkgs,
   ...
@@ -12,24 +11,7 @@ in {
       localtime.source = "/usr/share/zoneinfo/America/Chicago";
       "ssl/cert.pem".source = certificates;
       "ssl/certs/ca-certificates.crt".source = certificates;
-      "nix/registry.json".text = builtins.toJSON {
-        version = 2;
-        flakes = [
-          {
-            exact = true;
-            from = {
-              id = "nixpkgs";
-              type = "indirect";
-            };
-            to = {
-              type = "path";
-              path = "${inputs.nixpkgs}";
-            };
-          }
-        ];
-      };
     };
-    sessionVariables.NIX_PATH = "nixpkgs=flake:nixpkgs";
   };
 
   services.udev.extraRules = ''

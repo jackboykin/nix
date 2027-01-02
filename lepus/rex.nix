@@ -1,9 +1,5 @@
 {pkgs, ...}: {
-  homebrew.casks = ["rex-app"];
-
-  system.defaults.CustomUserPreferences."com.superlogical.rex" = {
-    RexAppUpdateAutomation = "install";
-  };
+  system.defaults."com.superlogical.rex".RexAppUpdateAutomation = "install";
 
   castle.links = {
     ".terminfo/78/xterm-rex" = "${pkgs.rex}/share/terminfo/78/xterm-rex";

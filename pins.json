@@ -1,84 +1,190 @@
 {
+  "age": {
+    "version": "1.4.0",
+    "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz",
+    "hash": "sha256-GCJ8Gzuak4oPN1Jd6toSnHBcWmOeWJIPM0O0cwTF0EM="
+  },
   "agy": {
     "version": "1.6.8",
     "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.8-6591656015822848/darwin-arm/cli_mac_arm64.tar.gz",
-    "hash": "sha256-uaqBODSX7aAI//fm6ju45UByWAuBzwHjgvUaW7kT51U=",
-    "flat": true
+    "hash": "sha256-R8ftBnDY2HGn+Rn7k6MMpuOBSl88Ib7DZlf0ru4aMV0="
+  },
+  "alejandra": {
+    "version": "6.1.0",
+    "url": "https://cache.nixos.org/82r0dbpz4pddl53lq64fbh4ljs4amias.narinfo",
+    "branch": "alejandra.aarch64-darwin",
+    "type": "nixpkgs",
+    "path": "/nix/store/82r0dbpz4pddl53lq64fbh4ljs4amias-alejandra-6.1.0",
+    "signer": "cache.nixos.org-1"
+  },
+  "ast-grep": {
+    "version": "0.51.4",
+    "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-apple-darwin.zip",
+    "hash": "sha256-D4jMZNgoDkk1BZMCDI/VKL3Wc19QMKiXid/gGVDFNBM="
+  },
+  "btop": {
+    "version": "1.4.8",
+    "url": "https://cache.nixos.org/l3rhz8vj8b2ph3gglgqcq5wyjnz6bfik.narinfo",
+    "branch": "btop.aarch64-darwin",
+    "type": "nixpkgs",
+    "path": "/nix/store/l3rhz8vj8b2ph3gglgqcq5wyjnz6bfik-btop-1.4.8",
+    "signer": "cache.nixos.org-1"
   },
   "bun": {
     "version": "1.5.0-canary.20270101.1",
     "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.5.0-canary.20270101.1.tgz",
-    "hash": "sha256-J57KUNLj8Syhpt9iSBr6l3J+5T+Iqo6MTi8Uh9qG5Jk=",
-    "flat": true,
+    "hash": "sha256-zOwWQz88ZEE7gvcMexzfkjwKlt+CtAa8+J83t3WDFZQ=",
     "signer": "npm-registry"
+  },
+  "capnproto": {
+    "version": "1.5.0",
+    "url": "https://cache.nixos.org/mnf5vm7x5w6d800isrxa69jb0nna8f4g.narinfo",
+    "branch": "capnproto.aarch64-darwin",
+    "type": "nixpkgs",
+    "path": "/nix/store/mnf5vm7x5w6d800isrxa69jb0nna8f4g-capnproto-1.5.0",
+    "signer": "cache.nixos.org-1"
+  },
+  "carapace": {
+    "version": "1.8.6",
+    "url": "https://github.com/carapace-sh/carapace-bin/releases/download/v1.8.6/carapace-bin_1.8.6_darwin_arm64.tar.gz",
+    "hash": "sha256-W4G+V0YwHPsi1PrUiFFfbhSaIVUNt4rUi6o5HdQhZGE="
+  },
+  "cargo": {
+    "version": "1.101.0",
+    "url": "https://static.rust-lang.org/dist/cargo-1.101.0-aarch64-apple-darwin.tar.xz",
+    "hash": "sha256-O4egbWVeBHbYibmzYhnkOWpUquUldP/ux5K2zxLNbUE="
+  },
+  "cargo-c": {
+    "version": "0.10.29",
+    "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.29/cargo-c-macos.zip",
+    "hash": "sha256-QDZbj0TyYS60D2gF74op08Kz4L2gz9zaOJIzg/aIniQ="
   },
   "claude-code": {
     "version": "2.1.358",
     "url": "https://downloads.claude.ai/claude-code-releases/2.1.358/darwin-arm64/claude",
-    "hash": "sha256-gsCUfiWPKMyFMdbTf7Nn8G8nMcm8BjaKVAOCUMNLjYk=",
-    "flat": true,
+    "hash": "sha256-Mx9U61hbIM45G/tQks/mgAZnyWuWBNvohzDydI4n+jc=",
+    "type": "file",
     "signer": "anthropic"
   },
-  "ffmpeg": {
-    "version": "20261230035525",
-    "url": "https://github.com/FFmpeg/FFmpeg/archive/8249ce40aa4a43c993ae5176b6b5acf0e17387c1.tar.gz",
-    "hash": "sha256-SydWgly3oXbMh8YDJlJ+3WO0pNu7GvG0p9t4J3l3Q48=",
-    "held": true
+  "clippy": {
+    "version": "1.101.0",
+    "url": "https://static.rust-lang.org/dist/clippy-1.101.0-aarch64-apple-darwin.tar.xz",
+    "hash": "sha256-u8LXuSUJ/tuc8iuktJs1NeQ6x5237fQ1gOrBaD4Ab4w="
   },
-  "homebrew-cask": {
-    "version": "20270101142836",
-    "url": "https://github.com/homebrew/homebrew-cask/archive/4eebadf55d89da3316b7e4aa4db168fd18c27692.tar.gz",
-    "hash": "sha256-JbCxtPrtiqV6SwbG2+WTjluoVjSxsCwTxzVDrhtpV60="
+  "clt": {
+    "version": "27.3",
+    "url": "https://swcdn.apple.com/content/downloads/08/36/142-28105-A_F0FG4R1Z8A/izhlhjech0hbdntjjczgxtbxekul3hbw4l/CLTools_Executables.pkg",
+    "hash": "sha256-eemKmhJBcd5otR8LrXrp/vLdKFpVbZylSmF323u5YI4=",
+    "flat": true
   },
-  "homebrew-core": {
-    "version": "20270101190115",
-    "url": "https://github.com/homebrew/homebrew-core/archive/51bac7cf9906afb8128dc99ea6d40123a9646399.tar.gz",
-    "hash": "sha256-TN4zM56PbrRHfBf2zXNMoVhB/u9duqD2+IZcwR27h80="
+  "clt-sdk": {
+    "version": "27.3",
+    "url": "https://swcdn.apple.com/content/downloads/08/36/142-28105-A_F0FG4R1Z8A/izhlhjech0hbdntjjczgxtbxekul3hbw4l/CLTools_macOSNMOS_SDK.pkg",
+    "hash": "sha256-yDwKMPAscLGza8C4Kqghaujg+1H9dozgkHLXodSzVuw=",
+    "flat": true
+  },
+  "cmake": {
+    "version": "4.5.2",
+    "url": "https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-macos-universal.tar.gz",
+    "hash": "sha256-IJ0hutlioONZm9SfRiOZTs14bLkgw51WdeAJIHz2Ifw=",
+    "signer": "CBA23971357C2E6590D9EFD3EC8FEF3A7BFB4EDA"
+  },
+  "elan": {
+    "version": "4.5.0",
+    "url": "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-JGdeQCIusrfK5f404ecDXFnfksYj6tTWXva0UIJrwMA="
+  },
+  "eza": {
+    "version": "0.23.5",
+    "url": "https://cache.nixos.org/351jn7n4gb8h305i3lvil1pdxhymm6bw.narinfo",
+    "branch": "eza.aarch64-darwin",
+    "type": "nixpkgs",
+    "path": "/nix/store/351jn7n4gb8h305i3lvil1pdxhymm6bw-eza-0.23.5",
+    "signer": "cache.nixos.org-1"
+  },
+  "fd": {
+    "version": "10.5.2",
+    "url": "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-treViTq36ChW0VuYy17O6+ikA9DfLo6f3NWvpjBxnEc=",
+    "signer": "github:sharkdp/fd/.github/workflows/CICD.yml@refs/tags/v$version"
+  },
+  "gh": {
+    "version": "2.108.0",
+    "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_arm64.zip",
+    "hash": "sha256-5LAOYypke3VemHodiFBPRiu2Ektaq7l6wnlR1mDDGGc="
+  },
+  "git-absorb": {
+    "version": "0.9.0",
+    "url": "https://cache.nixos.org/hyhy8yyyh1v1sl307sm2b9qkp5nj1y0j.narinfo",
+    "branch": "git-absorb.aarch64-darwin",
+    "type": "nixpkgs",
+    "path": "/nix/store/hyhy8yyyh1v1sl307sm2b9qkp5nj1y0j-git-absorb-0.9.0",
+    "signer": "cache.nixos.org-1"
+  },
+  "go": {
+    "version": "1.27.5",
+    "url": "https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz",
+    "hash": "sha256-A3zxKW0st9Qs4mnch8hZxv9BkurXaGppvjPWyHPWI7A=",
+    "signer": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
+  },
+  "graphviz": {
+    "version": "16.1.2",
+    "url": "https://cache.nixos.org/ik5nzs9id1172x00ia95flna0wqsivlp.narinfo",
+    "branch": "graphviz-nox.aarch64-darwin",
+    "type": "nixpkgs",
+    "path": "/nix/store/ik5nzs9id1172x00ia95flna0wqsivlp-graphviz-16.1.2",
+    "signer": "cache.nixos.org-1"
+  },
+  "helix": {
+    "version": "25.07.1",
+    "url": "https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-aarch64-macos.tar.xz",
+    "hash": "sha256-vN1VzHA1sl1W0cnXk+rko51mZ8hOTt/O04qQvVDqXxk="
+  },
+  "hunk": {
+    "version": "0.27.0",
+    "url": "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-darwin-arm64.tar.gz",
+    "hash": "sha256-Qr7gtIiZxW1F7IaeD9ebh3aFOp2O6rJkESlLB9AP+Uc="
+  },
+  "hyperfine": {
+    "version": "2.0.0",
+    "url": "https://github.com/sharkdp/hyperfine/releases/download/v2.0.0/hyperfine-v2.0.0-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-7eS3Soi1RLQbF+6jR9QHhuMdIG4DRKzreT8Gpn36mO4="
+  },
+  "imagemagick": {
+    "version": "7.1.2-38",
+    "url": "https://cache.nixos.org/y7vx9bac4g6i0s28kgik1nmjskdcnrh5.narinfo",
+    "branch": "imagemagick.aarch64-darwin",
+    "type": "nixpkgs",
+    "path": "/nix/store/y7vx9bac4g6i0s28kgik1nmjskdcnrh5-imagemagick-7.1.2-38",
+    "signer": "cache.nixos.org-1"
+  },
+  "jq": {
+    "version": "1.8.2",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-arm64",
+    "hash": "sha256-8DFcn9ZT/Atz2xAF3Z33a2pdm3BAmdvwsJ70+YckvXE=",
+    "type": "file",
+    "signer": "github:jqlang/jq/.github/workflows/ci.yml@refs/tags/jq-$version"
+  },
+  "jujutsu": {
+    "version": "0.48.0",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.48.0/jj-v0.48.0-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-eFSrWln/v/KpLwZkEQiiS9ceNJpnAyOH+ovrpI6Gscc="
   },
   "lib": {
     "version": "20261227034357",
     "url": "https://github.com/nix-community/nixpkgs.lib/archive/0653d73de16326e148736b2305f00a3a2608bc30.tar.gz",
     "hash": "sha256-yml5DJHSunhlJ4S3e7/liUZ1Zjj8PFlSLnaqtFojxWg="
   },
-  "libplacebo": {
-    "version": "7.387.0",
-    "url": "https://github.com/haasn/libplacebo",
-    "rev": "275f7dea27924cdd34ab2e6c20e448b6bc4fab65",
-    "hash": "sha256-PYi21y7uAZUsbn9nqn4ZP8QB9iQ9pRvnIKdOtG0WeIw=",
-    "signer": "F42CAB3CB6617134B1A1D9387976433E656E4C1F",
-    "held": true
+  "mas": {
+    "version": "7.0.0",
+    "url": "https://github.com/mas-cli/mas/releases/download/v7.0.0/mas-7.0.0-arm64.pkg",
+    "hash": "sha256-vCGKhUyF2eHJVJapayYoe7ZgVrlWiLkPkdBPpi7SG3U=",
+    "flat": true
   },
-  "memo": {
-    "version": "20261229073325",
-    "url": "https://github.com/jackboykin/memo/archive/dc71d17c05ae46e2df8dcee1339ec2f8f6cdfb6f.tar.gz",
-    "hash": "sha256-HpASNCxWlddOCBlfnzbqsm48I+UFkEOBba+WNW/03eM=",
-    "flake": true
-  },
-  "mpv": {
-    "version": "0.42.0",
-    "url": "https://github.com/mpv-player/mpv",
-    "rev": "b0841e8c4d156b8403dc1876c4cbd9011eb583f3",
-    "hash": "sha256-kOVHFAuwGpV+Zz04FnzvjPq2tmEpvSDkHWUXoinEeSQ=",
-    "signer": "DE537FA4CD83E657227D6461D6CA75F6505F42A5",
-    "held": true
-  },
-  "nib": {
-    "version": "20261231212237",
-    "url": "https://github.com/manic-systems/nib/archive/ff9ea4b36355346de9dcb79230b1b3e6d4da8e7f.tar.gz",
-    "hash": "sha256-sGDnkh/JjAXDIOkSdQntqQguYUyWejXZvtviqskubug="
-  },
-  "nix-darwin": {
-    "version": "20261228050812",
-    "url": "https://github.com/nix-darwin/nix-darwin/archive/2f904fcb274fc2a2e3b297779c995e099ec3375e.tar.gz",
-    "hash": "sha256-A9vMSKKByiVxMSOTF5G2j41/QRfhVa3Vaa6WtvkOmMc=",
-    "flake": true,
-    "held": true
-  },
-  "nix-homebrew": {
-    "version": "20261127045527",
-    "url": "https://github.com/zhaofengli/nix-homebrew/archive/b279e781fbfede43b2b20e7278cf3c5312ca3301.tar.gz",
-    "hash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
-    "flake": true
+  "moltenvk": {
+    "version": "1.4.2",
+    "url": "https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.2/MoltenVK-macos-privateapi.tar",
+    "hash": "sha256-yR/VUaK9K6MhRz7IKQFoB4bDNmgiHy8+s+5oke4fa34="
   },
   "nixpkgs": {
     "version": "20261229231117",
@@ -88,47 +194,140 @@
     "flake": true,
     "held": true
   },
+  "node": {
+    "version": "26.15.1",
+    "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.xz",
+    "hash": "sha256-dLGHhPbxGXhhHgn+Zek5LgsqJrspRbzr3dwuC00zAQU="
+  },
+  "nushell": {
+    "version": "0.118.0",
+    "url": "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-7OvyCGbIPZskIEAFIKse139FcEu90EsiMwhLmiQPdt0=",
+    "signer": "github:nushell/nushell/.github/workflows/release.yml@refs/tags/$version"
+  },
+  "onefetch": {
+    "version": "3.6.0",
+    "url": "https://github.com/o2sh/onefetch/releases/download/3.6.0/onefetch-mac.tar.gz",
+    "hash": "sha256-FTs/0qk+DRsaz4g3AREuukRusi92289xCmnCJgjGbuM="
+  },
   "pi": {
     "version": "1.12.0",
-    "url": "https://github.com/earendil-works/pi/archive/145f6b3a1f9239e82e587ad60a17290227ae1b55.tar.gz",
-    "hash": "sha256-ivbJVyL22LtbPofPM7DuOa0G54Vq6iHL6gAtwnRBVfk="
+    "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-arm64.tar.gz",
+    "hash": "sha256-7dImuqX3ty9LjMXkkCpFwiIcxNOzo0V1f4wD0NOQBoQ="
   },
-  "python": {
+  "poppler": {
+    "version": "26.11.0",
+    "url": "https://cache.nixos.org/dzvgczmmdld6h4xli36aw5m2l8npd7xd.narinfo",
+    "branch": "poppler-utils.aarch64-darwin",
+    "type": "nixpkgs",
+    "path": "/nix/store/dzvgczmmdld6h4xli36aw5m2l8npd7xd-poppler-utils-26.11.0",
+    "signer": "cache.nixos.org-1"
+  },
+  "py-cffi": {
+    "version": "2.1.1",
+    "url": "https://files.pythonhosted.org/packages/0c/75/2f5207ff6d1a613133b23a5203cc0c2a628313b5eb3974d7956ae3c57950/cffi-2.1.1-cp315-cp315-macosx_11_0_arm64.whl",
+    "hash": "sha256-zvRM7TK8o0VxAqkOXgNy/veDLyeyc7UOpmMAZQSZ2wg=",
+    "type": "file"
+  },
+  "py-charset-normalizer": {
+    "version": "3.5.3",
+    "url": "https://files.pythonhosted.org/packages/7d/63/99fe455c382b9ae254baa0eac2b252d83d174d42ff39557083cc6d1a6e85/charset_normalizer-3.5.3-cp315-cp315-macosx_10_15_universal2.whl",
+    "hash": "sha256-z2EWYMHi528g/tvtcUEy5dHuLq9BtNGKFifjd9ZcjAA=",
+    "type": "file"
+  },
+  "py-pygit2": {
+    "version": "1.21.1",
+    "url": "https://files.pythonhosted.org/packages/f0/8c/595e60b451d6b58622e0cc4304fc78977c87050e3485b6bfb402b35ad723/pygit2-1.21.1-cp315-cp315-macosx_11_0_arm64.whl",
+    "hash": "sha256-7oEea3uYzeMrVoZznVm+y7tO3rhLmyEP2VZYnPdTMeA=",
+    "type": "file"
+  },
+  "py-pynacl": {
+    "version": "1.6.2",
+    "url": "https://files.pythonhosted.org/packages/be/7b/4845bbf88e94586ec47a432da4e9107e3fc3ce37eb412b1398630a37f7dd/pynacl-1.6.2-cp38-abi3-macosx_10_10_universal2.whl",
+    "hash": "sha256-SgpT79pJoyYCU0Ug+G9zi/XMlifoVdO8PkW6QwEV5lY=",
+    "type": "file"
+  },
+  "python-release": {
     "version": "3.15.3",
     "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
-    "hash": "sha256-hLJ4+nh7wd9gypi5TnFxcKxmNxjmPgurqld30VJXhkY=",
-    "flat": true,
+    "hash": "sha256-uelCsyWO+z0jfsdOBgj3FkF7mTiLCLRlpks2JNK3IHU=",
     "line": "3.15",
     "signer": "github:astral-sh/python-build-standalone/.github/workflows/release.yml@refs/heads/main"
   },
-  "quarry": {
-    "version": "20261212184646",
-    "url": "https://github.com/jackboykin/quarry/archive/6b348c4d9ba3dc77d9247d7b9314dcc849cc2c6b.tar.gz",
-    "hash": "sha256-CmQ+PyemDJdiwY/HCCFmibqTwkNap4y+ODU5DIOTWP0=",
-    "flake": true
-  },
   "rex": {
     "version": "1.1.0-snapshot.3975",
-    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3975.tar.gz",
-    "hash": "sha256-4HJJlVoDgrYNrY6wD9euNZor7v4YHLctnx74qOkZgXk="
+    "url": "https://blob.superlogical.com/download/rex/snapshot/57b6a25b178bfb877fae03e422e91c425b0b10ff/rex-darwin-arm64.zip",
+    "hash": "sha256-4WkrWEFrBKBERQ+oLRPyt+aDShHlCBZw0PliZhJE9KY="
   },
-  "rust-overlay": {
-    "version": "20270101093230",
-    "url": "https://github.com/oxalica/rust-overlay/archive/102d365c8b4fbe728b5d5342f0bcc4921334281e.tar.gz",
-    "hash": "sha256-OpOk2dqaEnvuQvfkliyimpQR9G92/fgjDtetSJdUW6M=",
-    "flake": true
+  "ripgrep": {
+    "version": "16.0.0",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-GA3CtemfiKzg0Cwf88+ddCNxX00Om7UUdt5YE92Bh8k=",
+    "signer": "github:BurntSushi/ripgrep/.github/workflows/release.yml@refs/tags/$version"
   },
-  "sops-nix": {
-    "version": "20261208042705",
-    "url": "https://github.com/Mic92/sops-nix/archive/031cadb3ecf121a36c6808fd920bc7475e4215e7.tar.gz",
-    "hash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
-    "flake": true
+  "ruff": {
+    "version": "0.17.8",
+    "url": "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-HcTG3mLLKBuMFbI7lLw2a+yrQN3X+FL17HVixxeAtx4="
+  },
+  "rust-analyzer": {
+    "version": "1.101.0",
+    "url": "https://static.rust-lang.org/dist/rust-analyzer-1.101.0-aarch64-apple-darwin.tar.xz",
+    "hash": "sha256-CPhPyTNrd9VPb0NjetE4W0w1Uq+EUQ0u0fRK2PK9504="
+  },
+  "rust-std": {
+    "version": "1.101.0",
+    "url": "https://static.rust-lang.org/dist/rust-std-1.101.0-aarch64-apple-darwin.tar.xz",
+    "hash": "sha256-mlda04NlCds9APDRM6/0F8ZP1cPWPuzgMob3dz2ZktM="
+  },
+  "rustc": {
+    "version": "1.101.0",
+    "url": "https://static.rust-lang.org/dist/rustc-1.101.0-aarch64-apple-darwin.tar.xz",
+    "hash": "sha256-ZF5Ce30ZrXMzkyMaRo5UwaviPiha+dyOHLvyWqcSHL8="
+  },
+  "rustfmt": {
+    "version": "1.101.0",
+    "url": "https://static.rust-lang.org/dist/rustfmt-1.101.0-aarch64-apple-darwin.tar.xz",
+    "hash": "sha256-SawMsy3+7YZgw/AcvxahjiRjw4xZSmNaFbj7x8iVZXI="
+  },
+  "sequoia-sop": {
+    "version": "0.38.0",
+    "url": "https://cache.nixos.org/1i97b7vaah3jz7z750i9wcb2s1nf5y73.narinfo",
+    "branch": "sequoia-sop.aarch64-darwin",
+    "type": "nixpkgs",
+    "path": "/nix/store/1i97b7vaah3jz7z750i9wcb2s1nf5y73-sequoia-sop-0.38.0",
+    "signer": "cache.nixos.org-1"
+  },
+  "sequoia-sq": {
+    "version": "1.5.1",
+    "url": "https://cache.nixos.org/jqfd2skz79jvqylxm1xbdbx90qw53hc2.narinfo",
+    "branch": "sequoia-sq.aarch64-darwin",
+    "type": "nixpkgs",
+    "path": "/nix/store/jqfd2skz79jvqylxm1xbdbx90qw53hc2-sequoia-sq-1.5.1",
+    "signer": "cache.nixos.org-1"
+  },
+  "shellcheck": {
+    "version": "0.12.0",
+    "url": "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz",
+    "hash": "sha256-EisOECJpQL5fF9tFwMFwWpQOjkjzFR1oRn+/9M5O2ws="
+  },
+  "shfmt": {
+    "version": "3.15.0",
+    "url": "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_darwin_arm64",
+    "hash": "sha256-QGby8DK4dMtBNAKmZ9EBj6pz9YTbd04rizc/kFxLyZs=",
+    "type": "file"
+  },
+  "sops": {
+    "version": "3.13.3",
+    "url": "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.darwin.arm64",
+    "hash": "sha256-z3+LzNMwpLxZyuP2PhZWSK/8Ge76848j9iw6tAjfatk=",
+    "type": "file",
+    "signer": "1CBD23A64DD703A808AF66E71E60B8598833B166"
   },
   "splash": {
     "version": "1.9.3",
     "url": "https://github.com/incoai/splash/releases/download/1.9.3/splash-1.9.3-arm64-macos26.tar.gz",
-    "hash": "sha256-1q8h7bJpKQsobCcLHl+ehmVh9JxW62X34V4+1tGxl1Y=",
-    "flat": true
+    "hash": "sha256-yZ+0eJivUQXs05jse6wiQWsefy6dUR/P0Gvah+U11Us="
   },
   "stel": {
     "version": "20261231041637",
@@ -137,38 +336,59 @@
     "branch": "master",
     "hash": "sha256-W+KCse0hVDWRRBj8qGgIdrr11Do4ifBEjeNdN4QZ5aM="
   },
+  "syncthing": {
+    "version": "2.2.0",
+    "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-macos-arm64-v2.2.0.zip",
+    "hash": "sha256-13Q+yQN0qB4vr/2z1hJqLNxIIWh6kd2EG2oZ5cVPg3Q="
+  },
+  "tombi": {
+    "version": "1.12.10",
+    "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-2R3cD/xFrMAVOPhbOi3Edllr7Fz4quIvujIqlK1yC+8="
+  },
+  "ty": {
+    "version": "1.5.0",
+    "url": "https://github.com/astral-sh/ty/releases/download/1.5.0/ty-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-uTRw1LJmWKhZKzgcmEClLOoOMcfH+mo+7fnaWwS0vgs="
+  },
+  "typescript": {
+    "version": "7.1.2",
+    "url": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.1.2.tgz",
+    "hash": "sha256-KLL73fqvtG1N3rk25spHei9n1T6UQx0qF2y3yKwMEDM="
+  },
   "uv": {
     "version": "0.14.0",
     "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz",
-    "hash": "sha256-nymj8ir/dxy1aV614/d+NZF35tCeoCeLCqOSjsa2P7E=",
-    "flat": true,
+    "hash": "sha256-Ph7CrWSixUIvM2S6EICqBLgbsqJxny3/X+3u+89J+oo=",
     "signer": "github:astral-sh/uv/.github/workflows/release.yml@refs/heads/main"
   },
-  "writ": {
-    "version": "20261214152359",
-    "url": "https://github.com/jackboykin/writ/archive/7c8f24d7693345e4808edd07d5058fd6f66600d3.tar.gz",
-    "hash": "sha256-63KMLUqYAhV1KnA7fwfj10JCSU8BPS/I+soNboiu/Q8=",
-    "flake": true
+  "yazi": {
+    "version": "26.9.1",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-aarch64-apple-darwin.zip",
+    "hash": "sha256-FIY9Ch/5QIs83MHzpfgx03r9HKbvep20jG+IYdlxHLY="
   },
   "zig": {
     "version": "0.17.1",
     "url": "https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz",
-    "hash": "sha256-dfG8eh6YUvF+yaDBiV92fE7FbUa8ioNJIO7OHQNZ3Y0=",
-    "flat": true,
+    "hash": "sha256-vq0RHE+aauPBDFmcS8gRvkFpAlmi4AgFsBWnjPumr9U=",
     "signer": "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
   },
   "zig-nightly": {
     "version": "0.18.0-dev.2087+e861c5192",
     "url": "https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2087+e861c5192.tar.xz",
-    "hash": "sha256-q78AjXzFI6SMPDyqdPt6BhDOWK7FenumpG2n2hbur7E=",
-    "flat": true,
+    "hash": "sha256-LckIUPT7stiWBHS+w2ighwWTV8flKIXdgJBtE4UVgzE=",
     "signer": "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
   },
   "zls": {
     "version": "0.17.1",
     "url": "https://builds.zigtools.org/zls-aarch64-macos-0.17.1.tar.xz",
-    "hash": "sha256-D/wXu2GS9RD0TQs6lCKSj844Rc+RYPmkAwvx3cyPtFk=",
-    "flat": true,
+    "hash": "sha256-Cgnoq/zHYoaKcJkuUwvxe+eSKQ7MHs4iN8XMrqY+0OE=",
     "signer": "RWR+9B91GBZ0zOjh6Lr17+zKf5BoSuFvrx2xSeDE57uIYvnKBGmMjOex"
+  },
+  "zoxide": {
+    "version": "0.11.0",
+    "url": "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-aarch64-apple-darwin.tar.gz",
+    "hash": "sha256-V4Woi4V0bUR8hsNbJQIYOsIm7hVRJ8EACpnnHTP5yGg=",
+    "signer": "github:ajeetdsouza/zoxide/.github/workflows/release.yml@refs/heads/main"
   }
 }
