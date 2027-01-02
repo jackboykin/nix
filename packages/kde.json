@@ -234,41 +234,6 @@
   "ki18n",
   "kservice"
  ],
- "kdegraphics-thumbnailers": [
-  "karchive",
-  "kio",
-  "libkdcraw"
- ],
- "kdeplasma-addons": [
-  "attica",
-  "kauth",
-  "kcmutils",
-  "kcodecs",
-  "kcompletion",
-  "kconfig",
-  "kconfigwidgets",
-  "kcoreaddons",
-  "kglobalaccel",
-  "kguiaddons",
-  "kholidays",
-  "ki18n",
-  "kio",
-  "kirigami-addons",
-  "kjobwidgets",
-  "knewstuff",
-  "knotifications",
-  "kpackage",
-  "krunner",
-  "kservice",
-  "kunitconversion",
-  "kwidgetsaddons",
-  "kxmlgui",
-  "libplasma",
-  "plasma-desktop",
-  "plasma-workspace",
-  "solid",
-  "sonnet"
- ],
  "kfilemetadata": [
   "karchive",
   "kcodecs",
@@ -371,18 +336,6 @@
   "kcoreaddons",
   "knotifications",
   "kwidgetsaddons"
- ],
- "kmenuedit": [
-  "kcrash",
-  "kdbusaddons",
-  "kglobalaccel",
-  "ki18n",
-  "kiconthemes",
-  "kio",
-  "kitemviews",
-  "kwindowsystem",
-  "kxmlgui",
-  "sonnet"
  ],
  "knewstuff": [
   "attica",

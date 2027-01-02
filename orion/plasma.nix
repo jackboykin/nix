@@ -10,7 +10,6 @@
     '';
     systemPackages = with pkgs; [
       kde-cli-tools
-      kdeplasma-addons
       kscreen
       plasma-desktop
       polkit-kde-agent-1

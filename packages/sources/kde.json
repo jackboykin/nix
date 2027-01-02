@@ -335,12 +335,6 @@
     "hash": "sha256-e3AcAUqNp/wk9lOdHrFmNySAgClKLo8ehYbWD/rUYPU=",
     "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
-  "kmenuedit": {
-    "version": "6.8.4",
-    "url": "https://download.kde.org/stable/plasma/6.8.4/kmenuedit-6.8.4.tar.xz",
-    "hash": "sha256-/2DRZjEc0xih17HtNyTMFfgiSWuuKjJI4VOB+s9usD0=",
-    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
-  },
   "knewstuff": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/knewstuff-6.33.0.tar.xz",
