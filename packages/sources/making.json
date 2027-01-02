@@ -15,6 +15,11 @@
     "url": "https://static.rust-lang.org/dist/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
     "hash": "sha256-ePD2OAos+WwMQYCB/2Gk+rdd7CdDrg9/Boqlq40xwag="
   },
+  "cargo-c": {
+    "version": "0.10.29",
+    "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.29/cargo-c-x86_64-unknown-linux-musl.tar.gz",
+    "hash": "sha256-6egKSxWhvE7FyA1NEhlTPEHGg5psUlQB/oSFs4xg2x4="
+  },
   "cmake": {
     "version": "4.5.2",
     "url": "https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-linux-x86_64.tar.gz",

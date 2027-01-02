@@ -9,6 +9,7 @@
 }: self:
 with self; {
   rust = shipped "rust-${sources.rustc.version}" (map (d: "=${d}") ["${source "rustc"}/rustc" "${source "rust-std"}/rust-std-x86_64-unknown-linux-gnu" "${source "cargo"}/cargo" "${source "rust-src"}/rust-src"]);
+  cargo-c = shipped "cargo-c-${sources.cargo-c.version}" ["bin=${source "cargo-c"}"];
   cmake = shipped "cmake-${sources.cmake.version}" ["bin=${source "cmake"}/bin" "share=${source "cmake"}/share"];
   bindgen = p "bindgen" {
     how = "cargo";

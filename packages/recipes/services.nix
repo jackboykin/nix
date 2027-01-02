@@ -123,11 +123,8 @@ with self; {
     flags = ["-Dintrospection=false" "-Ddemos=false" "-Dexamples=false" "-Dtests=false" "-Dprint_backends=file" "-Dcolord=no" "-Dbuiltin_immodules=all"];
     after = "rm -r /build/out/etc";
   };
-  cargo-c = p "cargo-c" {how = "cargo"; uses = [openssl]; tools = [perl];};
-  # the program by cargo, which leaves what the library needs to be built
-  librsvg = p "librsvg" {
-    how = "cargo";
-    crate = "rsvg_convert";
+  # how GTK reads icons
+  librsvg = lean "librsvg" {
     uses = [cairo pango gdk-pixbuf libxml2 harfbuzz freetype glib];
     tools = [cargo-c meson];
     after = ''

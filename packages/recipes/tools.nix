@@ -1,4 +1,4 @@
-# What one types, and is built here: a shell, an editor, Nix, and the commands
+# What one types, and is built here: Nix, and the commands
 {
   p, # NAME, and what is special about it: a package
   lean,
@@ -95,7 +95,6 @@ in {
   libgcrypt = p "libgcrypt" {uses = [libgpg-error]; flags = ["--disable-doc"];};
   c-ares = p "c-ares" {how = "cmake"; flags = ["-DCARES_BUILD_TOOLS=OFF" "-DCARES_BUILD_TESTS=OFF"];};
   speexdsp = p "speexdsp" {flags = ["--disable-examples"];};
-  oniguruma = p "oniguruma" {};
   libpipeline = p "libpipeline" {};
   gdbm = p "gdbm" {uses = [readline]; flags = ["--disable-nls" "--enable-libgdbm-compat"];};
   nspr = p "nspr" {
@@ -128,21 +127,6 @@ in {
 
   # ---- what a login needs
 
-  nushell = cargo "nushell" {tools = [cmake perl python];};
-  helix = cargo "helix" {
-    tools = [git];
-    crate = "helix-term";
-    environment = {HELIX_DISABLE_AUTO_GRAMMAR_BUILD = "1"; HELIX_DEFAULT_RUNTIME = "/usr/lib/helix/runtime";};
-    after = ''
-      tar xJf ${source "helix-grammars"} runtime/grammars/sources 2>/dev/null || tar xJf ${source "helix-grammars"}
-      mkdir -p /build/.config/helix; ln -s $PWD/runtime /build/.config/helix/ # where it looks first
-      /build/out/usr/bin/hx --grammar build
-      rm -rf runtime/grammars/sources
-      cd /build/out/usr; mkdir -p lib/helix share/applications share/icons/hicolor/256x256/apps
-      cp -r /build/work/runtime lib/helix/
-      cp /build/work/contrib/Helix.desktop share/applications/; cp /build/work/contrib/helix.png share/icons/hicolor/256x256/apps/
-    '';
-  };
   curl = p "curl" {
     uses = [brotli libidn2 libpsl nghttp2 openssl zstd];
     tools = [pkgconf perl];
@@ -202,26 +186,7 @@ in {
 
   # ---- what one types, in Rust
 
-  ripgrep = cargo "ripgrep" {flags = ["--features" "pcre2"]; uses = [pcre2];};
-  fd = cargo "fd" {tools = [bash];};
-  eza = cargo "eza" {tools = [cmake];};
-  zoxide = cargo "zoxide" {};
-  jujutsu = cargo "jujutsu" {crate = "cli"; flags = ["--bin" "jj"]; tools = [cmake perl];};
-  hyperfine = cargo "hyperfine" {};
-  ast-grep = cargo "ast-grep" {crate = "crates/cli"; after = "rm -f /build/out/usr/bin/sg";};
-  git-absorb = cargo "git-absorb" {tools = [cmake perl];};
-  onefetch = cargo "onefetch" {uses = [zstd]; tools = [cmake];};
-  ntpd-rs = cargo "ntpd-rs" {crate = "ntpd";};
   memo = cargo "memo" {};
-
-  sequoia-sq = cargo "sequoia-sq" {
-    crate = "tool";
-    uses = [openssl sqlite];
-    tools = [capnproto cmake libclang];
-    flags = ["--no-default-features" "--features" "crypto-openssl,dane-client"];
-  };
-  sequoia-sop = cargo "sequoia-sop" {uses = [openssl sqlite]; tools = [libclang]; flags = ["--no-default-features" "--features" "cli,crypto-openssl"];};
-  capnproto = shared "capnproto" {uses = [openssl];};
 
   # ---- by the same author as this
 
@@ -265,7 +230,6 @@ in {
 
   # ---- and in C and C++
 
-  jq = p "jq" {uses = [oniguruma]; flags = ["--with-oniguruma=/usr" "--disable-docs"];};
   file = p "file" {uses = [bzip2 xz zstd]; flags = ["--disable-libseccomp"];};
   socat = p "socat" {uses = [openssl readline]; c = "-Wno-error";};
   strace = p "strace" {flags = ["--enable-mpers=no" "--enable-bundled=yes" "--without-libdw" "--without-libunwind"];};
@@ -359,8 +323,6 @@ in {
   msmtp = p "msmtp" {uses = [libidn2 openssl]; tools = [pkgconf]; flags = ["--with-tls=openssl" "--disable-nls" "--without-libsecret" "--without-libgsasl"]; after = "cp scripts/msmtpq/msmtpq scripts/msmtpq/msmtp-queue /build/out/usr/bin/";};
   groff = p "groff" {tools = [perl bison]; flags = ["--without-x" "--with-doc=no"]; c = "-std=gnu17";};
   man-db = p "man-db" {uses = [gdbm groff less libpipeline]; tools = [flex pkgconf]; flags = ["--disable-nls" "--disable-setuid" "--disable-cache-owner" "--with-config-file=/usr/lib/man_db.conf" "--with-systemdtmpfilesdir=/usr/lib/tmpfiles.d" "--with-systemdsystemunitdir=/usr/lib/systemd/system" "--with-pager=less"];};
-  # the nc that OpenBSD has; LibreSSL itself stays inside of it
-  netcat = p "libressl" {how = "cmake"; flags = ["-DLIBRESSL_APPS=ON" "-DENABLE_NC=ON" "-DLIBRESSL_TESTS=OFF" "-DBUILD_SHARED_LIBS=OFF"]; after = "cd /build/out/usr; mv bin/nc /build/nc; rm -rf /build/out/etc bin lib include share; mkdir bin; mv /build/nc bin/";};
   xxd = p "vim" {build = "mkdir -p /build/out/usr/bin; clang -O2 -DUNIX -o /build/out/usr/bin/xxd src/xxd/xxd.c";};
   fetch = p "fetch" {uses = [pciutils]; how = "make"; flags = ["PREFIX=/usr" "CC=clang"];};
 }

@@ -15,6 +15,11 @@
     "hash": "sha256-zzc576V50LwO3xjitD7T6Ju1kRkviioP5xnylm8V3Sw=",
     "type": "file"
   },
+  "ast-grep": {
+    "version": "0.51.4",
+    "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-unknown-linux-gnu.zip",
+    "hash": "sha256-czYsdl5h6EhsMWUG6Yo3ryUCg567CCdsy3MMAPz9m8g="
+  },
   "bun": {
     "version": "1.5.0-canary.20270101.1",
     "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.5.0-canary.20270101.1.tgz",
@@ -100,6 +105,17 @@
     "url": "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz",
     "hash": "sha256-2d59UkJ618ttnag2Sp5otStPBAxe2L34YRPk4E4NZqk="
   },
+  "eza": {
+    "version": "0.23.5",
+    "url": "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_x86_64-unknown-linux-gnu.tar.gz",
+    "hash": "sha256-4YDUF6E58i7T2W6D4luGzR1eiG8KaI76/D0XKznsQtQ="
+  },
+  "fd": {
+    "version": "10.5.2",
+    "url": "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-unknown-linux-gnu.tar.gz",
+    "hash": "sha256-eVhrW7GUdtxLkY7Zm5zQwebDeI17ZZL0shpQ0iHoyOg=",
+    "signer": "github:sharkdp/fd/.github/workflows/CICD.yml@refs/tags/v$version"
+  },
   "firefox-nightly": {
     "version": "164.0a1",
     "url": "https://archive.mozilla.org/pub/firefox/nightly/2027/01/2027-01-01-09-50-48-mozilla-central/firefox-164.0a1.en-US.linux-x86_64.tar.xz",
@@ -149,16 +165,34 @@
     "url": "https://github.com/adobe-fonts/source-serif/archive/refs/tags/4.005R.zip",
     "hash": "sha256-djeRJWcKqirkHus52JSeZJXeB7yMTnUXpkPxyzgRC04="
   },
+  "gdb": {
+    "version": "18.1",
+    "url": "https://cache.nixos.org/5dhjmibn7i9v9ydmgr9rzvkdaivm3d63.narinfo",
+    "branch": "gdb.x86_64-linux",
+    "type": "nixpkgs",
+    "path": "/nix/store/5dhjmibn7i9v9ydmgr9rzvkdaivm3d63-gdb-18.1",
+    "signer": "cache.nixos.org-1"
+  },
   "gh": {
     "version": "2.108.0",
     "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz",
     "hash": "sha256-G4iUKUTcvFjSNtZqBgmraXbelzjjTYb0qFhHNtIFZK0="
+  },
+  "git-absorb": {
+    "version": "0.9.0",
+    "url": "https://github.com/tummychow/git-absorb/releases/download/0.9.0/git-absorb-0.9.0-x86_64-unknown-linux-musl.tar.gz",
+    "hash": "sha256-GlbCdO2v5TBY8tMhNmImG4tnVCsiTyxfO0WsgICGOuw="
   },
   "go": {
     "version": "1.27.5",
     "url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
     "hash": "sha256-eKwQaltkaGEQHTI+oKGCxLO/t5JrcrZMOFvEBMleyg8=",
     "signer": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
+  },
+  "helix": {
+    "version": "25.07.1",
+    "url": "https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-x86_64-linux.tar.xz",
+    "hash": "sha256-tMGHWsDSzzod0wvNbPQh9qFmqmbuYYY9CXITjhv8cVE="
   },
   "himalaya": {
     "version": "3.0.0",
@@ -170,6 +204,23 @@
     "version": "0.27.0",
     "url": "https://github.com/modem-dev/hunk/releases/download/v0.27.0/hunkdiff-linux-x64.tar.gz",
     "hash": "sha256-4/e3JTy8FEf4yfFLE3Ek5K/1bE0+/UPlmmThdDxHnIg="
+  },
+  "hyperfine": {
+    "version": "2.0.0",
+    "url": "https://github.com/sharkdp/hyperfine/releases/download/v2.0.0/hyperfine-v2.0.0-x86_64-unknown-linux-gnu.tar.gz",
+    "hash": "sha256-DGDueE+ex4WMlXOPcjdLBbOvnMmQeL/YfceKEvMDwDk="
+  },
+  "jq": {
+    "version": "1.8.2",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64",
+    "hash": "sha256-+siy5VZK5DNPJZRN4zeAU/3fW2w6DqTuNNvg5hEftp4=",
+    "type": "file",
+    "signer": "github:jqlang/jq/.github/workflows/ci.yml@refs/tags/jq-$version"
+  },
+  "jujutsu": {
+    "version": "0.48.0",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.48.0/jj-v0.48.0-x86_64-unknown-linux-musl.tar.gz",
+    "hash": "sha256-GMUYcntqff7V8ixpAHn1QeoZ3u1a5gjiLZTpFieGiRU="
   },
   "libatomic": {
     "version": "23.1.8",
@@ -185,10 +236,30 @@
     "type": "file",
     "signer": "D574BD5D1D0E98895E3BF90044F2485E45D59042"
   },
+  "netcat": {
+    "version": "4.4.1",
+    "url": "https://cache.nixos.org/2h7gnfqcz9ad2j7xvzbmvz2na03g9wq6.narinfo",
+    "branch": "libressl.x86_64-linux",
+    "type": "nixpkgs",
+    "path": "/nix/store/2h7gnfqcz9ad2j7xvzbmvz2na03g9wq6-libressl-4.4.1-nc",
+    "signer": "cache.nixos.org-1"
+  },
   "node": {
     "version": "26.15.1",
     "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.xz",
     "hash": "sha256-aqZauKDw4PRyIeu3XZGsV5T3QeEoak0FG+YDUwMbrA0="
+  },
+  "ntpd-rs": {
+    "version": "1.9.0",
+    "url": "https://github.com/pendulum-project/ntpd-rs/releases/download/v1.9.0/ntpd-rs_1.9.0-1_amd64.deb",
+    "hash": "sha256-8hGDimum9L+MYhpk0Y0+L9L1vh5R8SbkJ9BBKoFf2bY=",
+    "type": "file"
+  },
+  "nushell": {
+    "version": "0.118.0",
+    "url": "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-x86_64-unknown-linux-gnu.tar.gz",
+    "hash": "sha256-DlnWhXOdDzqqlTHkYQuZZBS7puMLxJsJpgqE27kjtqU=",
+    "signer": "github:nushell/nushell/.github/workflows/release.yml@refs/tags/$version"
   },
   "obsidian": {
     "version": "1.16.2",
@@ -201,6 +272,11 @@
     "hash": "sha256-JuTP8KS+EsB73bDqhiPSurj3qjh5esIdDUZXHJXpHlI=",
     "type": "file",
     "line": "1"
+  },
+  "onefetch": {
+    "version": "3.6.0",
+    "url": "https://github.com/o2sh/onefetch/releases/download/3.6.0/onefetch-linux.tar.gz",
+    "hash": "sha256-Z2i5E9KsyiQ0fcnWcK4kjCXhA0Fd3ncZMFjQfIRxabI="
   },
   "phoenix-patcher": {
     "version": "3422a81",
@@ -234,6 +310,12 @@
     "hash": "sha256-/WK7xrT+Dlsakh7J5K+aQPEoY8zjRn2jsxyDnPw+quM=",
     "type": "file"
   },
+  "ripgrep": {
+    "version": "16.0.0",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz",
+    "hash": "sha256-TNUZ7w2CSuDvT5cSVS1OQATnUDDN+vvmRV5EsuakVeM=",
+    "signer": "github:BurntSushi/ripgrep/.github/workflows/release.yml@refs/tags/$version"
+  },
   "ruff": {
     "version": "0.17.8",
     "url": "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-unknown-linux-musl.tar.gz",
@@ -248,6 +330,30 @@
     "version": "1.101.0",
     "url": "https://static.rust-lang.org/dist/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
     "hash": "sha256-kzYEV0+fSv9BeiuhjAh1cbEu7oLgCxiDYyA6t8wefN8="
+  },
+  "sbctl": {
+    "version": "0.18",
+    "url": "https://cache.nixos.org/4ph19zin9dvb20r87n04rf60jvfa9f4c.narinfo",
+    "branch": "sbctl.x86_64-linux",
+    "type": "nixpkgs",
+    "path": "/nix/store/4ph19zin9dvb20r87n04rf60jvfa9f4c-sbctl-0.18",
+    "signer": "cache.nixos.org-1"
+  },
+  "sequoia-sop": {
+    "version": "0.38.0",
+    "url": "https://cache.nixos.org/mvnn7i3adr9zj272aiazqbbpfwkb0bni.narinfo",
+    "branch": "sequoia-sop.x86_64-linux",
+    "type": "nixpkgs",
+    "path": "/nix/store/mvnn7i3adr9zj272aiazqbbpfwkb0bni-sequoia-sop-0.38.0",
+    "signer": "cache.nixos.org-1"
+  },
+  "sequoia-sq": {
+    "version": "1.5.1",
+    "url": "https://cache.nixos.org/ay8s0vf425xf8qcc6h2l01lb8j067kz3.narinfo",
+    "branch": "sequoia-sq.x86_64-linux",
+    "type": "nixpkgs",
+    "path": "/nix/store/ay8s0vf425xf8qcc6h2l01lb8j067kz3-sequoia-sq-1.5.1",
+    "signer": "cache.nixos.org-1"
   },
   "shellcheck": {
     "version": "0.12.0",
@@ -351,5 +457,11 @@
     "url": "https://builds.zigtools.org/zls-x86_64-linux-0.17.1.tar.xz",
     "hash": "sha256-RBHmiMkNu3CpK2WHCsLLr4Us4lRIn7glN3SPqeDY+rw=",
     "signer": "RWR+9B91GBZ0zOjh6Lr17+zKf5BoSuFvrx2xSeDE57uIYvnKBGmMjOex"
+  },
+  "zoxide": {
+    "version": "0.11.0",
+    "url": "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-x86_64-unknown-linux-musl.tar.gz",
+    "hash": "sha256-UOJ5ZwQahHz6hJEp0DiiIGjDgdeEYSDVcls8gHoTjPI=",
+    "signer": "github:ajeetdsouza/zoxide/.github/workflows/release.yml@refs/heads/main"
   }
 }

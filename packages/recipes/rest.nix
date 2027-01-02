@@ -10,9 +10,7 @@
   libclang,
   ...
 }: self:
-with self; let
-  inherit (builtins) attrValues concatStringsSep mapAttrs;
-in {
+with self; {
   # ---- a terminal
 
   libghostty-vt = p "libghostty-vt" {
@@ -85,42 +83,4 @@ in {
   scx_cosmos = cargo "scx_cosmos" {crate = "scheds/rust/scx_cosmos"; uses = [elfutils]; tools = [libclang];};
   dosfstools = p "dosfstools" {flags = ["--enable-compat-symlinks"];}; # mkfs.vfat and fsck.vfat
   hostname = p "hostname" {how = "make";};
-  sbctl = p "sbctl" {
-    uses = [pcsclite util-linux];
-    tools = [go pkgconf];
-    build = let
-      modules = mapAttrs (_: source) {
-        "github.com/fatih/color" = "go-color";
-        "github.com/foxboron/go-tpm-keyfiles" = "go-tpm-keyfiles";
-        "github.com/foxboron/go-uefi" = "go-uefi";
-        "github.com/go-piv/piv-go" = "go-piv";
-        "github.com/goccy/go-yaml" = "go-yaml";
-        "github.com/google/certificate-transparency-go" = "go-certificate-transparency";
-        "github.com/google/go-attestation" = "go-attestation";
-        "github.com/google/go-tpm" = "go-tpm";
-        "github.com/google/go-tspi" = "go-tspi";
-        "github.com/google/uuid" = "go-uuid";
-        "github.com/landlock-lsm/go-landlock" = "go-landlock";
-        "github.com/mattn/go-colorable" = "go-colorable";
-        "github.com/mattn/go-isatty" = "go-isatty";
-        "github.com/pkg/errors" = "go-errors";
-        "github.com/spf13/afero" = "go-afero";
-        "github.com/spf13/cobra" = "go-cobra";
-        "github.com/spf13/pflag" = "go-pflag";
-        "golang.org/x/crypto" = "go-crypto";
-        "golang.org/x/exp" = "go-exp";
-        "golang.org/x/sys" = "go-sys";
-        "golang.org/x/text" = "go-text";
-        "golang.org/x/xerrors" = "go-xerrors";
-      };
-    in ''
-      export GO111MODULE=off GOPATH=/build/go
-      put() { mkdir -p /build/go/src/$1; cp -r $2/. /build/go/src/$1/; }
-      ${concatStringsSep "\n" (attrValues (mapAttrs (to: from: "put ${to} ${from}") modules))}
-      put kernel.org/pub/linux/libs/security/libcap/psx ${source "libcap"}/psx
-      put github.com/foxboron/sbctl .
-      cd /build/go/src/github.com/foxboron/sbctl
-      go build -trimpath -ldflags '-s -w -buildid= -X github.com/foxboron/sbctl.Version=${sources.sbctl.version}' -o /build/out/usr/bin/sbctl ./cmd/sbctl
-    '';
-  };
 }

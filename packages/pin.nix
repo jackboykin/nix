@@ -1,5 +1,6 @@
 # Where a pin's source is. A pin is {version; url; hash;}, and of these what it takes:
 #   type = "file"   not an archive
+#   type = "nixpkgs", path   what they have built, by its place in the store
 #   flat            the hash of the file itself, which is fetched when something is built from it
 #   rev             a commit, when it comes by git
 #   branch, line    what it stays on
@@ -17,6 +18,8 @@ pin: let
 in
   if pin ? rev
   then held {type = "git"; shallow = true; inherit (pin) rev;}
+  else if pin.type or "" == "nixpkgs"
+  then builtins.storePath pin.path
   else if pin ? type
   then held {inherit (pin) type;}
   else fetchTarball {inherit (pin) url; sha256 = pin.hash;}

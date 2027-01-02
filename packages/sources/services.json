@@ -15,11 +15,6 @@
     "hash": "sha256-sgIATYiBYbHaftA+ShIqfxS3OScz7VurjPciL2WB1oQ=",
     "signer": "252C6FEA78A69D3BC0AD458A616C5BDC0C29AB04"
   },
-  "cargo-c": {
-    "version": "0.10.29",
-    "url": "https://static.crates.io/crates/cargo-c/cargo-c-0.10.29%2Bcargo-0.102.0.crate",
-    "hash": "sha256-ej0q7J4nDZFQwjXhmQ0QLa/R+4RnbE+tqoLEwEMuP+4="
-  },
   "dconf": {
     "version": "51.0",
     "url": "https://download.gnome.org/sources/dconf/51/dconf-51.0.tar.xz",

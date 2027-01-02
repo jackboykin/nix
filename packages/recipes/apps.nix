@@ -27,7 +27,13 @@ with self; let
       }
       // more);
   # programs that stand alone
-  programs = name: files: placed name {} (lines (to: from: "install -m 755 $from${from} bin/${to}") files);
+  programs = name: files: placed name {} (lines (to: from: "install -m 755 $from${from} bin/${to}") files + "\n[ ! -d $from ] || find $from/ -name '*.1' -exec install -Dm644 -t share/man/man1 {} +");
+  # What nixpkgs has finished: nothing of theirs is evaluated, and their cache has signed it. It brings its own C library, and
+  # only its commands meet ours. So it is for a program nothing here is built on or loads, that is dear to compile, and that
+  # its makers don't ship
+  borrowed = name: placed name {} "for d in bin share; do [ ! -d $from/$d ] || cp -rs $from/$d .; done";
+  # packages of Debian's, in /build/deb
+  unpacked = debs: "mkdir /build/deb; (cd /build/deb; for d in ${concatStringsSep " " debs}; do llvm-ar x $d data.tar.xz; tar xJf data.tar.xz; done)";
   # an entry in the menu
   entry = name: keys: ''
     mkdir -p share/applications
@@ -103,9 +109,8 @@ in {
   '';
   # icons beside the clock, as Spotify wants them. Debian has these old libraries built
   ayatana = placed "deb-appindicator" {uses = [at-spi2-core cairo gdk-pixbuf glib gtk3 pango]; tools = [xz];} ''
-    mkdir /build/deb; cd /build/deb
-    for d in ${concatStringsSep " " (map source ["deb-appindicator" "deb-dbusmenu" "deb-dbusmenu-gtk" "deb-ido" "deb-indicator"])}; do llvm-ar x $d data.tar.xz; tar xJf data.tar.xz; done
-    cp -P usr/lib/x86_64-linux-gnu/*.so.* /build/out/usr/lib/; cd /build/out/usr
+    ${unpacked (map source ["deb-appindicator" "deb-dbusmenu" "deb-dbusmenu-gtk" "deb-ido" "deb-indicator"])}
+    cp -P /build/deb/usr/lib/x86_64-linux-gnu/*.so.* lib/
   '';
   spotify = placed "spotify" {uses = chromium ++ [ayatana curl gdk-pixbuf harfbuzz libatomic]; tools = [squashfs-tools];} ''
     unsquashfs -d /build/snap $from usr/share/spotify
@@ -153,6 +158,14 @@ in {
     }}
   '';
 
+  # ---- what nixpkgs has finished: they share much of what they bring along
+
+  gdb = borrowed "gdb";
+  netcat = borrowed "netcat"; # the one OpenBSD has
+  sbctl = borrowed "sbctl";
+  sequoia-sop = borrowed "sequoia-sop";
+  sequoia-sq = borrowed "sequoia-sq";
+
   # ---- languages
 
   bun = placed "bun" {} "install -m 755 $from/bin/bun bin/; ln -s bun bin/bunx";
@@ -198,6 +211,21 @@ in {
   '';
   typescript = placed "typescript" {} "cp -r $from lib/typescript; ln -s ../lib/typescript/lib/tsc bin/tsc";
 
+  # ---- what one types. Linked to glibc where there is a choice: with musl's malloc nu takes a quarter longer
+
+  nushell = programs "nushell" (builtins.listToAttrs (map (n: {name = n; value = "/${n}";}) ["nu" "nu_plugin_formats" "nu_plugin_gstat" "nu_plugin_inc" "nu_plugin_query"]));
+  helix = placed "helix" {} "mkdir lib/helix; cp -r $from/hx $from/runtime lib/helix/; ln -s ../lib/helix/hx bin/hx"; # it looks beside itself
+  jujutsu = programs "jujutsu" {jj = "/jj";};
+  ripgrep = programs "ripgrep" {rg = "/rg";};
+  fd = programs "fd" {fd = "/fd";};
+  eza = programs "eza" {eza = "/eza";};
+  zoxide = programs "zoxide" {zoxide = "/zoxide";};
+  hyperfine = programs "hyperfine" {hyperfine = "/hyperfine";};
+  ast-grep = programs "ast-grep" {ast-grep = "/ast-grep";};
+  git-absorb = programs "git-absorb" {git-absorb = "/git-absorb";};
+  onefetch = programs "onefetch" {onefetch = "/onefetch";};
+  jq = programs "jq" {jq = "";};
+
   # ---- what editors ask, and what puts code in order
 
   ruff = programs "ruff" {ruff = "/ruff";};
@@ -234,6 +262,7 @@ in {
     mkdir -p lib/systemd/system
     sed 's|/usr/sbin/|/usr/bin/|; s|^EnvironmentFile=.*|Environment=PORT=41641 FLAGS=|' $from/systemd/tailscaled.service >lib/systemd/system/tailscaled.service
   '';
+  ntpd-rs = placed "ntpd-rs" {tools = [xz];} "${unpacked ["$from"]}; cp /build/deb/usr/bin/* bin/; cp -r /build/deb/usr/share/man share/";
   syncthing = programs "syncthing" {syncthing = "/syncthing";};
   gh = placed "gh" {uses = [git];} "cp $from/bin/gh bin/; cp -r $from/share .";
   sops = programs "sops" {sops = "";};

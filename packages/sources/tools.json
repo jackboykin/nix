@@ -9,11 +9,6 @@
     "url": "https://ftpmirror.gnu.org/gnu/aspell/dict/en/aspell6-en-2026.02.25-0.tar.bz2",
     "hash": "sha256-UVrJl1vwEPID/Ao/nHq5PyWK2GWUCXoAmIFaqIKVtYE="
   },
-  "ast-grep": {
-    "version": "0.51.4",
-    "url": "https://github.com/ast-grep/ast-grep/archive/refs/tags/0.51.4.tar.gz",
-    "hash": "sha256-e633y2CVjNMq7yBt9XsLiLMc+CS3Q0pKUDqE/5sW/SM="
-  },
   "bind": {
     "version": "9.20.32",
     "url": "https://downloads.isc.org/isc/bind9/9.20.32/bind-9.20.32.tar.xz",
@@ -52,11 +47,6 @@
     "url": "https://github.com/arminbiere/cadical/archive/rel-3.1.1.tar.gz",
     "hash": "sha256-b4yqomOCF1Gu9KBvOrL8b7wDsOo+leJM8cy9wByXvH0="
   },
-  "capnproto": {
-    "version": "1.6.1",
-    "url": "https://github.com/capnproto/capnproto/archive/v1.6.1.tar.gz",
-    "hash": "sha256-Vx/Kbv9koXPucHDmbcio8U67SMh2X6hpB//fx5OPmWY="
-  },
   "ccid": {
     "version": "1.8.4",
     "url": "https://github.com/LudovicRousseau/CCID/archive/refs/tags/1.8.4.tar.gz",
@@ -79,16 +69,6 @@
     "url": "https://github.com/troglobit/editline/archive/a621f09053562e25a9b53988157fe8b9e2ee591c.tar.gz",
     "hash": "sha256-MuPLChAsUf2nAL81xH4MPn8vb8jcnXj+n2VUd74Iiy8="
   },
-  "eza": {
-    "version": "0.23.5",
-    "url": "https://github.com/eza-community/eza/archive/refs/tags/v0.23.5.tar.gz",
-    "hash": "sha256-4XgPePl90mnQxmTUJfOvIsCcTRSYNBuRUNOb/3kmO1k="
-  },
-  "fd": {
-    "version": "10.5.2",
-    "url": "https://github.com/sharkdp/fd/archive/v10.5.2.tar.gz",
-    "hash": "sha256-ItdMZ7tsXgaf4ggFIH4CViMcKQMBymOi5cJN+HJAW5k="
-  },
   "fetch": {
     "version": "3.0.0",
     "url": "https://github.com/areofyl/fetch/archive/refs/tags/v3.0.0.tar.gz",
@@ -98,11 +78,6 @@
     "version": "5.48",
     "url": "https://astron.com/pub/file/file-5.48.tar.gz",
     "hash": "sha256-9OtdGy2HegeyiCVUuDo75A0REr+Z0ReR3jk2ORVAgp0="
-  },
-  "gdb": {
-    "version": "18.1",
-    "url": "https://ftpmirror.gnu.org/gnu/gdb/gdb-18.1.tar.xz",
-    "hash": "sha256-bwc4b7Uw6aofAW2YUKVbJWGrU+DQ+hgWAcOD+3lud5s="
   },
   "gdbm": {
     "version": "1.26",
@@ -114,11 +89,6 @@
     "version": "2.98.0",
     "url": "https://www.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz",
     "hash": "sha256-cDzVyP8DOvIVD5dNuTKiyNJqcXOmG0AFFHWhcLeV+n8="
-  },
-  "git-absorb": {
-    "version": "0.9.0",
-    "url": "https://github.com/tummychow/git-absorb/archive/refs/tags/0.9.0.tar.gz",
-    "hash": "sha256-jAR+Vq6SZZXkseOxZVJSjsQOStIip8ThiaLroaJcIfc="
   },
   "git-manpages": {
     "version": "2.98.0",
@@ -160,22 +130,6 @@
     "hash": "sha256-JWHm2RGWX1uCXZrdf2tjJrkgHRrtvF0xKumxsioUf9A=",
     "signer": "8773D61D68E30E072B10DC1AD19E9C7D71266DCE"
   },
-  "helix": {
-    "version": "25.07.1",
-    "url": "https://github.com/helix-editor/helix/archive/refs/tags/25.07.1.tar.gz",
-    "hash": "sha256-RFSzGAcB0mMg/02ykYfTWXzQjLFu2CJ4BkS5HZ/6pBo="
-  },
-  "helix-grammars": {
-    "version": "25.07.1",
-    "url": "https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-source.tar.xz",
-    "hash": "sha256-5iBIXoLO1owkTM4WX/HYqwX1aL+r2K66UB3qqhGa1X8=",
-    "type": "file"
-  },
-  "hyperfine": {
-    "version": "2.0.0",
-    "url": "https://github.com/sharkdp/hyperfine/archive/refs/tags/v2.0.0.tar.gz",
-    "hash": "sha256-VCan4dLZAG3bOPlZfh2ydmrQHR9K/74zbOyOXRZGMUA="
-  },
   "icoutils": {
     "version": "0.32.3",
     "url": "https://download.savannah.gnu.org/releases/icoutils/icoutils-0.32.3.tar.bz2",
@@ -191,16 +145,6 @@
     "url": "https://github.com/iputils/iputils/archive/refs/tags/20250605.tar.gz",
     "hash": "sha256-AJgNPIE90kALu4ihANELr9Dh28LhJ4camLksOIRV8Xo=",
     "signer": "2016FEA4858B1C36B32E833AC0DEC2EE72F33A5F"
-  },
-  "jq": {
-    "version": "1.8.2",
-    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz",
-    "hash": "sha256-kDHkfxuvnfWZIeZ7K/H1Y0EdhcHhcPrIWa5ltIthQKk="
-  },
-  "jujutsu": {
-    "version": "0.48.0",
-    "url": "https://github.com/jj-vcs/jj/archive/refs/tags/v0.48.0.tar.gz",
-    "hash": "sha256-87Q+cDsedihfSwLeRjPeAdVTvgU74BmBrgiZ73NjAKs="
   },
   "kissat": {
     "version": "4.0.5",
@@ -287,11 +231,6 @@
     "url": "https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz",
     "hash": "sha256-AY1kLTss292reut7r+7cGwJ2zFia9RFzH5sGXpEAokA=",
     "signer": "1CB27DBC98614B2D5841646D08302DB6A2670428"
-  },
-  "libressl": {
-    "version": "4.4.1",
-    "url": "https://cdn.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.4.1.tar.gz",
-    "hash": "sha256-Kq+KjdNIqh9xscFrirFZqm1TdsTc5D6HIUS2NlwA/2Q="
   },
   "libsodium": {
     "version": "1.0.22",
@@ -393,26 +332,6 @@
     "url": "https://github.com/mozilla/nss/archive/NSS_3_135_RTM.tar.gz",
     "hash": "sha256-bTdaE66bojcUwNV3oCIxwgGUt1niBDEbNL+k623p5zs="
   },
-  "ntpd-rs": {
-    "version": "1.9.0",
-    "url": "https://github.com/pendulum-project/ntpd-rs/archive/refs/tags/v1.9.0.tar.gz",
-    "hash": "sha256-LGjG2wO6/CXgpYnGzWY4r0KWs/rXKxZfxmWeGHdNbVI="
-  },
-  "nushell": {
-    "version": "0.118.0",
-    "url": "https://github.com/nushell/nushell/archive/refs/tags/0.118.0.tar.gz",
-    "hash": "sha256-DdOtEMsPtjeKjaywPPIncMerh2obOda1AKGTJFK92Kc="
-  },
-  "onefetch": {
-    "version": "3.6.0",
-    "url": "https://github.com/o2sh/onefetch/archive/refs/tags/3.6.0.tar.gz",
-    "hash": "sha256-17RIhVlazYAMVcBXfCibC4AZWuE+2vs3ByVtZbnDhCE="
-  },
-  "oniguruma": {
-    "version": "6.9.10",
-    "url": "https://github.com/kkos/oniguruma/releases/download/v6.9.10/onig-6.9.10.tar.gz",
-    "hash": "sha256-9WZSK5IVhfsthGxpKmwvUVgAzY1w+KouugpWFClYs1Y="
-  },
   "openssh": {
     "version": "10.7p2",
     "url": "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p2.tar.gz",
@@ -456,24 +375,6 @@
     "version": "6b348c4",
     "url": "https://github.com/jackboykin/quarry/archive/6b348c4d9ba3dc77d9247d7b9314dcc849cc2c6b.tar.gz",
     "hash": "sha256-CmQ+PyemDJdiwY/HCCFmibqTwkNap4y+ODU5DIOTWP0="
-  },
-  "ripgrep": {
-    "version": "16.0.0",
-    "url": "https://github.com/BurntSushi/ripgrep/archive/refs/tags/16.0.0.tar.gz",
-    "hash": "sha256-EW+k5vMcWYUdaTKpcyZcXj9DgIfsiesuJPrOD+5O/O8=",
-    "signer": "2D8111E141151C072EE9AB9DB2E3A4923F8B0D44"
-  },
-  "sequoia-sop": {
-    "version": "0.38.0",
-    "url": "https://gitlab.com/sequoia-pgp/sequoia-sop/-/archive/v0.38.0/sequoia-sop.tar.gz",
-    "hash": "sha256-3PxUXMLRBqw9GO0+wRiwI7P6/RH9vuAkSN4OnSxV0SQ=",
-    "signer": "8F17777118A33DDA9BA48E62AACB3243630052D9"
-  },
-  "sequoia-sq": {
-    "version": "1.5.1",
-    "url": "https://gitlab.com/sequoia-pgp/sequoia-sq/-/archive/sequoia-sq/v1.5.1/sequoia-sq.tar.gz",
-    "hash": "sha256-HZQ3/VOuDqwknlyV/hLuQOnEdUtGgx5EnpSxl8UczzE=",
-    "signer": "8F17777118A33DDA9BA48E62AACB3243630052D9"
   },
   "slang": {
     "version": "2.3.3",
@@ -562,10 +463,5 @@
     "version": "7c8f24d",
     "url": "https://github.com/jackboykin/writ/archive/7c8f24d7693345e4808edd07d5058fd6f66600d3.tar.gz",
     "hash": "sha256-63KMLUqYAhV1KnA7fwfj10JCSU8BPS/I+soNboiu/Q8="
-  },
-  "zoxide": {
-    "version": "0.11.0",
-    "url": "https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.11.0.tar.gz",
-    "hash": "sha256-DAnYCtRqrKOAy0ZYrO7hXWTl906dBJvxlL7T5HK+bQ0="
   }
 }
