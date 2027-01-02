@@ -5,7 +5,7 @@
 use std::path::Path;
 use std::process::Stdio;
 
-use crate::build::{No, build};
+use crate::build::{No, build, title};
 use crate::world::{Fallible, HOST, Scratch, World};
 
 /// One of git's, by its name
@@ -50,16 +50,18 @@ pub struct Stop {
     pub at: Depth,
     pub no: No,
 }
-/// whether it gets that far
-pub fn reaches(w: &World, was: &Tree, now: &Tree, far: Depth) -> Result<(), Stop> {
+/// whether it gets that far, and by what one knows it
+pub fn reaches(w: &World, was: &Tree, now: &Tree, far: Depth) -> Result<Vec<String>, Stop> {
     let copies = was.copy(w).and_then(|was| Ok((was, now.copy(w)?)));
     let (was, now) = copies.map_err(|e| Stop { at: Depth::Quick, no: e.into() })?;
+    let mut passed = Vec::new();
     for at in [Depth::Quick, Depth::Whole, Depth::Lived].into_iter().filter(|&at| at <= far) {
         let once = || build(w, &list(&was, &now, at));
         // of a day only a no that repeats is one
-        once().or_else(|no| if at == Depth::Lived { once() } else { Err(no) }).map_err(|no| Stop { at, no })?;
+        let held = once().or_else(|no| if at == Depth::Lived { once() } else { Err(no) }).map_err(|no| Stop { at, no })?;
+        passed.extend(held.iter().map(|path| title(path).to_owned()));
     }
-    Ok(())
+    Ok(passed)
 }
 fn list(was: &Path, now: &Path, at: Depth) -> String {
     let at = match at {

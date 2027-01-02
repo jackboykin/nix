@@ -5,10 +5,12 @@ export HOME=/tmp TMPDIR=/tmp XDG_RUNTIME_DIR=/tmp LC_ALL=C QT_QPA_PLATFORM=offsc
 # these want what is only there to build with, or the repository, and writ says 126 itself. b4: drop once it has liblore
 known='^bin/(b4|ika|qt-cmake|qt-cmake-create|rust-gdbgui|ukify|xml2-config|pkttyagent):'
 links() {
+  echo =
   /usr/lib/ld-linux-x86-64.so.2 --list "$1" 2>&1 | sed -n 's/^\s*\(.*\) => not found/\1/p; s/.*loading shared libraries: \([^:/]*\): cannot open.*/\1/p' |
     while read -r lib; do grep -qxF "$lib" /tmp/have || echo "${1#/usr/}: no $lib"; done # some are found by who loads them
 }
 runs() {
+  echo =
   said=$(timeout -k 1 10 "$1" --version 2>&1 </dev/null | head -c 20000 | tr -d '\0'; exit "${PIPESTATUS[0]}"); code=$?
   why=$(grep -m1 -E 'error while loading|symbol lookup error|ModuleNotFoundError|ImportError|SyntaxError|bad interpreter' <<<"$said")
   [ -n "$why" ] || case $code in 126 | 127 | 132 | 134 | 135 | 139) why="ends with $code" ;; *) return ;; esac
@@ -20,4 +22,4 @@ find -L /usr/lib -name '*.so*' -printf '%f\n' | sort -u >have
   # what wine has is for Windows
   find -L /usr/lib /usr/bin \( -path /usr/lib/wine-staging -o -path /usr/lib/modules \) -prune -o -type f \( -name '*.so*' -o -perm -100 \) -print0 | xargs -0 -P "$(nproc)" -I{} bash -c 'links "{}"'
   find -L /usr/bin -maxdepth 1 -type f -perm -001 -print0 | xargs -0 -P "$(nproc)" -I{} bash -c 'runs "{}"'
-} | grep -vE "$known" | sort
+} | grep -vE "$known" | sort | uniq -c | sed -E 's/^ *([0-9]+) =$/\1 looked at/; t; s/^ *[0-9]+ //' # nothing but that, if all is well

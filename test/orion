@@ -10,45 +10,12 @@ def active(root):
 ASKED = r"^(jack's )?(run-|dbus-:|stopped|lasting|views-|polkit|rtkit-daemon|pipewire\.service|wireplumber)"
 heard = tempfile.NamedTemporaryFile(prefix="scri-vm.", suffix=".wav")
 sound = lambda to: ["-audiodev", f"wav,id=sound,path={to}", "-device", "intel-hda", "-device", "hda-output,audiodev=sound"]
-with Booted(was, f"{was['a']}/view", *sound(heard.name)) as m:
+well = lambda root: root("systemctl is-system-running --wait; systemctl --failed --plain --no-legend")
+
+# what is new comes while the old one runs
+with Booted(was, f"{was['a']}/view", *sound("/dev/null")) as m:
     nu, root = m.login(), m.shell()
-    well = lambda: root("systemctl is-system-running --wait; systemctl --failed --plain --no-legend")
-    user = "systemctl --user -M jack@"
-    check("started well", well(), "running")
-    check("jack's services", root(f"{user} is-active default.target; {user} --failed --plain --no-legend"), "active")
-    check("units that systemd refuses", root("journalctl -b --no-pager -o cat _PID=1 | grep -E 'Refusing|bad unit file|Failed to parse' | sort -u"), "")
-    print(root("journalctl -b -p err --no-pager -o cat | sort | uniq -c | sort -rn | head -25"))
-
-    knows = lambda service, word: root(f"echo {word} | pamtester {service} jack authenticate acct_mgmt >/dev/null 2>&1 && echo yes || echo no")
-    for service in ["login", "kde", "physlock", "polkit-1"]: check(f"{service} asks for a password", knows(service, "right") + knows(service, "wrong"), "yesno")
-    root("mv /run/secrets/rendered/shadow /run/hidden; systemctl restart shadow")
-    check("a login without what sops writes", knows("login", "right"), "yes")
-    check("another user by run0", root("run0 --user=jack --pipe id -un"), "jack")
-    check("programs", root("for t in man modprobe nft hx nu git fusermount3; do type -P $t >/dev/null || echo $t; done"), "")
-    check("swap", root("swapon --show=NAME --noheadings"), "/dev/zram0")
-    check("/etc", root("touch /etc/x 2>&1; stat -Lc '%a %U:%G' /etc/shadow; grep -cE '^[0-9a-f]{32}$' /etc/machine-id"), "touch: cannot touch '/etc/x': Read-only file system\n440 root:shadow\n1")
-    check("jack's home", root("stat -c '%a %U:%G' /home/jack; loginctl show-user jack -p Linger --value"), "700 jack:users\nyes")
-    check("tmpfiles", root("systemd-tmpfiles --create --exclude-prefix=/dev 2>&1"), "")
-
-    jack = "systemd-run --quiet --pipe --wait --user -M jack@"
-    check("who may use the sound card", root("stat -c %U /dev/snd/pcm* | sort -u"), "jack")
-    root(f"{jack} sh -c 'ffmpeg -v error -f lavfi -i sine=frequency=1000:duration=2 /tmp/tone.wav; until wpctl status | grep -q vol:; do sleep 0.1; done; pw-play /tmp/tone.wav'")
-    check("the machine's id, in a box", root(f"cd /home/jack; install -d -o jack Projects; {jack} --working-directory=/home/jack/Projects jail cat /etc/machine-id | cmp - /etc/machine-id && echo the same"), "the same")
-
-    # two networks, each with someone at its other end: only tailscale's may ask for what is offered there
-    root("systemctl stop tailscaled; ip link del tailscale0")
-    for name, net in [("tailscale0", 92), ("wan0", 93)]:
-        far = f"ip -n {name}-far"
-        root(f"ip netns add {name}-far; ip link add {name} type veth peer name far netns {name}-far; ip addr add 10.{net}.0.1/24 dev {name}; ip link set {name} up; {far} addr add 10.{net}.0.2/24 dev far; {far} link set far up")
-    root("for port in 7296 9999; do socat TCP-LISTEN:$port,fork,reuseaddr OPEN:/dev/null & done; sleep 3")
-    for name, net, want in [("tailscale0", 92, "open blocked pong"), ("wan0", 93, "blocked blocked pong")]:
-        ask = f"ip netns exec {name}-far"
-        check(f"from {name}", root(f"echo $(for port in 7296 9999; do {ask} timeout 2 socat -u OPEN:/dev/null TCP:10.{net}.0.1:$port 2>/dev/null && echo open || echo blocked; done; {ask} ping -c1 -W2 10.{net}.0.1 >/dev/null && echo pong)"), want)
-    root("ip link del tailscale0; ip link del wan0; systemctl start tailscaled")
-
-    check("one prompt, whatever the network did", root("grep -ao 'login:' /dev/vcs1 | wc -l"), "1")
-
-    print("   an update, while it runs")
+    well(root)
     which = "cat /usr/share/which"
     def typed(want): nu.say(f'print $"=({which} | str trim)("=")"', "\r"); return nu.until(f"={want}=")
     asked = lambda: root(f"systemd-run --quiet --pipe --wait {which}; systemd-run --quiet --pipe --wait --uid=jack -E XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --pipe --wait {which}").split()
@@ -68,17 +35,55 @@ with Booted(was, f"{was['a']}/view", *sound(heard.name)) as m:
     root("systemctl restart lasting ntpd-rs; sleep 4")
     # by its service, as others sleep as well
     check("and started again", [root(f"cat /proc/$(systemctl show -P MainPID {n})/root/usr/share/which") for n in ["lasting", "ntpd-rs"]], ["b", "b"])
-    check("still well", well(), "running")
+    check("still well", well(root), "running")
     m.end()
-    check("it lets go of its disk", re.findall(r".*shutdown\[1\]:.*", m.console.all()), [])
-with Booted(parts, f"{parts['b']}/view", *sound("/dev/null")) as m:
-    root = m.shell()
+    check("it lets go of its disk", re.findall(r".*shutdown\[1\]:.*|reboot: Power down", m.console.all()), ["reboot: Power down"])
+
+# and it starts by itself
+with Booted(parts, f"{parts['b']}/view", *sound(heard.name)) as m:
+    m.login(); root = m.shell()
     root("systemctl is-system-running --wait; systemctl --user -M jack@ is-system-running --wait")
     started = active(root)
+    check("as much as one knows", len(started) > 50, True)
     check("only after an update", sorted(updated - started), [])
     check("only after a start", sorted(started - updated), [])
+    user = "systemctl --user -M jack@"
+    check("started well", well(root), "running")
+    check("jack's services", root(f"{user} is-active default.target; {user} --failed --plain --no-legend"), "active")
+    check("units that systemd refuses", root("journalctl -b --no-pager -o cat _PID=1 >/tmp/said; grep -E 'Refusing|bad unit file|Failed to parse' /tmp/said | sort -u; [ $(wc -l </tmp/said) -gt 100 ] && echo looked"), "looked")
+    print(root("journalctl -b -p err --no-pager -o cat | sort | uniq -c | sort -rn | head -25"))
+
+    knows = lambda service, word: root(f"echo {word} | pamtester {service} jack authenticate acct_mgmt >/dev/null 2>&1 && echo yes || echo no")
+    for service in ["login", "kde", "physlock", "polkit-1"]: check(f"{service} asks for a password", knows(service, "right") + knows(service, "wrong"), "yesno")
+    root("mv /run/secrets/rendered/shadow /run/hidden; systemctl restart shadow")
+    check("a login without what sops writes", knows("login", "right"), "yes")
+    check("another user by run0", root("run0 --user=jack --pipe id -un"), "jack")
+    check("programs", root("for t in man modprobe nft hx nu git fusermount3; do type -P $t >/dev/null || echo $t; done; echo looked"), "looked")
+    check("swap", root("swapon --show=NAME --noheadings"), "/dev/zram0")
+    check("/etc", root("touch /etc/x 2>&1; stat -Lc '%a %U:%G' /etc/shadow; grep -cE '^[0-9a-f]{32}$' /etc/machine-id"), "touch: cannot touch '/etc/x': Read-only file system\n440 root:shadow\n1")
+    check("jack's home", root("stat -c '%a %U:%G' /home/jack; loginctl show-user jack -p Linger --value"), "700 jack:users\nyes")
+    check("tmpfiles", root("systemd-tmpfiles --create --exclude-prefix=/dev 2>&1 && echo fine"), "fine")
+
+    jack = "systemd-run --quiet --pipe --wait --user -M jack@"
+    check("who may use the sound card", root("stat -c %U /dev/snd/pcm* | sort -u"), "jack")
+    root(f"{jack} sh -c 'ffmpeg -v error -f lavfi -i sine=frequency=1000:duration=2 /tmp/tone.wav; until wpctl status | grep -q vol:; do sleep 0.1; done; pw-play /tmp/tone.wav'")
+    check("the machine's id, in a box", root(f"cd /home/jack; install -d -o jack Projects; {jack} --working-directory=/home/jack/Projects jail cat /etc/machine-id | cmp - /etc/machine-id && echo the same"), "the same")
+
+    # two networks, each with someone at its other end: only tailscale's may ask for what is offered there
+    root("systemctl stop tailscaled; ip link del tailscale0")
+    for name, net in [("tailscale0", 92), ("wan0", 93)]:
+        far = f"ip -n {name}-far"
+        root(f"ip netns add {name}-far; ip link add {name} type veth peer name far netns {name}-far; ip addr add 10.{net}.0.1/24 dev {name}; ip link set {name} up; {far} addr add 10.{net}.0.2/24 dev far; {far} link set far up")
+    root("for port in 7296 9999; do socat TCP-LISTEN:$port,fork,reuseaddr OPEN:/dev/null & done; sleep 3")
+    for name, net, want in [("tailscale0", 92, "open blocked pong"), ("wan0", 93, "blocked blocked pong")]:
+        ask = f"ip netns exec {name}-far"
+        check(f"from {name}", root(f"echo $(for port in 7296 9999; do {ask} timeout 2 socat -u OPEN:/dev/null TCP:10.{net}.0.1:$port 2>/dev/null && echo open || echo blocked; done; {ask} ping -c1 -W2 10.{net}.0.1 >/dev/null && echo pong)"), want)
+    root("ip link del tailscale0; ip link del wan0; systemctl start tailscaled")
+
+    check("one prompt, whatever the network did", root("grep -ao 'login:' /dev/vcs1 | wc -l"), "1")
+
     starts = base64.b64encode(open(f"{HERE}/starts", "rb").read()).decode()
-    check("what does not start", root(f"systemd-run --quiet --pipe --wait -p DynamicUser=yes -p PrivateNetwork=yes -p ProtectHome=yes -p InaccessiblePaths=/run/dbus bash -c 'echo {starts} | base64 -d | bash'", 300), "")
+    check("what does not start", root(f"systemd-run --quiet --pipe --wait -p DynamicUser=yes -p PrivateNetwork=yes -p ProtectHome=yes -p InaccessiblePaths=/run/dbus bash -c 'echo {starts} | base64 -d | bash'", 300), re.compile(r"^\d{4,} looked at$"))
 
 wav = heard.read()                              # its header says no length, so what is behind it is the sound
 rate, wave = struct.unpack_from("<I", wav, 24)[0], struct.unpack(f"<{(len(wav) - 44) // 2}h", wav[44:])[::2]

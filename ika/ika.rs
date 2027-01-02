@@ -89,8 +89,13 @@ fn attempt(w: &World, names: &[&str]) -> Fallible<String> {
 /// whether what somebody did by hand holds, as what is new has to
 fn hold(w: &World, far: Depth) -> Fallible<String> {
     let (was, now) = by_hand(w)?;
-    reaches(w, &was, &now, far).map_err(|stop| stop.no.to_string())?;
-    Ok("it holds\n".to_owned())
+    // who is sent away before the end has no verdict, and should not take silence for one
+    eprintln!("it is proven only if the last line says so");
+    let passed = reaches(w, &was, &now, far).map_err(|stop| stop.no.to_string())?.join(" ");
+    if far == Depth::Lived && !passed.contains("day-") {
+        return Err(format!("no day was lived, as {HOST} has none. This passed: {passed}").into());
+    }
+    Ok(format!("it holds: {passed}\n"))
 }
 /// does this there, and if it went well, `out` is there too
 fn pass(at: &str, out: &str, program: &str, args: &[&str]) -> Fallible<()> {

@@ -144,10 +144,13 @@ pub struct Failed {
     pub log: String,
 }
 impl Failed {
-    /// what it is called, with its version
     pub fn title(&self) -> &str {
-        self.drv.get("/nix/store/".len() + 33..).unwrap_or(&self.drv).trim_end_matches(".drv")
+        title(&self.drv)
     }
+}
+/// what something in the store is called, with its version
+pub fn title(path: &str) -> &str {
+    path.get("/nix/store/".len() + 33..).unwrap_or(path).trim_end_matches(".drv")
 }
 impl Running {
     fn left(&self) -> f64 {
@@ -289,7 +292,7 @@ impl Times {
 }
 /// without where it is, its hash and its version
 pub fn name(drv: &str) -> &str {
-    let full = drv.get("/nix/store/".len() + 33..).unwrap_or(drv).trim_end_matches(".drv");
+    let full = title(drv);
     let version = full.as_bytes().windows(2).position(|two| two[0] == b'-' && two[1].is_ascii_digit());
     &full[..version.unwrap_or(full.len())]
 }

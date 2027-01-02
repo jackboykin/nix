@@ -86,7 +86,7 @@ impl Round<'_> {
     fn sift(&self, good: Vec<String>, new: &[String], far: Depth) -> Fallible<Vec<String>> {
         let both = [&good, new].concat();
         match (reaches(self.mind.world, &self.was, &Offer::of(self.mind, &both)?.tree, far), new) {
-            (Ok(()), _) => Ok(both),
+            (Ok(_), _) => Ok(both),
             (Err(Stop { no: No::Fault(e), .. }), _) => Err(e),
             (Err(why), [one]) => {
                 no(self.mind, one, &why.no.title())?;

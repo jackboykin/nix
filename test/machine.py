@@ -10,18 +10,21 @@ def given(day):
     if at := os.environ.get("NIX_ATTRS_JSON_FILE"): return json.load(open(at))
     was = os.environ.get("WAS", ROOT)
     r = subprocess.run(["ika", "try", f"=(import ./test/days.nix {{was = {was}; now = ./.;}}).{day}.by-hand"], cwd=ROOT, stdout=subprocess.PIPE, text=True)
-    if r.returncode: sys.exit(r.stdout)
+    if r.returncode: sys.exit(f"nothing was lived: what this day needs is not there\n{r.stdout}")
     return json.load(open(r.stdout.split()[-1]))
 
-wrong = []
+# A day is lived when it says so at its end, and only then: whoever reads less has read no verdict
+wrong, seen = [], []
 def check(what, got, want):
-    """want is the same, or a pattern for it"""
+    """want is the same, or a pattern for it. Nothing is no answer: ask so that who finds nothing says it has looked"""
+    if want == "": sys.exit(f"{what}: silence would pass here")
+    seen.append(what)
     ok = bool(want.search(got)) if isinstance(want, re.Pattern) else got == want
     print(f"{'  ' if ok else 'NO'} {what}: {got if ok else f'{got!r}, not {want!r}'}", flush=True)
     if not ok: wrong.append(what)
 def verdict():
-    if wrong: sys.exit(f"{len(wrong)} are wrong: {wrong}")
-    print("all as it should be")
+    if wrong or not seen: sys.exit(f"of {len(seen)}, {len(wrong)} are wrong: {wrong}")
+    print(f"all {len(seen)} as they should be")
     if at := os.environ.get("NIX_ATTRS_JSON_FILE"): open(json.load(open(at))["outputs"]["out"], "w").write("it was lived\n")
 
 def archive(files):
@@ -79,8 +82,11 @@ class Machine:
     def __enter__(m): return m
     def __exit__(m, *_): m.off()
     def off(m): m.vm.kill(); m.vm.wait(); shutil.rmtree(m.at, ignore_errors=True); m.turn.close()
-    def shell(m):                               # root's, once there is one
-        while m.vm.poll() is None and not clean(m.root.raw).endswith("# "): m.root.say(""); time.sleep(0.5)
+    def shell(m, limit=300):                    # root's, once there is one
+        end = time.time() + limit
+        while not clean(m.root.raw).endswith("# "):
+            if m.vm.poll() is not None or time.time() > end: sys.exit(f"{m.console.all()[-5000:]}\nroot never got a shell")
+            m.root.say(""); time.sleep(0.5)
         return m.root.plain()
     def login(m):
         m.console.until("login: ", 240); m.took = time.time() - m.began

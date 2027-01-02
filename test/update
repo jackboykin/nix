@@ -75,6 +75,7 @@ with Booted(parts, parts["a"]) as m:
 
     print("   everything that runs")
     now = told(views())
+    check("as many as one knows", len(now) > 20, True)
     check("the first program, and all from before, are where they were", {p: now[p] for p in was if p in now and now[p] != was[p] and was[p][1] not in ("sh", "bash", "stat")}, {})
     root("systemctl restart systemd-resolved dbus-broker 2>&1; sleep 1")
     now = told(views())

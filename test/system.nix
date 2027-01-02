@@ -20,11 +20,9 @@ in {
   networking.networks."10-vm" = "[Match]\nName=en* eth*\n\n[Network]\nDHCP=yes\n";
   sops = {
     defaultSopsFile = lib.mkForce "${secrets}/secrets.yaml";
-    age.keyFile = lib.mkForce "/etc/vm-key";
+    # not in /etc: that is the old one's still, when this one comes while it runs
+    age.keyFile = lib.mkForce "${secrets}/key.txt";
   };
-  environment = {
-    etc.vm-key.source = "${secrets}/key.txt";
-    systemPackages = [pkgs.pamtester];
-  };
+  environment.systemPackages = [pkgs.pamtester];
   systemd.tmpfiles.settings."/var/lib/sops-nix".d.mode = "0700";
 }
