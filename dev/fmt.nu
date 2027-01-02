@@ -11,16 +11,16 @@ def pass [lint: record, dir: path, check: bool] {
 
   mkdir ($dir | path join rules) ($dir | path join tests)
   # Helix has every grammar built
-  let grammars = which hx | get 0.path | path expand | path dirname | path join runtime/grammars
+  let runtimes = ^hx --health | ansi strip | parse --regex 'Runtime directories: (?<all>.*)' | get 0.all | split row ';'
   let languages = [nu toml]
-  | reduce --fold {} {|it, all| $all | insert $it {libraryPath: (glob $"($grammars)/($it).{so,dylib}" | first), extensions: [$it]} }
+  | reduce --fold {} {|it, all| $all | insert $it {libraryPath: ($runtimes | each {|dir| glob $"($dir)/grammars/($it).{so,dylib}" } | flatten | first), extensions: [$it]} }
   do $write sgconfig.yml [{ruleDirs: [rules], testConfigs: [{testDir: tests}], customLanguages: $languages}]
   do $write rules/all.yml $lint.rules
   do $write tests/all.yml $lint.tests
   do $write fixes.yml ($lint.rules | where fix? != null)
 
   let tests = ast-grep test --custom-languages allow --config ($dir | path join sgconfig.yml) --skip-snapshot-tests | complete
-  if $tests.exit_code != 0 { error make --unspanned {msg: $tests.stdout} }
+  if $tests.exit_code != 0 { error make --unspanned {msg: ($tests.stdout + $tests.stderr)} }
 
   let exclude = $apart | each {|name| [--exclude $"./($name)"]} | flatten
   let globs = $apart | each {|name| [--globs $"!($name)"]} | flatten
