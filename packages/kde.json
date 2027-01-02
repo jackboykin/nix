@@ -16,34 +16,6 @@
   "kwindowsystem"
  ],
  "attica": [],
- "aurorae": [
-  "kcmutils",
-  "kconfig",
-  "kcoreaddons",
-  "kdecoration",
-  "ki18n",
-  "knewstuff",
-  "kpackage",
-  "ksvg"
- ],
- "baloo": [
-  "kconfig",
-  "kcoreaddons",
-  "kcrash",
-  "kdbusaddons",
-  "kfilemetadata",
-  "ki18n",
-  "kidletime",
-  "kio",
-  "solid"
- ],
- "baloo-widgets": [
-  "baloo",
-  "kconfig",
-  "kfilemetadata",
-  "ki18n",
-  "kio"
- ],
  "breeze": [
   "frameworkintegration",
   "kcmutils",
@@ -62,8 +34,6 @@
  ],
  "breeze-icons": [],
  "dolphin": [
-  "baloo",
-  "baloo-widgets",
   "kbookmarks",
   "kcmutils",
   "kcodecs",
@@ -238,9 +208,7 @@
   "karchive",
   "kcodecs",
   "kcoreaddons",
-  "ki18n",
-  "poppler",
-  "taglib"
+  "ki18n"
  ],
  "kglobalaccel": [],
  "kglobalacceld": [
@@ -630,7 +598,6 @@
  ],
  "plasma-desktop": [
   "attica",
-  "baloo",
   "breeze",
   "kactivitymanagerd",
   "kcmutils",
@@ -719,7 +686,6 @@
  ],
  "plasma-workspace": [
   "attica",
-  "baloo",
   "kactivitymanagerd",
   "kauth",
   "kbookmarks",

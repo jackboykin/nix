@@ -76,17 +76,6 @@
     "url": "https://xorg.freedesktop.org/releases/individual/lib/libxcvt-0.1.3.tar.xz",
     "hash": "sha256-zi33uydI/XCKk8PZuRlaHyXFOEX4FkAyzSgB19wXKjE="
   },
-  "libxfont2": {
-    "version": "2.0.10",
-    "url": "https://xorg.freedesktop.org/releases/individual/lib/libXfont2-2.0.10.tar.xz",
-    "hash": "sha256-bXU3pxlWLC+6oEj1fXwF2spTDy3N6kuyy2yXz7rC5wI="
-  },
-  "lmdb": {
-    "version": "1.0.4",
-    "url": "https://git.openldap.org/openldap/openldap.git",
-    "rev": "a2a8fb6c51ecbabae051ed2bf0c0230cc3bf9e5a",
-    "hash": "sha256-WtqlSgtFBMwvi+JOHubd7S1Yy6/H79p3VJmTV6cn7xg="
-  },
   "polkit": {
     "version": "128",
     "url": "https://github.com/polkit-org/polkit/archive/128.tar.gz",

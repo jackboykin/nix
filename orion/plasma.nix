@@ -4,10 +4,6 @@
   ...
 }: {
   environment = {
-    etc."xdg/baloofilerc".text = ''
-      [Basic Settings]
-      Indexing-Enabled=false
-    '';
     systemPackages = with pkgs; [
       kde-cli-tools
       kscreen

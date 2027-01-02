@@ -11,24 +11,6 @@
     "hash": "sha256-BoONL2I092Yp63JK082qYcljKD2cCRJ/38cSFxuWTXs=",
     "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
-  "aurorae": {
-    "version": "6.8.4",
-    "url": "https://download.kde.org/stable/plasma/6.8.4/aurorae-6.8.4.tar.xz",
-    "hash": "sha256-zroYZ2f9C2vWMw9g4CVeNEZvgaBmioYoOXRtQir2w7M=",
-    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
-  },
-  "baloo": {
-    "version": "6.33.0",
-    "url": "https://download.kde.org/stable/frameworks/6.33/baloo-6.33.0.tar.xz",
-    "hash": "sha256-TAGDbNXzzwjRDXn7INRnrghh9zw3JRO2Q34nWUF7gB4=",
-    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
-  },
-  "baloo-widgets": {
-    "version": "26.12.0",
-    "url": "https://download.kde.org/stable/release-service/26.12.0/src/baloo-widgets-26.12.0.tar.xz",
-    "hash": "sha256-O3jQFwWZ7HAKvdEC6ABuV0Wo/ceDuCPd181/gI5jFrM=",
-    "signer": "D81C0CB38EB725EF6691C385BB463350D6EF31EF"
-  },
   "breeze": {
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/breeze-6.8.4.tar.xz",

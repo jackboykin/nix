@@ -18,7 +18,6 @@ with self; let
     libplasma = {uses = [qt5compat]; tools = [wayland-protocols];};
     ktexteditor = {uses = [qtspeech];};
     ark = {uses = [libarchive libzip]; };
-    baloo = {uses = [lmdb];};
     breeze = {flags = ["-DBUILD_QT5=OFF" "-DBUILD_QT6=ON"];};
     breeze-gtk = {tools = [sassc pycairo];};
     breeze-icons = {tools = [lxml];};
@@ -27,10 +26,8 @@ with self; let
     karchive = {uses = [bzip2 xz zstd openssl];};
     kauth = {uses = [polkit-qt-1];};
     kde-gtk-config = {uses = [gtk3 gsettings-desktop-schemas]; tools = [sassc];};
-    kdegraphics-thumbnailers = {flags = ["-DDISABLE_MOBIPOCKET=ON"];};
-    kfilemetadata = {uses = [attr taglib exiv2 ffmpeg];};
-    kglobalacceld = {uses = [xcb-util-keysyms];};
-    kguiaddons = {uses = [wayland libx11 libxcb]; tools = [wayland-protocols plasma-wayland-protocols];};
+    kfilemetadata = {uses = [attr];};
+    kguiaddons = {uses = [wayland]; tools = [wayland-protocols plasma-wayland-protocols];};
     kholidays = {tools = [flex bison];};
     kidletime = {uses = [wayland libxkbcommon]; tools = [wayland-protocols plasma-wayland-protocols];};
     kimageformats = {uses = [libavif libheif openjpeg]; flags = ["-DKIMAGEFORMATS_HEIF=ON" "-DKIMAGEFORMATS_JXL=OFF"];};

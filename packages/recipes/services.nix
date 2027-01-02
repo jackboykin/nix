@@ -76,11 +76,6 @@ with self; {
       make install DESTDIR=/build/out
     '';
   };
-  lmdb = p "lmdb" {
-    before = "cd libraries/liblmdb";
-    how = "make";
-    flags = ["prefix=/usr" "CC=clang" "AR=llvm-ar" "LDFLAGS=-Wl,-soname,liblmdb.so"];
-  };
 
   libxcvt = lean "libxcvt" {}; # how KWin works out the timing of a mode
 
