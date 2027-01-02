@@ -113,17 +113,19 @@ with steps; let
 
   # no test release, by the habits of who makes them: GNOME, ISC and Perl have the odd ones for that, others 90 and up
   steady = url: was: now: let
-    at = i: v: head (drop i (numbers v) ++ [0]);
+    at = i: v: head (drop i v ++ [0]);
+    old = numbers was;
+    new = numbers now;
     odd = x: x - x / 2 * 2 == 1;
     zero = v: match "0[0-9].*" v != null;
-    second = at 1 now;
-    third = at 2 now;
+    second = at 1 new;
+    third = at 2 new;
   in
     (zero now -> zero was)
-    && at 0 now <= 10 * at 0 was + 10
-    && (at 0 now > 1000) == (at 0 was > 1000)
-    && (third >= 90 && third <= 99 -> at 2 was >= 80)
-    && (match ".*(gnome\\.org|GNOME|gstreamer|isc\\.org|perl).*" url != null -> (odd second -> odd (at 1 was)) && (second >= 90 -> at 1 was >= 90));
+    && at 0 new <= 10 * at 0 old + 10
+    && (at 0 new > 1000) == (at 0 old > 1000)
+    && (third >= 90 && third <= 99 -> at 2 old >= 80)
+    && (match ".*(gnome\\.org|GNOME|gstreamer|isc\\.org|perl).*" url != null -> (odd second -> odd (at 1 old)) && (second >= 90 -> at 1 old >= 90));
 
   # of these names, those that could stand here: [{now; name;}], newest first
   could = pin: place: names: let
@@ -131,7 +133,7 @@ with steps; let
     day = "[0-9]{8}";
     like = text: join day (map literal (filter isString (split day text)));
     begins = head (split day s.before);
-    fits = f: f.now != null && steady pin.url s.was f.now && (pin ? line -> has "${pin.line}." "${plain f.now}.");
+    fits = f: f.now != null && !(newer s.was f.now) && steady pin.url s.was f.now && (pin ? line -> has "${pin.line}." "${plain f.now}.");
   in
     if s == null then []
     else sort (a: b: newer a.now b.now) (filter fits (map (name: {

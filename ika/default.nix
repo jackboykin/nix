@@ -50,6 +50,7 @@ args @ {
     builtins.mapAttrs (_: map (x: numbers x.value)) (groupBy (x: x.name) (
       concatMap (v: map (c: {name = head (cut " " c); value = head (cut "-r" v);}) a.${v}) (attrNames a)
       ++ concatMap (c: map (value: {name = c; inherit value;}) (fixed c)) (attrNames d)));
+  closedOf = builtins.mapAttrs (name: _: closed name) (lists.value.alpine // lists.value.debian);
   holes = e: pin: let
     plain = replaceStrings ["py-" "-extra"] ["" ""] e.name;
     ours = numbers pin.version;
@@ -65,7 +66,7 @@ args @ {
       (known [plain "python-${plain}" "qt6-${after 2 e.name}" "${e.name}${pin.line or ""}"])
     ];
   in
-    if !(lists ? value) || ours == [] then [] else unique (concatMap (n: let c = closed n; in filter (h: isOpen c.${h}) (attrNames c)) there);
+    if !(lists ? value) || ours == [] then [] else unique (concatMap (n: let c = closedOf.${n}; in filter (h: isOpen c.${h}) (attrNames c)) there);
 
   # ---- what is new
   look = pin: walk answers (makers.now pin);

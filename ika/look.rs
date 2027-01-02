@@ -1,8 +1,11 @@
 //! What the makers have that is newer, as Nix sees it (default.nix): it is asked again and again, and says what it still wants
 //! to know, until that is nothing
 
+use std::collections::HashSet;
+use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use std::sync::mpsc::channel;
 use std::time::Duration;
 use std::{fs, thread};
 
@@ -53,33 +56,52 @@ impl<'w> Mind<'w> {
         let answers = self.answers.to_string_lossy();
         Ok(Thought(self.world.think("ika", what, &[&[("answers", &*answers)], about].concat())?))
     }
-    /// with so many questions at a time
+    /// with so many questions at a time. Who takes long to answer keeps nobody waiting: Nix goes on with what is there
     pub fn know(&self, what: &str, about: &[(&str, &str)], hands: usize) -> Fallible<Thought> {
-        loop {
-            let thought = self.think(what, about)?;
-            let Ok(wants) = fs::read_dir(thought.at("wants")) else { return Ok(thought) };
-            let wants = wants.map(|one| Ok(one?.path())).collect::<Fallible<Vec<_>>>()?;
-            if wants.len() > 20 {
-                eprintln!("asking {}", wants.len());
+        let (ask, asked) = channel::<(OsString, String)>();
+        let (tell, told) = channel();
+        let asked = Mutex::new(asked);
+        thread::scope(|s| {
+            let ask = ask; // gone with us, and then those who wait for a question go as well
+            for _ in 0..hands {
+                let (tell, asked) = (tell.clone(), &asked);
+                s.spawn(move || {
+                    while let Some((name, question)) = asked.lock().ok().and_then(|all| all.recv().ok()) {
+                        let learned = self.learn(&name, &question).map_err(|e| format!("{}: {e}", name.display()));
+                        if tell.send(learned.map(|()| name)).is_err() {
+                            break;
+                        }
+                    }
+                });
             }
-            let left = Mutex::new(wants.iter());
-            // a question is asked once: whoever is free takes the next
-            let ask = || -> Result<(), String> {
-                while let Some(one) = left.lock().ok().and_then(|mut all| all.next()) {
-                    self.learn(one).map_err(|e| format!("{}: {e}", one.display()))?;
+            let mut open = HashSet::new();
+            loop {
+                let thought = self.think(what, about)?;
+                let Ok(wants) = fs::read_dir(thought.at("wants")) else { return Ok(thought) };
+                let before = open.len();
+                for one in wants {
+                    let one = one?;
+                    if open.insert(one.file_name()) {
+                        ask.send((one.file_name(), fs::read_to_string(one.path())?))?;
+                    }
                 }
-                Ok(())
-            };
-            thread::scope(|s| {
-                let all: Vec<_> = (0..hands.min(wants.len())).map(|_| s.spawn(ask)).collect();
-                all.into_iter().try_for_each(|one| one.join().unwrap_or(Err("one that asked broke down".to_owned())))
-            })?;
-        }
+                if open.len() > before + 20 {
+                    eprintln!("asking {}", open.len() - before);
+                }
+                open.remove(&told.recv()??);
+                while !open.is_empty() {
+                    match told.recv_timeout(Duration::from_secs(2)) {
+                        Ok(name) => _ = open.remove(&name?),
+                        Err(_) => break,
+                    }
+                }
+            }
+        })
     }
     /// its file is called what Nix calls the answer, and has a word on each line
-    fn learn(&self, question: &Path) -> Fallible<()> {
-        let at = self.answers.join(question.file_name().ok_or("a question without a name")?);
-        match answer(self.world, &fs::read_to_string(question)?.split('\n').collect::<Vec<_>>()) {
+    fn learn(&self, name: &OsStr, question: &str) -> Fallible<()> {
+        let at = self.answers.join(name);
+        match answer(self.world, &question.split('\n').collect::<Vec<_>>()) {
             Ok(said) => write_whole(&at, &said)?,
             Err(why) => write_whole(&at.with_added_extension("no"), &format!("{}\n", reason(&why.to_string())))?,
         }

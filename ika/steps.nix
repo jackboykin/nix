@@ -45,7 +45,7 @@ with builtins; rec {
   find = test: list: head (filter test list ++ [null]);
 
   # ---- versions
-  numbers = v: map (n: fromJSON (part "0*([0-9]+)" n)) (filter (n: isString n && n != "") (split "[^0-9]+" v));
+  numbers = v: map (n: fromJSON (head n)) (each "0*([0-9]+)" v);
   plain = replaceStrings ["_" "-"] ["." "."];
   newer = a: b: compareVersions (plain a) (plain b) > 0;
   highest = list: head (sort newer list ++ [null]);
