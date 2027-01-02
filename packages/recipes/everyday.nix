@@ -4,13 +4,13 @@
   ...
 }: self:
 with self; {
-  grep = p "grep" {flags = ["--disable-nls" "--disable-perl-regexp"];};
-  sed = p "sed" {flags = ["--disable-nls" "--disable-acl"];};
+  grep = p "grep" {uses = [pcre2]; tools = [pkgconf]; flags = ["--disable-nls"];};
+  sed = p "sed" {uses = [acl]; flags = ["--disable-nls"];};
   findutils = p "findutils" {flags = ["--disable-nls"];};
-  gawk = p "gawk" {flags = ["--disable-nls" "--without-mpfr"]; after = "rm -r /build/out/etc";};
+  gawk = p "gawk" {uses = [mpfr readline]; flags = ["--disable-nls"]; after = "rm -r /build/out/etc";};
   diffutils = p "diffutils" {flags = ["--disable-nls"];};
   gzip = p "gzip" {};
-  patch = p "patch" {flags = ["--disable-xattr"];};
+  patch = p "patch" {uses = [attr];};
   less = p "less" {uses = [ncurses];};
   which = p "which" {};
   pamtester = p "pamtester" {

@@ -20,7 +20,8 @@ in {
     tools = [packaging gettext];
     flags = ["-Dtests=false" "-Dintrospection=disabled" "-Dlibmount=enabled"];
   };
-  libxml2 = p "libxml2" {how = "meson"; uses = [icu]; before = "sed -i \"s/'git', 'describe'/'false'/\" meson.build"; flags = ["-Dicu=enabled" "-Dpython=disabled" "-Dreadline=disabled" "-Dhistory=disabled"];};
+  # it asks git for its version, and there is none
+  libxml2 = p "libxml2" {how = "meson"; before = "sed -i \"s/'git', 'describe'/'false'/\" meson.build"; uses = [icu readline]; flags = ["-Dicu=enabled" "-Dpython=disabled" "-Dreadline=enabled" "-Dhistory=enabled"];};
   icu = p "icu" {
     tools = [python];
     before = "cd source 2>/dev/null || cd icu4c/source";
@@ -42,10 +43,8 @@ in {
   libpng = p "libpng" {};
   libjpeg-turbo = p "libjpeg-turbo" {how = "cmake"; tools = [nasm]; flags = ["-DENABLE_STATIC=OFF" "-DREQUIRE_SIMD=ON" "-DWITH_TOOLS=ON"];};
   lcms2 = p "lcms2" {};
-  freetype = lean "freetype" {uses = [libpng]; flags = ["-Dpng=enabled" "-Dzlib=system"];};
+  freetype = lean "freetype" {uses = [brotli bzip2 libpng]; flags = ["-Dbrotli=enabled" "-Dbzip2=enabled" "-Dpng=enabled" "-Dzlib=system"];};
   fontconfig = lean "fontconfig" {uses = [freetype expat]; tools = [gperf]; flags = ["-Ddoc=disabled" "-Dtests=disabled" "-Dcache-build=disabled" "-Dxml-backend=expat"]; after = "mkdir -p /build/out/usr/share/fontconfig; mv /build/out/etc/fonts /build/out/usr/share/fontconfig/etc; rmdir /build/out/etc; rm -rf /build/out/var";};
-  # its programs are apart, as all that draws letters waits for the library
-  fontconfig-tools = lean "fontconfig" {name = "fontconfig-tools"; uses = [fontconfig]; tools = [gperf]; flags = ["-Ddoc=disabled" "-Dtests=disabled" "-Dtools=enabled" "-Dcache-build=disabled" "-Dxml-backend=expat"]; after = "cd /build/out; rm -r etc usr/share usr/include usr/lib var; cd /build/work";};
   harfbuzz = lean "harfbuzz" {uses = [freetype glib icu]; flags = ["-Dfreetype=enabled" "-Dglib=enabled" "-Dicu=enabled" "-Dtests=disabled" "-Ddocs=disabled"];};
   fribidi = lean "fribidi" {flags = ["-Ddocs=false" "-Dtests=false"];};
   pixman = lean "pixman" {flags = ["-Dtests=disabled"];};
@@ -59,9 +58,9 @@ in {
   libevdev = lean "libevdev" {flags = ["-Dtests=disabled" "-Ddocumentation=disabled"];};
   mtdev = p "mtdev" {};
   libinput = lean "libinput" {uses = [libevdev mtdev systemd]; flags = ["-Dlibwacom=false" "-Ddebug-gui=false" "-Dtests=false" "-Dzshcompletiondir=no"];};
+  # what it tells the linker, only GCC passes on
   libgudev = lean "libgudev" {before = "sed -i \"s/-export-dynamic/-Wl,--export-dynamic/\" gudev/meson.build"; uses = [glib systemd]; tools = [packaging]; flags = ["-Dtests=disabled" "-Dintrospection=disabled" "-Dvapi=disabled"];};
   libdisplay-info = lean "libdisplay-info" {tools = [hwdata python];};
-  libei = lean "libei" {uses = [libxkbcommon systemd]; tools = [python jinja2]; flags = ["-Dtests=disabled" "-Dliboeffis=enabled"];};
   lm_sensors = p "lm_sensors" {how = "make"; tools = [bison flex perl]; flags = ["PREFIX=/usr" "ETCDIR=/etc" "CC=clang" "LIBDIR=/usr/lib" "SBINDIR=/usr/bin" "PROG_EXTRA="]; after = "rm -rf /build/out/etc";};
   alsa-lib = p "alsa-lib" {};
   procps = p "procps" {uses = [ncurses systemd]; tools = [pkgconf]; flags = ["--disable-nls" "--with-systemd" "--disable-kill"];};
@@ -72,7 +71,7 @@ in {
   xkeyboard-config = lean "xkeyboard-config" {tools = [python perl]; flags = ["-Dnls=false"];};
   wayland = lean "wayland" {uses = [libffi expat libxml2]; flags = ["-Dtests=false" "-Ddocumentation=false" "-Ddtd_validation=false"];};
   wayland-protocols = lean "wayland-protocols" {tools = [wayland]; flags = ["-Dtests=false"];};
-  libxkbcommon = lean "libxkbcommon" {uses = [xkeyboard-config libxcb libxml2]; tools = [bison wayland wayland-protocols]; flags = ["-Denable-docs=false" "-Denable-x11=true" "-Denable-wayland=false" "-Dxkb-config-root=/usr/share/xkeyboard-config-2"];};
+  libxkbcommon = lean "libxkbcommon" {uses = [xkeyboard-config libxcb libxml2 wayland]; tools = [bison wayland-protocols]; flags = ["-Denable-docs=false" "-Denable-x11=true" "-Dxkb-config-root=/usr/share/xkeyboard-config-2"];};
   dbus = lean "dbus" {uses = [expat systemd]; flags = ["-Dmessage_bus=false" "-Dtools=true" "-Dsystemd=enabled" "-Dmodular_tests=disabled" "-Dxml_docs=disabled" "-Ddoxygen_docs=disabled" "-Dqt_help=disabled"]; after = "rm -rf /build/out/etc /build/out/var";};
 
   util-macros = p "util-macros" {tools = auto; before = "autoreconf -fi";};

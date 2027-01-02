@@ -29,7 +29,7 @@
   '';
 in {
   environment = {
-    systemPackages = with pkgs; [fontconfig fontconfig-tools fonts];
+    systemPackages = with pkgs; [fontconfig fonts];
     etc.fonts.source = pkgs.runCommand "fonts-conf" {nativeBuildInputs = [pkgs.fontconfig];} ''
       mkdir -p $out/conf.d
       ln -s /usr/share/fontconfig/etc/fonts.conf $out/

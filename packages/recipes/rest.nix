@@ -35,10 +35,10 @@ with self; {
   };
   mpv = lean "mpv" {
     tuned = true;
-    uses = [curl ffmpeg lcms2 libarchive libass libbluray libjpeg-turbo libplacebo libva libxkbcommon luajit pipewire uchardet vulkan-loader wayland zimg];
+    uses = [alsa-lib curl ffmpeg lcms2 libarchive libass libdrm libglvnd libjpeg-turbo libplacebo libpulse libva libxkbcommon luajit mesa pipewire uchardet vulkan-loader wayland zimg];
     tools = [docutils python vulkan-headers wayland-protocols];
-    flags = ["-Db_lto=true" "-Db_lto_mode=thin" "-Dbuild-date=false" "-Dgl=disabled" "-Dlua=luajit"]
-      ++ map (o: "-D${o}=enabled") ["cplugins" "dmabuf-wayland" "iconv" "jpeg" "lcms2" "libarchive" "libavdevice" "libbluray" "libcurl" "manpage-build" "pipewire" "uchardet" "vaapi" "vaapi-wayland" "vector" "vulkan" "wayland" "zimg" "zlib"];
+    flags = ["-Db_lto=true" "-Db_lto_mode=thin" "-Dbuild-date=false" "-Dlua=luajit"]
+      ++ map (o: "-D${o}=enabled") ["cplugins" "dmabuf-wayland" "iconv" "jpeg" "lcms2" "libarchive" "libavdevice" "libcurl" "manpage-build" "pipewire" "uchardet" "vaapi" "vaapi-wayland" "vector" "vulkan" "wayland" "zimg" "zlib"];
   };
   # mpv loads what ~/.config/mpv/scripts has, so that is where a link to each of these goes
   mpv-mpris = p "mpv-mpris" {uses = [ffmpeg glib mpv]; tools = [pkgconf wayland-protocols]; build = "make mpris.so; install -D mpris.so /build/out/usr/lib/mpv-mpris/mpris.so";};

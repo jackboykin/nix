@@ -12,9 +12,8 @@ with self; let
   needs = builtins.fromJSON (builtins.readFile ../kde.json);
   # and what some need besides
   others = {
-    union = {uses = [cxx-rust-cssparser]; flags = ["-DBUILD_TOOLS=OFF"];};
+    union = {uses = [cxx-rust-cssparser];};
     dolphin = {uses = [qtmultimedia];};
-    kdeplasma-addons = {uses = [qt5compat qtmultimedia icu systemd]; before = "sed -i '/^add_subdirectory(kdeds)/d; /^find_package(Corrosion/d' CMakeLists.txt";}; # no helper of root's for the lights of a keyboard
     kactivitymanagerd = {tools = [boost];};
     libplasma = {uses = [qt5compat]; tools = [wayland-protocols];};
     ktexteditor = {uses = [qtspeech];};
@@ -43,17 +42,17 @@ with self; let
     knighttime = {uses = [qtpositioning];};
     knotifyconfig = {uses = [libcanberra];};
     kpipewire = {uses = [pipewire ffmpeg libva libdrm libepoxy mesa wayland];};
-    kquickimageeditor = {uses = [opencv highway];};
-    kscreen = {uses = [qt5compat qtsensors libxcb libxi]; tools = [wayland-protocols];};
-    kscreenlocker = {uses = [pam wayland libxcb xcb-util-keysyms libxi]; tools = [wayland-protocols];};
-    ksystemstats = {before = "sed -i '/find_package(KF6NetworkManagerQt/d' CMakeLists.txt"; uses = [lm_sensors systemd libnl];};
-    ktextwidgets = {flags = ["-DWITH_TEXT_TO_SPEECH=OFF"];};
+    kquickimageeditor = {uses = [highway];};
+    kscreen = {uses = [qt5compat]; tools = [wayland-protocols];};
+    kscreenlocker = {uses = [pam wayland]; tools = [wayland-protocols];};
+    kstatusnotifieritem = {flags = ["-DWITHOUT_X11=ON"];};
+    ktextwidgets = {uses = [qtspeech];};
     kwallet = {flags = ["-DBUILD_KWALLETD=OFF" "-DBUILD_KSECRETD=OFF" "-DBUILD_KWALLET_QUERY=OFF"];};
     kwayland = {uses = [wayland]; tools = [wayland-protocols];};
     kwi = {uses = [libghostty-vt];};
     kwin = {
       before = "patch -p1 <${../patches/kwin-modeset.patch}"; # invent.kde.org/plasma/kwin/-/merge_requests/10659; drop once kwin is 6.8.5
-      uses = [qt5compat qtsensors libepoxy mesa libinput libdisplay-info libei lcms2 pipewire wayland libcanberra systemd libxcvt xwayland xcb-util-cursor xcb-util-keysyms xcb-util-wm libdrm libxkbcommon vulkan-loader];
+      uses = [qt5compat qttools libepoxy mesa libinput libdisplay-info lcms2 pipewire wayland libcanberra systemd libxcvt libdrm libxkbcommon vulkan-loader];
       tools = [wayland-protocols hwdata];
     };
     kwindowsystem = {uses = [wayland libx11 libxfixes xcb-util-keysyms xcb-util-wm]; tools = [wayland-protocols plasma-wayland-protocols];};
@@ -71,17 +70,8 @@ with self; let
     pulseaudio-qt = {uses = [libpulse];};
     solid = {uses = [systemd util-linux]; tools = [flex bison];};
     sonnet = {uses = [aspell];};
-    spectacle = {uses = [pipewire tesseract opencv zxing-cpp wayland libxcb xcb-util-image xcb-util-cursor xcb-util]; tools = [wayland-protocols];};
-    # Qt is made without CUPS, so there is nothing to print with
-    xdg-desktop-portal-kde = {
-      uses = [pipewire wayland];
-      tools = [wayland-protocols];
-      before = ''
-        sed -i '/^ *print\.\(cpp\|h\)$/d' src/CMakeLists.txt
-        sed -i '/m_print\|class PrintPortal\|"print\.h"/d' src/desktopportal.cpp src/desktopportal.h
-        sed -i 's/org\.freedesktop\.impl\.portal\.Print;//' data/kde.portal
-      '';
-    };
+    spectacle = {uses = [pipewire tesseract wayland]; tools = [wayland-protocols];};
+    xdg-desktop-portal-kde = {uses = [pipewire wayland]; tools = [wayland-protocols];};
   };
   of = name: more:
     p name (more
@@ -90,14 +80,14 @@ with self; let
         uses = [qtbase qtdeclarative qtsvg] ++ map (n: self.${n}) needs.${name} ++ (more.uses or []);
         tools = [extra-cmake-modules qttools vulkan-headers gettext python perl tar] ++ # its templates are packed in order only by GNU's tar
           (more.tools or []);
-        flags = ["-DCMAKE_PROJECT_INCLUDE=${../headers}/once.cmake" "-DBUILD_TESTING=OFF" "-DBUILD_QCH=OFF" "-DBUILD_DOC=OFF" "-DBUILD_PYTHON_BINDINGS=OFF" "-DQT_MAJOR_VERSION=6" "-DKDE_INSTALL_USE_QT_SYS_PATHS=ON" "-DKDE_INSTALL_SYSCONFDIR=/usr/share/kde-etc"] ++ (more.flags or []);
+        flags = ["-DCMAKE_PROJECT_INCLUDE=${../headers}/once.cmake" "-DBUILD_TESTING=OFF" "-DKF_SKIP_PO_PROCESSING=ON" "-DBUILD_QCH=OFF" "-DBUILD_DOC=OFF" "-DBUILD_PYTHON_BINDINGS=OFF" "-DQT_MAJOR_VERSION=6" "-DWITH_X11=OFF" "-DWITH_X11_SESSION=OFF" "-DKWIN_BUILD_X11=OFF" "-DKDE_INSTALL_USE_QT_SYS_PATHS=ON" "-DKDE_INSTALL_SYSCONFDIR=/usr/share/kde-etc"] ++ (more.flags or []);
       });
 in
   builtins.mapAttrs (name: _: of name (others.${name} or {})) needs
   // {
     extra-cmake-modules = p "extra-cmake-modules" {how = "cmake"; flags = ["-DBUILD_TESTING=OFF" "-DBUILD_HTML_DOCS=OFF" "-DBUILD_MAN_DOCS=OFF" "-DBUILD_QTHELP_DOCS=OFF"];};
     polkit-qt-1 = p "polkit-qt-1" {how = "cmake"; uses = [qtbase polkit]; tools = [extra-cmake-modules]; flags = ["-DBUILD_TEST=OFF" "-DBUILD_EXAMPLES=OFF" "-DQT_MAJOR_VERSION=6"];};
-    qcoro = p "qcoro" {how = "cmake"; uses = [qtbase qtdeclarative qtwebsockets]; flags = ["-DBUILD_SHARED_LIBS=ON" "-DQCORO_BUILD_EXAMPLES=OFF" "-DQCORO_BUILD_TESTING=OFF" "-DQCORO_WITH_QTWEBSOCKETS=OFF"];};
+    qcoro = p "qcoro" {how = "cmake"; uses = [qtbase qtdeclarative]; flags = ["-DBUILD_SHARED_LIBS=ON" "-DQCORO_BUILD_EXAMPLES=OFF" "-DQCORO_BUILD_TESTING=OFF" "-DQCORO_WITH_QTWEBSOCKETS=OFF"];};
 
     # ---- what they need that nobody else does
 
@@ -145,10 +135,4 @@ in
     libxft = p "libxft" {uses = [fontconfig freetype libxrender libx11]; tools = [pkgconf util-macros xorgproto];};
     libsass = p "libsass" {tools = [autoconf automake libtool perl]; before = "echo ${sources.libsass.version} >VERSION; autoreconf -fi";};
     sassc = p "sassc" {uses = [libsass]; tools = [autoconf automake libtool perl]; before = "echo ${sources.sassc.version} >VERSION; autoreconf -fi"; flags = ["--with-libsass=/usr"];};
-    # for blurring and cutting out, so two of its parts
-    opencv = p "opencv" {
-      how = "cmake";
-      tools = [python];
-      flags = ["-DBUILD_LIST=core,imgproc" "-DBUILD_TESTS=OFF" "-DBUILD_PERF_TESTS=OFF" "-DBUILD_EXAMPLES=OFF" "-DBUILD_opencv_apps=OFF" "-DBUILD_JAVA=OFF" "-DWITH_IPP=OFF" "-DWITH_ITT=OFF" "-DWITH_OPENCL=OFF" "-DWITH_ADE=OFF" "-DWITH_FFMPEG=OFF" "-DWITH_GTK=OFF" "-DWITH_PROTOBUF=OFF" "-DWITH_LAPACK=OFF" "-DOPENCV_GENERATE_PKGCONFIG=ON"];
-    };
   }

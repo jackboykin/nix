@@ -53,47 +53,36 @@ in {
     '';
   };
   libarchive = p "libarchive" {how = "cmake"; uses = [acl attr bzip2 xz zstd openssl libxml2]; flags = ["-DENABLE_TEST=OFF" "-DENABLE_WERROR=OFF"];};
-  libnl = p "libnl" {tools = [flex bison pkgconf autoconf automake libtool perl]; before = "[ -e configure ] || autoreconf -fi"; flags = ["--disable-cli"]; after = "rm -rf /build/out/etc";};
-  libpcap = p "libpcap" {uses = [libnl]; tools = [flex bison pkgconf autoconf]; before = "[ -e configure ] || autoreconf -fi"; flags = ["--with-libnl" "--disable-dbus" "--disable-rdma"];};
+  libnl = p "libnl" {tools = [flex bison pkgconf]; after = "rm -rf /build/out/etc";};
+  libpcap = p "libpcap" {uses = [libnl]; tools = [flex bison pkgconf]; flags = ["--with-libnl" "--disable-dbus" "--disable-rdma"];};
   libsodium = p "libsodium" {};
   libblake3 = shared "libblake3" {before = "cd c";};
   nlohmann_json = p "nlohmann_json" {how = "cmake"; flags = ["-DJSON_BuildTests=OFF"];};
   toml11 = p "toml11" {how = "cmake";};
   editline = p "editline" {uses = [ncurses]; tools = auto; before = "sh autogen.sh"; after = "rm -rf /build/out/usr/share/man/man3";};
   boehmgc = shared "boehmgc" {flags = ["-Denable_cplusplus=ON" "-Denable_large_config=ON" "-Denable_docs=OFF" "-DCMAKE_C_FLAGS=-DINITIAL_MARK_STACK_SIZE=1048576"];};
-  lowdown = p "lowdown" {
-    tools = [which];
-    build = ''
-      # written for the make of BSD
-      sed -i 's/^\.\(ifdef\|else\|endif\)/\1/; s/^\.if \(.*\) == "\(.*\)"/ifeq (\1,\2)/' Makefile
-      ./configure PREFIX=/usr MANDIR=/usr/share/man SBINDIR=/usr/bin
-      make -j$NIX_BUILD_CORES
-      make install install_shared DESTDIR=/build/out
-    '';
-  };
   boost = p "boost" {
     uses = [bzip2 icu xz zstd];
-    tools = [python bash];
+    tools = [bash];
     build = ''
       bash bootstrap.sh --with-toolset=clang --prefix=/usr
-      ./b2 install -j$NIX_BUILD_CORES --prefix=/build/out/usr toolset=clang variant=release link=shared runtime-link=shared threading=multi --layout=system --without-python --without-graph_parallel --without-mpi || true
-      [ -e /build/out/usr/lib/libboost_url.so ]
+      ./b2 install -j$NIX_BUILD_CORES --prefix=/build/out/usr toolset=clang variant=release link=shared runtime-link=shared threading=multi --layout=system --without-python --without-graph_parallel --without-mpi
     '';
   };
-  libgit2 = shared "libgit2" {uses = [libssh2 openssl pcre2]; tools = [python]; flags = ["-DUSE_SSH=ON" "-DUSE_HTTPS=OpenSSL" "-DREGEX_BACKEND=pcre2" "-DBUILD_TESTS=OFF" "-DBUILD_CLI=OFF"];};
+  libgit2 = shared "libgit2" {uses = [libssh2 openssl pcre2]; tools = [python]; flags = ["-DUSE_SSH=ON" "-DUSE_HTTPS=OpenSSL" "-DREGEX_BACKEND=pcre2" "-DBUILD_TESTS=OFF"];};
   libssh2 = p "libssh2" {uses = [openssl]; flags = ["--disable-examples-build" "--disable-tests"];};
   nghttp2 = p "nghttp2" {tools = [pkgconf]; flags = ["--enable-lib-only"];};
   libunistring = p "libunistring" {};
   libidn2 = p "libidn2" {uses = [libunistring]; flags = ["--disable-nls" "--disable-doc"];};
   libpsl = lean "libpsl" {source = source "libpsl-release"; uses = [libidn2 libunistring]; tools = [python]; flags = ["-Druntime=libidn2" "-Dbuiltin=true" "-Dtests=false" "-Ddocs=false"];};
   libcbor = shared "libcbor" {};
-  libfido2 = p "libfido2" {how = "cmake"; before = "sed -i 's/ -D_FORTIFY_SOURCE=2//' CMakeLists.txt"; uses = [libcbor openssl systemd]; flags = ["-DBUILD_EXAMPLES=OFF" "-DBUILD_STATIC_LIBS=OFF" "-DBUILD_MANPAGES=OFF" "-DUSE_PCSC=OFF" "-DUDEV_RULES_DIR=/usr/lib/udev/rules.d"];};
+  libfido2 = p "libfido2" {how = "cmake"; uses = [libcbor openssl systemd]; flags = ["-DCMAKE_BUILD_TYPE=None" "-DBUILD_EXAMPLES=OFF" "-DBUILD_STATIC_LIBS=OFF" "-DBUILD_MANPAGES=OFF" "-DUSE_PCSC=OFF" "-DUDEV_RULES_DIR=/usr/lib/udev/rules.d"];};
   libmnl = p "libmnl" {};
   libnftnl = p "libnftnl" {uses = [libmnl]; tools = [pkgconf];};
   libuv = shared "libuv" {flags = ["-DLIBUV_BUILD_TESTS=OFF"]; after = "rm -r /build/out/usr/lib/cmake /build/out/usr/lib/pkgconfig/libuv-static.pc";}; # they insist on the static one
   libgpg-error = p "libgpg-error" {flags = ["--disable-nls" "--disable-doc" "--disable-tests" "--enable-install-gpg-error-config"];};
   libgcrypt = p "libgcrypt" {uses = [libgpg-error]; flags = ["--disable-doc"];};
-  c-ares = p "c-ares" {how = "cmake"; flags = ["-DCARES_BUILD_TOOLS=OFF" "-DCARES_BUILD_TESTS=OFF"];};
+  c-ares = p "c-ares" {how = "cmake"; flags = ["-DCARES_BUILD_TESTS=OFF"];};
   speexdsp = p "speexdsp" {flags = ["--disable-examples"];};
   libpipeline = p "libpipeline" {};
   gdbm = p "gdbm" {uses = [readline]; flags = ["--disable-nls" "--enable-libgdbm-compat"];};
@@ -121,7 +110,7 @@ in {
 
   nettle = p "nettle" {uses = [gmp]; tools = [m4]; flags = ["--disable-documentation"];};
   libtasn1 = p "libtasn1" {flags = ["--disable-doc"];};
-  gnutls = p "gnutls" {uses = [gmp libidn2 libtasn1 libunistring nettle zstd]; tools = [pkgconf]; flags = ["--without-p11-kit" "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt" "--disable-doc" "--disable-tests" "--disable-tools" "--disable-nls" "--disable-cxx" "--without-tpm" "--without-tpm2"];};
+  gnutls = p "gnutls" {uses = [gmp libidn2 libtasn1 libunistring nettle zstd]; tools = [pkgconf]; flags = ["--without-p11-kit" "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt" "--disable-doc" "--disable-tests" "--disable-nls" "--without-tpm" "--without-tpm2"];};
   cups = p "cups" {uses = [openssl]; tools = [pkgconf]; flags = ["--with-components=libcups" "--with-tls=openssl" "--disable-dbus" "--disable-gssapi" "--with-dnssd=no"]; after = "rm -rf /build/out/etc /build/out/var /build/out/run /build/out/usr/share";};
   icoutils = p "icoutils" {uses = [libpng]; tools = [perl]; flags = ["--disable-nls"]; c = "-std=gnu17";};
 
@@ -147,7 +136,7 @@ in {
     uses = [libfido2 libxcrypt openssl pam];
     tools = [pkgconf];
     flags = ["--sysconfdir=/etc/ssh" "--libexecdir=/usr/lib/ssh" "--with-pam" "--with-security-key-builtin=yes" "--with-privsep-path=/var/empty" "--with-pid-dir=/run" "--with-default-path=/usr/bin" "--with-mantype=doc" "--disable-strip"];
-    before = "sed -i 's/-m 4711/-m 711/' Makefile.in"; # who may do what is not for a package to say
+    before = "sed -i 's/-m 4711/-m 711/' Makefile.in"; # the same as with mtr
     after = "rm -rf /build/out/etc /build/out/var; install -m 755 contrib/ssh-copy-id /build/out/usr/bin/";
   };
   nftables = p "nftables" {uses = [libmnl libnftnl gmp readline]; tools = [pkgconf flex bison]; flags = ["--with-cli=readline" "--without-json" "--disable-man-doc"]; after = "rm -rf /build/out/etc";};
@@ -161,7 +150,7 @@ in {
       rm -rf /build/out/var /build/out/usr/share/bash-completion
     '';
   };
-  iputils = p "iputils" {how = "meson"; uses = [libcap]; flags = ["-DBUILD_MANS=false" "-DUSE_IDN=false" "-DUSE_GETTEXT=false" "-DNO_SETCAP_OR_SUID=true" "-DSKIP_TESTS=true"];};
+  iputils = p "iputils" {how = "meson"; uses = [libcap libidn2]; flags = ["-DBUILD_MANS=false" "-DUSE_IDN=true" "-DUSE_GETTEXT=false" "-DNO_SETCAP_OR_SUID=true" "-DSKIP_TESTS=true"];};
   # the /bin/sh that Nix gives to builds has to stand alone, and Zig has the C library for that
   sandbox-shell = p "dash" {
     tools = [zig];
@@ -173,15 +162,14 @@ in {
     '';
   };
   nix = p "nix" {
-    before = ''
-      sed -i '/dlopen(LIBNSS_DNS_SO/,+1d' src/libstore/globals.cc # glibc has had that inside since 2.34
-    '';
+    # it loads what glibc has had inside since 2.34, and complains
+    before = "sed -i '/dlopen(LIBNSS_DNS_SO/,+1d' src/libstore/globals.cc";
     how = "meson";
-    uses = [boehmgc boost brotli curl editline libarchive libblake3 libgit2 libseccomp libsodium lowdown nlohmann_json openssl sandbox-shell sqlite zstd];
+    uses = [boehmgc boost brotli curl editline libarchive libblake3 libgit2 libseccomp libsodium nlohmann_json openssl sandbox-shell sqlite zstd];
     after = "rm -rf /build/out/nix /build/out/etc /build/out/var";
     tools = [bash bison flex cmake python toml11 coreutils];
     # its state is where every Nix has it: another place would be an empty one, and all of the store garbage
-    flags = ["--localstatedir=/nix/var" "-Dunit-tests=false" "-Ddoc-gen=false" "-Dfunctional-tests=false" "-Dnix:profile-dir=share/nix/profile.d" "-Dbenchmarks=false" "-Djson-schema-checks=false" "-Dlibutil:cpuid=disabled" "-Dlibstore:sandbox-shell=/usr/lib/nix/sh" "-Dlibstore:s3-aws-auth=disabled" "-Dlibcmd:readline-flavor=editline"];
+    flags = ["--localstatedir=/nix/var" "-Dunit-tests=false" "-Ddoc-gen=false" "-Dfunctional-tests=false" "-Dnix:profile-dir=share/nix/profile.d" "-Dbenchmarks=false" "-Djson-schema-checks=false" "-Dlibutil:cpuid=disabled" "-Dlibstore:sandbox-shell=/usr/lib/nix/sh" "-Dlibstore:s3-aws-auth=disabled" "-Dlibcmd:readline-flavor=editline" "-Dlibcmd:markdown=disabled"];
   };
 
   # ---- what one types, in Rust
@@ -232,35 +220,18 @@ in {
 
   file = p "file" {uses = [bzip2 xz zstd]; flags = ["--disable-libseccomp"];};
   socat = p "socat" {uses = [openssl readline]; c = "-Wno-error";};
-  strace = p "strace" {flags = ["--enable-mpers=no" "--enable-bundled=yes" "--without-libdw" "--without-libunwind"];};
-  gdb = p "gdb" {
-    environment.LDFLAGS = "-Wl,--as-needed -latomic";
-    uses = [expat gmp libatomic mpfr ncurses python-release readline xz zstd];
-    tools = [bash bison file flex pkgconf];
-    # it asks Python where Python is, and this one only knows where it was made
-    before = ''
-      cat >/build/where <<'END'
-      #!/usr/bin/sh
-      at=/usr/lib/python-release
-      case $2 in --includes) echo -I$at/include/python3.15 ;; --ldflags) echo -L$at/lib -lpython3.15 -lm ;; *) echo $at ;; esac
-      END
-      chmod +x /build/where; export MAKEINFO=true
-      sed -i 's|<ncursesw\?/|<|' gdb/gdb_curses.h # what Python says of the machine it was made on is not so here
-    '';
-    flags = ["--with-system-readline" "--with-system-zlib" "--with-python=/build/where" "--with-separate-debug-dir=/usr/lib/debug" "--disable-nls" "--disable-werror" "--disable-sim" "--disable-gprofng" "--disable-ld" "--disable-gas" "--disable-binutils" "--disable-gprof"];
-    after = "rm -rf /build/out/usr/include /build/out/usr/lib/bfd-plugins /build/out/usr/lib/lib*";
-  };
+  strace = p "strace" {uses = [elfutils]; flags = ["--enable-mpers=no" "--enable-bundled=yes" "--with-libdw" "--without-libunwind"];};
   patchelf = p "patchelf" {};
   slang = p "slang" {uses = [ncurses]; build = "./configure --prefix=/usr --without-pcre --without-onig --without-png --without-z --without-iconv; make -j1 elf; make install-elf DESTDIR=/build/out; rm -rf /build/out/etc /build/out/usr/etc";};
-  libtraceevent = lean "libtraceevent" {before = "sed -i \"/^if get_option('doc')/,/^endif/d\" meson.build";};
+  libtraceevent = lean "libtraceevent" {flags = ["-Ddoc=false"];};
   perf = p "slang" {
     name = "perf";
     inherit (sources.linux) version;
     source = source "linux";
-    uses = [elfutils libcap libtraceevent openssl slang xz zstd];
-    tools = [bash bison flex perl pkgconf python coreutils findutils];
+    uses = [elfutils libcap libtraceevent openssl perl python slang xz zstd];
+    tools = [bash bison flex pkgconf coreutils findutils];
     build = ''
-      make -C tools/perf -j$NIX_BUILD_CORES install-bin LLVM=1 HOSTCC=clang HOSTLD=ld.lld prefix=/usr lib=lib DESTDIR=/build/out WERROR=0 PYTHON=python3 NO_LIBPERL=1 NO_LIBPYTHON=1 NO_LIBNUMA=1 NO_LIBUNWIND=1 NO_LIBBABELTRACE=1 NO_LIBLLVM=1 NO_SDT=1 NO_LIBPFM4=1 NO_LIBDEBUGINFOD=1 NO_CAPSTONE=1 NO_GTK2=1 BUILD_BPF_SKEL=0
+      make -C tools/perf -j$NIX_BUILD_CORES install-bin LLVM=1 HOSTCC=clang HOSTLD=ld.lld prefix=/usr lib=lib DESTDIR=/build/out WERROR=0 PYTHON=python3 NO_LIBNUMA=1 NO_LIBUNWIND=1 NO_LIBBABELTRACE=1 NO_LIBLLVM=1 NO_SDT=1 NO_LIBPFM4=1 NO_LIBDEBUGINFOD=1 NO_CAPSTONE=1 NO_GTK2=1 BUILD_BPF_SKEL=0
       rm -rf /build/out/etc /build/out/usr/etc /build/out/usr/lib/examples /build/out/usr/lib/perf/examples /build/out/usr/share/bash-completion
     '';
   };
@@ -268,9 +239,9 @@ in {
   tcpdump = p "tcpdump" {uses = [libpcap openssl];};
   wireshark = p "wireshark" {
     how = "cmake";
-    uses = [c-ares glib libgcrypt libpcap libxml2 nghttp2 pcre2 speexdsp zstd brotli];
+    uses = [c-ares glib gnutls libcap libgcrypt libnl libpcap libxml2 lua lz4 nghttp2 opus pcre2 speexdsp zstd brotli];
     tools = [python flex perl];
-    flags = ["-DBUILD_wireshark=OFF" "-DBUILD_stratoshark=OFF" "-DENABLE_LUA=OFF" "-DENABLE_GNUTLS=OFF" "-DENABLE_NETLINK=OFF" "-DENABLE_KERBEROS=OFF" "-DENABLE_WERROR=OFF" "-DVCSVERSION_OVERRIDE=scri"];
+    flags = ["-DBUILD_wireshark=OFF" "-DBUILD_stratoshark=OFF" "-DENABLE_KERBEROS=OFF" "-DENABLE_WERROR=OFF" "-DVCSVERSION_OVERRIDE=scri"];
   };
   time = p "time" {c = "-std=gnu17";};
   bind = p "bind" {
@@ -283,15 +254,15 @@ in {
       cd usr/bin; for f in *; do case $f in dig | host | nslookup | nsupdate | delv) ;; *) rm $f ;; esac; done
     '';
   };
-  mtr = p "mtr" {uses = [ncurses libcap]; tools = auto; before = "sed -i '/^install-exec-hook:/,/^$/d' Makefile.am; echo ${sources.mtr.version} >.tarball-version; autoreconf -fi"; flags = ["--without-gtk" "--without-jansson"];};
+  mtr = p "mtr" {uses = [ncurses libcap]; tools = auto; before = "sed -i '/^install-exec-hook:/,/^$/d' Makefile.am; echo ${sources.mtr.version} >.tarball-version; autoreconf -fi"; flags = ["--without-gtk" "--without-jansson"];}; # the hook is for who may do what, and that is not for a package to say
   imagemagick = p "imagemagick" {
-    uses = [bzip2 cairo fontconfig freetype lcms2 libheif libjpeg-turbo libjxl libpng libraw libtiff libwebp libxml2 openjpeg pango xz zstd];
+    uses = [bzip2 cairo fontconfig freetype lcms2 libheif libjpeg-turbo libpng libtiff libwebp libxml2 libzip openjpeg pango xz zstd];
     tools = [pkgconf perl];
-    flags = ["--with-modules=no" "--with-magick-plus-plus=no" "--with-perl=no" "--with-x=no" "--with-gslib=no" "--with-pango=yes" "--with-fontconfig=yes" "--disable-docs"];
+    flags = ["--with-x=no" "--with-pango=yes" "--with-fontconfig=yes" "--disable-docs"];
     after = "rm -rf /build/out/usr/etc.old; mkdir -p /build/out/usr/share/ImageMagick-7; [ ! -d /build/out/etc ] || mv /build/out/etc/ImageMagick-7/* /build/out/usr/share/ImageMagick-7/; rm -rf /build/out/etc";
   };
   graphviz = p "graphviz" {
-    uses = [cairo expat fontconfig libtool pango];
+    uses = [cairo expat fontconfig gdk-pixbuf librsvg libtool libwebp pango poppler];
     tools = [bison flex perl pkgconf python];
     flags = ["--without-x" "--without-qt" "--without-gtk" "--without-gts" "--disable-swig"];
     after = "GVBINDIR=/build/out/usr/lib/graphviz LD_LIBRARY_PATH=/build/out/usr/lib /build/out/usr/bin/dot -c";
@@ -314,10 +285,11 @@ in {
   };
   wl-clipboard = p "wl-clipboard" {how = "meson"; uses = [wayland]; tools = [wayland-protocols]; flags = ["-Dzshcompletiondir=no" "-Dfishcompletiondir=no"];};
   whois = p "whois" {uses = [libidn2 libxcrypt]; tools = [perl pkgconf]; build = "make -j$NIX_BUILD_CORES CC=clang HAVE_ICONV=1 whois mkpasswd; make install-whois install-mkpasswd BASEDIR=/build/out prefix=/usr";};
+  # one of its files reads a string of another before that is made, and falls over
   btop = p "btop" {how = "make"; flags = ["PREFIX=/usr" "CXX=clang++" "QUIET=true"]; tools = [coreutils]; before = "sed -i '/^string Fx::reset = /s/reset_base/\"\\\\x1b[0m\"/' src/btop_theme.cpp";};
   passt = p "passt" {how = "make"; flags = ["prefix=/usr" "VERSION=${sources.passt.version}"]; tools = [bash coreutils glibc-extra];};
   physlock = p "physlock" {uses = [pam systemd]; build = "make CC=clang PREFIX=/usr HAVE_SYSTEMD=1 version=${sources.physlock.version} -j$NIX_BUILD_CORES; install -D physlock /build/out/usr/bin/physlock; install -Dm644 physlock.1 /build/out/usr/share/man/man1/physlock.1";};
-  aspell = p "aspell" {tools = [perl]; flags = ["--disable-nls" "--disable-curses" "--enable-pkgdatadir=/usr/lib/aspell-0.60" "--enable-pkglibdir=/usr/lib/aspell-0.60"]; uses = [ncurses];};
+  aspell = p "aspell" {environment.LIBS = "-ltinfo"; tools = [perl]; flags = ["--disable-nls" "--enable-pkgdatadir=/usr/lib/aspell-0.60" "--enable-pkglibdir=/usr/lib/aspell-0.60"]; uses = [ncurses];};
   aspell-en = p "aspell-en" {uses = [aspell]; tools = [which]; build = "./configure; make -j$NIX_BUILD_CORES; make install DESTDIR=/build/out";};
   squashfs-tools = p "squashfs-tools" {build = "make -C squashfs-tools -j$NIX_BUILD_CORES CC=clang XZ_SUPPORT=1 ZSTD_SUPPORT=1 LZO_SUPPORT=0 LZ4_SUPPORT=0; mkdir -p /build/out/usr/bin; cp squashfs-tools/mksquashfs squashfs-tools/unsquashfs /build/out/usr/bin/"; uses = [xz zstd];};
   msmtp = p "msmtp" {uses = [libidn2 openssl]; tools = [pkgconf]; flags = ["--with-tls=openssl" "--disable-nls" "--without-libsecret" "--without-libgsasl"]; after = "cp scripts/msmtpq/msmtpq scripts/msmtpq/msmtp-queue /build/out/usr/bin/";};

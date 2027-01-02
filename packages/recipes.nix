@@ -8,6 +8,8 @@
   compilers,
   file,
   vendored,
+  more ? _: _: {}, # what stands on other ground, and is different there
+  takes ? true, # in a room there is only what a recipe names, so all of it may be taken
   ...
 }: let
   inherit (builtins) attrNames readDir;
@@ -29,8 +31,8 @@
     cargo = [self.rust self.pkgconf];
   };
   p = name: more: make' name (more // {tools = [plain] ++ (with'.${more.how or ""} or []) ++ (more.tools or []);});
-  # with Meson, and nothing is taken along just because it is there
-  lean = name: more: p name (more // {how = "meson"; flags = ["-Dauto_features=disabled"] ++ (more.flags or []);});
+  # with Meson, which takes along what is there, if takes
+  lean = name: more: p name (more // {how = "meson"; flags = (if takes then [] else ["-Dauto_features=disabled"]) ++ (more.flags or []);});
   # with CMake, as a library one links to
   shared = name: more: p name (more // {how = "cmake"; flags = ["-DBUILD_SHARED_LIBS=ON" "-DBUILD_TESTING=OFF"] ++ (more.flags or []);});
   cargo = name: more: p name (more // {how = "cargo";});
@@ -42,6 +44,7 @@
     });
   # for those who ship no configure
   auto = with self; [autoconf automake libtool m4 perl pkgconf];
-  self = all ./recipes (f: import f {inherit p lean shared cargo pure auto plain shipped source sources libclang llvm-tools compilers file vendored;} self);
+  given = {inherit p lean shared cargo pure auto plain shipped source sources libclang llvm-tools compilers file vendored;};
+  self = all ./recipes (f: import f given self) // more given self;
 in
   self

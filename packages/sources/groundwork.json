@@ -121,11 +121,6 @@
     "hash": "sha256-btHG+p8FJObTl/k04bDaRb7hclVtyijjLHqrFJ9aIM8=",
     "signer": "34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48"
   },
-  "libei": {
-    "version": "1.6.0",
-    "url": "https://gitlab.freedesktop.org/libinput/libei/-/archive/1.6.0/libei.tar.gz",
-    "hash": "sha256-fUeMdRK7uoRvgvY3INMorwnTleLrLA5xOeYBFp1qXeI="
-  },
   "libepoxy": {
     "version": "1.5.10",
     "url": "https://github.com/anholt/libepoxy/archive/1.5.10.tar.gz",

@@ -15,12 +15,12 @@ in {
   # ---- sound
 
   libogg = p "libogg" {};
-  libvorbis = p "libvorbis" {uses = [libogg]; tools = [pkgconf]; before = "sed -i 's/-mno-ieee-fp//' configure"; flags = ["--disable-docs" "--disable-examples"];};
+  libvorbis = p "libvorbis" {uses = [libogg]; tools = [pkgconf]; flags = ["--disable-docs" "--disable-examples"];};
   flac = c "flac" {uses = [libogg]; flags = off ["BUILD_EXAMPLES" "BUILD_TESTING" "BUILD_DOCS" "INSTALL_MANPAGES"];};
   opus = lean "opus" {flags = ["-Dasm=disabled" "-Dintrinsics=enabled" "-Drtcd=enabled"];};
-  lame = p "lame" {tools = [nasm pkgconf]; flags = ["--enable-nasm" "--disable-frontend" "--disable-decoder" "--disable-gtktest"];};
-  mpg123 = p "mpg123" {tools = [pkgconf]; flags = ["--enable-components=libmpg123"];};
-  libsndfile = c "libsndfile" {tools = [python]; uses = [flac libvorbis opus lame mpg123]; flags = off ["BUILD_PROGRAMS" "BUILD_EXAMPLES" "ENABLE_CPACK" "INSTALL_MANPAGES"];};
+  lame = p "lame" {uses = [mpg123]; tools = [nasm pkgconf]; flags = ["--enable-nasm" "--disable-gtktest"];};
+  mpg123 = p "mpg123" {uses = [alsa-lib]; tools = [pkgconf];};
+  libsndfile = c "libsndfile" {tools = [python]; uses = [flac libvorbis opus lame mpg123]; flags = off ["BUILD_EXAMPLES" "ENABLE_CPACK"];};
   soxr = c "soxr" {flags = off ["BUILD_TESTS" "BUILD_EXAMPLES" "WITH_OPENMP"];};
   utfcpp = c "utfcpp" {};
   taglib = c "taglib" {tools = [utfcpp];};
@@ -33,11 +33,11 @@ in {
     after = "rm -r /build/out/etc";
   };
   pipewire = lean "pipewire" {
-    uses = [alsa-lib dbus systemd ncurses readline libsndfile glib];
+    uses = [alsa-lib dbus systemd ncurses readline libsndfile glib openssl opus];
     flags = [
       "-Dalsa=enabled" "-Dpipewire-alsa=enabled" "-Dv4l2=enabled" "-Dudev=enabled" "-Dudevrulesdir=/usr/lib/udev/rules.d" "-Dlibsystemd=enabled" "-Dlogind=enabled" "-Dsystemd-user-service=enabled"
       "-Dsndfile=enabled" "-Dpw-cat=enabled" "-Dreadline=enabled" "-Dgsettings=enabled" "-Dflatpak=enabled"
-      "-Dpipewire-jack=disabled" "-Dpipewire-v4l2=disabled" "-Dexamples=disabled" "-Dtests=disabled" "-Dsession-managers=[]" "-Drlimits-install=false"
+      "-Dexamples=disabled" "-Dtests=disabled" "-Dsession-managers=[]" "-Drlimits-install=false"
     ];
   };
   lua = p "lua" {
@@ -85,8 +85,8 @@ in {
   };
   libde265 = c "libde265" {flags = off ["ENABLE_SDL" "ENABLE_DECODER"];};
   libheif = c "libheif" {
-    uses = [libde265 dav1d libwebp];
-    flags = off ["ENABLE_PLUGIN_LOADING" "WITH_EXAMPLES" "WITH_GDK_PIXBUF" "BUILD_DOCUMENTATION" "WITH_X265" "WITH_AOM_DECODER" "WITH_AOM_ENCODER"] ++ ["-DWITH_LIBDE265=ON" "-DWITH_DAV1D=ON"];
+    uses = [libde265 dav1d gdk-pixbuf libjpeg-turbo libpng libtiff libwebp openjpeg svt-av1 x265];
+    flags = off ["ENABLE_PLUGIN_LOADING" "BUILD_DOCUMENTATION"] ++ map (l: "-DWITH_${l}=ON") ["DAV1D" "LIBDE265" "OpenJPEG_DECODER" "OpenJPEG_ENCODER" "SvtEnc" "X265"];
   };
   libavif = c "libavif" {uses = [dav1d svt-av1 libwebp]; flags = ["-DAVIF_CODEC_DAV1D=SYSTEM" "-DAVIF_CODEC_SVT=SYSTEM" "-DAVIF_LIBYUV=OFF" "-DAVIF_LIBSHARPYUV=SYSTEM"];};
   libraw = p "libraw" {uses = [lcms2 libjpeg-turbo]; tools = auto; before = "autoreconf -fi"; flags = ["--disable-examples" "--disable-openmp"];};
@@ -98,8 +98,9 @@ in {
 
   poppler-data = p "poppler-data" {build = "make install prefix=/usr DESTDIR=/build/out";};
   poppler = c "poppler" {
-    uses = [freetype fontconfig harfbuzz cairo lcms2 libjpeg-turbo openjpeg libtiff libpng brotli poppler-data qtbase];
-    flags = off ["ENABLE_QT5" "BUILD_QT6_TESTS" "ENABLE_GLIB" "ENABLE_BOOST" "ENABLE_NSS3" "ENABLE_GPGME" "ENABLE_LIBCURL" "BUILD_MANUAL_TESTS" "BUILD_CPP_TESTS"] ++ ["-DENABLE_QT6=ON" "-DENABLE_UNSTABLE_API_ABI_HEADERS=ON"];
+    uses = [freetype fontconfig harfbuzz cairo lcms2 libjpeg-turbo openjpeg libtiff libpng brotli poppler-data curl glib nss];
+    tools = [boost python];
+    flags = off ["ENABLE_QT5" "ENABLE_QT6" "ENABLE_GPGME" "ENABLE_GOBJECT_INTROSPECTION" "BUILD_MANUAL_TESTS" "BUILD_CPP_TESTS"];
   };
   djvulibre = p "djvulibre" {uses = [libjpeg-turbo]; tools = [pkgconf]; before = "cd djvulibre-*"; flags = ["--disable-desktopfiles" "--without-tiff"];};
 
@@ -107,26 +108,26 @@ in {
 
   gmp = p "gmp" {tools = [m4]; flags = ["--enable-cxx" "--enable-fat"]; c = "-std=gnu17";};
   mpfr = p "mpfr" {uses = [gmp];};
-  libqalculate = p "libqalculate" {uses = [mpfr libxml2 icu]; tools = auto ++ [gettext]; before = "autoreconf -fi"; flags = ["--without-libcurl" "--without-gnuplot-call" "--disable-textport" "--disable-nls"];};
+  libqalculate = p "libqalculate" {uses = [curl mpfr libxml2 icu readline]; tools = [pkgconf]; flags = ["--disable-nls"];};
 
   # ---- film
 
   nasm = p "nasm" {};
-  dav1d = lean "dav1d" {tools = [nasm]; flags = ["-Denable_tools=false" "-Denable_tests=false"];};
-  x264 = p "x264" {tools = [nasm bash]; flags = ["--enable-shared" "--enable-pic" "--disable-cli"];};
+  dav1d = lean "dav1d" {tools = [nasm]; flags = ["-Denable_tests=false"];};
+  x264 = p "x264" {tools = [nasm bash]; flags = ["--enable-shared" "--enable-pic"];};
   # one library that knows 8, 10 and 12 bits
   x265 = p "x265" {
     tools = [cmake ninja nasm pkgconf];
     build = ''
-      of() { d=/build/$1; shift; cmake -G Ninja -S source -B $d -DCMAKE_INSTALL_PREFIX=/usr -DLIB_INSTALL_DIR=lib -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DENABLE_CLI=OFF -DENABLE_LIBNUMA=OFF "$@"; ninja -C $d -j$NIX_BUILD_CORES; }
-      deep="-DHIGH_BIT_DEPTH=ON -DEXPORT_C_API=OFF -DENABLE_SHARED=OFF"
+      of() { d=/build/$1; shift; cmake -G Ninja -S source -B $d -DCMAKE_INSTALL_PREFIX=/usr -DLIB_INSTALL_DIR=lib -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DENABLE_LIBNUMA=OFF "$@"; ninja -C $d -j$NIX_BUILD_CORES; }
+      deep="-DHIGH_BIT_DEPTH=ON -DENABLE_CLI=OFF -DEXPORT_C_API=OFF -DENABLE_SHARED=OFF"
       of 10 $deep
       of 12 $deep -DMAIN12=ON
       of 8 -DENABLE_SHARED=ON -DLINKED_10BIT=ON -DLINKED_12BIT=ON "-DEXTRA_LIB=/build/10/libx265.a;/build/12/libx265.a"
       DESTDIR=/build/out ninja -C /build/8 install
     '';
   };
-  svt-av1 = c "svt-av1-hdr" {tools = [nasm]; flags = off ["BUILD_APPS"];};
+  svt-av1 = c "svt-av1-hdr" {tools = [nasm];};
   zimg = p "zimg" {tools = auto; before = "autoreconf -fi";};
   libass = p "libass" {uses = [freetype fribidi harfbuzz fontconfig]; tools = [nasm pkgconf]; flags = ["--disable-libunibreak"];};
   xxhash = p "xxhash" {how = "make"; flags = ["PREFIX=/usr" "LIBDIR=/usr/lib"];};
@@ -147,19 +148,22 @@ in {
     tuned = true;
     uses = [lcms2 libdovi shaderc vulkan-loader];
     tools = [python jinja2 vulkan-headers fast-float xxhash];
-    before = "sed -i 's/python_env.append/#/' meson.build";
-    flags = ["-Ddemos=false" "-Dvulkan=enabled" "-Dvk-proc-addr=enabled" "-Dvulkan-registry=/usr/share/vulkan/registry/vk.xml" "-Dshaderc=enabled" "-Dlcms=enabled" "-Ddovi=enabled" "-Dlibdovi=enabled" "-Dxxhash=enabled"];
+    flags = ["-Ddemos=false" "-Dvulkan=enabled" "-Dvk-proc-addr=enabled" "-Dvulkan-registry=/usr/share/vulkan/registry/vk.xml" "-Dshaderc=enabled" "-Dlcms=enabled" "-Ddovi=enabled" "-Dlibdovi=enabled" "-Dopengl=disabled" "-Dxxhash=enabled"];
   };
   ffmpeg = p "ffmpeg" {
     tuned = true;
-    uses = [dav1d lame libdrm libjxl libplacebo libva libvorbis libwebp libxml2 openssl opus soxr svt-av1 vulkan-loader x264 x265 zimg libass];
+    uses = [
+      dav1d lame lcms2 libplacebo libvorbis libwebp libxml2 openjpeg openssl opus soxr svt-av1 vulkan-loader x264 x265 zimg libass
+      alsa-lib bzip2 fontconfig freetype fribidi harfbuzz libdrm libpulse librsvg libva libxcb qrencode tesseract xz
+    ];
     tools = [nasm pkgconf perl shaderc spirv-headers vulkan-headers];
     build = ''
       ./configure --prefix=/usr --cc=clang --cxx=clang++ --ar=llvm-ar --nm=llvm-nm --ranlib=llvm-ranlib --strip=llvm-strip --enable-lto=thin \
-        --disable-debug --disable-doc --disable-autodetect --disable-indevs --disable-outdevs --enable-indev=lavfi --disable-iconv \
+        --disable-debug --disable-doc \
         --enable-gpl --enable-version3 --enable-shared --disable-static --disable-ffplay \
         --enable-vulkan --glslc=/usr/bin/glslc --enable-libplacebo --enable-libdav1d --enable-libopus --enable-libsvtav1 --enable-libx264 --enable-libx265 --enable-zlib \
-        --enable-openssl --enable-libmp3lame --enable-libvorbis --enable-libjxl --enable-libwebp --enable-libxml2 --enable-libsoxr --enable-libzimg --enable-libass --enable-vaapi --enable-libdrm
+        --enable-openssl --enable-libmp3lame --enable-libvorbis --enable-libwebp --enable-libxml2 --enable-libsoxr --enable-libzimg --enable-libass --enable-lcms2 --enable-libopenjpeg \
+        --enable-alsa --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libpulse --enable-libqrencode --enable-librsvg --enable-libtesseract --enable-vaapi --enable-libdrm
       grep -q 'define CONFIG_AVGBLUR_VULKAN_FILTER 1' config_components.h # else glslc did not work
       make -j$NIX_BUILD_CORES
       make install DESTDIR=/build/out

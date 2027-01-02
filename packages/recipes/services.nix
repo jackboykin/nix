@@ -64,7 +64,7 @@ with self; {
   xdg-desktop-portal-gtk = lean "xdg-desktop-portal-gtk" {
     uses = [gtk3 xdg-desktop-portal gsettings-desktop-schemas];
     tools = [gettext];
-    flags = ["-Dsettings=enabled" "-Dappchooser=enabled" "-Dlockdown=enabled"];
+    flags = ["-Dsettings=enabled" "-Dappchooser=enabled" "-Dlockdown=enabled" "-Dwallpaper=disabled"];
   };
 
   # ---- what is what, and what opens it
@@ -107,9 +107,9 @@ with self; {
   # ---- GTK
 
   gdk-pixbuf = lean "gdk-pixbuf" {
-    uses = [glib libpng libjpeg-turbo shared-mime-info];
+    uses = [glib libpng libjpeg-turbo libtiff shared-mime-info];
     tools = [gettext];
-    flags = ["-Dpng=enabled" "-Djpeg=enabled" "-Dgif=enabled" "-Dbuiltin_loaders=all" "-Dman=false" "-Dtests=false" "-Dinstalled_tests=false"];
+    flags = ["-Dpng=enabled" "-Djpeg=enabled" "-Dgif=enabled" "-Dbuiltin_loaders=all" "-Dglycin=disabled" "-Dman=false" "-Dtests=false" "-Dinstalled_tests=false"];
   };
   at-spi2-core = lean "at-spi2-core" {
     uses = [glib dbus libxml2 libx11 libxtst libxi systemd];
@@ -118,9 +118,9 @@ with self; {
     after = "rm -r /build/out/etc /build/out/usr/lib/python3.14"; # who needs it starts it, over D-Bus
   };
   gtk3 = lean "gtk3" {
-    uses = [glib pango gdk-pixbuf at-spi2-core libepoxy fribidi wayland libxkbcommon libxi libxrandr libxcursor libxcomposite libxdamage libxinerama gsettings-desktop-schemas shared-mime-info hicolor-icon-theme];
+    uses = [glib pango cups gdk-pixbuf at-spi2-core libepoxy fribidi wayland libxkbcommon libxi libxrandr libxcursor libxcomposite libxdamage gsettings-desktop-schemas shared-mime-info hicolor-icon-theme];
     tools = [gettext wayland-protocols];
-    flags = ["-Dintrospection=false" "-Ddemos=false" "-Dexamples=false" "-Dtests=false" "-Dprint_backends=file" "-Dcolord=no" "-Dbuiltin_immodules=all"];
+    flags = ["-Dintrospection=false" "-Ddemos=false" "-Dexamples=false" "-Dtests=false" "-Dcolord=no" "-Dbuiltin_immodules=all"];
     after = "rm -r /build/out/etc";
   };
   # how GTK reads icons

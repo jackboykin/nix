@@ -4,6 +4,7 @@
   ...
 }: self:
 with self; let
+  off = map (f: "-DQT_FEATURE_${f}=OFF");
   # a part of Qt: all of them come alike
   part = name: more:
     p name (more
@@ -39,7 +40,7 @@ in {
   qtbase = p "qtbase" {
     how = "cmake";
     uses = [
-      mesa libglvnd vulkan-loader glib dbus openssl icu pcre2 double-conversion zstd fontconfig freetype harfbuzz libpng libjpeg-turbo sqlite md4c systemd libinput mtdev libxkbcommon wayland
+      mesa libglvnd vulkan-loader cups glib dbus openssl icu pcre2 double-conversion zstd fontconfig freetype harfbuzz libpng libjpeg-turbo sqlite md4c systemd libinput mtdev libxkbcommon wayland
       libx11 libxcb libxext libxi libxrender xcb-util xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-wm xcb-util-cursor
     ];
     tools = [python perl vulkan-headers xorgproto];
@@ -47,16 +48,15 @@ in {
       "-DINSTALL_ARCHDATADIR=lib/qt6" "-DINSTALL_DATADIR=share/qt6" "-DINSTALL_INCLUDEDIR=include/qt6" "-DINSTALL_MKSPECSDIR=lib/qt6/mkspecs" "-DINSTALL_LIBEXECDIR=lib/qt6/libexec" "-DINSTALL_SYSCONFDIR=/etc/xdg"
       "-DQT_BUILD_EXAMPLES=OFF" "-DQT_BUILD_TESTS=OFF" "-DQT_GENERATE_SBOM=OFF" "-DQT_FEATURE_journald=ON" "-DQT_FEATURE_openssl_linked=ON" "-DQT_FEATURE_vulkan=ON" "-DQT_FEATURE_egl=ON" "-DQT_FEATURE_glib=ON"
       "-DQT_FEATURE_system_harfbuzz=ON" "-DQT_FEATURE_system_freetype=ON" "-DQT_FEATURE_system_png=ON" "-DQT_FEATURE_system_jpeg=ON" "-DQT_FEATURE_system_pcre2=ON" "-DQT_FEATURE_system_doubleconversion=ON" "-DQT_FEATURE_system_sqlite=ON" "-DQT_FEATURE_system_xcb_xinput=OFF"
-      "-DQT_FEATURE_cups=OFF" "-DQT_FEATURE_gtk3=OFF" "-DQT_FEATURE_sql_mysql=OFF" "-DQT_FEATURE_sql_psql=OFF" "-DQT_FEATURE_sql_odbc=OFF" "-DQT_FEATURE_no_direct_extern_access=OFF"
+      "-DQT_FEATURE_gtk3=OFF" "-DQT_FEATURE_sql_mysql=OFF" "-DQT_FEATURE_sql_psql=OFF" "-DQT_FEATURE_sql_odbc=OFF" "-DQT_FEATURE_no_direct_extern_access=OFF"
     ];
   };
   qtshadertools = part "qtshadertools" {};
-  qtlanguageserver = part "qtlanguageserver" {};
   qtsvg = part "qtsvg" {};
-  qtdeclarative = part "qtdeclarative" {uses = [qtshadertools qtsvg qtlanguageserver];};
+  qtdeclarative = part "qtdeclarative" {uses = [qtshadertools qtsvg]; flags = off ["quickcontrols2_fluentwinui3" "quickcontrols2_stylekit"];}; # these two come out different each time
   qtwayland = part "qtwayland" {uses = [qtdeclarative wayland libxkbcommon]; tools = [wayland-protocols];};
-  qtimageformats = part "qtimageformats" {uses = [libtiff libwebp]; flags = ["-DQT_FEATURE_jasper=OFF" "-DQT_FEATURE_mng=OFF"];};
-  qttools = part "qttools" {uses = [qtdeclarative zstd]; flags = ["-DQT_FEATURE_assistant=OFF" "-DQT_FEATURE_clang=OFF" "-DQT_FEATURE_qdoc=OFF"];};
+  qtimageformats = part "qtimageformats" {uses = [libtiff libwebp]; flags = off ["jasper" "mng"];};
+  qttools = part "qttools" {uses = [qtdeclarative zstd]; flags = off ["clang" "qdoc"];};
   qt5compat = part "qt5compat" {uses = [icu qtdeclarative];};
   qtpositioning = part "qtpositioning" {uses = [qtdeclarative];};
   qtlocation = part "qtlocation" {uses = [qtpositioning];};
@@ -65,6 +65,5 @@ in {
   qtgraphs = part "qtgraphs" {uses = [qtquick3d];};
   qtsensors = part "qtsensors" {uses = [qtdeclarative];};
   qtspeech = part "qtspeech" {uses = [qtdeclarative qtmultimedia];};
-  qtwebsockets = part "qtwebsockets" {uses = [qtdeclarative];};
-  qtmultimedia = part "qtmultimedia" {uses = [qtdeclarative qtsvg libva libpulse libxext libxrandr pipewire ffmpeg]; flags = ["-DQT_FEATURE_gstreamer=OFF"];};
+  qtmultimedia = part "qtmultimedia" {uses = [qtdeclarative qtsvg libva libpulse libxext libxrandr pipewire ffmpeg]; flags = off ["gstreamer"];};
 }

@@ -16,14 +16,15 @@ with self; {
     crate = "bindgen-cli";
     uses = [libclang];
   };
-  bc = p "bc" {tools = [flex bison]; before = "sed -i '/^SUBDIRS/s/ doc//' Makefile.in";};
+  bc = p "bc" {tools = [flex bison]; before = "sed -i '/^SUBDIRS/s/ doc//' Makefile.in";}; # its manual wants a makeinfo
   cpio = p "cpio" {c = "-std=gnu17"; after = "rm /build/out/usr/lib/rmt";}; # tar has that
   tar = p "tar" {};
   xz = p "xz" {};
   elfutils = p "elfutils" {
-    uses = [zstd];
+    uses = [bzip2 curl json-c xz zstd];
     tools = [m4 pkgconf flex bison];
-    flags = ["--disable-debuginfod" "--disable-libdebuginfod" "--disable-demangler" "--disable-nls" "--program-prefix=eu-" "--without-bzlib" "--without-lzma"];
+    flags = ["--disable-debuginfod" "--enable-libdebuginfod" "--disable-nls" "--program-prefix=eu-"];
+    after = "rm -rf /build/out/etc";
     c = "-Wno-error";
   };
   libbpf = p "libbpf" {

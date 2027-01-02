@@ -46,9 +46,10 @@ with self; {
   };
 
   libcap = p "libcap" {
+    uses = [pam];
     tools = [bash];
     how = "make";
-    flags = ["prefix=/usr" "lib=lib" "GOLANG=no" "PAM_CAP=no" "BUILD_CC=clang" "CC=clang" "RAISE_SETFCAP=no"];
+    flags = ["prefix=/usr" "lib=lib" "GOLANG=no" "BUILD_CC=clang" "CC=clang" "RAISE_SETFCAP=no"];
   };
   libxcrypt = p "libxcrypt" {
     tools = [perl pkgconf];
@@ -61,7 +62,7 @@ with self; {
   ncurses = p "ncurses" {
     flags = ["--with-shared" "--without-debug" "--without-ada" "--without-tests" "--enable-widec" "--enable-pc-files" "--with-pkg-config-libdir=/usr/lib/pkgconfig" "--with-termlib" "--with-cxx-shared" "--mandir=/usr/share/man"];
     after = ''
-      for l in ncurses tinfo panel menu form; do ln -sf lib''${l}w.so /build/out/usr/lib/lib$l.so; done
+      for l in ncurses tinfo panel menu form; do ln -sf lib''${l}w.so /build/out/usr/lib/lib$l.so; ln -s ''${l}w.pc /build/out/usr/lib/pkgconfig/$l.pc; done
     '';
   };
   readline = p "readline" {uses = [ncurses]; flags = ["--with-shared-termcap-library" "--with-curses"];};
@@ -74,13 +75,13 @@ with self; {
   libseccomp = p "libseccomp" {tools = [gperf];};
   coreutils = p "coreutils" {
     uses = [libcap];
-    flags = ["--disable-nls" "--without-openssl" "--enable-no-install-program=kill,uptime,groups"];
+    flags = ["--disable-nls" "--without-openssl" "--enable-no-install-program=kill,uptime"];
   };
   kmod = p "kmod" {
     how = "meson";
-    uses = [zstd];
+    uses = [openssl xz zstd];
     tools = [coreutils];
-    flags = ["-Dmanpages=false" "-Ddocs=false" "-Dxz=disabled" "-Dzlib=enabled" "-Dopenssl=disabled" "-Dbashcompletiondir=no" "-Dfishcompletiondir=no" "-Dzshcompletiondir=no"];
+    flags = ["-Dmanpages=false" "-Ddocs=false" "-Dxz=enabled" "-Dzlib=enabled" "-Dopenssl=enabled" "-Dbashcompletiondir=no" "-Dfishcompletiondir=no" "-Dzshcompletiondir=no"];
   };
   pam = p "pam" {
     how = "meson";
@@ -89,17 +90,18 @@ with self; {
     flags = ["-Ddocs=disabled" "-Di18n=disabled" "-Daudit=disabled" "-Deconf=disabled" "-Dlogind=disabled" "-Delogind=disabled" "-Dselinux=disabled" "-Dnis=disabled" "-Dexamples=false" "-Dxtests=false" "-Dpam_userdb=disabled" "-Dvendordir=/usr/lib/pam-vendor" "-Dsecuredir=/usr/lib/security"];
   };
   util-linux = p "util-linux" {
-    uses = [ncurses pam libxcrypt libcap];
+    uses = [ncurses pam libxcrypt libcap sqlite];
     tools = [pkgconf bash];
-    flags = ["--without-python" "--without-systemd" "--without-udev" "--disable-nls" "--disable-makeinstall-chown" "--disable-makeinstall-setuid" "--disable-liblastlog2" "--disable-pam-lastlog2" "--with-systemdsystemunitdir=no" "--with-bashcompletiondir=no" "--disable-asciidoc" "--disable-poman" "--without-tinfo"];
+    flags = ["--without-python" "--without-systemd" "--without-udev" "--disable-nls" "--disable-makeinstall-chown" "--disable-makeinstall-setuid" "--with-systemdsystemunitdir=no" "--with-bashcompletiondir=no" "--disable-asciidoc" "--disable-poman" "--without-tinfo"];
   };
 
   openssl = p "openssl" {
     tools = [perl];
     build = ''
-      perl ./Configure linux-x86_64 --prefix=/usr --openssldir=/etc/ssl --libdir=lib shared no-tests no-docs
+      perl ./Configure linux-x86_64 --prefix=/usr --openssldir=/etc/ssl --libdir=lib shared no-tests
       make -j$NIX_BUILD_CORES
-      make install_sw DESTDIR=/build/out
+      make install_sw install_man_docs DESTDIR=/build/out
+      rm -r /build/out/usr/share/man/man3
     '';
   };
   systemd = p "systemd" {

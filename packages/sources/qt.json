@@ -41,11 +41,6 @@
     "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtimageformats-everywhere-src-6.12.1.tar.xz",
     "hash": "sha256-/RTRoSI6JOGWioSBJLQeCfdov5yTFzBAj3B78gTL8GY="
   },
-  "qtlanguageserver": {
-    "version": "6.12.1",
-    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtlanguageserver-everywhere-src-6.12.1.tar.xz",
-    "hash": "sha256-Ap86oRLM9evnXWitnB7+heleaPhJtG4POMu5IgAA+Bw="
-  },
   "qtlocation": {
     "version": "6.12.1",
     "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtlocation-everywhere-src-6.12.1.tar.xz",
@@ -100,10 +95,5 @@
     "version": "6.12.1",
     "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwayland-everywhere-src-6.12.1.tar.xz",
     "hash": "sha256-h82D6hwoqYZbCDx8zR8/ndYeTXEvGWjpJiu4J7pv9/s="
-  },
-  "qtwebsockets": {
-    "version": "6.12.1",
-    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwebsockets-everywhere-src-6.12.1.tar.xz",
-    "hash": "sha256-kDMAQrA00vimqihl1kFR6zC0ImKC5EWwS9bwaIFgCgU="
   }
 }
