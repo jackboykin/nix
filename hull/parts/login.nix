@@ -112,7 +112,13 @@ in {
             "-/usr/bin/agetty --noissue --noreset --noclear - \${TERM}"
           ];
         };
-        "serial-getty@".restartIfChanged = false;
+        "serial-getty@" = {
+          restartIfChanged = false;
+          serviceConfig.ExecStart = [
+            ""
+            "-/usr/bin/agetty --noissue --noreset --noclear --keep-baud 115200,57600,38400,9600 - \${TERM}"
+          ];
+        };
         wrappers = {
           description = "Programs that run as another user";
           early = true;
