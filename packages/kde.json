@@ -82,7 +82,6 @@
   "knotifications",
   "kparts",
   "ktextwidgets",
-  "kuserfeedback",
   "kwindowsystem",
   "solid"
  ],
@@ -147,8 +146,7 @@
   "ki18n",
   "kiconthemes",
   "knewstuff",
-  "ktexteditor",
-  "kuserfeedback"
+  "ktexteditor"
  ],
  "kauth": [
   "kcoreaddons",
@@ -557,7 +555,6 @@
   "kconfig",
   "ki18n"
  ],
- "kuserfeedback": [],
  "kwallet": [
   "kcolorscheme",
   "kconfig",
@@ -866,7 +863,6 @@
   "kstatusnotifieritem",
   "ktexteditor",
   "ktextwidgets",
-  "kuserfeedback",
   "kwallet",
   "kwayland",
   "kwidgetsaddons",

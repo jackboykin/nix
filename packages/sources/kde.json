@@ -466,12 +466,6 @@
     "hash": "sha256-vG7ws8ZO8LKQ93RRlCKVP8ymC3Y3DtSHQRqQ/xqT5Zc=",
     "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
-  "kuserfeedback": {
-    "version": "6.33.0",
-    "url": "https://download.kde.org/stable/frameworks/6.33/kuserfeedback-6.33.0.tar.xz",
-    "hash": "sha256-kBqBjy+RntXzMdpKweJTa6V+7ydzrDyYFPiwdZ2U2/A=",
-    "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
-  },
   "kwallet": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kwallet-6.33.0.tar.xz",
