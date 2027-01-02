@@ -1,0 +1,15 @@
+#!/bin/bash
+# lepus SYSTEM: what does not start, of all commands it has. Each is asked for its version, by nobody, who can harm nothing
+at=$1/sw/bin; home=$(mktemp -d); cd "$home" || exit; export at home
+# a sign-in, a window or a server is what these begin with; writ says 126 itself, and Apple has no gdb
+skip='^(claude|agy|agy-api|display|import|animate|inference|sshd|ssh-agent|splash|ika|tailscale|msmtpq|msmtp-queue|pkttyagent|grant|rust-gdb|rust-gdbgui)$'
+runs() {
+  said=$(env -i HOME="$home" PATH="$at:/usr/bin:/bin" TERM=dumb "$at/$1" --version 2>&1 </dev/null & pid=$!; (sleep 10; kill $pid) >/dev/null 2>&1 & wait $pid)
+  code=$?
+  why=$(printf %s "$said" | grep -a -m1 -E 'Library not loaded|Symbol not found|ModuleNotFoundError|ImportError|SyntaxError|bad interpreter|^env: ')
+  [ -n "$why" ] || case $code in 126 | 127 | 132 | 134 | 137 | 138 | 139) why="ends with $code" ;; *) return ;; esac
+  echo "$1: $why"
+}
+export -f runs
+ls "$at" | grep -vE "$skip" | xargs -P 8 -I{} bash -c 'runs "{}"' | sort
+rm -rf "$home"

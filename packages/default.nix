@@ -8,19 +8,7 @@
   inherit (kit) run step;
   inherit (builtins) concatMap;
   tarball = url: sha256: fetchTarball {inherit url sha256;};
-  file = url: hash:
-    derivation {
-      name = baseNameOf url;
-      system = "builtin";
-      builder = "builtin:fetchurl";
-      inherit url;
-      urls = [url];
-      outputHashMode = "flat";
-      outputHash = hash;
-      preferLocalBuild = true;
-      unpack = false;
-      executable = false;
-    };
+  file = import ./file.nix;
   # where each package comes from: every group of recipes/ has its own
   sources = builtins.foldl' (all: f: all // builtins.fromJSON (builtins.readFile (./sources + "/${f}"))) {} (builtins.attrNames (builtins.readDir ./sources));
   major = builtins.head (builtins.splitVersion sources.llvm.version);

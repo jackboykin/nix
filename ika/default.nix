@@ -163,8 +163,8 @@
   chosen = filter (m: elem m.name (words set)) ready;
 
   # ---- pins, as they are written, with these moves in them
-  order = ["version" "url" "rev" "branch" "hash" "type" "flat" "line" "signer" "of" "flake" "held"];
-  write = file: ms: let
+  order = ["version" "url" "rev" "branch" "hash" "type" "flat" "path" "line" "signer" "of" "flake" "held"];
+  write = file: new: let
     string = builtins.toJSON;
     pins = have.${file} // listToAttrs (concatMap (m: map (e: {inherit (e) name; value = e.got.value.pin;}) (filter (e: e.file == file) m.parts)) ms);
     one = name: "  ${string name}: {\n${join ",\n" (map (k: "    ${string k}: ${string pins.${name}.${k}}") (filter (k: pins.${name} ? ${k}) order))}\n  }";
