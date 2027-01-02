@@ -7,9 +7,8 @@ from machine import Booted, check, given, verdict
 JACK = """dbus-broker dconf memo pipewire pipewire-pulse plasma-kactivitymanagerd plasma-kded6 plasma-ksmserver plasma-kwin_wayland plasma-plasmashell
     plasma-polkit-agent plasma-powerdevil plasma-xdg-desktop-portal-kde rex rex-resume syncthing wireplumber writ-agent xdg-desktop-portal
     xdg-desktop-portal-gtk xdg-document-portal xdg-permission-store"""
-ROOT = """console-lock dbus-broker debug-shell getty@tty1 ntpd-rs plasma polkit rtkit-daemon scx serial-getty@ttyS0
-    systemd-coredumpd systemd-journald systemd-localed systemd-logind systemd-networkd systemd-oomd systemd-timedated systemd-udevd tailscaled upower user@1000"""
-parts = built(**Booted.parts, a=orion("./test/desktop.nix"))
+ROOT = """console-lock dbus-broker debug-shell getty@tty1 luft ntpd-rs plasma polkit rtkit-daemon scx serial-getty@ttyS0 systemd-coredumpd systemd-journald systemd-localed systemd-logind systemd-networkd systemd-oomd systemd-timedated systemd-udevd tailscaled upower user@1000"""
+parts = given("desktop")["parts"]
 at = tempfile.mkdtemp(prefix="scri-vm.")
 screen = ["-vga", "none", "-device", "bochs-display,xres=1600,yres=900", "-device", "virtio-tablet-pci", "-device", "virtio-keyboard-pci", "-qmp", f"unix:{at}/qmp,server=on,wait=off"]
 try:

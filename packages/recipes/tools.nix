@@ -192,6 +192,13 @@ in {
     "golang.org/x/net" = source "go-net";
   } {uses = [poppler];}; # its pdftotext reads what quarry fetches
 
+  luft = go-program "luft" {
+    "golang.org/x/crypto" = source "go-crypto";
+    "golang.org/x/net" = source "go-net";
+    "golang.org/x/sys" = source "go-sys";
+    "golang.zx2c4.com/wireguard" = source "wireguard-go";
+  } {};
+
   # ---- a key one touches
 
   libusb = p "libusb" {uses = [systemd]; tools = [pkgconf];};

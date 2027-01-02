@@ -56,8 +56,8 @@
         conflicts = ["shutdown.target"];
         unitConfig.DefaultDependencies = false;
         serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
+          Type = lib.mkDefault "oneshot";
+          RemainAfterExit = lib.mkDefault true;
         };
       })
     ];
