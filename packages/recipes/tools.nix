@@ -28,13 +28,13 @@ with self; let
   python-program = name: command: module: main: needs: more:
     p name {
       inherit (sources."py-${name}") version;
-      source = source "py-${name}";
+      source = null;
       uses = [python-release] ++ more.uses or [];
       tools = more.tools or [];
       build = ''
         to=/build/out/usr/lib/${name}
         mkdir -p $to /build/out/usr/bin
-        for d in ${concatStringsSep " " (map (n: source "py-${n}") ([name] ++ needs))}; do cp -r $d/. $to/; chmod -R u+w $to; done
+        for d in ${concatStringsSep " " (map (n: source "py-${n}") ([name] ++ needs))}; do if [ -d $d ]; then cp -r $d/. $to/; chmod -R u+w $to; else python3.15 -m zipfile -e $d $to; fi; done
         printf '%s\n' '#!/usr/bin/python3.15' 'import sys' 'sys.path.insert(0, "/usr/lib/${name}")' 'from ${module} import ${main}' 'sys.exit(${main}())' >/build/out/usr/bin/${command}
         chmod 755 /build/out/usr/bin/${command}
         ${more.also or ""}
@@ -214,7 +214,7 @@ in {
       cp -r .. /build/out/usr/lib/yubikey-manager/smartcard
     '';
   };
-  b4 = python-program "b4" "b4" "b4.command" "cmd" ["certifi" "cffi" "charset-normalizer" "dkimpy" "dnspython" "git-filter-repo" "idna" "patatt" "pycparser" "pynacl" "requests" "urllib3"] {uses = [git];};
+  b4 = python-program "b4" "b4" "b4.command" "cmd" ["certifi" "cffi" "charset-normalizer" "dkimpy" "dnspython" "ezgb" "idna" "liblore" "patatt" "pycparser" "pygit2" "pynacl" "requests" "urllib3"] {uses = [git];};
 
   # ---- and in C and C++
 

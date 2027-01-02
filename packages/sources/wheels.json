@@ -2,32 +2,38 @@
   "py-b4": {
     "version": "0.16.0",
     "url": "https://files.pythonhosted.org/packages/23/ff/86a9d1c24aefcc0fb9cde57e49afcb68f93be8b4427fdb1f1a24f8dd4524/b4-0.16.0-py3-none-any.whl",
-    "hash": "sha256-Cj8z72Ly1S20rEtOILwfvhkQFdz2n49GgPS2ktdzFUQ="
+    "hash": "sha256-hhNw9+SpfKkBKJC5cTAmI41/IWUZjBC3h41sPPfFL7g=",
+    "type": "file"
   },
   "py-certifi": {
     "version": "2026.11.20",
     "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
-    "hash": "sha256-VYl3hnxtTXYZ0ADTRhH/U6ye2plodCocCSn1GXfc9oA="
+    "hash": "sha256-I9tgFSyLK923e6MdKCu06/xBG+jcHHdP8YFpCbRHTrM=",
+    "type": "file"
   },
   "py-cffi": {
     "version": "2.1.1",
     "url": "https://files.pythonhosted.org/packages/44/16/29e6d01b388bef055ecd6ca8244b3f4d336bd09e92d5d892187b9601084e/cffi-2.1.1-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-    "hash": "sha256-LOkOvHMPas11yTfwQu2p7kTDL1+kVWiMKEqJHShYfMI="
+    "hash": "sha256-PMr4NbYPMPP9Stw1WA8eWEaQrT2q94D9DbJ4yaM+uHc=",
+    "type": "file"
   },
   "py-charset-normalizer": {
     "version": "3.5.3",
     "url": "https://files.pythonhosted.org/packages/d3/0b/2cca2599ccb85cb31c60d8d19fcd9f89bc113696b2be2fd774288bc78691/charset_normalizer-3.5.3-cp315-cp315-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
-    "hash": "sha256-3zAY5oXmEA0GgFhWZHYo/eVlALhOYDYqamsT27sWNAw="
+    "hash": "sha256-tP7ftOA8/evkgwOLDSeYVqBnGTtieHjAS3J0G+jvH0c=",
+    "type": "file"
   },
   "py-click": {
     "version": "8.5.1",
     "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
-    "hash": "sha256-GXvLkazs6B8WhnI+Qa7B+ifY1RxjO9yQKVEzYmDSs+I="
+    "hash": "sha256-6s126z4O04Qcp99L523T1K+cmhou3GMqi7J5MQagD0Q=",
+    "type": "file"
   },
   "py-cryptography": {
     "version": "51.0.1",
     "url": "https://files.pythonhosted.org/packages/58/f5/f32332f6ed7c4938c234a69c8a67bb6392fc9923374a7ebc05a405f96d4b/cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-    "hash": "sha256-2o7ts7JWwmS2bzeqQoIs8zqwsGfncqy/SSg4VU5IM+Y="
+    "hash": "sha256-NbLI18oN48Ow3YC/2dLRBSlhhzVPmyRImlXbrpzZRCw=",
+    "type": "file"
   },
   "py-dkimpy": {
     "version": "1.1.8",
@@ -37,67 +43,92 @@
   "py-dnspython": {
     "version": "2.9.2",
     "url": "https://files.pythonhosted.org/packages/1e/0c/5346358b3a20275d256978c35203ddc2c8617f78c1b23795b79ba22ced6d/dnspython-2.9.2-py3-none-any.whl",
-    "hash": "sha256-8AhWBm4eQXaQZNmrpwNr10q69VZSQDtZFDuVU7DsNlk="
+    "hash": "sha256-ub8qPp+oe1MRoa8z3TUd1i2cWqMNP3dP2ITw1VRGF28=",
+    "type": "file"
+  },
+  "py-ezgb": {
+    "version": "0.2.2",
+    "url": "https://files.pythonhosted.org/packages/c1/77/3189ae0813de41147267813e94bdc3720ea993289850d3eb2e458ee5d057/ezgb-0.2.2-py3-none-any.whl",
+    "hash": "sha256-xV9NYO/Q4NN4CEik3fynB6u6jPaTM5TFwrSL3IFDsmU=",
+    "type": "file"
   },
   "py-fido2": {
     "version": "2.3.0",
     "url": "https://files.pythonhosted.org/packages/5d/3e/98772a7e5f38bf7047997d12709e308d42d492b284b66f922827505122bf/fido2-2.3.0-py3-none-any.whl",
-    "hash": "sha256-zuD/Ms1TaucOzoIhKrAmNe7roeLCxv3xnbPbm9FHVcs="
-  },
-  "py-git-filter-repo": {
-    "version": "2.47.0",
-    "url": "https://files.pythonhosted.org/packages/60/60/d3943f0880ebcb7e0bdf79254d10dddd39c7b656eeecae32b8806ff66dec/git_filter_repo-2.47.0-py3-none-any.whl",
-    "hash": "sha256-EjIwWosT7vOjMPXD+zVyUoqZRRn6W9Yj0U636BDtTYs="
+    "hash": "sha256-FuiBhCZjAC/io1IsD/z/XZPQvDOK+In2vPbuGEZeQok=",
+    "type": "file"
   },
   "py-idna": {
     "version": "3.22",
     "url": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
-    "hash": "sha256-ndGnFNY3eeHk/azqSTYEcyC5bLDF9hNuMZ4EdSIfViA="
+    "hash": "sha256-KoTQaME2c72dUGdfo7LVVhgDFGCDL9lGQ39YPyZa9Fc=",
+    "type": "file"
   },
   "py-jaraco-classes": {
     "version": "3.4.0",
     "url": "https://files.pythonhosted.org/packages/7f/66/b15ce62552d84bbfcec9a4873ab79d993a1dd4edb922cbfccae192bd5b5f/jaraco.classes-3.4.0-py3-none-any.whl",
-    "hash": "sha256-oocsWH8O0b7dF4rxsPIOOWA6hpihsv5sAGGXxiY0Ulw="
+    "hash": "sha256-dJK4SeWlzE4h+d1cwgm3o/9TuXwLWvtloXCtS5MCY2U=",
+    "type": "file"
   },
   "py-jaraco-context": {
     "version": "6.1.2",
     "url": "https://files.pythonhosted.org/packages/f2/58/bc8954bda5fcda97bd7c19be11b85f91973d67a706ed4a3aec33e7de22db/jaraco_context-6.1.2-py3-none-any.whl",
-    "hash": "sha256-TwL/PhIewXrILF9u0chJL/Sd3MDb/3cYWGZg56EsTQY="
+    "hash": "sha256-M4nCPvlO9RF3SkCxGF7jubTqst7DmaE9ZQ/hUygZwzs=",
+    "type": "file"
   },
   "py-jaraco-functools": {
     "version": "4.6.0",
     "url": "https://files.pythonhosted.org/packages/02/36/ecc85bc96c273dc8a11273ed4782272975e6338d4a3e9228621175edf0e3/jaraco_functools-4.6.0-py3-none-any.whl",
-    "hash": "sha256-cAOHaeCVq00J2OysoPknWsGoa5nYjQfHj7A4Vc/EknI="
+    "hash": "sha256-zsaRQLJ1OFGnZKQdQgBJZNWPQLKduF3JBpg2hXPd5no=",
+    "type": "file"
   },
   "py-jeepney": {
     "version": "0.9.0",
     "url": "https://files.pythonhosted.org/packages/b2/a3/e137168c9c44d18eff0376253da9f1e9234d0239e0ee230d2fee6cea8e55/jeepney-0.9.0-py3-none-any.whl",
-    "hash": "sha256-4JOB76sbRx65dx9KBO11xPAIHIE1eZ15XeLr77BeL6A="
+    "hash": "sha256-RC2lQuwiPCMnU9dPRxCxsAmVtxYNwZ9zRwRXS5p9nys=",
+    "type": "file"
   },
   "py-keyring": {
     "version": "25.7.0",
     "url": "https://files.pythonhosted.org/packages/81/db/e655086b7f3a705df045bf0933bdd9c2f79bb3c97bfef1384598bb79a217/keyring-25.7.0-py3-none-any.whl",
-    "hash": "sha256-On4v2khtqya7N823cmSVNLG6Dh9w75bGG64ZWGJTejs="
+    "hash": "sha256-hm1vejKn73YNaIVAezI4eL7Px/9VFVYh+zsJC+4Ss5w=",
+    "type": "file"
+  },
+  "py-liblore": {
+    "version": "0.10.2",
+    "url": "https://files.pythonhosted.org/packages/0a/ae/ecb71a1aa103f71806f3ee7da4b6d48a5550e1c36a27698252c7e0c33325/liblore-0.10.2-py3-none-any.whl",
+    "hash": "sha256-CKq5fvOXvz3awNgmcIwvZrRANKpWdDVcKgRhCWqcHTI=",
+    "type": "file"
   },
   "py-more-itertools": {
     "version": "11.2.1",
     "url": "https://files.pythonhosted.org/packages/5d/57/3c4b1c6f2e0cc29ba023802458ea3d2a996f87085559e4a5f2192d549532/more_itertools-11.2.1-py3-none-any.whl",
-    "hash": "sha256-+DZyTrL8qPFGHf6372IyWPfK7jhMuOyXaU8n9ZjabTE="
+    "hash": "sha256-TQp9lJJNFzpZ3MWh/5qy4460jP3i0xk8HNDGDxAiOvk=",
+    "type": "file"
   },
   "py-patatt": {
     "version": "0.8.0",
     "url": "https://files.pythonhosted.org/packages/07/0f/51505e1a25f9cf2fec7c026134f93f09731b82ab4b33285611e1b2db4b7f/patatt-0.8.0-py3-none-any.whl",
-    "hash": "sha256-hAqp1zM38V3YWc+pfVLM8Z1LZeTpJwKIISdaVFPAkEQ="
+    "hash": "sha256-Bcn/COgMKHqDOu0uPKhi9HWHtf5t5SdbIsn1p0M6zp4=",
+    "type": "file"
   },
   "py-pycparser": {
     "version": "3.13",
     "url": "https://files.pythonhosted.org/packages/cc/88/e9432f1d81b57f103f0e83fe3885d095a3aea1ca4fc361f2411bbf0e3b58/pycparser-3.13-py3-none-any.whl",
-    "hash": "sha256-8PAprv/OvymTBWoDkGqigQ4XmahVgmoyly87QOJW4+8="
+    "hash": "sha256-t93FyR9PxmC85U/5Mbr5k/wRd9+VmaafWRao941lN20=",
+    "type": "file"
+  },
+  "py-pygit2": {
+    "version": "1.21.1",
+    "url": "https://files.pythonhosted.org/packages/b2/1b/49103c0e349b68687dde5a9673be4ea3cbc01fc726ab65f2266a815af884/pygit2-1.21.1-cp315-cp315-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+    "hash": "sha256-Fk+qlGR15p+xSnfi3EhAqKX5MYE1XGUecht9uk5yuJ0=",
+    "type": "file"
   },
   "py-pynacl": {
     "version": "1.6.2",
     "url": "https://files.pythonhosted.org/packages/7f/81/d60984052df5c97b1d24365bc1e30024379b42c4edcd79d2436b1b9806f2/pynacl-1.6.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-    "hash": "sha256-qbIiJzVHvr/uI/UKWQhHD0YkrkTq82eyJ9yvRYRgqPU="
+    "hash": "sha256-9xcDVM1Br1L4WTPjR2a00vV8DYMbJZEaQb41ZosswNc=",
+    "type": "file"
   },
   "py-pyscard": {
     "version": "2.3.2",
@@ -107,31 +138,37 @@
   "py-python-dateutil": {
     "version": "4.0.0",
     "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
-    "hash": "sha256-ITGfCeyIoiOO5Y2KsmkemBiNk/eVGmJlXIZ6HJf2Ctk="
+    "hash": "sha256-grT2ku3HFdcDLTj1CFXdEwKIMlCBaAxUr3sSiSz+GQo=",
+    "type": "file"
   },
   "py-python-pskc": {
     "version": "1.4",
     "url": "https://files.pythonhosted.org/packages/cb/ed/9cab18ebc3f0fb31ed0567c690b9f4cc1d4856dd972794b8e234b18ddeec/python_pskc-1.4-py3-none-any.whl",
-    "hash": "sha256-eKt6S3LM01eJlNId7Z0UtOPTelZhY+sFrU8fv799tKM="
+    "hash": "sha256-uiQVvJBDLgksQ2jIs3AtFxyUmnNPDugq8f3dPjmzLEI=",
+    "type": "file"
   },
   "py-requests": {
     "version": "2.34.2",
     "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
-    "hash": "sha256-PzdHamYbSP2yxDcdSr1brcQfoQQeuSuojSgUpDR+sb0="
+    "hash": "sha256-3lVhl5nZMIo/yakd9boLFWc81tLoWCw6b+Gktl1X/B8=",
+    "type": "file"
   },
   "py-secretstorage": {
     "version": "3.5.0",
     "url": "https://files.pythonhosted.org/packages/b7/46/f5af3402b579fd5e11573ce652019a67074317e18c1935cc0b4ba9b35552/secretstorage-3.5.0-py3-none-any.whl",
-    "hash": "sha256-J9Gvl99ykHtcAHobFPOUgKB+AyV7jPbdzdddg4BacKc="
+    "hash": "sha256-FpWIRBjN2GZqelL7qSkDAh85jUw3lZfAj5Vttzfh0s4=",
+    "type": "file"
   },
   "py-urllib3": {
     "version": "2.8.1",
     "url": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl",
-    "hash": "sha256-jW6y51pZBaDEfcv4SqFvATkmXjAr8Z+zw3Oa5XMzXNI="
+    "hash": "sha256-B4Mog94t1rK7V5YZqRFlylp2FtoNz53GyWt/MM0Zh30=",
+    "type": "file"
   },
   "py-yubikey-manager": {
     "version": "5.9.2",
     "url": "https://files.pythonhosted.org/packages/4c/ba/8109010c02f98a373e72c926c823dea259c8e5bcf3b620365e49fcb2b1e3/yubikey_manager-5.9.2-py3-none-any.whl",
-    "hash": "sha256-Dbue74II49wwguBqiZHSt9zri2II9ck3ElY6qvgXX54="
+    "hash": "sha256-eOUj82cnljCTW7xMwUeStpHxO0ydvEmRmgKZsWCVjMw=",
+    "type": "file"
   }
 }
