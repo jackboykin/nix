@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """orion: that system without its desktop: what a start can break, and an update while it runs"""
-import os, re, struct, tempfile
-from machine import Booted, before, built, check, light, verdict
-was = built(**{n: before(e) for n, e in Booted.parts.items()}, a=before(light("a")))
-parts = built(**Booted.parts, b=light("b"))
+import base64, os, re, struct, tempfile
+from machine import HERE, Booted, check, given, verdict
+day = given("orion"); was, parts = day["was"], day["parts"]
 # all that runs, listens or waits. What is there because someone asked, and the view from before, is no part of that
 def active(root):
     each = lambda who, manager: {who + n for n in root(f"systemctl {manager} list-units --plain --no-legend --state=active --type=service,socket,timer,path,mount,target | cut -d' ' -f1").split()}
@@ -17,6 +16,7 @@ with Booted(was, f"{was['a']}/view", *sound(heard.name)) as m:
     user = "systemctl --user -M jack@"
     check("started well", well(), "running")
     check("jack's services", root(f"{user} is-active default.target; {user} --failed --plain --no-legend"), "active")
+    check("units that systemd refuses", root("journalctl -b --no-pager -o cat _PID=1 | grep -E 'Refusing|bad unit file|Failed to parse' | sort -u"), "")
     print(root("journalctl -b -p err --no-pager -o cat | sort | uniq -c | sort -rn | head -25"))
 
     knows = lambda service, word: root(f"echo {word} | pamtester {service} jack authenticate acct_mgmt >/dev/null 2>&1 && echo yes || echo no")
@@ -66,7 +66,8 @@ with Booted(was, f"{was['a']}/view", *sound(heard.name)) as m:
     check("the same, later", asked(), ["b", "b"])
     check("what ran before", runs("systemd", "sleep", "syncthing", "dbus-broker"), ["a"] * 4)
     root("systemctl restart lasting ntpd-rs; sleep 4")
-    check("and started again", runs("sleep", "ntp-daemon"), ["b", "b"])
+    # by its service, as others sleep as well
+    check("and started again", [root(f"cat /proc/$(systemctl show -P MainPID {n})/root/usr/share/which") for n in ["lasting", "ntpd-rs"]], ["b", "b"])
     check("still well", well(), "running")
     m.end()
     check("it lets go of its disk", re.findall(r".*shutdown\[1\]:.*", m.console.all()), [])
@@ -76,6 +77,8 @@ with Booted(parts, f"{parts['b']}/view", *sound("/dev/null")) as m:
     started = active(root)
     check("only after an update", sorted(updated - started), [])
     check("only after a start", sorted(started - updated), [])
+    starts = base64.b64encode(open(f"{HERE}/starts", "rb").read()).decode()
+    check("what does not start", root(f"systemd-run --quiet --pipe --wait -p DynamicUser=yes -p PrivateNetwork=yes -p ProtectHome=yes -p InaccessiblePaths=/run/dbus bash -c 'echo {starts} | base64 -d | bash'", 300), "")
 
 wav = heard.read()                              # its header says no length, so what is behind it is the sound
 rate, wave = struct.unpack_from("<I", wav, 24)[0], struct.unpack(f"<{(len(wav) - 44) // 2}h", wav[44:])[::2]

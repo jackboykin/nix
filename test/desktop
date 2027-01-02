@@ -2,7 +2,7 @@
 """desktop [PICTURE [CMD...]]: starts orion's desktop, and looks at what runs there. Then it runs CMDs as root, and takes a
 picture of the screen; `picture FILE` takes one in between"""
 import json, re, shutil, socket, sys, tempfile
-from machine import Booted, built, check, orion, verdict
+from machine import Booted, check, given, verdict
 # what may run all the time. Whatever else does so came along with something, and nobody asked for it
 JACK = """dbus-broker dconf memo pipewire pipewire-pulse plasma-kactivitymanagerd plasma-kded6 plasma-ksmserver plasma-kwin_wayland plasma-plasmashell
     plasma-polkit-agent plasma-powerdevil plasma-xdg-desktop-portal-kde rex rex-resume syncthing wireplumber writ-agent xdg-desktop-portal

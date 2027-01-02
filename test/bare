@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """bare [CMD...]: boots the bare system, logs in as jack and runs CMDs there"""
 import sys
-from machine import Booted, KERNEL, built
-parts = built(**Booted.parts, view=f"(import ./test/bare.nix c).viewWith {{ more = [{KERNEL}]; }}")
+from machine import Booted, given
+parts = given("bare")["parts"]
 with Booted(parts, parts["view"]) as m:
     jack = m.login().plain()
     print(f"asked who I am after {m.took:.1f} s")

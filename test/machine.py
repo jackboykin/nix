@@ -1,19 +1,17 @@
 """A system in a virtual machine, and terminals to talk to it. The store is the one of this machine, and the root is in
 memory, so one is there in seconds and nothing is left of it. qemu is that of the nixpkgs orion knows"""
-import atexit, fcntl, os, re, shutil, socket, subprocess, sys, tempfile, threading, time
+import atexit, fcntl, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, time
 sys.stdout.reconfigure(line_buffering=True)
-HERE = os.path.dirname(os.path.realpath(__file__))
+HERE = os.path.dirname(os.path.realpath(__file__)); ROOT = os.path.dirname(HERE)
 run = lambda *a, **k: subprocess.run(a, check=True, stdout=subprocess.PIPE, text=True, **k).stdout.strip()
 
-def built(**parts):
-    """each of them, in Nix: where it is, built in our turn. c is all there is here, p all there is in nixpkgs"""
-    all = 'let p = import <nixpkgs> {}; in p.linkFarm "parts" { ' + " ".join(f"{n} = {e};" for n, e in parts.items()) + " }"
-    # what is there already needs no turn
-    r = subprocess.run(["nix", "build", "--offline", "-j0", "--no-link", "--print-out-paths", "--impure", "--expr", f"let c = import ./.; in {all}"], cwd=f"{HERE}/..", stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-    if r.returncode: r = subprocess.run([f"{HERE}/../dev/try", f"={all}"], stdout=subprocess.PIPE, text=True)
+# what days.nix says this day is lived with. Nix has built it and starts us, or else we ask for it
+def given(day):
+    if at := os.environ.get("NIX_ATTRS_JSON_FILE"): return json.load(open(at))
+    was = os.environ.get("WAS", ROOT)
+    r = subprocess.run(["ika", "try", f"=(import ./test/days.nix {{was = {was}; now = ./.;}}).{day}.by-hand"], cwd=ROOT, stdout=subprocess.PIPE, text=True)
     if r.returncode: sys.exit(r.stdout)
-    at = r.stdout.split()[-1]
-    return {n: os.path.realpath(f"{at}/{n}") for n in parts}
+    return json.load(open(r.stdout.split()[-1]))
 
 wrong = []
 def check(what, got, want):
@@ -21,7 +19,10 @@ def check(what, got, want):
     ok = bool(want.search(got)) if isinstance(want, re.Pattern) else got == want
     print(f"{'  ' if ok else 'NO'} {what}: {got if ok else f'{got!r}, not {want!r}'}", flush=True)
     if not ok: wrong.append(what)
-def verdict(): sys.exit(f"{len(wrong)} are wrong: {wrong}" if wrong else print("all as it should be"))
+def verdict():
+    if wrong: sys.exit(f"{len(wrong)} are wrong: {wrong}")
+    print("all as it should be")
+    if at := os.environ.get("NIX_ATTRS_JSON_FILE"): open(json.load(open(at))["outputs"]["out"], "w").write("it was lived\n")
 
 def archive(files):
     """an initrd: a name, and what is in it; None is a directory"""
@@ -95,18 +96,8 @@ WITHIN = archive({
     "etc/systemd/system/factory.service": "[Unit]\nDefaultDependencies=no\nAfter=view.service\nBefore=initrd-fs.target\nConditionPathExists=!/sysroot/usr/etc\n"
         "[Service]\nType=oneshot\nRootDirectory=/sysroot\nExecStart=/usr/bin/cp -r /usr/share/factory/etc/. /etc\n",
 })
-# orion, in Nix, with more modules: for one of two that differ, and for one without its desktop
-def orion(*modules): return f'(c.tested [ {" ".join(modules)} ]).config.system.build.toplevel'
-def light(which): return orion("{ disabledModules = [./orion/plasma.nix ./orion/kwi.nix]; }", f'(import ./test/which.nix "{which}")')
-def before(e):
-    """the same of this repository as it was, if WAS says where that is: an update goes from there to here"""
-    was = os.environ.get("WAS")
-    return f"(let c = import {was}; in {e.replace('./', was + '/')})" if was else e
-KERNEL = "c.orion.config.system.build.kernel"
-
 class Booted(Machine):
     """started in a view by our kernel and initrd. parts has both, and qemu; line is what else the kernel is told"""
-    parts = {"qemu": "p.qemu_kvm", "kernel": KERNEL, "image": f"{KERNEL}.kernel", "initrd": f'(c.workshop.initrd {{ kernel = {KERNEL}; modules = ["9p" "9pnet_virtio" "virtio_net" "virtio_pci" "virtio_rng"]; }})'}
     def __init__(m, parts, view, *given, line="", **more):
         with tempfile.NamedTemporaryFile(prefix="scri-initrd.") as f:
             whole = open(parts["initrd"], "rb").read(); f.write(whole + bytes(-len(whole) % 4) + WITHIN); f.flush()

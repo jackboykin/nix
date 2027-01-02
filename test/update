@@ -2,7 +2,7 @@
 """update: a request gets the newest view when it begins, and keeps it until it ends. Updates a
 running system in the middle of things, and looks for anything that saw two views"""
 import os
-from machine import Booted, KERNEL, built, check, verdict
+from machine import HERE, Booted, check, given, verdict
 
 SAYS = r'''#include <stdio.h>
 #include <zlib.h>
@@ -18,8 +18,7 @@ end: $(patsubst %,p%.o,$(shell seq 60)) ; @which gperf || echo no gperf
 '''
 OLD, NEW = "1.3.1", "1.2.13"            # it need not be newer to be an update
 both = lambda v: f"made with {v}, runs with {v}"
-view = lambda which: f"(let s = import ./test/bare.nix c; v = s.{which}; in s.viewWith (v // {{ more = v.more ++ [{KERNEL}]; }}))"
-parts = built(**Booted.parts, a=view("before"), b=view("after"))
+parts = given("update")["parts"]
 A, B = (os.path.basename(parts[n]) for n in "ab")
 with Booted(parts, parts["a"]) as m:
     jack, root = m.login().plain(), m.shell()
@@ -28,7 +27,7 @@ with Booted(parts, parts["a"]) as m:
     put("work.sh", "w=w.$$; cc says.c -o $w -lz; ./$w; while [ ! -e go ]; do sleep 0.1; done; cc says.c -o $w -lz; ./$w; which gperf || echo no gperf\n"); jack("chmod +x work.sh")
     check("everything started well", jack("systemctl is-system-running --wait"), "running")
     check("a program", jack("cc says.c -o first -lz && ./first"), both(OLD))
-    put("more.cc", open("test/more.cc").read())
+    put("more.cc", open(f"{HERE}/more.cc").read())
     check("one in C++", jack("c++ -std=c++23 more.cc -o more && ./more").split("\n")[-1].strip(), "thread -10")
     check("a command that is not there yet", jack("gperf --version | head -1"), "-bash: gperf: command not found")
 

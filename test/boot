@@ -2,15 +2,14 @@
 """boot: orion on a disk as the real one has it (LUKS, bcachefs), started by the firmware with Secure Boot, a passphrase and
 a chip (TPM): the next view, winnow, and the last good one after three bad starts. The keys are made here, good for nothing"""
 import os, re, shutil, subprocess, tempfile, time
-from machine import Booted, Machine, built, check, light, run, verdict
-p = built(**Booted.parts, a=light("a"), b=light("b"), line='p.writeText "line" (toString c.orion.config.boot.line)', fstab="c.orion.config.environment.etc.fstab.source",
-    swtpm="p.swtpm", mtools="p.mtools", util="p.util-linux.bin", ssl="p.openssl.bin", vars="p.python3Packages.virt-firmware", ovmf="p.OVMFFull.fd")
+from machine import Booted, Machine, check, given, run, verdict
+day = given("boot"); p = day["parts"]
 told = open(p["line"]).read() + open(p["fstab"]).read()
 LOCKED, BOOT = re.search("rd.luks.name=([^=]+)=", told)[1], re.search("by-partuuid/([^ ]+)", told)[1]
 a, b = (os.path.basename(os.path.realpath(f"{p[n]}/view")) for n in "ab")
-at = tempfile.mkdtemp(prefix="scri-boot.", dir="/var/tmp")
-disk, given = f"{at}/disk", f"{at}/given"
-SHARED = ["-drive", f"file={disk},format=raw,if=virtio,discard=unmap", "-virtfs", f"local,path={given},security_model=none,mount_tag=given"]
+at = tempfile.mkdtemp(prefix="scri-boot.", dir=os.environ.get("TMPDIR", "/var/tmp"))
+disk, handed = f"{at}/disk", f"{at}/given"
+SHARED = ["-drive", f"file={disk},format=raw,if=virtio,discard=unmap", "-virtfs", f"local,path={handed},security_model=none,mount_tag=given"]
 GIVEN = "mkdir -p /run/given && mount -t 9p -o trans=virtio given /run/given"
 
 def firmware():
@@ -33,16 +32,16 @@ def start(how, which, asks=False):
 switch = lambda top: f"nix-env -p /nix/var/nix/profiles/system --set {top} && systemd-run --quiet --collect --wait --pipe --service-type=exec {top}/bin/switch-to-configuration boot 2>&1"
 
 try:
-    os.mkdir(given)
-    paths = run("nix-store", "-qR", p["a"], p["b"]).split()
-    open(f"{given}/paths", "w").write("\n".join(paths) + "\n"); open(f"{given}/db", "w").write(run("nix-store", "--dump-db", *paths) + "\n")
+    os.mkdir(handed)
+    open(f"{handed}/paths", "w").write("".join(one["path"] + "\n" for one in day["store"]))
+    open(f"{handed}/db", "w").write("".join(f"{line}\n" for one in day["store"] for line in [one["path"], one["narHash"], one["narSize"], "", len(one["references"]), *one["references"]]))
     os.truncate(os.open(disk, os.O_CREAT | os.O_RDWR), 60 << 30)
     run(f"{p['util']}/bin/sfdisk", "-q", disk, input=f"label: gpt\nsize=1022M, type=uefi, uuid={BOOT}\ntype=linux\n")
     run(f"{p['mtools']}/bin/mformat", "-i", f"{disk}@@1M", "-F", "-T", str(1022 << 11), "::")
-    for k in ["PK", "KEK", "db"]: run(f"{p['ssl']}/bin/openssl", "req", "-new", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", f"/CN=nobody's {k}/", "-days", "3650", "-keyout", f"{given}/{k}.key", "-out", f"{given}/{k}.pem", stderr=subprocess.DEVNULL)
+    for k in ["PK", "KEK", "db"]: run(f"{p['ssl']}/bin/openssl", "req", "-new", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", f"/CN=nobody's {k}/", "-days", "3650", "-keyout", f"{handed}/{k}.key", "-out", f"{handed}/{k}.pem", stderr=subprocess.DEVNULL)
     owner, fv = "00000000-0000-4000-8000-000000000001", f"{p['ovmf']}/FV"
     code = next(f"{fv}/{f}" for f in os.listdir(fv) if re.fullmatch(r"OVMF_CODE.*\.fd", f))
-    run(f"{p['vars']}/bin/virt-fw-vars", "--input", f"{fv}/OVMF_VARS.fd", "--output", f"{at}/vars", "--set-pk", owner, f"{given}/PK.pem", "--add-kek", owner, f"{given}/KEK.pem", "--add-db", owner, f"{given}/db.pem", "--secure-boot", stderr=subprocess.DEVNULL)
+    run(f"{p['vars']}/bin/virt-fw-vars", "--input", f"{fv}/OVMF_VARS.fd", "--output", f"{at}/vars", "--set-pk", owner, f"{handed}/PK.pem", "--add-kek", owner, f"{handed}/KEK.pem", "--add-db", owner, f"{handed}/db.pem", "--secure-boot", stderr=subprocess.DEVNULL)
 
     print("---- it is put there by itself, started from elsewhere")
     with Booted(p, f"{p['a']}/view", *SHARED, memory=5) as m:

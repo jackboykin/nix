@@ -99,6 +99,7 @@ in
       tools = [corrosion rust extra-cmake-modules];
       before = vendored {lock = "${source "cxx-rust-cssparser"}/rust/Cargo.lock";};
       flags = ["-DBUILD_DOCS=OFF" "-DBUILD_TESTING=OFF" "-DBUILD_EXAMPLES=OFF"];
+      after = "rm -r /build/out/usr/bin"; # a program to try it with, that falls over
     };
     # what reads the text in a screenshot, if it is English
     leptonica = p "leptonica" {how = "cmake"; uses = [giflib libjpeg-turbo libpng libtiff libwebp openjpeg]; flags = ["-DBUILD_SHARED_LIBS=ON" "-DSW_BUILD=OFF"];};
