@@ -112,6 +112,7 @@ in {
             "-/usr/bin/agetty --noissue --noreset --noclear - \${TERM}"
           ];
         };
+        debug-shell.restartIfChanged = false;
         "serial-getty@" = {
           restartIfChanged = false;
           serviceConfig.ExecStart = [
