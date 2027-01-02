@@ -170,11 +170,6 @@
     "url": "https://github.com/jj-vcs/jj/releases/download/v0.48.0/jj-v0.48.0-aarch64-apple-darwin.tar.gz",
     "hash": "sha256-eFSrWln/v/KpLwZkEQiiS9ceNJpnAyOH+ovrpI6Gscc="
   },
-  "lib": {
-    "version": "20261227034357",
-    "url": "https://github.com/nix-community/nixpkgs.lib/archive/0653d73de16326e148736b2305f00a3a2608bc30.tar.gz",
-    "hash": "sha256-yml5DJHSunhlJ4S3e7/liUZ1Zjj8PFlSLnaqtFojxWg="
-  },
   "mas": {
     "version": "7.0.0",
     "url": "https://github.com/mas-cli/mas/releases/download/v7.0.0/mas-7.0.0-arm64.pkg",
@@ -185,14 +180,6 @@
     "version": "1.4.2",
     "url": "https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.2/MoltenVK-macos-privateapi.tar",
     "hash": "sha256-yR/VUaK9K6MhRz7IKQFoB4bDNmgiHy8+s+5oke4fa34="
-  },
-  "nixpkgs": {
-    "version": "20261229231117",
-    "url": "https://github.com/NixOS/nixpkgs/archive/acf3676283b53f55f06441b698be32346e6bfe8c.tar.gz",
-    "branch": "nixos-unstable-small",
-    "hash": "sha256-BYu8RkY4Y2VHTNChgMsNYgmCdGK+0fwoUjAEggstdAA=",
-    "flake": true,
-    "held": true
   },
   "node": {
     "version": "26.15.1",
@@ -328,13 +315,6 @@
     "version": "1.9.3",
     "url": "https://github.com/incoai/splash/releases/download/1.9.3/splash-1.9.3-arm64-macos26.tar.gz",
     "hash": "sha256-yZ+0eJivUQXs05jse6wiQWsefy6dUR/P0Gvah+U11Us="
-  },
-  "stel": {
-    "version": "20261231041637",
-    "url": "file:///home/jack/Projects/stel",
-    "rev": "84c194c8d802350922a1d143d33b107916cd947b",
-    "branch": "master",
-    "hash": "sha256-W+KCse0hVDWRRBj8qGgIdrr11Do4ifBEjeNdN4QZ5aM="
   },
   "syncthing": {
     "version": "2.2.0",

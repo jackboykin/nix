@@ -9,6 +9,11 @@
     "url": "https://ftpmirror.gnu.org/gnu/bison/bison-3.8.2.tar.gz",
     "hash": "sha256-qdirDBXUSQaXx0yN71wdM1mdBepiSSoKa20GdpLbKHA="
   },
+  "busybox": {
+    "version": "1.37.0",
+    "url": "https://busybox.net/downloads/busybox-1.37.0.tar.bz2",
+    "hash": "sha256-tDFhcU0GUX3/ct2Hw+Ad8iNyMl0GWovhQynLgooh+qU="
+  },
   "coreutils": {
     "version": "9.13",
     "url": "https://ftpmirror.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz",

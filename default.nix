@@ -1,22 +1,12 @@
 let
-  lib = import "${inputs.lib}/lib";
+  lib = import "${import ./packages/pin.nix sources.orion.lib}/lib";
   opt = type: default: lib.mkOption {inherit type default;};
 
-  read = file: builtins.fromJSON (builtins.readFile file);
-  directory = dir: suffix:
-    map (name: dir + "/${name}")
-    (builtins.filter (name: builtins.match ".*[.]${suffix}" name != null) (
-      builtins.attrNames (builtins.readDir dir)
-    ));
-
-  inputs =
-    builtins.mapAttrs (_: pin: {
-      inherit (pin) version;
-      outPath = import ./packages/pin.nix pin;
-    })
-    (builtins.foldl' (all: file: all // read file) {} (
-      directory ./packages/sources "json" ++ [./pins.json]
-    ));
+  sources = import ./packages/sources.nix;
+  inputs = builtins.mapAttrs (_: pin: {
+    inherit (pin) version;
+    outPath = import ./packages/pin.nix pin;
+  });
 
   halfsong = import ./halfsong;
   workshop = import ./packages {
@@ -36,10 +26,13 @@ let
   hosts = lib.filterAttrs (_: host: host ? class) (import ./hosts.nix);
   system = extra: name: host:
     build.${host.class} {
-      specialArgs = {inherit inputs opt;};
+      specialArgs = {
+        inputs = inputs sources.${name};
+        inherit opt;
+      };
       modules =
-        directory ./all "nix"
-        ++ directory ./${name} "nix"
+        sources.files ./all "nix"
+        ++ sources.files ./${name} "nix"
         ++ extra;
     };
 in

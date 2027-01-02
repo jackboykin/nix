@@ -26,7 +26,7 @@ args @ {
   wanted = filter (w: w != null);
 
   # ---- what is here
-  files = ["pins.json"] ++ map (f: "packages/sources/${f}") (attrNames (builtins.readDir ../packages/sources));
+  files = ["apple/pins.json"] ++ map (f: "packages/sources/${f}") (attrNames (builtins.readDir ../packages/sources));
   text = listToAttrs (map (name: {inherit name; value = readFile (../. + "/${name}");}) files);
   have = builtins.mapAttrs (_: fromJSON) text;
   every = concatMap (file: map (name: {inherit file name; pin = have.${file}.${name};}) (attrNames have.${file})) files;
@@ -101,9 +101,9 @@ args @ {
   together = e: let p = place e.to; in if p.dir != null then p.dir else "${p.at} ${e.to.version}${if e.to.version == e.pin.version then e.name else ""}";
   named = e: elem e.name names;
   # what only the Mac reads can be called what one of ours is
-  title = e: if e.file == "pins.json" && any (o: o.name == e.name && o.file != e.file) every then "lepus/${e.name}" else e.name;
+  title = e: if e.file == "apple/pins.json" && any (o: o.name == e.name && o.file != e.file) every then "lepus/${e.name}" else e.name;
   moves = map (es: let
-    e = find (_: true) (filter (x: x.file != "pins.json") es ++ es);
+    e = find (_: true) (filter (x: x.file != "apple/pins.json") es ++ es);
     was = place e.pin;
     host = hosted e.to.url;
     commit = part ".*([0-9a-f]{40}).*" (e.to.rev or e.to.url);
@@ -183,7 +183,7 @@ args @ {
       e // {got = walk answers (if same then done {inherit (e) pin; path = "";} else get (e.pin // {inherit (new) version; url = "${repo}/archive/${new.ref}.tar.gz";}));}) (filter (e: e.pin.of or "" == program) every);
   taking = map (m: let
     own = map (e: e // {got = walk answers (get e.to);}) m.pins;
-    parts = own ++ concatMap (e: if e.got ? value && e.file != "pins.json" then locked e.name e.got.value.path else []) own;
+    parts = own ++ concatMap (e: if e.got ? value && e.file != "apple/pins.json" then locked e.name e.got.value.path else []) own;
     bad = find (e: e.got ? why) parts;
   in
     m // {inherit parts; wants = concatMap (e: wanted [(e.got.wants or null)]) parts; why = if bad == null then null else "${bad.name}: ${bad.got.why}";}) open;
@@ -269,7 +269,7 @@ in {
       goes = n: old ? ${n} && (n == name || !(old ? ${name}) && old.${n}.version == args.was && have.${file}.${n}.version == args.now);
     in
       map (n: {name = n; value = old.${n};}) (filter goes (attrNames have.${file}));
-    # what is called the same is lepus's in pins.json
-    changed = filter (file: pathExists "${args.old}/${file}" && (file == "pins.json") == (name != only || !(any (e: e.name == name && e.file != "pins.json") every))) files;
+    # what is called the same is lepus's in apple/pins.json
+    changed = filter (file: pathExists "${args.old}/${file}" && (file == "apple/pins.json") == (name != only || !(any (e: e.name == name && e.file != "apple/pins.json") every))) files;
   in {files = tree (listToAttrs (map (name: {inherit name; value = write name (of name);}) changed));};
 }

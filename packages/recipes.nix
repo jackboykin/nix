@@ -12,8 +12,6 @@
   takes ? true, # in a room there is only what a recipe names, so all of it may be taken
   ...
 }: let
-  inherit (builtins) attrNames readDir;
-  all = dir: read: builtins.foldl' (a: b: a // b) {} (map (f: read (dir + "/${f}")) (attrNames (readDir dir)));
   source = name: import ./pin.nix sources.${name};
   make' = name: more: package ({inherit name; inherit (sources.${name}) version; source = source name;} // more);
   # make can be built without a make
@@ -45,6 +43,8 @@
   # for those who ship no configure
   auto = with self; [autoconf automake libtool m4 perl pkgconf];
   given = {inherit p lean shared cargo pure auto plain shipped source sources libclang llvm-tools compilers file vendored;};
-  self = all ./recipes (f: import f given self) // more given self;
+  inherit (import ./sources.nix) files once;
+  # and what is made another way where this is for. That may say a name again
+  self = once (map (f: import f given self) (files ./recipes "nix")) // more given self;
 in
   self

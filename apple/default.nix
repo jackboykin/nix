@@ -5,12 +5,10 @@
 {
   cpu, # of whom this is for. Only `tuned` packages ask
 }: let
-  inherit (builtins) attrNames concatStringsSep filter foldl' fromJSON genericClosure listToAttrs map readDir readFile;
+  inherit (builtins) concatStringsSep filter genericClosure listToAttrs map;
   file = import ../packages/file.nix;
 
-  # what is called the same is fetched for the Mac from pins.json, and everything else is what orion builds from
-  read = f: fromJSON (readFile f);
-  sources = foldl' (all: f: all // read (../packages/sources + "/${f}")) {} (attrNames (readDir ../packages/sources)) // read ../pins.json;
+  sources = (import ../packages/sources.nix).lepus;
 
   # nothing but what is sealed, and a line of shell
   plain = name: environment: script:

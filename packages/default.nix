@@ -10,7 +10,7 @@
   tarball = url: sha256: fetchTarball {inherit url sha256;};
   file = import ./file.nix;
   # where each package comes from: every group of recipes/ has its own
-  sources = builtins.foldl' (all: f: all // builtins.fromJSON (builtins.readFile (./sources + "/${f}"))) {} (builtins.attrNames (builtins.readDir ./sources));
+  sources = (import ./sources.nix).orion;
   major = builtins.head (builtins.splitVersion sources.llvm.version);
   vendored = import ./cargo.nix {inherit kit file;};
 
@@ -38,7 +38,7 @@ in rec {
   busyboxFor = import ./busybox {
     inherit kit;
     room = roomWith ([usr] ++ compilers);
-    source = tarball "https://busybox.net/downloads/busybox-1.37.0.tar.bz2" "sha256-tDFhcU0GUX3/ct2Hw+Ad8iNyMl0GWovhQynLgooh+qU=";
+    source = import ./pin.nix sources.busybox;
   };
   # What holds for all that is compiled, also by who takes no CFLAGS: a write past the end of something, or past the stack,
   # ends the program; what it calls is found before it starts, and read-only from then on. Many list more names than they have

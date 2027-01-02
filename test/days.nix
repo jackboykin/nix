@@ -4,8 +4,8 @@
   was,
   now,
 }: let
-  inherit (builtins) fromJSON mapAttrs readFile toFile toJSON;
-  p = import (import ../packages/pin.nix (fromJSON (readFile ../pins.json)).nixpkgs) {system = "x86_64-linux";};
+  inherit (builtins) mapAttrs toFile toJSON;
+  p = import (import ../packages/pin.nix (import ../packages/sources.nix).orion.nixpkgs) {system = "x86_64-linux";};
   before = import was;
   after = import now;
 

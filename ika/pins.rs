@@ -6,7 +6,7 @@ use crate::look::Mind;
 use crate::world::{Fallible, Scratch, World};
 
 /// where pins are, and what goes with them
-const PINS: [&str; 2] = ["pins.json", "packages/sources"];
+const PINS: [&str; 2] = ["apple/pins.json", "packages/sources"];
 pub const BESIDE: [&str; 2] = ["ika/noes.json", "keys"];
 
 /// whoever has changed pins by hand has not said yet what is to become of them
@@ -54,7 +54,7 @@ fn back(mind: &Mind, name: &str) -> Fallible<()> {
 
     let old = Scratch::new()?;
     for file in w.sure(&[&["git", "diff", "--name-only", &before, commit, "--"], &PINS[..]].concat())?.lines() {
-        fs::create_dir_all(old.join("packages/sources"))?;
+        fs::create_dir_all(old.join(file).parent().unwrap_or(&old))?;
         fs::write(old.join(file), w.sure(&["git", "show", &format!("{before}:{file}")])?)?;
     }
     mind.think("back", &[("only", name), ("was", was), ("now", now), ("old", &old.to_string_lossy())])?.write(w)?;

@@ -25,7 +25,7 @@ impl World {
     pub fn here() -> Fallible<World> {
         let user = env::home_dir().ok_or("nobody's home is known")?;
         let (home, at) = (user.join("scri"), env::current_dir()?);
-        let root = at.ancestors().find(|dir| dir.join("pins.json").exists()).unwrap_or(&home).to_owned();
+        let root = at.ancestors().find(|dir| dir.join("hosts.nix").exists()).unwrap_or(&home).to_owned();
         Ok(World { root, cache: user.join(".cache/scri"), cores: thread::available_parallelism()?.get() })
     }
     /// to be run in this repository

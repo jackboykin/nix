@@ -1,0 +1,22 @@
+{
+  "lib": {
+    "version": "20261227034357",
+    "url": "https://github.com/nix-community/nixpkgs.lib/archive/0653d73de16326e148736b2305f00a3a2608bc30.tar.gz",
+    "hash": "sha256-yml5DJHSunhlJ4S3e7/liUZ1Zjj8PFlSLnaqtFojxWg="
+  },
+  "nixpkgs": {
+    "version": "20261229231117",
+    "url": "https://github.com/NixOS/nixpkgs/archive/acf3676283b53f55f06441b698be32346e6bfe8c.tar.gz",
+    "branch": "nixos-unstable-small",
+    "hash": "sha256-BYu8RkY4Y2VHTNChgMsNYgmCdGK+0fwoUjAEggstdAA=",
+    "flake": true,
+    "held": true
+  },
+  "stel": {
+    "version": "20261231041637",
+    "url": "file:///home/jack/Projects/stel",
+    "rev": "84c194c8d802350922a1d143d33b107916cd947b",
+    "branch": "master",
+    "hash": "sha256-W+KCse0hVDWRRBj8qGgIdrr11Do4ifBEjeNdN4QZ5aM="
+  }
+}
