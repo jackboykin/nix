@@ -293,12 +293,6 @@
     "hash": "sha256-6oUgAdrj3yp0CltUXjcyBFED1LowSVP0MZQLfh5GG7Y=",
     "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
   },
-  "kinfocenter": {
-    "version": "6.8.4",
-    "url": "https://download.kde.org/stable/plasma/6.8.4/kinfocenter-6.8.4.tar.xz",
-    "hash": "sha256-C1zr5lKP1DGxDXGlJqPqnWAYhAYcIDmKdgXO/Q7InWo=",
-    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
-  },
   "kio": {
     "version": "6.33.0",
     "url": "https://download.kde.org/stable/frameworks/6.33/kio-6.33.0.tar.xz",
@@ -441,12 +435,6 @@
     "url": "https://download.kde.org/stable/frameworks/6.33/ksvg-6.33.0.tar.xz",
     "hash": "sha256-TbieVpfKG9oOjCSGO2HfnRwAecH6n39z2c2MwPnSz2M=",
     "signer": "90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1"
-  },
-  "ksystemstats": {
-    "version": "6.8.4",
-    "url": "https://download.kde.org/stable/plasma/6.8.4/ksystemstats-6.8.4.tar.xz",
-    "hash": "sha256-4okQPWCmm8kdWYeoPFY3qHGB+DIWCXiZgxygNWiS7vY=",
-    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "ktexteditor": {
     "version": "6.33.0",
@@ -639,12 +627,6 @@
     "version": "6.8.4",
     "url": "https://download.kde.org/stable/plasma/6.8.4/plasma-pa-6.8.4.tar.xz",
     "hash": "sha256-Nno5mOAd2HGc92DApnL5bfAZVFSrH4JChgn5RNVr9nU=",
-    "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
-  },
-  "plasma-systemmonitor": {
-    "version": "6.8.4",
-    "url": "https://download.kde.org/stable/plasma/6.8.4/plasma-systemmonitor-6.8.4.tar.xz",
-    "hash": "sha256-maNlZjuN2wrb7aO4QEl0Ivs73ziCH8c0rYWxzSDsmpc=",
     "signer": "58743C0A93487794BC44ECE873C3D7758E7A544A"
   },
   "plasma-wayland-protocols": {

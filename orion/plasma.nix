@@ -25,11 +25,6 @@
       ffmpegthumbs
       gwenview
       kate
-      kdegraphics-thumbnailers
-      kinfocenter
-      kmenuedit
-      ksystemstats
-      okular
       spectacle
 
       qtimageformats

@@ -31,11 +31,6 @@
     "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtdeclarative-everywhere-src-6.12.1.tar.xz",
     "hash": "sha256-cGhYcvrYImR0z6b3qPfwEGFbZ6h/kY0wpTDE63R0T9c="
   },
-  "qtgraphs": {
-    "version": "6.12.1",
-    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtgraphs-everywhere-src-6.12.1.tar.xz",
-    "hash": "sha256-dqM6w1k5DuWxHhrwf9RjUor+xLz4p7fHQMCLbuo4NYA="
-  },
   "qtimageformats": {
     "version": "6.12.1",
     "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtimageformats-everywhere-src-6.12.1.tar.xz",
@@ -55,21 +50,6 @@
     "version": "6.12.1",
     "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtpositioning-everywhere-src-6.12.1.tar.xz",
     "hash": "sha256-snKYu/AuX0hP8dl2mAhK7KoFKqs1Ne5p6i8OdVP55UE="
-  },
-  "qtquick3d": {
-    "version": "6.12.1",
-    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtquick3d-everywhere-src-6.12.1.tar.xz",
-    "hash": "sha256-MFJQLwXqzyFzlVDgKPWFHyTeq9ylCcarhOeI6wl4u9g="
-  },
-  "qtquicktimeline": {
-    "version": "6.12.1",
-    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtquicktimeline-everywhere-src-6.12.1.tar.xz",
-    "hash": "sha256-mebqqvV0RxmIawxudGUsDenJAeQ5imb/awwP8CIitlg="
-  },
-  "qtsensors": {
-    "version": "6.12.1",
-    "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtsensors-everywhere-src-6.12.1.tar.xz",
-    "hash": "sha256-7wREN53D9J+ummpOrhIpJ7qEGV2fVAwNwLPiasDzUC8="
   },
   "qtshadertools": {
     "version": "6.12.1",

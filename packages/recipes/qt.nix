@@ -60,10 +60,6 @@ in {
   qt5compat = part "qt5compat" {uses = [icu qtdeclarative];};
   qtpositioning = part "qtpositioning" {uses = [qtdeclarative];};
   qtlocation = part "qtlocation" {uses = [qtpositioning];};
-  qtquicktimeline = part "qtquicktimeline" {uses = [qtdeclarative];};
-  qtquick3d = part "qtquick3d" {uses = [qtquicktimeline];};
-  qtgraphs = part "qtgraphs" {uses = [qtquick3d];};
-  qtsensors = part "qtsensors" {uses = [qtdeclarative];};
   qtspeech = part "qtspeech" {uses = [qtdeclarative qtmultimedia];};
   qtmultimedia = part "qtmultimedia" {uses = [qtdeclarative qtsvg libva libpulse libxext libxrandr pipewire ffmpeg]; flags = off ["gstreamer"];};
 }

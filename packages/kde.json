@@ -310,23 +310,6 @@
  "kimageformats": [
   "karchive"
  ],
- "kinfocenter": [
-  "kauth",
-  "kcmutils",
-  "kcodecs",
-  "kcompletion",
-  "kconfig",
-  "kcoreaddons",
-  "ki18n",
-  "kio",
-  "kjobwidgets",
-  "kservice",
-  "kwindowsystem",
-  "plasma-systemmonitor",
-  "solid",
-  "systemsettings",
-  "xdg-desktop-portal-kde"
- ],
  "kio": [
   "karchive",
   "kbookmarks",
@@ -521,13 +504,6 @@
   "kcoreaddons",
   "kguiaddons",
   "kirigami"
- ],
- "ksystemstats": [
-  "kcoreaddons",
-  "kcrash",
-  "kio",
-  "libksysguard",
-  "solid"
  ],
  "ktexteditor": [
   "breeze-icons",
@@ -799,24 +775,6 @@
   "libplasma",
   "plasma-workspace",
   "pulseaudio-qt"
- ],
- "plasma-systemmonitor": [
-  "attica",
-  "kconfig",
-  "kcoreaddons",
-  "kdbusaddons",
-  "kdeclarative",
-  "kglobalaccel",
-  "ki18n",
-  "kiconthemes",
-  "kio",
-  "kirigami-addons",
-  "kitemmodels",
-  "knewstuff",
-  "kpackage",
-  "kservice",
-  "kwindowsystem",
-  "libksysguard"
  ],
  "plasma-wayland-protocols": [
   "wayland"
