@@ -106,6 +106,7 @@
           --ro-bind /usr /usr \
           --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib /lib64 \
           --tmpfs /run \
+          --ro-bind /run/resolv.conf /run/resolv.conf \
           --perms 0700 --dir "$XDG_RUNTIME_DIR" \
           --dev /dev \
           --proc /proc \

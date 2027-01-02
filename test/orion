@@ -67,6 +67,7 @@ with Booted(parts, f"{parts['b']}/view", *sound(heard.name)) as m:
     jack = "systemd-run --quiet --pipe --wait --user -M jack@"
     check("who may use the sound card", root("stat -c %U /dev/snd/pcm* | sort -u"), "jack")
     root(f"{jack} sh -c 'ffmpeg -v error -f lavfi -i sine=frequency=1000:duration=2 /tmp/tone.wav; until wpctl status | grep -q vol:; do sleep 0.1; done; pw-play /tmp/tone.wav'")
+    check("who knows names, in a box", root(f"cd /home/jack; install -d -o jack Projects; {jack} --working-directory=/home/jack/Projects jail cat /etc/resolv.conf | cmp - /etc/resolv.conf && echo the same"), "the same")
     check("the machine's id, in a box", root(f"cd /home/jack; install -d -o jack Projects; {jack} --working-directory=/home/jack/Projects jail cat /etc/machine-id | cmp - /etc/machine-id && echo the same"), "the same")
 
     # two networks, each with someone at its other end: only tailscale's may ask for what is offered there
