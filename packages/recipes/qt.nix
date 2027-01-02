@@ -25,8 +25,8 @@ in {
     tuned = true;
     how = "meson";
     before = "patch -p1 <${../patches/mesa-zink.patch}"; # drop once mesa or stel carries it
-    uses = [libdrm libglvnd expat zstd elfutils wayland libx11 libxcb libxext libxfixes libxshmfence libxxf86vm libxrandr xcb-util-keysyms libdisplay-info lm_sensors vulkan-loader systemd];
-    tools = [mako pyyaml packaging python bison flex glslang spirv-tools libva wayland-protocols xorgproto];
+    uses = [libdrm libglvnd expat zstd elfutils wayland libdisplay-info lm_sensors vulkan-loader systemd];
+    tools = [mako pyyaml packaging python bison flex shaderc libva wayland-protocols];
     flags = [
       "-Dauto_features=disabled" "-Db_ndebug=true" "-Dplatforms=x11,wayland" "-Dgallium-drivers=radeonsi,zink,softpipe" "-Dvulkan-drivers=amd" "-Dvulkan-layers=device-select" "-Dllvm=disabled"
       "-Damd-use-llvm=false" "-Dgallium-extra-hud=true" "-Dlmsensors=enabled" "-Dallow-kcmp=enabled" "-Ddisplay-info=enabled" "-Dopengl=true" "-Dglx=dri" "-Degl=enabled" "-Dgbm=enabled" "-Dgles1=enabled" "-Dgles2=enabled" "-Dglvnd=enabled"

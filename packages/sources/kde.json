@@ -590,9 +590,9 @@
     "hash": "sha256-0C83mRCofwgtvb83UzhTnXt1Ud5TSMoVCv5O38GAKt0="
   },
   "lxml": {
-    "version": "6.1.3",
-    "url": "https://github.com/lxml/lxml/archive/refs/tags/lxml-6.1.3-1.tar.gz",
-    "hash": "sha256-n+MBUmoky6VTjU7H6+Gp0mxPeZIwK7uB6/RUOjvq0SU="
+    "version": "6.2.1",
+    "url": "https://files.pythonhosted.org/packages/ab/c0/f35a8b4ff318381d90e778246799fda35fdcd0790177858a12be1bb1b846/lxml-6.2.1-cp315-cp315-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+    "hash": "sha256-LYVN4RAfS1foTNHSmYY9XwtYjy5K+mTc6/yhRIjJAzc="
   },
   "milou": {
     "version": "6.8.4",

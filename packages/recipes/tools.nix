@@ -206,7 +206,7 @@ in {
 
   # ---- a key one touches
 
-  libusb = p "libusb" {uses = [systemd]; tools = auto; before = "autoreconf -fi";};
+  libusb = p "libusb" {uses = [systemd]; tools = [pkgconf];};
   pcsclite = p "pcsclite" {
     how = "meson";
     uses = [polkit systemd];

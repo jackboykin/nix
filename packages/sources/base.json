@@ -133,12 +133,6 @@
     "url": "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.12.tar.xz",
     "hash": "sha256-WKVKnWjgWjPKviW7tKkDEG0pV5Nc5g+g6i4+ecvuzks="
   },
-  "python": {
-    "version": "3.14.11",
-    "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz",
-    "hash": "sha256-c6QNqpZEMZ6FCTUK66LSWDu6h65YKxh3/SpypGrIKZk=",
-    "line": "3.14"
-  },
   "readline": {
     "version": "8.3",
     "url": "https://ftpmirror.gnu.org/gnu/readline/readline-8.3.tar.gz",

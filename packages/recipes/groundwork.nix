@@ -64,7 +64,7 @@ in {
   libei = lean "libei" {uses = [libxkbcommon systemd]; tools = [python jinja2]; flags = ["-Dtests=disabled" "-Dliboeffis=enabled"];};
   lm_sensors = p "lm_sensors" {how = "make"; tools = [bison flex perl]; flags = ["PREFIX=/usr" "ETCDIR=/etc" "CC=clang" "LIBDIR=/usr/lib" "SBINDIR=/usr/bin" "PROG_EXTRA="]; after = "rm -rf /build/out/etc";};
   alsa-lib = p "alsa-lib" {};
-  procps = p "procps" {uses = [ncurses systemd]; tools = [pkgconf autoconf automake libtool gettext m4 perl]; before = "echo ${"4"} >/dev/null; [ -e configure ] || ./autogen.sh"; flags = ["--disable-nls" "--with-systemd" "--disable-kill"];};
+  procps = p "procps" {uses = [ncurses systemd]; tools = [pkgconf]; flags = ["--disable-nls" "--with-systemd" "--disable-kill"];};
   kbd = p "kbd" {uses = [pam]; tools = [coreutils pkgconf flex bison]; flags = ["--disable-nls" "--disable-tests"]; after = "rm -rf /build/out/etc";};
 
   # ---- windows
@@ -108,6 +108,4 @@ in {
   vulkan-headers = p "vulkan-headers" {how = "cmake"; tools = [python];};
   vulkan-loader = p "vulkan-loader" {how = "cmake"; uses = [wayland libxcb libx11 libxrandr]; tools = [vulkan-headers python]; flags = ["-DBUILD_TESTS=OFF" "-DCMAKE_INSTALL_INCLUDEDIR=include" "-DSYSCONFDIR=/etc"];};
   spirv-headers = p "spirv-headers" {how = "cmake"; tools = [python];};
-  spirv-tools = p "spirv-tools" {how = "cmake"; tools = [python]; flags = ["-DSPIRV-Headers_SOURCE_DIR=${source "spirv-headers"}" "-DBUILD_SHARED_LIBS=ON" "-DSPIRV_SKIP_TESTS=ON" "-DSPIRV_WERROR=OFF"];};
-  glslang = p "glslang" {how = "cmake"; uses = [spirv-tools]; tools = [python spirv-headers]; flags = ["-DBUILD_SHARED_LIBS=ON" "-DALLOW_EXTERNAL_SPIRV_TOOLS=ON" "-DGLSLANG_TESTS=OFF"];};
 }

@@ -188,7 +188,6 @@ in {
     cp -r $from lib/go; chmod -R u+w lib/go; rm -r lib/go/test lib/go/api lib/go/doc
     for b in go gofmt; do ln -s ../lib/go/bin/$b bin/$b; done
   '';
-  # beside the Python that builds things, which is another
   python-release = placed "python-release" {} ''
     cp -r $from lib/python-release; chmod -R u+w lib/python-release
     cd lib/python-release; rm -r bin/idle* bin/pip* lib/python3*/site-packages/pip*; cd ../..

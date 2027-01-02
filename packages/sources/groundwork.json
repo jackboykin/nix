@@ -320,8 +320,8 @@
   },
   "procps": {
     "version": "4.0.8",
-    "url": "https://gitlab.com/procps-ng/procps/-/archive/v4.0.8/procps.tar.gz",
-    "hash": "sha256-C0asUKhSn7YusunjAI04ez3NAM9yjt9lJefdMP1NM40=",
+    "url": "https://downloads.sourceforge.net/project/procps-ng/Production/procps-ng-4.0.8.tar.xz",
+    "hash": "sha256-/8D/k41/Z7qGnR0AEIE/oZGaW97UynUYTBfoRZb90ZE=",
     "signer": "5D2FB320B825D93904D205193938F96BDF50FEA5"
   },
   "pyyaml": {

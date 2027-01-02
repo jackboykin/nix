@@ -210,8 +210,8 @@
   },
   "libnl": {
     "version": "3.12.0",
-    "url": "https://github.com/thom311/libnl/archive/refs/tags/libnl3_12_0.tar.gz",
-    "hash": "sha256-K77WamOf+/3PNXe/hI+OYg0EBgBqvDfNDamXYXcK7P8=",
+    "url": "https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz",
+    "hash": "sha256-2v1JeDSHdAqkXCesfdXOLLsEme/ro+E2zDxR7T2roDI=",
     "signer": "67DA3FAEBAE276BA58FC6CE314F18A98993AECD5"
   },
   "libpcap": {
@@ -263,8 +263,8 @@
   },
   "libusb": {
     "version": "1.0.30",
-    "url": "https://github.com/libusb/libusb/archive/refs/tags/v1.0.30.tar.gz",
-    "hash": "sha256-qgs8h1vSqJg2muBDWN5nJlvaMjGYZnwMg1m07rqzHco="
+    "url": "https://github.com/libusb/libusb/releases/download/v1.0.30/libusb-1.0.30.tar.bz2",
+    "hash": "sha256-u3eCsukcn4uZAV18eHaFxha20xbUO6YYA24lNmcafVI="
   },
   "libuv": {
     "version": "1.53.0",

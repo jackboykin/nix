@@ -28,13 +28,7 @@ with self; {
   };
   expat = p "expat" {flags = ["--without-docbook"];};
   libffi = p "libffi" {};
-  python = p "python" {
-    uses = [expat libffi];
-    tools = [pkgconf];
-    flags = ["--with-system-expat" "--without-ensurepip" "--disable-test-modules" ];
-    after = "ln -s python3 /build/out/usr/bin/python";
-    environment.ac_cv_broken_nice = "no"; # it tries, and a build in no hurry has nothing left to give way
-  };
+  python = python-release; # the one that is used is the one that builds, and its makers ship it
   # less than all of the machine is as much as there is room for, as with make -l
   ninja = p "ninja" {
     tools = [python];

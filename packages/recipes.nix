@@ -38,7 +38,7 @@
   pure = name: from: more: p name (more
     // {
       uses = [self.python] ++ (more.uses or []);
-      build = "site=/build/out/usr/lib/python3.14/site-packages; mkdir -p $site /build/out/usr/bin; cp -r ${from} $site/";
+      build = "site=/build/out/usr/lib/python-release/lib/python3.15/site-packages; mkdir -p $site /build/out/usr/bin; cp -r ${from} $site/";
     });
   # for those who ship no configure
   auto = with self; [autoconf automake libtool m4 perl pkgconf];

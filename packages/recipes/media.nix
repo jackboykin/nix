@@ -132,10 +132,9 @@ in {
   xxhash = p "xxhash" {how = "make"; flags = ["PREFIX=/usr" "LIBDIR=/usr/lib"];};
   fast-float = c "fast-float" {};
   shaderc = c "shaderc" {
-    uses = [glslang];
     tools = [python];
-    # it installs glslang and SPIRV-Tools as well, which are packages of their own
-    after = "cd /build/out/usr; mv lib all; mkdir lib; mv all/libshaderc_shared* lib/; mkdir lib/pkgconfig; mv all/pkgconfig/shaderc.pc lib/pkgconfig/; rm -r all; find bin include -mindepth 1 -maxdepth 1 ! -name glslc ! -name shaderc -exec rm -r {} +";
+    # with the programs of glslang and SPIRV-Tools, which it has inside
+    after = "cd /build/out/usr; rm -r lib/cmake lib/*.a; find lib/pkgconfig -type f ! -name shaderc.pc -delete; find include -mindepth 1 -maxdepth 1 ! -name shaderc -exec rm -r {} +";
     flags = ["-DSHADERC_SKIP_TESTS=ON" "-DSHADERC_SKIP_EXAMPLES=ON" "-DSHADERC_SKIP_COPYRIGHT_CHECK=ON" "-DSPIRV_SKIP_TESTS=ON" "-DSPIRV_WERROR=OFF"
       "-DSHADERC_SPIRV_TOOLS_DIR=${source "spirv-tools"}" "-DSHADERC_SPIRV_HEADERS_DIR=${source "spirv-headers"}" "-DSHADERC_GLSLANG_DIR=${source "glslang"}"];
   };
